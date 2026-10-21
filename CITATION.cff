@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "bc-dataset"
+type: software
+abstract: "Shared starter folder for the Battle Cats community tool suite."
+authors:
+  - family-names: Morrissey
+    given-names: Andrew
+    alias: ASM-21
+    orcid: "https://orcid.org/0009-0004-8758-2687"
+repository-code: "https://github.com/ASM-21/bc-dataset"
+license: Apache-2.0
+keywords:
+  - battle-cats
+  - the-battle-cats
+  - nyanko-daisensou

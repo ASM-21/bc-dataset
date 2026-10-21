@@ -1,0 +1,3 @@
+# Data files to validate: glob pattern (relative to the repo root) -> schema.
+# Used by tools/validate_schemas.py. Delete the template_demo line in M1.
+"template_demo/output/*.json": schemas/template_demo_output.schema.json

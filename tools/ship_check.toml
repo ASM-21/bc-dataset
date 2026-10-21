@@ -1,0 +1,18 @@
+# Settings for tools/ship_check.py (run by `make ship-check`).
+# Change these only with a line in docs/DECISIONS.md saying why.
+
+# Data files (.json, .jsonl, .csv, .yml and similar) larger than this fail the
+# check unless a folder in their path is named in allowed_data_dirs.
+max_data_file_kb = 256
+allowed_data_dirs = ["fixtures", "samples", "data"]
+
+# Image, audio, video and archive files are refused except these exact paths.
+allowed_media = [".github/social-preview.png"]
+
+# Every commit author address must be one of these. The first is the identity
+# in CLAUDE.md section 1. The second is the GitHub Actions bot, which makes the
+# keepalive commits and any "commit only when output changed" pipeline commits.
+allowed_author_emails = [
+    "77601626+ASM-21@users.noreply.github.com",
+    "41898282+github-actions[bot]@users.noreply.github.com",
+]

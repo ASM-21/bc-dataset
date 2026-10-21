@@ -1,0 +1,39 @@
+bc-template
+Copyright 2026 Andrew Morrissey
+
+Licensed under the Apache License, Version 2.0. The full licence text is in
+the LICENSE file.
+
+Unofficial fan project. Not affiliated with or endorsed by PONOS Corp. The Battle Cats, its names and its game data are the property of PONOS.
+
+Source of the LICENSE text
+--------------------------
+
+LICENSE is the Apache License 2.0 text exactly as published by the Apache
+Software Foundation in its website source repository:
+  repository: https://github.com/apache/www-site
+  file:       content/licenses/LICENSE-2.0.txt
+  commit:     dbb0043547718d5df6f75286dc930c669ac76ede
+  sha256:     cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  retrieved:  2026-10-19, through raw.githubusercontent.com
+
+Third-party components
+----------------------
+
+| Component | Used for | Licence | Licence status | Where it comes from |
+|---|---|---|---|---|
+| Aileron Regular font, the copy embedded in Pillow | text in .github/social-preview.png | CC0 1.0 (public domain dedication) | single-source: the font's own name table says "No Rights Reserved." and the designer's page (dotcolon.net/fonts/aileron, read 2026-10-19 through a fetch tool) says "Aileron is No Rights Reserved." with a link to CC0 1.0 | Pillow's ImageFont.load_default; no font file is copied into this repo |
+
+Python packages used by tools/ (Pillow, jsonschema, PyYAML and their
+dependencies) are installed from PyPI at the versions pinned in uv.lock. They
+are not copied into this repo.
+
+Upstream sources (game data and code)
+-------------------------------------
+
+Every upstream project this repo reads, with what is used and its licence
+status ("unverified" is a valid status).
+
+| Source | What this repo uses | Pinned commit or version | Licence | Licence status |
+|---|---|---|---|---|
+| none | The template contains no game data and reads no upstream game source. Each tool repo lists its sources here. | n/a | n/a | n/a |

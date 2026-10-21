@@ -1,0 +1,3 @@
+Last keepalive commit: none yet
+This file is rewritten only when the repo has had no commits for 45 days, so that
+GitHub keeps the scheduled workflows enabled. See docs/MAINTAINING.md.

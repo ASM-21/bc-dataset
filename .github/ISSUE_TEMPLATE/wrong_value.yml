@@ -1,0 +1,51 @@
+name: Report a wrong value
+description: Something this tool shows does not match the game or the wiki.
+title: "Wrong value: "
+labels: ["wrong-value"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Reports like this are how the tool gets more accurate.
+        Never paste a transfer code, a confirmation code or any account data here.
+  - type: input
+    id: game_version
+    attributes:
+      label: Game version
+      description: The game version number you are playing, for example 15.6.0.
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Region
+      description: The region code of the game version you play (the suite uses en, jp, kr and tw).
+      options:
+        - en
+        - jp
+        - kr
+        - tw
+        - not sure
+    validations:
+      required: true
+  - type: textarea
+    id: game_shows
+    attributes:
+      label: What the game or wiki shows
+      description: The exact value, and where you saw it (a screen in the game, or a wiki page link).
+    validations:
+      required: true
+  - type: textarea
+    id: tool_shows
+    attributes:
+      label: What this tool shows
+      description: The exact value, and where (command, file and field, or page).
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A screenshot, or exact steps someone else can follow to see the same thing. Crop out any account details.
+    validations:
+      required: true

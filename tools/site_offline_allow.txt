@@ -1,0 +1,7 @@
+# URL prefixes that site_offline_check.py allows. One per line; text after
+# the URL is a comment. Only add identifiers that browsers never fetch, such
+# as XML namespace URIs. Never add a CDN or an API here.
+http://www.w3.org/2000/svg        SVG namespace
+http://www.w3.org/1999/xlink      XLink namespace
+http://www.w3.org/1999/xhtml      XHTML namespace
+http://www.w3.org/1998/Math/MathML  MathML namespace

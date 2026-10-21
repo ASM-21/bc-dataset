@@ -1,0 +1,43 @@
+# Runs `make verify` on every push and pull request.
+# `make ship-check` runs only once template_demo/ is gone, so the template
+# itself stays green and a finished repo is held to the ship rules.
+# See docs/MAINTAINING.md.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # ship-check reads every commit author
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.11.32"
+          python-version: "3.12"
+      - name: make verify
+        run: make verify
+      - name: make ship-check (only when template_demo/ is gone)
+        run: |
+          if [ -d template_demo ]; then
+            echo "template_demo/ exists, so this is still the template or an unfinished repo; ship-check skipped."
+          else
+            make ship-check
+          fi

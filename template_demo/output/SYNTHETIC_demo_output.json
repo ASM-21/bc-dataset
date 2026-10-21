@@ -1,0 +1,24 @@
+{
+  "SYNTHETIC_notice": "Synthetic data that tests template plumbing only. Not game data.",
+  "SYNTHETIC_records": [
+    {
+      "SYNTHETIC_duration_sec": 1.5,
+      "SYNTHETIC_id": 1,
+      "SYNTHETIC_label": "alpha",
+      "SYNTHETIC_note": null
+    },
+    {
+      "SYNTHETIC_duration_sec": 2.25,
+      "SYNTHETIC_id": 2,
+      "SYNTHETIC_label": "beta",
+      "SYNTHETIC_note": "second"
+    },
+    {
+      "SYNTHETIC_duration_sec": 0.0,
+      "SYNTHETIC_id": 3,
+      "SYNTHETIC_label": "gamma",
+      "SYNTHETIC_note": null
+    }
+  ],
+  "schema_version": "1.0.0"
+}

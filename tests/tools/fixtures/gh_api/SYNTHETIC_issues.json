@@ -1,0 +1,39 @@
+[
+  {
+    "_SYNTHETIC_note": "Hand-written in the shape of GET /repos/{owner}/{repo}/issues items. Not a recorded response.",
+    "number": 1,
+    "title": "Upstream fetch failed",
+    "state": "closed",
+    "html_url": "https://github.com/ASM-21/SYNTHETIC-repo/issues/1",
+    "body": "Old failure.\n\n<!-- failure-key:fetch:upstream -->\n"
+  },
+  {
+    "number": 2,
+    "title": "A pull request that quotes a marker",
+    "state": "open",
+    "html_url": "https://github.com/ASM-21/SYNTHETIC-repo/pull/2",
+    "pull_request": {"url": "https://api.github.com/repos/ASM-21/SYNTHETIC-repo/pulls/2"},
+    "body": "Discussing <!-- failure-key:schema:demo --> in a PR."
+  },
+  {
+    "number": 3,
+    "title": "Schema check failed",
+    "state": "open",
+    "html_url": "https://github.com/ASM-21/SYNTHETIC-repo/issues/3",
+    "body": "Validation failed on an earlier run.\n\n<!-- failure-key:schema:demo -->\n"
+  },
+  {
+    "number": 4,
+    "title": "Unrelated question",
+    "state": "open",
+    "html_url": "https://github.com/ASM-21/SYNTHETIC-repo/issues/4",
+    "body": null
+  },
+  {
+    "number": 5,
+    "title": "Upstream fetch failed again",
+    "state": "closed",
+    "html_url": "https://github.com/ASM-21/SYNTHETIC-repo/issues/5",
+    "body": "Newer closed failure.\n\n<!-- failure-key:fetch:upstream -->\n"
+  }
+]

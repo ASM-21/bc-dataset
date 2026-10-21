@@ -1,0 +1,52 @@
+[project]
+name = "bc-dataset"
+version = "0.1.0"
+description = "Shared starter folder for the Battle Cats community tool suite."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+authors = [{ name = "Andrew Morrissey" }]
+# Runtime dependencies of the tool itself go here. The template has none.
+dependencies = []
+
+[dependency-groups]
+# Used by the shared scripts in tools/ (schemas, data dictionary, social preview).
+tools = [
+    "jsonschema>=4.23",
+    "pillow>=11.0",
+    "pyyaml>=6.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+# Not an installable package in the template. A tool repo that ships a
+# library sets this to true and adds a [build-system] table.
+package = false
+default-groups = ["dev", "tools"]
+# Resolve only releases at least two weeks old on the day the lock was made.
+# Bump this date on purpose when refreshing the lock (see docs/MAINTAINING.md).
+exclude-newer = "2026-10-05T00:00:00Z"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+ignore = [
+    "S603", # subprocess without shell: arguments are built by the tools, not users
+    "S607", # partial executable path: git and gh are found on PATH on purpose
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S108", "S310"]
+"tools/examples.py" = ["S602"] # documented: console examples run through the shell
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
