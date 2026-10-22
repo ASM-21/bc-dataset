@@ -1,0 +1,11 @@
+{
+  "folders": [
+    "0.1.0en",
+    "0.1.1jp"
+  ],
+  "retrieved_utc": "2026-01-01T00:00:00Z",
+  "root": ".",
+  "source_commit": "SYNTHETIC",
+  "source_name": "SYNTHETIC fixture (not game data)",
+  "source_repo": "https://github.com/ASM-21/bc-dataset/tree/main/fixtures/SYNTHETIC_bcdata"
+}

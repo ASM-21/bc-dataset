@@ -1,0 +1,293 @@
+"""Build the SYNTHETIC fixtures and check values, determinism and the gates.
+
+Expected values were worked out by hand from the fixture files (see
+fixtures/SYNTHETIC_bcdata/README.md). They test plumbing, not game facts.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+import shutil
+import zipfile
+from pathlib import Path
+
+import pytest
+
+from bc_dataset import build, pipeline, release, state, validate, writers
+from bc_dataset.registry import Registry
+from tests.conftest import FIXTURE_INPUT, ROOT, build_fixtures
+
+# (table, key, column) -> value, for region en, version 0.1.0
+EXPECTED = {
+    ("units", (0,), "form_count"): 2,
+    ("units", (1,), "form_count"): 3,
+    ("units", (2,), "form_count"): 1,
+    ("units", (1,), "rarity_code"): 4,
+    ("units", (0,), "max_level"): 20,
+    ("units", (0,), "max_plus_level"): 90,
+    ("units", (0,), "growth_pct_lv061_070"): 10,
+    ("unit_form_stats", (0, 0), "hp"): 1000,
+    ("unit_form_stats", (0, 1), "hp"): 2000,
+    ("unit_form_stats", (0, 0), "time_between_attacks_frames"): 60,
+    ("unit_form_stats", (0, 0), "recharge_frames"): 600,
+    ("unit_form_stats", (0, 0), "cost_eoc1_raw"): 100,
+    ("unit_form_stats", (0, 0), "foreswing_frames"): 12,
+    ("unit_form_stats", (0, 0), "targets_red"): True,
+    ("unit_form_stats", (1, 0), "area_attack"): True,
+    ("unit_form_stats", (1, 0), "long_distance_start"): 300,
+    ("unit_form_stats", (1, 0), "long_distance_width"): -500,
+    ("unit_form_stats", (1, 0), "attack_2_damage"): 100,
+    ("unit_form_stats", (1, 0), "attack_2_foreswing_frames"): 30,
+    ("unit_form_stats", (2, 0), "hp"): 500,
+    ("unit_form_stats", (2, 0), "attack_2_damage"): 0,
+    ("enemy_stats", (0,), "time_between_attacks_frames"): 80,
+    ("enemy_stats", (1,), "money_drop_raw"): 300,
+    ("enemy_stats", (2,), "attack_2_damage"): 500,
+    ("enemy_stats", (2,), "attack_2_foreswing_frames"): 60,
+    ("enemies", (0,), "trait_traitless"): True,
+    ("enemies", (1,), "trait_red"): True,
+    ("enemies", (1,), "trait_witch"): True,
+    ("enemies", (2,), "trait_aku"): True,
+}
+KEYS = {"units": ("unit_id",), "unit_form_stats": ("unit_id", "form"),
+        "enemy_stats": ("enemy_id",), "enemies": ("enemy_id",)}
+
+
+def check_expectations(tables: dict[str, list[dict]]) -> list[str]:
+    problems = []
+    for (table, key, column), want in EXPECTED.items():
+        rows = [r for r in tables[table] if tuple(r[k] for k in KEYS[table]) == key]
+        if len(rows) != 1:
+            problems.append(f"{table}{key}: {len(rows)} rows")
+        elif rows[0][column] != want:
+            problems.append(f"{table}{key}.{column}: got {rows[0][column]!r}, want {want!r}")
+    return problems
+
+
+def en_tables(out: Path, reg) -> dict[str, list[dict]]:
+    return validate.load_build(out / "en-0.1.0", reg)
+
+
+def test_expected_values(fixture_build, reg):
+    assert check_expectations(en_tables(fixture_build, reg)) == []
+
+
+def test_abilities(fixture_build, reg):
+    rows = en_tables(fixture_build, reg)["unit_form_abilities"]
+    got = {(r["unit_id"], r["form"], r["ability"]): r for r in rows}
+    assert got[(0, 0, "freeze")]["chance_pct"] == 30
+    assert got[(0, 0, "freeze")]["duration_frames"] == 60
+    assert (0, 0, "strong_against") in got
+    assert got[(1, 0, "mini_wave")]["level"] == 2
+    assert (1, 0, "wave") not in got
+    assert got[(1, 1, "wave")]["level"] == 3
+    surge = got[(1, 2, "surge")]
+    assert (surge["chance_pct"], surge["distance_min"], surge["distance_width"],
+            surge["level"]) == (50, 400, 200, 2)
+    assert (got[(1, 2, "strengthen")]["threshold_pct"],
+            got[(1, 2, "strengthen")]["value_pct"]) == (50, 100)
+    assert (1, 2, "wave_immune") in got
+    assert len(rows) == 9
+
+
+def test_names(fixture_build, reg):
+    en = en_tables(fixture_build, reg)["names"]
+    assert [(r["entity_type"], r["unit_id"], r["form"], r["enemy_id"]) for r in en] == [
+        ("enemy", None, None, 0), ("enemy", None, None, 1),
+        ("unit_form", 0, 0, None), ("unit_form", 0, 1, None), ("unit_form", 1, 0, None),
+        ("unit_form", 1, 1, None), ("unit_form", 1, 2, None), ("unit_form", 2, 0, None)]
+    jp = validate.load_build(fixture_build / "jp-0.1.1", reg)["names"]
+    assert {r["lang"] for r in jp} == {"ja"}
+    assert [r["name"] for r in jp if r["unit_id"] == 1] == [
+        "SYNTHETIC Cat B", "SYNTHETIC Cat B2", "SYNTHETIC Cat B3"]
+
+
+def test_unpublished_raw_values_never_leak(fixture_build):
+    for path in fixture_build.rglob("*"):
+        if path.suffix in (".csv", ".json"):
+            assert "7777777" not in path.read_text(encoding="utf-8"), path
+
+
+def test_gates_pass_on_fixtures(fixture_build, reg):
+    assert pipeline.validate_all(fixture_build, reg, None, ROOT / "registry" /
+                                 "regional_differences.yml") == []
+
+
+def test_csv_parquet_json_round_trip(fixture_build, reg):
+    from bc_dataset.tables import ALL_TABLE_NAMES, dtypes, nullable_columns
+    for name in ALL_TABLE_NAMES:
+        d = fixture_build / "en-0.1.0"
+        rows = json.loads((d / "json" / f"{name}.json").read_text())["rows"]
+        assert rows == writers.read_csv(d / "csv" / f"{name}.csv", dtypes(reg, name),
+                                        nullable_columns(name))
+        assert rows == writers.read_parquet(d / "parquet" / f"{name}.parquet")
+
+
+def _all_bytes(root: Path) -> dict[str, bytes]:
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted(root.rglob("*"))
+            if p.is_file()}
+
+
+def test_build_and_release_are_deterministic(tmp_path, reg):
+    a = build_fixtures(tmp_path / "a", reg)
+    b = build_fixtures(tmp_path / "b", reg)
+    assert _all_bytes(a) == _all_bytes(b)
+    dict_path = ROOT / "docs" / "DATA_DICTIONARY.md"
+    ra = pipeline.release_all(a, tmp_path / "a" / "dist", reg.path, dict_path)
+    rb = pipeline.release_all(b, tmp_path / "b" / "dist", reg.path, dict_path)
+    assert [e["asset_sha256"] for e in ra] == [e["asset_sha256"] for e in rb]
+
+
+def test_release_dry_run_assets(fixture_build, reg, tmp_path):
+    entries = pipeline.release_all(fixture_build, tmp_path / "dist", reg.path,
+                                   ROOT / "docs" / "DATA_DICTIONARY.md")
+    assert [e["tag"] for e in entries] == ["en-0.1.0", "jp-0.1.1"]
+    tag_dir = tmp_path / "dist" / "en-0.1.0"
+    assert sorted(p.name for p in tag_dir.iterdir()) == ["SHA256SUMS",
+                                                        "bc-dataset-en-0.1.0.zip"]
+    sums = (tag_dir / "SHA256SUMS").read_text().split()
+    assert sums == [writers.sha256_file(tag_dir / "bc-dataset-en-0.1.0.zip"),
+                    "bc-dataset-en-0.1.0.zip"]
+    with zipfile.ZipFile(tag_dir / "bc-dataset-en-0.1.0.zip") as zf:
+        names = zf.namelist()
+        assert names == sorted(names)
+        for table in ("units", "unit_forms", "unit_form_stats", "unit_form_abilities",
+                      "enemies", "enemy_stats", "names", "_columns", "_versions"):
+            for sub, ext in (("csv", "csv"), ("parquet", "parquet"), ("json", "json")):
+                assert f"{sub}/{table}.{ext}" in names
+        for extra in ("PROVENANCE.json", "registry/columns.yml", "DATA_DICTIONARY.md",
+                      "README.txt"):
+            assert extra in names
+        assert "Not affiliated with or endorsed by PONOS" in zf.read("README.txt").decode()
+    latest = release.latest_json(entries, published=False)
+    assert latest["regions"]["en"]["asset_url"] is None
+    assert latest["regions"]["en"]["asset_sha256"] == sums[0]
+    published = release.latest_json(entries, published=True)
+    assert published["regions"]["en"]["asset_url"].endswith(
+        "/releases/download/en-0.1.0/bc-dataset-en-0.1.0.zip")
+
+
+def test_mislabelled_registry_is_caught(tmp_path, reg):
+    """Swap the raw index of unit_form_stats.hp in a copy of the registry."""
+    cols = tuple(dataclasses.replace(c, raw_index=1)
+                 if (c.table, c.name) == ("unit_form_stats", "hp") else c for c in reg.columns)
+    bad = Registry(path=reg.path, raw=reg.raw, columns=cols, abilities=reg.abilities)
+    out = tmp_path / "bad"
+    pipeline.build_all(FIXTURE_INPUT, out, bad, None)
+    problems = check_expectations(validate.load_build(out / "en-0.1.0", bad))
+    assert any("unit_form_stats(0, 0).hp" in p for p in problems)
+
+
+# --- gates ---------------------------------------------------------------
+
+def _copy(fixture_build: Path, tmp_path: Path) -> Path:
+    dest = tmp_path / "copy"
+    shutil.copytree(fixture_build, dest)
+    return dest
+
+
+def _edit_json(path: Path, fn) -> None:
+    payload = json.loads(path.read_text())
+    fn(payload)
+    path.write_text(writers.json_text(payload))
+
+
+def test_gate_catches_duplicate_key(fixture_build, reg, tmp_path):
+    d = _copy(fixture_build, tmp_path)
+    _edit_json(d / "en-0.1.0" / "json" / "units.json",
+               lambda p: p["rows"].append(dict(p["rows"][0])))
+    keys = {f.key for f in validate.check_region(d / "en-0.1.0", reg, None)}
+    assert "gate-keys-en" in keys
+    assert "gate-formats-en" in keys
+
+
+def test_gate_catches_broken_foreign_key(fixture_build, reg, tmp_path):
+    d = _copy(fixture_build, tmp_path)
+    tables = validate.load_build(d / "en-0.1.0", reg)
+    tables["unit_form_stats"][0]["unit_id"] = 99
+    fails = validate.check_keys(tables, "en")
+    assert any("point to no unit_forms row" in f.message for f in fails)
+
+
+def test_gate_catches_out_of_range_value(fixture_build, reg, tmp_path):
+    d = _copy(fixture_build, tmp_path)
+    _edit_json(d / "en-0.1.0" / "json" / "unit_form_abilities.json",
+               lambda p: p["rows"][0].update(chance_pct=130))
+    keys = {f.key for f in validate.check_region(d / "en-0.1.0", reg, None)}
+    assert "gate-schema-en" in keys
+
+
+def test_gate_catches_unregistered_column(fixture_build, reg, tmp_path):
+    d = _copy(fixture_build, tmp_path)
+    _edit_json(d / "en-0.1.0" / "json" / "enemy_stats.json",
+               lambda p: [r.update(raw_index_20=0) for r in p["rows"]])
+    keys = {f.key for f in validate.check_region(d / "en-0.1.0", reg, None)}
+    assert {"gate-schema-en", "gate-registry-en"} <= keys
+
+
+def test_gate_catches_row_count_drop_and_changes(fixture_build, reg, tmp_path):
+    tables = validate.load_build(fixture_build / "en-0.1.0", reg)
+    prev = {"summary": {"game_version": "0.1.0",
+                        "rows": {"units": 30, "enemy_stats": 3}},
+            "fingerprints": {"enemy_stats": {"0": "x", "1": "y", "2": "z"}}}
+    fails = validate.check_against_previous(tables, prev, "0.1.0", "en")
+    keys = {f.key for f in fails}
+    assert keys == {"gate-rowcount-en", "gate-changed-en"}
+
+
+def test_gate_catches_version_going_back(fixture_build, reg):
+    tables = validate.load_build(fixture_build / "en-0.1.0", reg)
+    prev = {"summary": {"game_version": "0.2.0", "rows": {}}, "fingerprints": {}}
+    keys = {f.key for f in validate.check_against_previous(tables, prev, "0.1.0", "en")}
+    assert keys == {"gate-version-en"}
+
+
+def test_gate_passes_against_own_state(fixture_build, reg, tmp_path):
+    state.save(tmp_path / "state", "en", "0.1.0", "SYNTHETIC",
+               {k: v for k, v in validate.load_build(fixture_build / "en-0.1.0", reg).items()})
+    prev = state.load(tmp_path / "state", "en")
+    assert validate.check_region(fixture_build / "en-0.1.0", reg, prev) == []
+
+
+def test_regions_gate(fixture_build, reg, tmp_path):
+    en = validate.load_build(fixture_build / "en-0.1.0", reg)
+    jp = validate.load_build(fixture_build / "jp-0.1.1", reg)
+    allowed = tmp_path / "none.yml"
+    # different versions are not compared
+    assert validate.check_regions({"en": ("0.1.0", en), "jp": ("0.1.1", jp)}, allowed) == []
+    changed = json.loads(json.dumps(jp))
+    changed["unit_form_stats"][0]["hp"] = 1
+    fails = validate.check_regions({"en": ("0.1.0", en), "jp": ("0.1.0", changed)}, allowed)
+    assert [f.key for f in fails] == ["gate-regions-en-jp"]
+    allowed.write_text("differences:\n- {table: unit_form_stats, key: 0/0, regions: [en, jp],"
+                       " columns: [hp]}\n")
+    assert validate.check_regions({"en": ("0.1.0", en), "jp": ("0.1.0", changed)},
+                                  allowed) == []
+
+
+def test_first_seen_version_is_kept(reg, tmp_path):
+    folder = build.SourceFolder.from_path(FIXTURE_INPUT / "0.1.0en")
+    tables = build.build_region(folder, reg, {("unit", 0): "0.0.9"})
+    assert tables["units"][0]["first_seen_version"] == "0.0.9"
+    assert tables["units"][1]["first_seen_version"] == "0.1.0"
+
+
+@pytest.mark.parametrize("rows,buy,names,want", [
+    (3, {}, ["a", "b", None], 2),
+    (3, {25: 30}, ["a", "b", None], 3),
+    (3, {23: 15002}, ["a", "b", None], 3),
+    (3, {20: 30}, ["a", "b", None], 3),
+    (3, {}, ["a", "b", "c"], 3),
+    (4, {25: 30}, ["a", "b", "c", None], 3),
+    (4, {25: 30, 26: 60}, ["a", "b", "c", None], 4),
+    (4, {}, ["a", "b", None, "d"], 2),
+    (1, {25: 30}, ["a"], 1),
+    (2, {}, [], 2),
+])
+def test_form_count_rule(rows, buy, names, want):
+    raw = ["0"] * 63
+    raw[20] = raw[25] = raw[26] = "-1"
+    for k, v in buy.items():
+        raw[k] = str(v)
+    assert build.form_count(rows, raw, names) == want
