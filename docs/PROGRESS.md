@@ -1,24 +1,24 @@
-Status: STAGE 1 COMPLETE
+Status: STAGE 2 IN PROGRESS
 
 # Progress
 
-- Stage: 1 (recon), complete on 2026-10-21. Verdict: GO WITH CHANGES.
-- Milestone: none (Stage 2 has not started).
+- Stage: 2 (build). Andrew's decisions of 2026-10-21 are recorded as D-13 in docs/DECISIONS.md.
+- Milestone: M1 done, M2 core done, M3 next.
 
 ## Done
-- docs/RECON.md covers sources, reachability with dates, BCData layout, the column mapping cross-check, licences, and the overlap and name checks.
-- docs/OPEN_QUESTIONS.md lists OQ-1 to OQ-14.
-- docs/DECISIONS.md lists D-1 to D-12. The ones marked "for Andrew" need his choice.
-- docs/STAGE1_REPORT.md has the verdict, evidence table, decisions and Stage 2 estimate.
+- M1: template demo removed; registry/columns.yml with line-level citations; table schemas generated from the registry (`make registry-schemas`); data dictionary; SYNTHETIC fixtures; golden-case harness; tests.
+- M2: pipeline in src/bc_dataset (build, validate gates, release dry run, samples, state, cross-check). Real build of the BCData GitHub copy at ce139aac (en, kr, tw 14.7.0; jp 15.0.0) passes every gate. samples/, data/state/ and LATEST.json committed from it.
 
 ## Next
-- Andrew answers the decisions in STAGE1_REPORT.md: Forgejo access, publishing without a licence, unmapped columns, battlecatsinfo overlap, ID base and name.
-- The orchestrator merges the bc-template files.
-- Then Stage 2, starting at M1.
+- M3: build.yml workflow (dry run, publish gated off), bcds.py helper, examples/.
+- M4: README and docs, ACCURACY, HUMAN_VERIFICATION, FIRST_RUN and LAUNCH checklists, 5-record self-check, ship-check.
 
 ## Blockers
-- From this sandbox, git.battlecatsmodding.org, codeberg.org and battlecats.miraheze.org are blocked. The first live data run must happen in GitHub Actions after D-2.
-- GitHub repository search is unavailable here, so the name collision check was partial.
+- None for the build. Forgejo, Codeberg and the Miraheze wiki are blocked from this sandbox (see docs/RECON.md).
+
+## How the committed real outputs were made
+The BCData GitHub copy was cloned (sparse, blobless) at ce139aac2d644ecca895e90fc1151f8f1729ae74 into a scratch folder on 2026-10-22, then:
+`bc-dataset build`, `validate`, `release --latest LATEST.json`, `samples`, `save-state` (see docs/MAINTAINING.md).
 
 ## Resume prompt
-"Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md, docs/STAGE1_REPORT.md and docs/DECISIONS.md. Andrew's decisions: <fill in>. Run Stage 2 milestone M1 only, building against the fieryhenry/BCData GitHub copy (pinned commit ce139aac2d644ecca895e90fc1151f8f1729ae74) as the data source."
+"Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md and docs/DECISIONS.md. Continue Stage 2 from the milestone named in docs/PROGRESS.md."

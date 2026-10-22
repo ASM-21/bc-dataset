@@ -61,6 +61,47 @@ Entries marked "for Andrew" need his explicit choice before Stage 2. Each one na
 
 **D-12. Inputs from siblings.** None, as the spec states. There are no differences to log.
 
+## Stage 2 (2026-10-21 to 2026-10-22)
+
+**D-13. Andrew's decisions on the Stage 1 report (2026-10-21).** All six recommended defaults are accepted:
+1. D-2: build from the BCData GitHub copy; the live Forgejo fetch ships disabled; Andrew asks fieryhenry before it is enabled.
+2. D-3: publish derived names and numbers only, with credit and the takedown notice. Releases stay in dry-run mode until Andrew confirms, after he has told fieryhenry.
+3. D-4: never publish unmapped columns.
+4. D-10: build bc-dataset narrowed to the column registry, EN and KR coverage, versioned releases and provenance; credit battlecatsinfo.
+5. D-6: 0-based `unit_id` (file number minus 1).
+6. D-9: keep the name bc-dataset.
+Also accepted: bc-calc's request for a per-form attack animation length, only if it can be sourced (see D-22).
+
+**D-14. `stages` and `stage_spawns` are deferred.** The `stage_id` composition (OQ-7) and the spawn line quirks (OQ-8) are not settled from two sources. `stage_id` is a suite contract that other tools will join on, so a guessed scheme would be worse than none. The spec allows shipping fewer tables. Listed in ROADMAP.md.
+
+**D-15. Level curve lives in `units`, not `unit_form_stats`.** unitlevel.csv has one row per unit, not per form (BCU and nyanko both key it by unit). Copying it to every form would allow forms of one unit to disagree. It is published as 20 columns `growth_pct_lv001_010` to `growth_pct_lv191_200`.
+
+**D-16. Two status fields per column.** The registry keeps the spec's `status` (confirmed or single-source; confirmed needs the wiki sample check) and adds `verification`, the suite label from CLAUDE.md A3 (cross-checked when two independent sources agree). So a column read the same way by BCU and nyanko and matching battlecatsinfo is `single-source` in status until the wiki check is recorded, and `cross-checked` in verification. Both appear in the data dictionary.
+
+**D-17. Abilities (applies D-11).** An ability is published only when BCU and nyanko read the same raw index the same way. Each ability carries its presence rule and parameter indices in the registry. Not published, because only one source maps them or the meaning differs: cat warp (BCU does not read it for cats), conjure, recharge cut, drain immunity, the multi-band long-distance fields, per-hit ability masks, and target flags at indices 54 (witch) and 76 (eva). Enemy abilities are not a v1 table. No ability has a wiki sample yet, so all are `single-source` in status, like the core columns.
+
+**D-18. Form count rule.** Raw unit files usually have 3 rows whether or not a unit has a true form (Stage 1, OQ-5). Rule (docs/ID_SCHEME.md): rows 0 and 1 are listed when present; row 2 when unitbuy shows true form evidence (index 23 non-zero, 25 or 20 not -1) or the region's name file has a real third name; row 3 likewise with ultra form evidence (24 non-zero or 26 not -1). It agrees with battlecatsinfo's form counts on <!-- claim:formcount-agree-en -->810 of 830<!-- /claim --> EN units. Disagreements are listed in registry/checks/battlecatsinfo_crosscheck.yml; most look like forms added after 14.7.0. It is a derived rule, labelled single-source.
+
+**D-19. Names.** Only each region's main language is used (en, ja, ko, tw files). The extra EN-build languages (de, es, fr, it, th) are left for later. Names follow nyanko's rules for dropping non-names (empty, digit-only, placeholder, same as the previous form, or a shifted description), and invisible variation selectors are removed, as nyanko does.
+
+**D-20. `first_seen_version` comes from this dataset's own build history** (data/state/), not from the game. The history starts at the first build, so every ID in the first build shows that build's version. The column description says so.
+
+**D-21. Rarity is published as `rarity_code` only.** Both sources read index 13 of unitbuy.csv as rarity, but neither gives English names for the codes. battlecatsinfo's units_scheme.json lists six Chinese labels in code order; that list is quoted in docs/ID_SCHEME.md as single-source, and no English label is invented.
+
+**D-22. No attack animation length (bc-calc's request).** The BCData GitHub copy has no .maanim files (checked again in Stage 2: none of the files at ce139aac matches maanim, mamodel or imgcut). battlecatsinfo's catstat.tsv has `backswing` and `attack_frequency` columns, but its extractor is not public, so their method is unsourced. Not published; recorded as OQ-15 and in ROADMAP.md.
+
+**D-23. Release zips are stored without compression.** Deflate output can differ between zlib builds, which would break the promise that the same build gives the same bytes. Parquet files inside are already zstd-compressed by the pinned pyarrow.
+
+**D-24. Regional differences gate.** Regions on the same game version must agree on shared keys, except the entries in registry/regional_differences.yml. The current list holds every difference observed between en, kr and tw 14.7.0 in the mirror (plus caps, form counts from regional names, and unit_id 788). They are listed so the gate can pass, not because they are explained (OQ-17, OQ-18).
+
+**D-25. Gate thresholds.** Row counts may move between 90% and 150% of the previous build; at most 25% of previous rows in units, unit_form_stats and enemy_stats may change. These are first guesses for a game that adds units each version and balances a few; they are in src/bc_dataset/validate.py and may need tuning after real updates (FIRST_RUN_CHECKLIST).
+
+**D-26. Dependencies.** Runtime: pyarrow (Parquet), PyYAML and jsonschema. pandas and DuckDB are in the dev group only, to run the README examples. bcds.py needs only the standard library.
+
+**D-27. Retrieval time of the committed build.** The mirror was cloned in this sandbox at 2026-10-22T00:33:32Z (the clone's .git/HEAD time); that value is in fetch_manifest.json and so in `_versions.retrieved_utc` and PROVENANCE.json.
+
+**D-28. Fixtures are synthetic.** No raw game rows are committed, not even small excerpts, because BCData has no licence and CLAUDE.md section 3 forbids raw files. `make verify` runs on fixtures/SYNTHETIC_bcdata. Real-data checks use the committed derived outputs (samples/, data/state/, LATEST.json, registry/checks/).
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.
