@@ -63,6 +63,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--state", type=Path, help="state of the previous build (row counts, hashes)")
     p.add_argument("--regional-differences", type=Path,
                    default=ROOT / "registry" / "regional_differences.yml")
+    p.add_argument("--report", type=Path, help="write the failures as JSON to this file")
+
+    p = sub.add_parser("upstream", help="has the GitHub mirror moved since LATEST.json?")
+    p.add_argument("--latest", type=Path, default=ROOT / "LATEST.json")
+    p.add_argument("--github-output", type=Path, help="append changed=... and head=... here")
 
     p = sub.add_parser("release", help="package release assets (never uploads)")
     p.add_argument("--out", type=Path, required=True)
@@ -131,6 +136,18 @@ def _dispatch(args: argparse.Namespace, registry) -> int:
         manifest = fetch.fetch_mirror(args.dest, commit, args.region)
         print(f"fetched {', '.join(manifest['folders'])} at {manifest['source_commit']}")
         return 0
+    if args.command == "upstream":
+        head = fetch.remote_head()
+        latest = json.loads(args.latest.read_text(encoding="utf-8")) if args.latest.is_file() \
+            else {"regions": {}}
+        known = {r["source_commit"] for r in latest["regions"].values()}
+        changed = known != {head}
+        print(f"mirror HEAD {head}; LATEST.json built from {sorted(known) or 'nothing'}; "
+              f"changed={str(changed).lower()}")
+        if args.github_output:
+            with args.github_output.open("a", encoding="utf-8") as handle:
+                handle.write(f"changed={str(changed).lower()}\nhead={head}\n")
+        return 0
     if args.command == "build":
         results = pipeline.build_all(args.input, args.out, registry, args.state)
         for region, (version, _path, tables) in sorted(results.items()):
@@ -141,6 +158,10 @@ def _dispatch(args: argparse.Namespace, registry) -> int:
         fails = pipeline.validate_all(args.out, registry, args.state, args.regional_differences)
         for f in fails:
             print(f"FAIL [{f.key}] {f.message}", file=sys.stderr)
+        if args.report:
+            args.report.write_text(json.dumps([{"key": f.key, "message": f.message}
+                                               for f in fails], indent=2) + "\n",
+                                   encoding="utf-8")
         if fails:
             print(f"validate: {len(fails)} gate failure(s). Nothing should be published.",
                   file=sys.stderr)

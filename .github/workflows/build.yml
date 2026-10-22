@@ -1,0 +1,133 @@
+# Builds the tables from the BCData GitHub copy, runs the sanity gates, packages
+# the release assets and commits LATEST.json, samples/ and data/state/ when they
+# changed. See docs/MAINTAINING.md ("This repo's pipelines").
+#
+# Fail closed: if any gate fails, nothing is committed or published, and one
+# issue per failure key is opened or updated (tools/gh_issue.py).
+#
+# Publishing GitHub Releases is OFF. It runs only when the repository variable
+# BC_DATASET_PUBLISH is "true" (decision D-3: Andrew turns it on after telling
+# fieryhenry). The live Forgejo upstream is not used (decision D-2).
+name: build
+
+on:
+  schedule:
+    # Every 12 hours, off the hour (GitHub delays runs at the start of an hour).
+    - cron: "41 5,17 * * *"
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "BCData GitHub copy commit to build (HEAD = newest)"
+        required: false
+        default: "HEAD"
+      force:
+        description: "Build even if the mirror has not moved"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write # commit LATEST.json, samples/, data/state/; create releases when enabled
+      issues: write # one issue per failure key
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.11.32"
+          python-version: "3.12"
+
+      - name: Has the mirror moved?
+        id: upstream
+        run: uv run --frozen python -m bc_dataset upstream --github-output "$GITHUB_OUTPUT"
+
+      - name: Fetch the mirror (one sparse clone)
+        id: fetch
+        if: steps.upstream.outputs.changed == 'true' || inputs.force
+        run: |
+          commit="${{ inputs.commit }}"
+          if [ -z "$commit" ] || [ "$commit" = "HEAD" ]; then commit="${{ steps.upstream.outputs.head }}"; fi
+          uv run --frozen python -m bc_dataset fetch --source github-mirror --dest .cache/bcdata --commit "$commit"
+
+      - name: Build
+        if: steps.fetch.outcome == 'success'
+        run: uv run --frozen python -m bc_dataset build --input .cache/bcdata --out build/tables --state data/state
+
+      - name: Validate (sanity gates)
+        id: validate
+        if: steps.fetch.outcome == 'success'
+        run: uv run --frozen python -m bc_dataset validate --out build/tables --state data/state --report build/gate_report.json
+
+      - name: Package release assets (dry run)
+        if: steps.validate.outcome == 'success'
+        run: uv run --frozen python -m bc_dataset release --out build/tables --dist dist --latest LATEST.json
+
+      - name: Publish releases (only when BC_DATASET_PUBLISH is "true")
+        if: steps.validate.outcome == 'success' && vars.BC_DATASET_PUBLISH == 'true'
+        run: |
+          for dir in dist/*/; do
+            tag="$(basename "$dir")"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "release $tag exists; not replacing it"
+            else
+              gh release create "$tag" "$dir"/* --title "bc-dataset $tag" \
+                --notes "Interpreted Battle Cats tables for $tag. Sources and statuses: registry/columns.yml. Unofficial fan project. Not affiliated with or endorsed by PONOS Corp. The Battle Cats, its names and its game data are the property of PONOS."
+            fi
+          done
+          uv run --frozen python -m bc_dataset release --out build/tables --dist dist --latest LATEST.json --published
+
+      - name: Update samples, state and claims
+        if: steps.validate.outcome == 'success'
+        run: |
+          uv run --frozen python -m bc_dataset samples --out build/tables --samples samples
+          uv run --frozen python -m bc_dataset save-state --out build/tables --state data/state
+          uv run --frozen python tools/claims.py --write
+          make verify
+
+      - name: Commit only if something changed
+        if: steps.validate.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LATEST.json samples data/state README.md docs
+          if git diff --cached --quiet; then
+            echo "no output changed; nothing to commit"
+          else
+            git commit -m "Update tables from BCData mirror ${{ steps.upstream.outputs.head }}"
+            git push origin "HEAD:${GITHUB_REF}"
+          fi
+
+      - name: Report failures (one issue per failure key)
+        if: failure()
+        run: |
+          if [ -f build/gate_report.json ] && [ "$(jq length build/gate_report.json)" -gt 0 ]; then
+            jq -r '.[].key' build/gate_report.json | sort -u | while read -r key; do
+              jq -r --arg k "$key" '[.[] | select(.key == $k) | .message] | join("\n")' build/gate_report.json > build/issue_body.md
+              printf '\n\nRun: %s/%s/actions/runs/%s\nNothing was published; the last good output is kept.\n' \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> build/issue_body.md
+              python tools/gh_issue.py --key "$key" --title "Build gate failed: $key" \
+                --body-file build/issue_body.md --label pipeline-failure
+            done
+          else
+            printf 'The build workflow failed before or outside the gates.\n\nRun: %s/%s/actions/runs/%s\nNothing was published; the last good output is kept.\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > issue_body.md
+            python tools/gh_issue.py --key "build:workflow" --title "Build workflow failed" \
+              --body-file issue_body.md --label pipeline-failure
+          fi
