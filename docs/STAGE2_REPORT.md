@@ -1,0 +1,68 @@
+# Stage 2 report: bc-dataset
+
+Date: 2026-10-22. Stage 2 (build) after Andrew's decisions of 2026-10-21 (docs/DECISIONS.md D-13). **The Stage 3 audit has not been run.** The 5-record self-check in docs/SELF_CHECK.md is not the audit.
+
+## What was built
+
+- A pipeline (`bc-dataset`, src/bc_dataset/) that reads BCData version folders and writes seven clean tables plus two metadata tables as CSV, Parquet and JSON, validates them with fail-closed gates, and packages one deterministic zip per region and game version with SHA256SUMS and LATEST.json. Publishing is off (D-3).
+- The column registry registry/columns.yml, with a quoted, line-linked BCU and nyanko source for every raw index, and a value cross-check against battlecatsinfo in registry/checks/.
+- A build workflow that checks the BCData GitHub copy twice a day and commits only when outputs changed.
+- Real outputs from the BCData GitHub copy at ce139aac (en, kr, tw <!-- claim:version-en -->14.7.0<!-- /claim -->; jp <!-- claim:version-jp -->15.0.0<!-- /claim -->): samples/, data/state/ and LATEST.json.
+
+One command, from a clone: `make verify` (fixtures and committed outputs only). To rebuild the real tables, see docs/MAINTAINING.md.
+
+## Columns per group
+
+Status is the spec label (confirmed needs the wiki sample check). Verification is the suite label. Counts include key columns.
+
+| Group | confirmed | single-source (status) | cross-checked | single-source (verification) |
+|---|---|---|---|---|
+| units | <!-- claim:table-units-status-confirmed -->0<!-- /claim --> | <!-- claim:table-units-status-single-source -->28<!-- /claim --> | <!-- claim:table-units-verification-cross-checked -->24<!-- /claim --> | <!-- claim:table-units-verification-single-source -->4<!-- /claim --> |
+| unit_forms | <!-- claim:table-unit_forms-status-confirmed -->0<!-- /claim --> | <!-- claim:table-unit_forms-status-single-source -->5<!-- /claim --> | <!-- claim:table-unit_forms-verification-cross-checked -->2<!-- /claim --> | <!-- claim:table-unit_forms-verification-single-source -->3<!-- /claim --> |
+| unit_form_stats | <!-- claim:table-unit_form_stats-status-confirmed -->0<!-- /claim --> | <!-- claim:table-unit_form_stats-status-single-source -->30<!-- /claim --> | <!-- claim:table-unit_form_stats-verification-cross-checked -->18<!-- /claim --> | <!-- claim:table-unit_form_stats-verification-single-source -->12<!-- /claim --> |
+| unit_form_abilities (generic columns) | <!-- claim:table-unit_form_abilities-status-confirmed -->0<!-- /claim --> | <!-- claim:table-unit_form_abilities-status-single-source -->12<!-- /claim --> | <!-- claim:table-unit_form_abilities-verification-cross-checked -->10<!-- /claim --> | <!-- claim:table-unit_form_abilities-verification-single-source -->2<!-- /claim --> |
+| abilities list | <!-- claim:table-abilities-status-confirmed -->0<!-- /claim --> | <!-- claim:table-abilities-status-single-source -->47<!-- /claim --> | <!-- claim:table-abilities-verification-cross-checked -->47<!-- /claim --> | <!-- claim:table-abilities-verification-single-source -->0<!-- /claim --> |
+| enemies | <!-- claim:table-enemies-status-confirmed -->0<!-- /claim --> | <!-- claim:table-enemies-status-single-source -->19<!-- /claim --> | <!-- claim:table-enemies-verification-cross-checked -->16<!-- /claim --> | <!-- claim:table-enemies-verification-single-source -->3<!-- /claim --> |
+| enemy_stats | <!-- claim:table-enemy_stats-status-confirmed -->0<!-- /claim --> | <!-- claim:table-enemy_stats-status-single-source -->18<!-- /claim --> | <!-- claim:table-enemy_stats-verification-cross-checked -->16<!-- /claim --> | <!-- claim:table-enemy_stats-verification-single-source -->2<!-- /claim --> |
+| names | <!-- claim:table-names-status-confirmed -->0<!-- /claim --> | <!-- claim:table-names-status-single-source -->8<!-- /claim --> | <!-- claim:table-names-verification-cross-checked -->1<!-- /claim --> | <!-- claim:table-names-verification-single-source -->7<!-- /claim --> |
+
+Unknown raw columns, never published (D-4), listed by index in the registry: unitNNN.csv <!-- claim:notpub-unit -->30<!-- /claim -->, t_unit.csv <!-- claim:notpub-tunit -->83<!-- /claim -->, unitbuy.csv <!-- claim:notpub-unitbuy -->60<!-- /claim --> indices (some of these have meanings in BCU or nyanko that v1 did not review).
+
+## Spec acceptance criteria
+
+| # | Criterion | Met? |
+|---|---|---|
+| 1 | `make verify` passes from a fresh clone using fixtures only | Yes. Checked on a fresh local clone on 2026-10-22. It also checks the committed real outputs, which are files in the repo. |
+| 2 | Every clean column has a registry entry with sources and a status; the data dictionary is generated from it | Yes (registry -> schemas -> docs/DATA_DICTIONARY.md; tests/test_registry.py) |
+| 3 | No raw unmapped numeric columns are published | Yes (registry coverage gate; leak test with a marker value) |
+| 4 | Output is deterministic and hash-verified | Yes on one machine (two builds byte-identical; SHA256SUMS; bcds.py checks the hash). Byte equality on the Actions runner is a first-run check. |
+| 5 | The release workflow runs against fixtures in a dry-run mode and produces the expected assets locally | Yes for the release step: `make fixtures-run` (and tests) build, validate and package the fixtures. The workflow file itself runs against the mirror and has not run in Actions yet. |
+| 6 | Every README number is produced by `make claims` | Yes for counts and versions; example outputs are checked by `make examples`. |
+| 7 | The final report lists, per column group, confirmed, single-source and unknown counts | Yes, the table above. |
+
+Not met from the v1 scope: `stages` and `stage_spawns` (deferred, D-14) and attack animation length for bc-calc (unsourced, D-22).
+
+## What could not be verified, and why
+
+- No wiki sample check: battlecats.miraheze.org is blocked from the build environment. So no column is `confirmed`.
+- No in-game check: no golden cases exist.
+- Live upstream: Forgejo is blocked here and is off by decision (D-2). Data is from the stale GitHub copy.
+- Form counts rest on a derived rule (docs/ID_SCHEME.md); differences with battlecatsinfo are unexplained beyond the likely version gap.
+- Regional differences between en, kr and tw 14.7.0 (<!-- claim:regional-difference-count -->37<!-- /claim --> listed entries) are unexplained (OQ-17, OQ-18).
+
+## Top human tasks (by impact)
+
+1. Wiki sample of 10 units and 10 enemies (docs/HUMAN_VERIFICATION.md steps 1, 2).
+2. Ask fieryhenry about Forgejo access and publishing; read its robots.txt (step 10).
+3. Check form counts for the disagreeing units (step 3).
+4. One in-game or wiki check per ability (step 6).
+5. Displayed cost against `cost_eoc1_raw` (step 5).
+
+## Decisions needed from Andrew
+
+- When to turn on publishing (`BC_DATASET_PUBLISH`), after telling fieryhenry (D-3).
+- Whether to accept the deferral of stages (D-14) and of attack animation length (D-22, which bc-calc asked for).
+
+## Name collision
+
+No repo named bc-dataset was found in Stage 1; the check was partial because GitHub search was unavailable. Kept as decided (D-9, D-13).

@@ -127,3 +127,31 @@ for _region in REGIONS:
             CLAIMS[f"xcheck-{_region}-{_table}-{_col}"] = agree(_region, _table, _col)
         if result:
             CLAIMS[f"xcheck-range-{_region}-{_table}"] = agree_range(_region, _table)
+
+
+def table_count(table: str, field: str, label: str) -> Callable[[], str]:
+    def produce() -> str:
+        reg = _registry()
+        if table == "abilities":
+            return str(sum(1 for a in reg["abilities"] if a[field] == label))
+        return str(sum(1 for c in reg["columns"] if c["table"] == table and c[field] == label))
+    return produce
+
+
+def not_published(raw_file: str) -> Callable[[], str]:
+    def produce() -> str:
+        for n in _registry()["not_published"]:
+            if n["raw_file"] == raw_file:
+                return str(len(n["raw_indices"]))
+        return "0"
+    return produce
+
+
+for _table in CLEAN + ("abilities",):
+    for _field, _labels in (("status", ("confirmed", "single-source")),
+                            ("verification", ("cross-checked", "single-source"))):
+        for _label in _labels:
+            CLAIMS[f"table-{_table}-{_field}-{_label}"] = table_count(_table, _field, _label)
+for _name, _file in (("unit", "DataLocal/unitNNN.csv"), ("tunit", "DataLocal/t_unit.csv"),
+                     ("unitbuy", "DataLocal/unitbuy.csv")):
+    CLAIMS[f"notpub-{_name}"] = not_published(_file)
