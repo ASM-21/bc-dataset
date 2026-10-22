@@ -1,0 +1,70 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/state_summary.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "data/state/<region>/summary.json: what the last good build of a region was made from, with row counts.",
+  "properties": {
+    "game_version": {
+      "description": "Game version.",
+      "examples": [
+        "14.7.0"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "region": {
+      "description": "Region code.",
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "rows": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "description": "Table name to row count.",
+      "examples": [
+        {
+          "units": 830
+        }
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this file's schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "source_commit": {
+      "description": "Upstream commit.",
+      "examples": [
+        "ce139aac2d644ecca895e90fc1151f8f1729ae74"
+      ],
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "region",
+    "game_version",
+    "source_commit",
+    "rows"
+  ],
+  "title": "Build state summary",
+  "type": "object"
+}

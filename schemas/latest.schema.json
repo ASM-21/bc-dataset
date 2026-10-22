@@ -1,0 +1,142 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/latest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "LATEST.json: the newest release per region, with asset names, hashes and URLs.",
+  "properties": {
+    "dataset_repo": {
+      "description": "This repository.",
+      "examples": [
+        "https://github.com/ASM-21/bc-dataset"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "note": {
+      "description": "Plain note about the file.",
+      "examples": [
+        "asset_url is null while releases are not published."
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "regions": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_name": {
+            "description": "Zip file name.",
+            "examples": [
+              "bc-dataset-en-14.7.0.zip"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "asset_sha256": {
+            "description": "SHA-256 of the zip.",
+            "examples": [
+              "0000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string",
+            "x-unit": null
+          },
+          "asset_url": {
+            "description": "Download URL; null while releases are not published.",
+            "examples": [
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "game_version": {
+            "description": "Game version.",
+            "examples": [
+              "14.7.0"
+            ],
+            "pattern": "^[0-9]+(\\.[0-9]+)+$",
+            "type": "string",
+            "x-unit": null
+          },
+          "published": {
+            "description": "Whether the release has been uploaded.",
+            "examples": [
+              false
+            ],
+            "type": "boolean",
+            "x-unit": null
+          },
+          "source_commit": {
+            "description": "Upstream commit.",
+            "examples": [
+              "ce139aac2d644ecca895e90fc1151f8f1729ae74"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "source_repo": {
+            "description": "Upstream repository.",
+            "examples": [
+              "https://github.com/fieryhenry/BCData"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "tag": {
+            "description": "Release tag.",
+            "examples": [
+              "en-14.7.0"
+            ],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "game_version",
+          "tag",
+          "asset_name",
+          "asset_sha256",
+          "asset_url",
+          "published",
+          "source_repo",
+          "source_commit"
+        ],
+        "type": "object"
+      },
+      "description": "Region code to its latest release.",
+      "examples": [
+        {}
+      ],
+      "propertyNames": {
+        "enum": [
+          "en",
+          "jp",
+          "kr",
+          "tw"
+        ]
+      },
+      "type": "object",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this file's schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_repo",
+    "note",
+    "regions"
+  ],
+  "title": "Latest releases",
+  "type": "object"
+}

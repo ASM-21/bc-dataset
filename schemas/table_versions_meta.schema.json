@@ -1,0 +1,189 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/_versions.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What source version and commit each table of a build was made from, with row counts and CSV hashes. Columns: region, game_version, table, rows, csv_sha256, source_name, source_repo, source_commit, source_folder, retrieved_utc, builder_version, schema_version.",
+  "properties": {
+    "game_version": {
+      "description": "Game version of the source data.",
+      "examples": [
+        "14.7.0"
+      ],
+      "pattern": "^[0-9]+(\\.[0-9]+)+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "region": {
+      "description": "Region code.",
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "rows": {
+      "description": "The table rows, sorted by primary key.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "builder_version": {
+            "description": "Version of bc-dataset that built the table.",
+            "examples": [
+              "0.1.0"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "csv_sha256": {
+            "description": "SHA-256 of the table's CSV file.",
+            "examples": [
+              "0000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "game_version": {
+            "description": "Game version of the source data.",
+            "examples": [
+              "14.7.0"
+            ],
+            "pattern": "^[0-9]+(\\.[0-9]+)+$",
+            "type": "string",
+            "x-unit": null
+          },
+          "region": {
+            "description": "Region code.",
+            "enum": [
+              "en",
+              "jp",
+              "kr",
+              "tw"
+            ],
+            "examples": [
+              "en"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "retrieved_utc": {
+            "description": "When the upstream data was fetched, ISO 8601 UTC.",
+            "examples": [
+              "2026-10-22T00:00:00Z"
+            ],
+            "type": "string",
+            "x-unit": "utc"
+          },
+          "rows": {
+            "description": "Number of rows in that table.",
+            "examples": [
+              830
+            ],
+            "type": "integer",
+            "x-unit": null
+          },
+          "schema_version": {
+            "description": "Schema version of the tables.",
+            "examples": [
+              "1.0.0"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "source_commit": {
+            "description": "Upstream commit the data was read from.",
+            "examples": [
+              "ce139aac2d644ecca895e90fc1151f8f1729ae74"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "source_folder": {
+            "description": "Folder inside the upstream repository.",
+            "examples": [
+              "14.7.0en"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "source_name": {
+            "description": "Name of the upstream source.",
+            "examples": [
+              "BCData (fieryhenry), GitHub copy"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "source_repo": {
+            "description": "Upstream repository URL.",
+            "examples": [
+              "https://github.com/fieryhenry/BCData"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "table": {
+            "description": "Table name.",
+            "examples": [
+              "units"
+            ],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "region",
+          "game_version",
+          "table",
+          "rows",
+          "csv_sha256",
+          "source_name",
+          "source_repo",
+          "source_commit",
+          "source_folder",
+          "retrieved_utc",
+          "builder_version",
+          "schema_version"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of the table schemas, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "table": {
+      "const": "_versions",
+      "description": "Table name.",
+      "examples": [
+        "_versions"
+      ],
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "table",
+    "region",
+    "game_version",
+    "rows"
+  ],
+  "title": "Table: Versions (_versions)",
+  "type": "object"
+}

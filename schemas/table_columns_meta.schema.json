@@ -1,0 +1,188 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/_columns.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Every column of the clean tables with its raw source, meaning, status and source locations. Copied from registry/columns.yml. Columns: table, name, raw_file, raw_index, transform, dtype, unit, meaning, higher_is_better, status, verification, source_paths.",
+  "properties": {
+    "game_version": {
+      "description": "Game version of the source data.",
+      "examples": [
+        "14.7.0"
+      ],
+      "pattern": "^[0-9]+(\\.[0-9]+)+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "region": {
+      "description": "Region code.",
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "rows": {
+      "description": "The table rows, sorted by primary key.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "dtype": {
+            "description": "integer, boolean or string.",
+            "examples": [
+              "integer"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "higher_is_better": {
+            "description": "true, false, neutral or unknown.",
+            "examples": [
+              "true"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "meaning": {
+            "description": "One sentence on what the column means.",
+            "examples": [
+              "Hit points of the form at level 1."
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "name": {
+            "description": "Column name in that table.",
+            "examples": [
+              "hp"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "raw_file": {
+            "description": "Raw file the column is read from; empty for derived columns.",
+            "examples": [
+              "DataLocal/unitNNN.csv"
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "raw_index": {
+            "description": "0-based index in a raw row; empty for derived columns.",
+            "examples": [
+              0
+            ],
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "source_paths": {
+            "description": "Source locations, separated by ' ; '.",
+            "examples": [
+              "https://github.com/battlecatsultimate/BCU_java_util_common/blob/..."
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "status": {
+            "description": "Registry status: confirmed (two sources and a passing wiki sample) or single-source.",
+            "examples": [
+              "single-source"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "table": {
+            "description": "Clean table the column belongs to.",
+            "examples": [
+              "unit_form_stats"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "transform": {
+            "description": "How the raw value becomes the clean value: raw, x2, div4, flag or derived.",
+            "examples": [
+              "raw"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "unit": {
+            "description": "frames, seconds, cost, percent or none.",
+            "examples": [
+              "none"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "verification": {
+            "description": "Suite verification label: verified-in-game, cross-checked, single-source or unverified.",
+            "examples": [
+              "cross-checked"
+            ],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "table",
+          "name",
+          "raw_file",
+          "raw_index",
+          "transform",
+          "dtype",
+          "unit",
+          "meaning",
+          "higher_is_better",
+          "status",
+          "verification",
+          "source_paths"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of the table schemas, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "table": {
+      "const": "_columns",
+      "description": "Table name.",
+      "examples": [
+        "_columns"
+      ],
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "table",
+    "region",
+    "game_version",
+    "rows"
+  ],
+  "title": "Table: Column registry slice (_columns)",
+  "type": "object"
+}

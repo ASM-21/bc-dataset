@@ -1,0 +1,653 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/registry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "registry/columns.yml: every column of the clean tables, the abilities list and the raw indices that are not published.",
+  "properties": {
+    "abilities": {
+      "description": "Abilities listed in unit_form_abilities.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "ability": {
+            "description": "Ability key used in unit_form_abilities.ability.",
+            "examples": [
+              "freeze"
+            ],
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string",
+            "x-unit": null
+          },
+          "kind": {
+            "description": "flag, chance, threshold or value.",
+            "enum": [
+              "flag",
+              "chance",
+              "threshold",
+              "value"
+            ],
+            "examples": [
+              "chance"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "meaning": {
+            "description": "One sentence in plain words.",
+            "examples": [
+              "Chance to freeze the target for a time."
+            ],
+            "minLength": 1,
+            "type": "string",
+            "x-unit": null
+          },
+          "notes": {
+            "description": "Anything a reader should know.",
+            "examples": [
+              ""
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "params": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "raw_index": {
+                  "description": "0-based raw index.",
+                  "examples": [
+                    25
+                  ],
+                  "minimum": 0,
+                  "type": "integer",
+                  "x-unit": null
+                },
+                "transform": {
+                  "description": "raw or div4.",
+                  "enum": [
+                    "raw",
+                    "div4"
+                  ],
+                  "examples": [
+                    "raw"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                }
+              },
+              "required": [
+                "raw_index",
+                "transform"
+              ],
+              "type": "object"
+            },
+            "description": "Parameter name to raw index and transform.",
+            "examples": [
+              {
+                "chance_pct": {
+                  "raw_index": 25,
+                  "transform": "raw"
+                }
+              }
+            ],
+            "propertyNames": {
+              "enum": [
+                "chance_pct",
+                "duration_frames",
+                "level",
+                "value_pct",
+                "threshold_pct",
+                "distance_min",
+                "distance_width"
+              ]
+            },
+            "type": "object",
+            "x-unit": null
+          },
+          "present": {
+            "additionalProperties": false,
+            "description": "When the ability is listed: a raw index and a rule.",
+            "examples": [
+              {
+                "raw_index": 25,
+                "rule": "gt0"
+              }
+            ],
+            "properties": {
+              "raw_index": {
+                "description": "0-based raw index.",
+                "examples": [
+                  35
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              },
+              "rule": {
+                "description": "eq1, ne1, ne0 or gt0.",
+                "enum": [
+                  "eq1",
+                  "ne1",
+                  "ne0",
+                  "gt0"
+                ],
+                "examples": [
+                  "gt0"
+                ],
+                "type": "string",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "raw_index",
+              "rule"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "sources": {
+            "description": "Evidence for the entry.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "description": "URL with line anchor, or a repo path.",
+                  "examples": [
+                    "https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L27"
+                  ],
+                  "minLength": 1,
+                  "type": "string",
+                  "x-unit": null
+                },
+                "showed": {
+                  "description": "What the source showed, quoted.",
+                  "examples": [
+                    "hp = ints[0];"
+                  ],
+                  "minLength": 1,
+                  "type": "string",
+                  "x-unit": null
+                },
+                "source": {
+                  "description": "Key into the top-level sources map.",
+                  "enum": [
+                    "bcu",
+                    "nyanko",
+                    "battlecatsinfo_xcheck",
+                    "bcdata",
+                    "registry"
+                  ],
+                  "examples": [
+                    "bcu"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                }
+              },
+              "required": [
+                "source",
+                "path",
+                "showed"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array",
+            "x-unit": null
+          },
+          "status": {
+            "description": "Registry status.",
+            "enum": [
+              "confirmed",
+              "single-source"
+            ],
+            "examples": [
+              "single-source"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "verification": {
+            "description": "Suite label.",
+            "enum": [
+              "verified-in-game",
+              "cross-checked",
+              "single-source",
+              "unverified"
+            ],
+            "examples": [
+              "cross-checked"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "when": {
+            "additionalProperties": false,
+            "description": "Extra condition that picks between two variants (wave or mini-wave, surge or mini-surge); null when none.",
+            "examples": [
+              null
+            ],
+            "properties": {
+              "raw_index": {
+                "description": "0-based raw index.",
+                "examples": [
+                  94
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              },
+              "rule": {
+                "description": "eq1, ne1, ne0 or gt0.",
+                "enum": [
+                  "eq1",
+                  "ne1",
+                  "ne0",
+                  "gt0"
+                ],
+                "examples": [
+                  "ne1"
+                ],
+                "type": "string",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "raw_index",
+              "rule"
+            ],
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-unit": null
+          }
+        },
+        "required": [
+          "ability",
+          "kind",
+          "meaning",
+          "present",
+          "when",
+          "params",
+          "sources",
+          "status",
+          "verification",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "columns": {
+      "description": "One entry per clean table column.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "dtype": {
+            "description": "integer, boolean or string.",
+            "enum": [
+              "integer",
+              "boolean",
+              "string"
+            ],
+            "examples": [
+              "integer"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "higher_is_better": {
+            "description": "true, false, neutral or unknown.",
+            "enum": [
+              "true",
+              "false",
+              "neutral",
+              "unknown"
+            ],
+            "examples": [
+              "true"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "meaning": {
+            "description": "One sentence in plain words.",
+            "examples": [
+              "Hit points of the form at level 1."
+            ],
+            "minLength": 1,
+            "type": "string",
+            "x-unit": null
+          },
+          "name": {
+            "description": "Column name, with the unit in the name where it has one.",
+            "examples": [
+              "hp"
+            ],
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string",
+            "x-unit": null
+          },
+          "notes": {
+            "description": "Anything a reader should know.",
+            "examples": [
+              ""
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "raw_file": {
+            "description": "Raw file the value is read from; null for derived columns.",
+            "examples": [
+              "DataLocal/unitNNN.csv"
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "raw_index": {
+            "description": "0-based index in the raw row; null for derived columns.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "sources": {
+            "description": "Evidence for the entry.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "description": "URL with line anchor, or a repo path.",
+                  "examples": [
+                    "https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L27"
+                  ],
+                  "minLength": 1,
+                  "type": "string",
+                  "x-unit": null
+                },
+                "showed": {
+                  "description": "What the source showed, quoted.",
+                  "examples": [
+                    "hp = ints[0];"
+                  ],
+                  "minLength": 1,
+                  "type": "string",
+                  "x-unit": null
+                },
+                "source": {
+                  "description": "Key into the top-level sources map.",
+                  "enum": [
+                    "bcu",
+                    "nyanko",
+                    "battlecatsinfo_xcheck",
+                    "bcdata",
+                    "registry"
+                  ],
+                  "examples": [
+                    "bcu"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                }
+              },
+              "required": [
+                "source",
+                "path",
+                "showed"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array",
+            "x-unit": null
+          },
+          "status": {
+            "description": "confirmed (two sources plus a passing wiki sample check) or single-source.",
+            "enum": [
+              "confirmed",
+              "single-source"
+            ],
+            "examples": [
+              "single-source"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "table": {
+            "description": "Clean table name.",
+            "enum": [
+              "units",
+              "unit_forms",
+              "unit_form_stats",
+              "unit_form_abilities",
+              "enemies",
+              "enemy_stats",
+              "names"
+            ],
+            "examples": [
+              "unit_form_stats"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "transform": {
+            "description": "raw, x2 (doubled), div4 (divided by 4, toward zero), flag (0 or 1 to boolean) or derived.",
+            "enum": [
+              "raw",
+              "x2",
+              "div4",
+              "flag",
+              "derived"
+            ],
+            "examples": [
+              "raw"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "unit": {
+            "description": "frames, seconds, cost, percent or none.",
+            "enum": [
+              "frames",
+              "seconds",
+              "cost",
+              "percent",
+              "none"
+            ],
+            "examples": [
+              "none"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "verification": {
+            "description": "Suite label: verified-in-game, cross-checked, single-source or unverified.",
+            "enum": [
+              "verified-in-game",
+              "cross-checked",
+              "single-source",
+              "unverified"
+            ],
+            "examples": [
+              "cross-checked"
+            ],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "table",
+          "name",
+          "raw_file",
+          "raw_index",
+          "transform",
+          "dtype",
+          "unit",
+          "meaning",
+          "higher_is_better",
+          "sources",
+          "status",
+          "verification",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "not_published": {
+      "description": "Raw indices that no clean column reads (decision D-4).",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "raw_file": {
+            "description": "Raw file.",
+            "examples": [
+              "DataLocal/t_unit.csv"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "raw_indices": {
+            "description": "Indices not published.",
+            "examples": [
+              [
+                7,
+                8
+              ]
+            ],
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array",
+            "x-unit": null
+          },
+          "reason": {
+            "description": "Why they are not published.",
+            "examples": [
+              "No v1 column reads these indices."
+            ],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "raw_file",
+          "raw_indices",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this file's schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "sources": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "commit": {
+            "description": "Pinned commit; null for this repo.",
+            "examples": [
+              "8920447e73bea56289a2da5a2a9294e24ff08c67"
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "kind": {
+            "description": "Evidence class (S1, S2 or other).",
+            "examples": [
+              "S2"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "licence": {
+            "description": "Licence status.",
+            "examples": [
+              "none found"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "name": {
+            "description": "Source name.",
+            "examples": [
+              "Battle Cats Ultimate"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "repo": {
+            "description": "Repository URL.",
+            "examples": [
+              "https://github.com/battlecatsultimate/BCU_java_util_common"
+            ],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "name",
+          "repo",
+          "commit",
+          "licence",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "description": "Source key to source details.",
+      "examples": [
+        {}
+      ],
+      "type": "object",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "sources",
+    "columns",
+    "abilities",
+    "not_published"
+  ],
+  "title": "Column registry",
+  "type": "object"
+}

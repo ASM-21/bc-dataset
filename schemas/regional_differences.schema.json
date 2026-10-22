@@ -1,0 +1,104 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/regional_differences.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "registry/regional_differences.yml: differences between regions on the same game version that the regions gate accepts.",
+  "properties": {
+    "differences": {
+      "description": "Accepted differences.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "columns": {
+            "description": "Columns that differ; (row) when the key exists in one region only.",
+            "examples": [
+              [
+                "form_count"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "x-unit": null
+          },
+          "key": {
+            "description": "Primary key without region, joined by '/'.",
+            "examples": [
+              "635"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "regions": {
+            "description": "The two regions that differ.",
+            "examples": [
+              [
+                "en",
+                "kr"
+              ]
+            ],
+            "items": {
+              "enum": [
+                "en",
+                "jp",
+                "kr",
+                "tw"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array",
+            "x-unit": null
+          },
+          "table": {
+            "description": "Table name.",
+            "examples": [
+              "units"
+            ],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "table",
+          "key",
+          "regions",
+          "columns"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "note": {
+      "description": "Why the list exists and what is known.",
+      "examples": [
+        "Observed, not explained."
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this file's schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "note",
+    "differences"
+  ],
+  "title": "Regional differences",
+  "type": "object"
+}

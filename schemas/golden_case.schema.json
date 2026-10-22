@@ -1,0 +1,146 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/golden_case.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "tests/golden/*.yml: one human observation (in game or on a wiki revision) that a published value must match.",
+  "properties": {
+    "column": {
+      "description": "Column name.",
+      "examples": [
+        "hp"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "evidence": {
+      "description": "Wiki revision URL (oldid), or steps and a screenshot link from the issue.",
+      "examples": [
+        "https://battlecats.miraheze.org/w/index.php?oldid=12345"
+      ],
+      "minLength": 1,
+      "type": "string",
+      "x-unit": null
+    },
+    "expected": {
+      "description": "Value the human saw, in this dataset's unit.",
+      "examples": [
+        100
+      ],
+      "type": [
+        "integer",
+        "string",
+        "boolean"
+      ],
+      "x-unit": null
+    },
+    "game_version": {
+      "description": "Game version seen.",
+      "examples": [
+        "15.6.0"
+      ],
+      "pattern": "^[0-9]+(\\.[0-9]+)+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "key": {
+      "additionalProperties": {
+        "type": [
+          "integer",
+          "string"
+        ]
+      },
+      "description": "Primary key columns (without region) and their values.",
+      "examples": [
+        {
+          "form": 0,
+          "unit_id": 0
+        }
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    "kind": {
+      "description": "in-game or wiki.",
+      "enum": [
+        "in-game",
+        "wiki"
+      ],
+      "examples": [
+        "wiki"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "notes": {
+      "description": "Anything else, for example a link to the issue.",
+      "examples": [
+        ""
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "observed_by": {
+      "description": "GitHub user name of the person who checked, or 'maintainer'.",
+      "examples": [
+        "ASM-21"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "observed_on": {
+      "description": "Date of the check, YYYY-MM-DD.",
+      "examples": [
+        "2026-10-22"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string",
+      "x-unit": null
+    },
+    "region": {
+      "description": "Region code.",
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this file's schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "table": {
+      "description": "Table name.",
+      "examples": [
+        "unit_form_stats"
+      ],
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "observed_by",
+    "observed_on",
+    "kind",
+    "evidence",
+    "region",
+    "game_version",
+    "table",
+    "key",
+    "column",
+    "expected"
+  ],
+  "title": "Golden case",
+  "type": "object"
+}

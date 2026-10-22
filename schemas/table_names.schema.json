@@ -1,0 +1,176 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/names.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Display names of unit forms and enemies in the region's main language. Names only, no descriptions. Columns: region, game_version, lang, entity_type, unit_id, form, enemy_id, name.",
+  "properties": {
+    "game_version": {
+      "description": "Game version of the source data.",
+      "examples": [
+        "14.7.0"
+      ],
+      "pattern": "^[0-9]+(\\.[0-9]+)+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "region": {
+      "description": "Region code.",
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "rows": {
+      "description": "The table rows, sorted by primary key.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "enemy_id": {
+            "description": "[single-source; single-source; derived] Enemy ID for enemy names (line of Enemyname.tsv); empty for unit names.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "entity_type": {
+            "description": "[single-source; single-source; derived] What the name belongs to: unit_form or enemy.",
+            "enum": [
+              "unit_form",
+              "enemy"
+            ],
+            "examples": [
+              "unit_form"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "form": {
+            "description": "[single-source; single-source; derived] Form index for unit_form names (row of the file); empty for enemy names.",
+            "examples": [
+              0
+            ],
+            "maximum": 3,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "game_version": {
+            "description": "[single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name.",
+            "examples": [
+              "14.7.0"
+            ],
+            "pattern": "^[0-9]+(\\.[0-9]+)+$",
+            "type": "string",
+            "x-unit": null
+          },
+          "lang": {
+            "description": "[single-source; single-source; derived] Language code of the name file: en, ja, ko or tw (the suffix in the file name).",
+            "enum": [
+              "en",
+              "ja",
+              "ko",
+              "tw"
+            ],
+            "examples": [
+              "en"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "name": {
+            "description": "[single-source; cross-checked; source] Display name in the region's main language. Unit files: first field of row k is the name of form k of unit_id N-1. Enemyname.tsv: line k is the name of enemy_id k.",
+            "examples": [
+              "(a display name)"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "region": {
+            "description": "[single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name.",
+            "enum": [
+              "en",
+              "jp",
+              "kr",
+              "tw"
+            ],
+            "examples": [
+              "en"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "unit_id": {
+            "description": "[single-source; single-source; derived] Unit ID for unit_form names; empty for enemy names. Taken from the N in Unit_Explanation<N>_<lang>.csv minus 1.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          }
+        },
+        "required": [
+          "region",
+          "game_version",
+          "lang",
+          "entity_type",
+          "unit_id",
+          "form",
+          "enemy_id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of the table schemas, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "table": {
+      "const": "names",
+      "description": "Table name.",
+      "examples": [
+        "names"
+      ],
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "table",
+    "region",
+    "game_version",
+    "rows"
+  ],
+  "title": "Table: Names (names)",
+  "type": "object"
+}

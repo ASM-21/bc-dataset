@@ -1,0 +1,3932 @@
+schema_version: 1.0.0
+sources:
+  bcu:
+    name: Battle Cats Ultimate, BCU_java_util_common
+    repo: https://github.com/battlecatsultimate/BCU_java_util_common
+    commit: 8920447e73bea56289a2da5a2a9294e24ff08c67
+    licence: none found (read only, nothing copied)
+    kind: S2
+  nyanko:
+    name: nyanko data crate in Battle-Cats-Complete
+    repo: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete
+    commit: 9597acbc7e3ef8e277b691dc376a108a886b41c8
+    licence: Apache-2.0 (data/LICENSE)
+    kind: S2
+  battlecatsinfo_xcheck:
+    name: battlecatsinfo interpreted tables, compared value by value
+    repo: https://github.com/battlecatsinfo/battlecatsinfo.github.io
+    commit: 4baf8c1b468230a14f9350d646f60d888e3fe75d
+    licence: MIT
+    kind: independent output
+  bcdata:
+    name: BCData (fieryhenry), GitHub copy
+    repo: https://github.com/fieryhenry/BCData
+    commit: ce139aac2d644ecca895e90fc1151f8f1729ae74
+    licence: none found
+    kind: S1 (raw data layout)
+  registry:
+    name: this registry
+    repo: https://github.com/ASM-21/bc-dataset
+    commit: null
+    licence: Apache-2.0
+    kind: derived
+columns:
+- table: unit_form_stats
+  name: hp
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 0
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Hit points of the form at level 1, before level, treasure or talent bonuses.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L27
+    showed: hp = ints[0];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L33
+    showed: 'hitpoints: 0;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: knockbacks
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 1
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: How many times the form is knocked back while losing its hit points.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L28
+    showed: hb = ints[1];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L34
+    showed: 'knockbacks: 1;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: speed
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 2
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Movement speed as stored in the raw file.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L29
+    showed: speed = ints[2];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L35
+    showed: 'speed: 2;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: nyanko describes it as engine distance units per frame. Registry status stays single-source until
+    the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: unit_form_stats
+  name: attack_1_damage
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 3
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Damage of the first hit at level 1, before level, treasure or talent bonuses.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L30
+    showed: atk = ints[3];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L36
+    showed: 'attack_1_damage: 3;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: time_between_attacks_frames
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 4
+  transform: x2
+  dtype: integer
+  unit: frames
+  meaning: 'Raw index 4 times 2: the wait in frames that both sources read as the gap between attack sequences
+    (BCU calls it tba). It is not the full attack cycle.'
+  higher_is_better: 'false'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L31
+    showed: tba = ints[4];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L37
+    showed: 'attack_cooldown: 4, Double;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: BCU doubles it in DefaultData.getTBA(); nyanko declares the column Double. Registry status stays
+    single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: unit_form_stats
+  name: range
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 5
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: 'Standing range: the distance at which the form stops and attacks, in game distance units.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L32
+    showed: range = ints[5];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L38
+    showed: 'standing_range: 5;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: cost_eoc1_raw
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 6
+  transform: raw
+  dtype: integer
+  unit: cost
+  meaning: Deployment cost as stored, before the chapter cost multiplier. The cost shown in a battle can
+    differ (see docs/OPEN_QUESTIONS.md OQ-3).
+  higher_is_better: 'false'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L33
+    showed: price = ints[6];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L39
+    showed: 'eoc1_cost: 6;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: BCU multiplies it by (1 + chapter * 0.5) in Form.getDefaultPrice. Registry status stays single-source
+    until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: unit_form_stats
+  name: recharge_frames
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 7
+  transform: x2
+  dtype: integer
+  unit: frames
+  meaning: 'Raw index 7 times 2: the redeploy wait in frames before level, treasure or talent effects.'
+  higher_is_better: 'false'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L34
+    showed: respawn = ints[7] * 2;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L40
+    showed: 'cooldown: 7, Double;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: area_attack
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 12
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the attack hits every enemy in its hitbox (area attack); false
+    means single target.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L39
+    showed: isrange = ints[12] == 1;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L45
+    showed: 'area_attack: 12;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: foreswing_frames
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 13
+  transform: raw
+  dtype: integer
+  unit: frames
+  meaning: Frames from the start of the attack animation until the first hit lands.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L40
+    showed: pre = ints[13];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L46
+    showed: 'time_until_attack_1: 13;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: long_distance_start
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 44
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Start of the first long-distance (or omni-strike) attack band, in game distance units. 0 when
+    the form has none.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L93
+    showed: lds[0] = ints[44];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L77
+    showed: 'long_distance_1_anchor: 44;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: long_distance_width
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 45
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Width of the first long-distance attack band, in game distance units; negative values reach
+    back toward the form. 0 when the form has none.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L94
+    showed: ldr[0] = ints[45];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L78
+    showed: 'long_distance_1_span: 45;'
+  status: single-source
+  verification: cross-checked
+  notes: The sign convention is read from BCU; the meaning of negative widths is single-source. Registry
+    status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in
+    registry/checks/.
+- table: unit_form_stats
+  name: attack_2_damage
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 59
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Damage of the second hit at level 1. 0 when the form has a single hit.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L121
+    showed: atk1 = ints[59];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L92
+    showed: 'attack_2_damage: 59;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: attack_3_damage
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 60
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Damage of the third hit at level 1. 0 when the form has fewer than three hits.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L122
+    showed: atk2 = ints[60];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L93
+    showed: 'attack_3_damage: 60;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: attack_2_foreswing_frames
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 61
+  transform: raw
+  dtype: integer
+  unit: frames
+  meaning: Frames from the start of the attack animation until the second hit lands. 0 when there is no
+    second hit.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L123
+    showed: pre1 = ints[61];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L94
+    showed: 'time_until_attack_2: 61;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: attack_3_foreswing_frames
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 62
+  transform: raw
+  dtype: integer
+  unit: frames
+  meaning: Frames from the start of the attack animation until the third hit lands. 0 when there is no
+    third hit.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L124
+    showed: pre2 = ints[62];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L95
+    showed: 'time_until_attack_3: 62;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: targets_red
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 10
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the form''s trait-specific abilities apply to red enemies (its
+    target traits).'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L37
+    showed: if (ints[10] == 1) / t |= TB_RED;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L43
+    showed: 'trait_red: 10;'
+  status: single-source
+  verification: single-source
+  notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
+    BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
+    trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: targets_floating
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 16
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the form''s trait-specific abilities apply to floating enemies
+    (its target traits).'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L43
+    showed: if (ints[16] == 1) / t |= TB_FLOAT;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L49
+    showed: 'trait_floating: 16;'
+  status: single-source
+  verification: single-source
+  notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
+    BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
+    trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: targets_black
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 17
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the form''s trait-specific abilities apply to black enemies
+    (its target traits).'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L45
+    showed: if (ints[17] == 1) / t |= TB_BLACK;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L50
+    showed: 'trait_dark: 17;'
+  status: single-source
+  verification: single-source
+  notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
+    BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
+    trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: targets_metal
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 18
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the form''s trait-specific abilities apply to metal enemies
+    (its target traits).'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L47
+    showed: if (ints[18] == 1) / t |= TB_METAL;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L51
+    showed: 'trait_metal: 18;'
+  status: single-source
+  verification: single-source
+  notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
+    BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
+    trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: targets_traitless
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 19
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the form''s trait-specific abilities apply to traitless enemies
+    (its target traits).'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L49
+    showed: if (ints[19] == 1) / t |= TB_WHITE;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L52
+    showed: 'trait_traitless: 19;'
+  status: single-source
+  verification: single-source
+  notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
+    BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
+    trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: targets_angel
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 20
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the form''s trait-specific abilities apply to angel enemies
+    (its target traits).'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L51
+    showed: if (ints[20] == 1) / t |= TB_ANGEL;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L53
+    showed: 'trait_angel: 20;'
+  status: single-source
+  verification: single-source
+  notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
+    BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
+    trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: targets_alien
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 21
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the form''s trait-specific abilities apply to alien enemies
+    (its target traits).'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L53
+    showed: if (ints[21] == 1) / t |= TB_ALIEN;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L54
+    showed: 'trait_alien: 21;'
+  status: single-source
+  verification: single-source
+  notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
+    BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
+    trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: targets_zombie
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 22
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the form''s trait-specific abilities apply to zombie enemies
+    (its target traits).'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L55
+    showed: if (ints[22] == 1) / t |= TB_ZOMBIE;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L55
+    showed: 'trait_zombie: 22;'
+  status: single-source
+  verification: single-source
+  notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
+    BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
+    trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: targets_relic
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 78
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the form''s trait-specific abilities apply to relic enemies
+    (its target traits).'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L134
+    showed: if (ints[78] == 1) / t |= TB_RELIC;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L111
+    showed: 'trait_relic: 78;'
+  status: single-source
+  verification: single-source
+  notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
+    BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
+    trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: unit_form_stats
+  name: targets_aku
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: 96
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the form''s trait-specific abilities apply to aku enemies (its
+    target traits).'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L165
+    showed: if (ints[96] == 1) / t |= TB_DEMON;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L129
+    showed: 'trait_aku: 96;'
+  status: single-source
+  verification: single-source
+  notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
+    BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
+    trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: hp
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 0
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Hit points of the enemy at 100% magnification.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L29
+    showed: hp = ints[0];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L55
+    showed: 'hitpoints: 0;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: knockbacks
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 1
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: How many times the enemy is knocked back while losing its hit points.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L30
+    showed: hb = ints[1];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L56
+    showed: 'knockbacks: 1;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: speed
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 2
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Movement speed as stored in the raw file.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L31
+    showed: speed = ints[2];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L57
+    showed: 'speed: 2;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: attack_1_damage
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 3
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Damage of the first hit at 100% magnification.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L32
+    showed: atk = ints[3];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L58
+    showed: 'attack_1_damage: 3;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: time_between_attacks_frames
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 4
+  transform: x2
+  dtype: integer
+  unit: frames
+  meaning: 'Raw index 4 times 2: the wait in frames that both sources read as the gap between attack sequences.
+    It is not the full attack cycle.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L33
+    showed: tba = ints[4];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L59
+    showed: 'attack_cooldown: 4, Double;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: range
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 5
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Standing range in game distance units.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L34
+    showed: range = ints[5];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L60
+    showed: 'standing_range: 5;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: money_drop_raw
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 6
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Money for defeating the enemy, as stored. BCU multiplies it by 100 and then applies treasure
+    and other effects, so the in-game amount differs.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L35
+    showed: earn = ints[6];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L61
+    showed: 'cash_drop: 6;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: area_attack
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 11
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the attack hits every cat in its hitbox (area attack).'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L41
+    showed: isrange = ints[11] == 1;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L66
+    showed: 'area_attack: 11;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: foreswing_frames
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 12
+  transform: raw
+  dtype: integer
+  unit: frames
+  meaning: Frames from the start of the attack animation until the first hit lands.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L42
+    showed: pre = ints[12];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L67
+    showed: 'time_until_attack_1: 12;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: long_distance_start
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 35
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Start of the first long-distance attack band, in game distance units. 0 when the enemy has
+    none.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L88
+    showed: lds[0] = ints[35];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L90
+    showed: 'long_distance_1_anchor: 35;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: long_distance_width
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 36
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Width of the first long-distance attack band, in game distance units. 0 when the enemy has
+    none.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L89
+    showed: ldr[0] = ints[36];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L91
+    showed: 'long_distance_1_span: 36;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: attack_2_damage
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 55
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Damage of the second hit at 100% magnification. 0 when the enemy has a single hit.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L119
+    showed: atk1 = ints[55];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L110
+    showed: 'attack_2_damage: 55;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: attack_3_damage
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 56
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Damage of the third hit at 100% magnification. 0 when the enemy has fewer than three hits.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L120
+    showed: atk2 = ints[56];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L111
+    showed: 'attack_3_damage: 56;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: attack_2_foreswing_frames
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 57
+  transform: raw
+  dtype: integer
+  unit: frames
+  meaning: Frames from the start of the attack animation until the second hit lands. 0 when there is no
+    second hit.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L121
+    showed: pre1 = ints[57];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L112
+    showed: 'time_until_attack_2: 57;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemy_stats
+  name: attack_3_foreswing_frames
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 58
+  transform: raw
+  dtype: integer
+  unit: frames
+  meaning: Frames from the start of the attack animation until the third hit lands. 0 when there is no
+    third hit.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L122
+    showed: pre2 = ints[58];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L113
+    showed: 'time_until_attack_3: 58;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_red
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 10
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the red trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L38
+    showed: if (ints[10] == 1) / traits.add(BCTraits.get(TRAIT_RED));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L65
+    showed: 'trait_red: 10;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_floating
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 13
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the floating trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L43
+    showed: if (ints[13] == 1) / traits.add(BCTraits.get(TRAIT_FLOAT));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L68
+    showed: 'trait_floating: 13;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_black
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 14
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the black trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L46
+    showed: if (ints[14] == 1) / traits.add(BCTraits.get(TRAIT_BLACK));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L69
+    showed: 'trait_dark: 14;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_metal
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 15
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the metal trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L49
+    showed: if (ints[15] == 1) / traits.add(BCTraits.get(TRAIT_METAL));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L70
+    showed: 'trait_metal: 15;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_traitless
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 16
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the traitless trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L52
+    showed: if (ints[16] == 1) / traits.add(BCTraits.get(TRAIT_WHITE));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L71
+    showed: 'trait_traitless: 16;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_angel
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 17
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the angel trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L55
+    showed: if (ints[17] == 1) / traits.add(BCTraits.get(TRAIT_ANGEL));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L72
+    showed: 'trait_angel: 17;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_alien
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 18
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the alien trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L58
+    showed: if (ints[18] == 1) / traits.add(BCTraits.get(TRAIT_ALIEN));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L73
+    showed: 'trait_alien: 18;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_zombie
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 19
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the zombie trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L61
+    showed: if (ints[19] == 1) / traits.add(BCTraits.get(TRAIT_ZOMBIE));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L74
+    showed: 'trait_zombie: 19;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_witch
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 48
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the witch trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L107
+    showed: if (ints[48] == 1) / traits.add(BCTraits.get(TRAIT_WITCH));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L103
+    showed: 'trait_witch: 48;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_eva
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 71
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the eva trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L134
+    showed: if (ints[71] == 1) / traits.add(BCTraits.get(TRAIT_EVA));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L126
+    showed: 'trait_eva: 71;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_relic
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 72
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the relic trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L137
+    showed: if (ints[72] == 1) / traits.add(BCTraits.get(TRAIT_RELIC));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L127
+    showed: 'trait_relic: 72;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_aku
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 93
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the aku trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L169
+    showed: if(ints[93] == 1) / traits.add(BCTraits.get(TRAIT_DEMON));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L148
+    showed: 'trait_aku: 93;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_colossus
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 94
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the colossus trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L171
+    showed: if(ints[94] == 1) / traits.add(BCTraits.get(TRAIT_BARON));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L149
+    showed: 'trait_colossus: 94;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_behemoth
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 101
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the behemoth trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L194
+    showed: if (ints[101] == 1) / traits.add(BCTraits.get(TRAIT_BEAST));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L156
+    showed: 'trait_behemoth: 101;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: enemies
+  name: trait_sage
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 104
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: 'True when the raw value is 1: the enemy has the sage trait.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L198
+    showed: if (ints[104] == 1) / traits.add(BCTraits.get(TRAIT_SAGE));
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L159
+    showed: 'trait_sage: 104;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
+    is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
+    not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: units
+  name: rarity_code
+  raw_file: DataLocal/unitbuy.csv
+  raw_index: 13
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Rarity tier as a code (row = unit_id). The code-to-name list is in docs/ID_SCHEME.md.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L229
+    showed: u.rarity = Integer.parseInt(strs[13]);
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitbuy.rs#L297
+    showed: 'rarity                         : 13;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: cat.tsv column rarity
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: units
+  name: max_level
+  raw_file: DataLocal/unitbuy.csv
+  raw_index: 50
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Highest ordinary level the unit can reach (before plus levels), as stored.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L230
+    showed: u.max = Integer.parseInt(strs[50]);
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitbuy.rs#L334
+    showed: 'level_cap_catseye              : 50;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: cat.tsv column max_base_level
+  status: single-source
+  verification: cross-checked
+  notes: nyanko names it the cap once Catseyes are applied. Registry status stays single-source until
+    the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: max_plus_level
+  raw_file: DataLocal/unitbuy.csv
+  raw_index: 51
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Highest plus level the unit can reach, as stored.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L231
+    showed: u.maxp = Integer.parseInt(strs[51]);
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitbuy.rs#L335
+    showed: 'level_cap_plus                 : 51;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: cat.tsv column max_plus_level
+  status: single-source
+  verification: cross-checked
+  notes: battlecatsinfo keeps a separate max_plus_level_tw column, so this value may differ by region.
+    Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded
+    in registry/checks/.
+- table: units
+  name: growth_pct_lv001_010
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 0
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 1 to 10 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv011_020
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 1
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 11 to 20 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv021_030
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 2
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 21 to 30 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv031_040
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 3
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 31 to 40 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv041_050
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 4
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 41 to 50 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv051_060
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 5
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 51 to 60 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv061_070
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 6
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 61 to 70 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv071_080
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 7
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 71 to 80 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv081_090
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 8
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 81 to 90 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv091_100
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 9
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 91 to 100 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv101_110
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 10
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 101 to 110 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv111_120
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 11
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 111 to 120 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv121_130
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 12
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 121 to 130 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv131_140
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 13
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 131 to 140 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv141_150
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 14
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 141 to 150 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv151_160
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 15
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 151 to 160 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv161_170
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 16
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 161 to 170 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv171_180
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 17
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 171 to 180 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv181_190
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 18
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 181 to 190 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: units
+  name: growth_pct_lv191_200
+  raw_file: DataLocal/unitlevel.csv
+  raw_index: 19
+  transform: raw
+  dtype: integer
+  unit: percent
+  meaning: Percent of the level-1 stat added for each level gained within levels 191 to 200 (row = unit_id).
+    Level 1 itself adds nothing.
+  higher_is_better: 'true'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264
+    showed: lv[i] = Integer.parseInt(strs[i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75
+    showed: d += mul * dec * 0.01f;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
+    showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
+  status: single-source
+  verification: cross-checked
+  notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
+    is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
+    docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- table: names
+  name: name
+  raw_file: resLocal/Unit_Explanation<N>_<lang>.csv | resLocal/Enemyname.tsv
+  raw_index: 0
+  transform: raw
+  dtype: string
+  unit: none
+  meaning: 'Display name in the region''s main language. Unit files: first field of row k is the name
+    of form k of unit_id N-1. Enemyname.tsv: line k is the name of enemy_id k.'
+  higher_is_better: neutral
+  sources:
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitexplanation.rs#L32
+    showed: /// An array of parsed display names, indexed by form. `None` if the form does not exist or
+      was deduplicated.
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/enemyname.rs#L31
+    showed: /// The parsed display name. `None` if the name is a placeholder or empty.
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: JP names compared with cat.tsv name_jp and enemy.tsv name_jp
+  status: single-source
+  verification: cross-checked
+  notes: 'Separator: ''|'' in en, kr and tw files and '','' in jp files (nyanko detects it from the content).
+    Empty names, names equal to the previous form, digit-only names and the placeholder ダミー are dropped,
+    following nyanko. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.'
+- table: unit_form_abilities
+  name: ability
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Ability key from the abilities list in registry/columns.yml.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml#abilities
+    showed: per-ability raw indices and sources
+  status: single-source
+  verification: cross-checked
+  notes: Filled from the abilities list; each ability entry carries its own sources.
+- table: unit_form_abilities
+  name: chance_pct
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: Chance that the ability triggers, in percent. Empty when the ability has no chance.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml#abilities
+    showed: per-ability raw indices and sources
+  status: single-source
+  verification: cross-checked
+  notes: Filled from the abilities list; each ability entry carries its own sources.
+- table: unit_form_abilities
+  name: duration_frames
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: frames
+  meaning: How long the effect lasts, in frames. Empty when not applicable.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml#abilities
+    showed: per-ability raw indices and sources
+  status: single-source
+  verification: cross-checked
+  notes: Filled from the abilities list; each ability entry carries its own sources.
+- table: unit_form_abilities
+  name: level
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Wave or surge level. Empty when not applicable.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml#abilities
+    showed: per-ability raw indices and sources
+  status: single-source
+  verification: cross-checked
+  notes: Filled from the abilities list; each ability entry carries its own sources.
+- table: unit_form_abilities
+  name: value_pct
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: The ability's percent value (see the ability's meaning). Empty when not applicable.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml#abilities
+    showed: per-ability raw indices and sources
+  status: single-source
+  verification: cross-checked
+  notes: Filled from the abilities list; each ability entry carries its own sources.
+- table: unit_form_abilities
+  name: threshold_pct
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: Hit point percent at which the ability starts. Empty when not applicable.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml#abilities
+    showed: per-ability raw indices and sources
+  status: single-source
+  verification: cross-checked
+  notes: Filled from the abilities list; each ability entry carries its own sources.
+- table: unit_form_abilities
+  name: distance_min
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Nearest distance of the effect, in game distance units (raw value divided by 4). Empty when
+    not applicable.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml#abilities
+    showed: per-ability raw indices and sources
+  status: single-source
+  verification: cross-checked
+  notes: Filled from the abilities list; each ability entry carries its own sources.
+- table: unit_form_abilities
+  name: distance_width
+  raw_file: DataLocal/unitNNN.csv
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Width of the effect band, in game distance units (raw value divided by 4). Empty when not applicable.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml#abilities
+    showed: per-ability raw indices and sources
+  status: single-source
+  verification: cross-checked
+  notes: Filled from the abilities list; each ability entry carries its own sources.
+- table: units
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: units
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: unit_forms
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: unit_forms
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: unit_form_stats
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: unit_form_stats
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: unit_form_abilities
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: unit_form_abilities
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: enemies
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: enemies
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: enemy_stats
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: enemy_stats
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: names
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: names
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: units
+  name: unit_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: 'Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is
+    0.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L123
+    showed: id = new Identifier<>(Identifier.DEF, Unit.class, CommonStatic.parseIntN(p.getName()));
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L125
+    showed: Queue<String> qs = VFile.readLine(str + "unit" + Data.trio(id.id) + ".csv");
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: catstat.tsv id 0 is the Cat, whose raw file is unit001.csv; values line up on 2,063 of 2,071
+      forms with id = file number - 1
+  status: single-source
+  verification: cross-checked
+  notes: See docs/ID_SCHEME.md.
+- table: unit_forms
+  name: unit_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: 'Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is
+    0.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L123
+    showed: id = new Identifier<>(Identifier.DEF, Unit.class, CommonStatic.parseIntN(p.getName()));
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L125
+    showed: Queue<String> qs = VFile.readLine(str + "unit" + Data.trio(id.id) + ".csv");
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: catstat.tsv id 0 is the Cat, whose raw file is unit001.csv; values line up on 2,063 of 2,071
+      forms with id = file number - 1
+  status: single-source
+  verification: cross-checked
+  notes: See docs/ID_SCHEME.md.
+- table: unit_form_stats
+  name: unit_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: 'Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is
+    0.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L123
+    showed: id = new Identifier<>(Identifier.DEF, Unit.class, CommonStatic.parseIntN(p.getName()));
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L125
+    showed: Queue<String> qs = VFile.readLine(str + "unit" + Data.trio(id.id) + ".csv");
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: catstat.tsv id 0 is the Cat, whose raw file is unit001.csv; values line up on 2,063 of 2,071
+      forms with id = file number - 1
+  status: single-source
+  verification: cross-checked
+  notes: See docs/ID_SCHEME.md.
+- table: unit_form_abilities
+  name: unit_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: 'Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is
+    0.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L123
+    showed: id = new Identifier<>(Identifier.DEF, Unit.class, CommonStatic.parseIntN(p.getName()));
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L125
+    showed: Queue<String> qs = VFile.readLine(str + "unit" + Data.trio(id.id) + ".csv");
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: catstat.tsv id 0 is the Cat, whose raw file is unit001.csv; values line up on 2,063 of 2,071
+      forms with id = file number - 1
+  status: single-source
+  verification: cross-checked
+  notes: See docs/ID_SCHEME.md.
+- table: unit_forms
+  name: form
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: 'Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra).'
+  higher_is_better: neutral
+  sources:
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L12
+    showed: /// The file carries no header, and each row describes one form in ascending
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L136
+    showed: forms[i] = new Form(this, i, str + SUFX[i] + "/", qs.poll());
+  status: single-source
+  verification: cross-checked
+  notes: See docs/ID_SCHEME.md.
+- table: unit_form_stats
+  name: form
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: 'Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra).'
+  higher_is_better: neutral
+  sources:
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L12
+    showed: /// The file carries no header, and each row describes one form in ascending
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L136
+    showed: forms[i] = new Form(this, i, str + SUFX[i] + "/", qs.poll());
+  status: single-source
+  verification: cross-checked
+  notes: See docs/ID_SCHEME.md.
+- table: unit_form_abilities
+  name: form
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: 'Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra).'
+  higher_is_better: neutral
+  sources:
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L12
+    showed: /// The file carries no header, and each row describes one form in ascending
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L136
+    showed: forms[i] = new Form(this, i, str + SUFX[i] + "/", qs.poll());
+  status: single-source
+  verification: cross-checked
+  notes: See docs/ID_SCHEME.md.
+- table: enemies
+  name: enemy_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: 'Enemy ID: row k of t_unit.csv after its 2 header lines.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L119
+    showed: qs.poll();
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L10
+    showed: 'const HEADER_LINES: usize = 2;'
+  status: single-source
+  verification: cross-checked
+  notes: See docs/ID_SCHEME.md.
+- table: enemy_stats
+  name: enemy_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: 'Enemy ID: row k of t_unit.csv after its 2 header lines.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L119
+    showed: qs.poll();
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L10
+    showed: 'const HEADER_LINES: usize = 2;'
+  status: single-source
+  verification: cross-checked
+  notes: See docs/ID_SCHEME.md.
+- table: units
+  name: form_count
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Number of forms this dataset lists for the unit, by the rule in docs/ID_SCHEME.md (raw rows,
+    unitbuy evolution fields and regional names).
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L241
+    showed: tf = Integer.parseInt(strs[25]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L248
+    showed: tf = Integer.parseInt(strs[26]);
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitbuy.rs#L307
+    showed: 'true_form_id                   : 23;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitbuy.rs#L308
+    showed: 'ultra_form_id                  : 24;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitexplanation.rs#L32
+    showed: /// An array of parsed display names, indexed by form. `None` if the form does not exist or
+      was deduplicated.
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: form counts compared with catstat.tsv rows per id
+  status: single-source
+  verification: single-source
+  notes: A derived rule, not a raw column. Disagreements with battlecatsinfo are listed in registry/checks/battlecatsinfo_crosscheck.yml.
+- table: unit_forms
+  name: form_label
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Plain label for the form index: normal, evolved, true or ultra.'
+  higher_is_better: neutral
+  sources:
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitexplanation.rs#L32
+    showed: /// An array of parsed display names, indexed by form. `None` if the form does not exist or
+      was deduplicated.
+  status: single-source
+  verification: single-source
+  notes: From nyanko's note 'indexed by form (0 = Normal, 1 = Evolved, 2 = True, 3 = Ultra)'. BCU uses
+    the suffixes f, c, s, u in the same order.
+- table: units
+  name: first_seen_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Earliest game version, among the builds this dataset has made for this region, in which the
+    ID appears. It is not the version that added it to the game.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: state/first_seen.csv
+    showed: kept by the pipeline across builds
+  status: single-source
+  verification: single-source
+  notes: History starts at this dataset's first build, so early IDs all show that build's version.
+- table: enemies
+  name: first_seen_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Earliest game version, among the builds this dataset has made for this region, in which the
+    ID appears. It is not the version that added it to the game.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: state/first_seen.csv
+    showed: kept by the pipeline across builds
+  status: single-source
+  verification: single-source
+  notes: History starts at this dataset's first build, so early IDs all show that build's version.
+- table: names
+  name: lang
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Language code of the name file: en, ja, ko or tw (the suffix in the file name).'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: names
+  name: entity_type
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'What the name belongs to: unit_form or enemy.'
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: set by the builder from the file family
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: names
+  name: unit_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Unit ID for unit_form names; empty for enemy names. Taken from the N in Unit_Explanation<N>_<lang>.csv
+    minus 1.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L123
+    showed: id = new Identifier<>(Identifier.DEF, Unit.class, CommonStatic.parseIntN(p.getName()));
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L125
+    showed: Queue<String> qs = VFile.readLine(str + "unit" + Data.trio(id.id) + ".csv");
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: catstat.tsv id 0 is the Cat, whose raw file is unit001.csv; values line up on 2,063 of 2,071
+      forms with id = file number - 1
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: names
+  name: form
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Form index for unit_form names (row of the file); empty for enemy names.
+  higher_is_better: neutral
+  sources:
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L12
+    showed: /// The file carries no header, and each row describes one form in ascending
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L136
+    showed: forms[i] = new Form(this, i, str + SUFX[i] + "/", qs.poll());
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: names
+  name: enemy_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Enemy ID for enemy names (line of Enemyname.tsv); empty for unit names.
+  higher_is_better: neutral
+  sources:
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/enemyname.rs#L39
+    showed: /// position in the returned vector is its internal enemy identifier. The
+  status: single-source
+  verification: single-source
+  notes: ''
+abilities:
+- ability: strong_against
+  kind: flag
+  meaning: Strong against its target traits.
+  present:
+    raw_index: 23
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L58
+    showed: if (ints[23] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L56
+    showed: 'strong_against: 23;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: resistant
+  kind: flag
+  meaning: Resistant against its target traits.
+  present:
+    raw_index: 29
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L66
+    showed: if (ints[29] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L62
+    showed: 'resist: 29;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: massive_damage
+  kind: flag
+  meaning: Massive damage against its target traits.
+  present:
+    raw_index: 30
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L68
+    showed: if (ints[30] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L63
+    showed: 'massive_damage: 30;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: attacks_only
+  kind: flag
+  meaning: Attacks only its target traits.
+  present:
+    raw_index: 32
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L71
+    showed: if (ints[32] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L65
+    showed: 'attack_only: 32;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: extra_money
+  kind: flag
+  meaning: 'Extra money when defeating enemies (BCU: bounty; nyanko: double bounty).'
+  present:
+    raw_index: 33
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L73
+    showed: if (ints[33] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L66
+    showed: 'double_bounty: 33;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: base_destroyer
+  kind: flag
+  meaning: Base destroyer.
+  present:
+    raw_index: 34
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L75
+    showed: if (ints[34] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L67
+    showed: 'base_destroyer: 34;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: metal
+  kind: flag
+  meaning: The form itself is metal.
+  present:
+    raw_index: 43
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L91
+    showed: if (ints[43] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L76
+    showed: 'is_metal: 43;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: wave_immune
+  kind: flag
+  meaning: Immune to waves.
+  present:
+    raw_index: 46
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L96
+    showed: if (ints[46] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L79
+    showed: 'wave_immune: 46;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: wave_block
+  kind: flag
+  meaning: Blocks waves.
+  present:
+    raw_index: 47
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L98
+    showed: if (ints[47] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L80
+    showed: 'wave_block: 47;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: knockback_immune
+  kind: flag
+  meaning: Immune to knockback.
+  present:
+    raw_index: 48
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L100
+    showed: if (ints[48] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L81
+    showed: 'knockback_immune: 48;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: freeze_immune
+  kind: flag
+  meaning: Immune to freeze.
+  present:
+    raw_index: 49
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L102
+    showed: if (ints[49] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L82
+    showed: 'freeze_immune: 49;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: slow_immune
+  kind: flag
+  meaning: Immune to slow.
+  present:
+    raw_index: 50
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L104
+    showed: if (ints[50] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L83
+    showed: 'slow_immune: 50;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: weaken_immune
+  kind: flag
+  meaning: Immune to weaken.
+  present:
+    raw_index: 51
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L106
+    showed: if (ints[51] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L84
+    showed: 'weaken_immune: 51;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: zombie_killer
+  kind: flag
+  meaning: Zombie killer.
+  present:
+    raw_index: 52
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L112
+    showed: if (ints[52] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L85
+    showed: 'zombie_killer: 52;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: witch_killer
+  kind: flag
+  meaning: Witch killer.
+  present:
+    raw_index: 53
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L114
+    showed: if (ints[53] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L86
+    showed: 'witch_killer: 53;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: boss_wave_immune
+  kind: flag
+  meaning: Immune to boss shockwaves.
+  present:
+    raw_index: 56
+    rule: ne0
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L117
+    showed: if (ints[56] != 0)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L89
+    showed: 'boss_wave_immune: 56;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU tests the value for non-zero and nyanko reads it as a boolean equal to 1; the build checks
+    that every value is 0 or 1 so both readings agree. Registry status stays single-source until the wiki
+    sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
+- ability: warp_immune
+  kind: flag
+  meaning: Immune to warp.
+  present:
+    raw_index: 75
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L130
+    showed: if (ints[75] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L108
+    showed: 'warp_immune: 75;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: eva_killer
+  kind: flag
+  meaning: Eva angel killer.
+  present:
+    raw_index: 77
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L132
+    showed: if (ints[77] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L110
+    showed: 'eva_killer: 77;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: curse_immune
+  kind: flag
+  meaning: Immune to curse.
+  present:
+    raw_index: 79
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L136
+    showed: if (ints[79] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L112
+    showed: 'curse_immune: 79;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: insanely_tough
+  kind: flag
+  meaning: Insanely tough against its target traits.
+  present:
+    raw_index: 80
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L138
+    showed: if (ints[80] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L113
+    showed: 'insanely_tough: 80;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: insane_damage
+  kind: flag
+  meaning: Insane damage against its target traits.
+  present:
+    raw_index: 81
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L140
+    showed: if (ints[81] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L114
+    showed: 'insane_damage: 81;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: toxic_immune
+  kind: flag
+  meaning: Immune to toxic.
+  present:
+    raw_index: 90
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L158
+    showed: if (ints[90] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L123
+    showed: 'toxic_immune: 90;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: surge_immune
+  kind: flag
+  meaning: Immune to surges.
+  present:
+    raw_index: 91
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L160
+    showed: if (ints[91] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L124
+    showed: 'surge_immune: 91;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: colossus_slayer
+  kind: flag
+  meaning: Colossus slayer.
+  present:
+    raw_index: 97
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L167
+    showed: if (ints[97] == 1)
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L130
+    showed: 'colossus_slayer: 97;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: soulstrike
+  kind: flag
+  meaning: Soulstrike.
+  present:
+    raw_index: 98
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L169
+    showed: if (ints[98] == 1) {
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L131
+    showed: 'soulstrike: 98;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: counter_surge
+  kind: flag
+  meaning: Counter surge.
+  present:
+    raw_index: 109
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L197
+    showed: if (ints[109] == 1) {
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L142
+    showed: 'counter_surge: 109;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: sage_slayer
+  kind: flag
+  meaning: Sage slayer.
+  present:
+    raw_index: 111
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L203
+    showed: if (ints[111] == 1) {
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L144
+    showed: 'sage_slayer: 111;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: explosion_immune
+  kind: flag
+  meaning: Immune to explosions.
+  present:
+    raw_index: 116
+    rule: ne0
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L214
+    showed: if (ints[116] != 0) {
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L149
+    showed: 'explosion_immune: 116;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU tests the value for non-zero and nyanko reads it as a boolean equal to 1; the build checks
+    that every value is 0 or 1. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: knockback
+  kind: chance
+  meaning: Chance to knock the target back.
+  present:
+    raw_index: 24
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 24
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L61
+    showed: proc.KB.prob = ints[24];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L57
+    showed: 'knockback_chance: 24;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: freeze
+  kind: chance
+  meaning: Chance to freeze the target for a time.
+  present:
+    raw_index: 25
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 25
+      transform: raw
+    duration_frames:
+      raw_index: 26
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L62
+    showed: proc.STOP.prob = ints[25];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L63
+    showed: proc.STOP.time = ints[26];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L58
+    showed: 'freeze_chance: 25;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L59
+    showed: 'freeze_duration: 26;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: slow
+  kind: chance
+  meaning: Chance to slow the target for a time.
+  present:
+    raw_index: 27
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 27
+      transform: raw
+    duration_frames:
+      raw_index: 28
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L64
+    showed: proc.SLOW.prob = ints[27];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L65
+    showed: proc.SLOW.time = ints[28];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L60
+    showed: 'slow_chance: 27;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L61
+    showed: 'slow_duration: 28;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: critical
+  kind: chance
+  meaning: Chance of a critical hit.
+  present:
+    raw_index: 31
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 31
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L70
+    showed: proc.CRIT.prob = ints[31];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L64
+    showed: 'critical_chance: 31;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: wave
+  kind: chance
+  meaning: Chance to make a wave of the given level. Listed when raw index 94 is not 1.
+  present:
+    raw_index: 35
+    rule: gt0
+  when:
+    raw_index: 94
+    rule: ne1
+  params:
+    chance_pct:
+      raw_index: 35
+      transform: raw
+    level:
+      raw_index: 36
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L78
+    showed: proc.WAVE.prob = ints[35];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L77
+    showed: if(ints.length < 95 || ints[94] != 1) {
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L68
+    showed: 'wave_chance: 35;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L69
+    showed: 'wave_level: 36;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: mini_wave
+  kind: chance
+  meaning: Chance to make a mini-wave of the given level. Listed instead of wave when raw index 94 is
+    1.
+  present:
+    raw_index: 35
+    rule: gt0
+  when:
+    raw_index: 94
+    rule: eq1
+  params:
+    chance_pct:
+      raw_index: 35
+      transform: raw
+    level:
+      raw_index: 36
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L81
+    showed: proc.MINIWAVE.prob = ints[35];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L77
+    showed: if(ints.length < 95 || ints[94] != 1) {
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L68
+    showed: 'wave_chance: 35;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L127
+    showed: 'mini_wave_flag: 94;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: weaken
+  kind: chance
+  meaning: Chance to weaken the target for a time; the target keeps the given percent of its attack.
+  present:
+    raw_index: 37
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 37
+      transform: raw
+    duration_frames:
+      raw_index: 38
+      transform: raw
+    value_pct:
+      raw_index: 39
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L85
+    showed: proc.WEAK.prob = ints[37];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L86
+    showed: proc.WEAK.time = ints[38];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L87
+    showed: proc.WEAK.mult = ints[39];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L70
+    showed: 'weaken_chance: 37;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L71
+    showed: 'weaken_duration: 38;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L72
+    showed: 'weaken_to: 39;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: strengthen
+  kind: threshold
+  meaning: Attack rises by value_pct once hit points fall to threshold_pct.
+  present:
+    raw_index: 40
+    rule: gt0
+  when: null
+  params:
+    threshold_pct:
+      raw_index: 40
+      transform: raw
+    value_pct:
+      raw_index: 41
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L88
+    showed: proc.STRONG.health = ints[40];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L89
+    showed: proc.STRONG.mult = ints[41];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L73
+    showed: 'strengthen_threshold: 40;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L74
+    showed: 'strengthen_boost: 41;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: survive
+  kind: chance
+  meaning: Chance to survive a lethal hit.
+  present:
+    raw_index: 42
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 42
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L90
+    showed: proc.LETHAL.prob = ints[42];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L75
+    showed: 'survive: 42;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: barrier_breaker
+  kind: chance
+  meaning: Chance to break a barrier.
+  present:
+    raw_index: 70
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 70
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L129
+    showed: proc.BREAK.prob = ints[70];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L103
+    showed: 'barrier_breaker_chance: 70;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: savage_blow
+  kind: chance
+  meaning: Chance of a savage blow that adds value_pct to the damage.
+  present:
+    raw_index: 82
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 82
+      transform: raw
+    value_pct:
+      raw_index: 83
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L142
+    showed: proc.SATK.prob = ints[82];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L143
+    showed: proc.SATK.mult = ints[83];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L115
+    showed: 'savage_blow_chance: 82;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L116
+    showed: 'savage_blow_boost: 83;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: dodge
+  kind: chance
+  meaning: Chance to dodge attacks from its target traits for a time.
+  present:
+    raw_index: 84
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 84
+      transform: raw
+    duration_frames:
+      raw_index: 85
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L144
+    showed: proc.IMUATK.prob = ints[84];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L145
+    showed: proc.IMUATK.time = ints[85];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L117
+    showed: 'dodge_chance: 84;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L118
+    showed: 'dodge_duration: 85;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: surge
+  kind: chance
+  meaning: Chance to make a surge of the given level somewhere between distance_min and distance_max.
+    Listed when raw index 108 is not 1.
+  present:
+    raw_index: 86
+    rule: gt0
+  when:
+    raw_index: 108
+    rule: ne1
+  params:
+    chance_pct:
+      raw_index: 86
+      transform: raw
+    distance_min:
+      raw_index: 87
+      transform: div4
+    distance_width:
+      raw_index: 88
+      transform: div4
+    level:
+      raw_index: 89
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L147
+    showed: proc.MINIVOLC.prob = ints[86];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L148
+    showed: proc.MINIVOLC.dis_0 = ints[87] / 4;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L149
+    showed: proc.MINIVOLC.dis_1 = ints[88] / 4 + proc.MINIVOLC.dis_0;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L150
+    showed: proc.MINIVOLC.time = ints[89] * VOLC_ITV;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L146
+    showed: if (ints.length >= 109 && ints[108] == 1) {
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L119
+    showed: 'surge_chance: 86;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L120
+    showed: 'surge_spawn_anchor: 87, Quarter;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L121
+    showed: 'surge_spawn_span: 88, Quarter;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L122
+    showed: 'surge_level: 89;'
+  status: single-source
+  verification: cross-checked
+  notes: BCU turns the level into a duration of level x 20 frames; this table keeps the level. Registry
+    status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in
+    registry/checks/.
+- ability: mini_surge
+  kind: chance
+  meaning: Chance to make a mini-surge. Listed instead of surge when raw index 108 is 1.
+  present:
+    raw_index: 86
+    rule: gt0
+  when:
+    raw_index: 108
+    rule: eq1
+  params:
+    chance_pct:
+      raw_index: 86
+      transform: raw
+    distance_min:
+      raw_index: 87
+      transform: div4
+    distance_width:
+      raw_index: 88
+      transform: div4
+    level:
+      raw_index: 89
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L147
+    showed: proc.MINIVOLC.prob = ints[86];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L148
+    showed: proc.MINIVOLC.dis_0 = ints[87] / 4;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L149
+    showed: proc.MINIVOLC.dis_1 = ints[88] / 4 + proc.MINIVOLC.dis_0;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L146
+    showed: if (ints.length >= 109 && ints[108] == 1) {
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L119
+    showed: 'surge_chance: 86;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L141
+    showed: 'mini_surge_flag: 108;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: curse
+  kind: chance
+  meaning: Chance to curse the target for a time.
+  present:
+    raw_index: 92
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 92
+      transform: raw
+    duration_frames:
+      raw_index: 93
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L162
+    showed: proc.CURSE.prob = ints[92];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L163
+    showed: proc.CURSE.time = ints[93];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L125
+    showed: 'curse_chance: 92;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L126
+    showed: 'curse_duration: 93;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: shield_pierce
+  kind: chance
+  meaning: Chance to pierce a shield.
+  present:
+    raw_index: 95
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 95
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L164
+    showed: proc.SHIELDBREAK.prob = ints[95];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L128
+    showed: 'shield_pierce_chance: 95;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: behemoth_slayer
+  kind: chance
+  meaning: Behemoth slayer, with a chance to dodge behemoth attacks for a time. Listed when raw index
+    105 is 1.
+  present:
+    raw_index: 105
+    rule: eq1
+  when: null
+  params:
+    chance_pct:
+      raw_index: 106
+      transform: raw
+    duration_frames:
+      raw_index: 107
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L192
+    showed: if (ints[105] == 1) {
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L194
+    showed: proc.BSTHUNT.prob = ints[106];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L195
+    showed: proc.BSTHUNT.time = ints[107];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L138
+    showed: 'behemoth_slayer: 105;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L139
+    showed: 'behemoth_dodge_chance: 106;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L140
+    showed: 'behemoth_dodge_duration: 107;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: metal_killer
+  kind: value
+  meaning: 'Metal killer: value_pct is the percent taken from a metal target''s current hit points.'
+  present:
+    raw_index: 112
+    rule: ne0
+  when: null
+  params:
+    value_pct:
+      raw_index: 112
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L207
+    showed: proc.METALKILL.mult = ints[112];
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L145
+    showed: 'metal_killer_percent: 112;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- ability: explosion
+  kind: chance
+  meaning: Chance to make an explosion between distance_min and distance_max.
+  present:
+    raw_index: 113
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 113
+      transform: raw
+    distance_min:
+      raw_index: 114
+      transform: div4
+    distance_width:
+      raw_index: 115
+      transform: div4
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L210
+    showed: proc.BLAST.prob = ints[113];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L211
+    showed: proc.BLAST.dis_0 = ints[114] / 4;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L212
+    showed: proc.BLAST.dis_1 = ints[115] / 4 + proc.BLAST.dis_0;
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L146
+    showed: 'explosion_chance: 113;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L147
+    showed: 'explosion_spawn_anchor: 114, Quarter;'
+  - source: nyanko
+    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L148
+    showed: 'explosion_spawn_span: 115, Quarter;'
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+not_published:
+- raw_file: DataLocal/unitNNN.csv
+  raw_indices:
+  - 8
+  - 9
+  - 11
+  - 14
+  - 15
+  - 54
+  - 55
+  - 57
+  - 58
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 71
+  - 72
+  - 73
+  - 74
+  - 76
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 110
+  - 117
+  - 118
+  reason: No v1 column reads these indices. Some have meanings in BCU or nyanko that were not reviewed
+    for v1. None is published (decision D-4).
+- raw_file: DataLocal/t_unit.csv
+  raw_indices:
+  - 7
+  - 8
+  - 9
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 102
+  - 103
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  reason: No v1 column reads these indices. Some have meanings in BCU or nyanko that were not reviewed
+    for v1. None is published (decision D-4).
+- raw_file: DataLocal/unitbuy.csv
+  raw_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  reason: Not published in v1. Indices 20, 23, 24, 25 and 26 are read only to derive units.form_count
+    (docs/ID_SCHEME.md).
