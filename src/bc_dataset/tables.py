@@ -1,0 +1,141 @@
+"""Table layout: column order, primary keys and foreign keys.
+
+Clean tables take every column from the registry. The two metadata tables
+(_columns and _versions) describe the build itself; their columns are defined
+here and documented in their schemas.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from .registry import Registry
+
+SCHEMA_VERSION = "1.0.0"
+
+
+@dataclass(frozen=True)
+class Table:
+    name: str
+    title: str
+    description: str
+    primary_key: tuple[str, ...]
+    foreign_keys: tuple[tuple[tuple[str, ...], str, tuple[str, ...]], ...] = ()
+
+
+CLEAN_TABLES: tuple[Table, ...] = (
+    Table("units", "Units",
+          "One row per unit in a region's data: rarity, level caps, level growth and how many "
+          "forms this dataset lists.",
+          ("region", "unit_id")),
+    Table("unit_forms", "Unit forms",
+          "One row per unit and form that this dataset lists (see docs/ID_SCHEME.md for the rule).",
+          ("region", "unit_id", "form"),
+          ((("region", "unit_id"), "units", ("region", "unit_id")),)),
+    Table("unit_form_stats", "Unit form stats",
+          "Base stats per unit form at level 1, read from DataLocal/unitNNN.csv.",
+          ("region", "unit_id", "form"),
+          ((("region", "unit_id", "form"), "unit_forms", ("region", "unit_id", "form")),)),
+    Table("unit_form_abilities", "Unit form abilities",
+          "One row per unit form and ability, with the ability's parameters. Only abilities in "
+          "the registry's abilities list appear.",
+          ("region", "unit_id", "form", "ability"),
+          ((("region", "unit_id", "form"), "unit_forms", ("region", "unit_id", "form")),)),
+    Table("enemies", "Enemies",
+          "One row per enemy in a region's data, with its trait flags.",
+          ("region", "enemy_id")),
+    Table("enemy_stats", "Enemy stats",
+          "Base stats per enemy at 100% magnification, read from DataLocal/t_unit.csv.",
+          ("region", "enemy_id"),
+          ((("region", "enemy_id"), "enemies", ("region", "enemy_id")),)),
+    Table("names", "Names",
+          "Display names of unit forms and enemies in the region's main language. Names only, "
+          "no descriptions.",
+          ("region", "lang", "entity_type", "unit_id", "form", "enemy_id")),
+)
+
+TABLE_BY_NAME = {t.name: t for t in CLEAN_TABLES}
+
+KEY_ORDER = ("region", "game_version", "lang", "entity_type", "unit_id", "form", "enemy_id",
+             "ability")
+
+# Metadata tables: (name, dtype, unit, description, example)
+COLUMNS_TABLE = (
+    ("table", "string", None, "Clean table the column belongs to.", "unit_form_stats"),
+    ("name", "string", None, "Column name in that table.", "hp"),
+    ("raw_file", "string", None, "Raw file the column is read from; empty for derived columns.",
+     "DataLocal/unitNNN.csv"),
+    ("raw_index", "integer", None, "0-based index in a raw row; empty for derived columns.", 0),
+    ("transform", "string", None,
+     "How the raw value becomes the clean value: raw, x2, div4, flag or derived.", "raw"),
+    ("dtype", "string", None, "integer, boolean or string.", "integer"),
+    ("unit", "string", None, "frames, seconds, cost, percent or none.", "none"),
+    ("meaning", "string", None, "One sentence on what the column means.",
+     "Hit points of the form at level 1."),
+    ("higher_is_better", "string", None, "true, false, neutral or unknown.", "true"),
+    ("status", "string", None,
+     "Registry status: confirmed (two sources and a passing wiki sample) or single-source.",
+     "single-source"),
+    ("verification", "string", None,
+     "Suite verification label: verified-in-game, cross-checked, single-source or unverified.",
+     "cross-checked"),
+    ("source_paths", "string", None, "Source locations, separated by ' ; '.",
+     "https://github.com/battlecatsultimate/BCU_java_util_common/blob/..."),
+)
+VERSIONS_TABLE = (
+    ("region", "string", None, "Region code.", "en"),
+    ("game_version", "string", None, "Game version of the source data.", "14.7.0"),
+    ("table", "string", None, "Table name.", "units"),
+    ("rows", "integer", None, "Number of rows in that table.", 830),
+    ("csv_sha256", "string", None, "SHA-256 of the table's CSV file.",
+     "0000000000000000000000000000000000000000000000000000000000000000"),
+    ("source_name", "string", None, "Name of the upstream source.",
+     "BCData (fieryhenry), GitHub copy"),
+    ("source_repo", "string", None, "Upstream repository URL.",
+     "https://github.com/fieryhenry/BCData"),
+    ("source_commit", "string", None, "Upstream commit the data was read from.",
+     "ce139aac2d644ecca895e90fc1151f8f1729ae74"),
+    ("source_folder", "string", None, "Folder inside the upstream repository.", "14.7.0en"),
+    ("retrieved_utc", "string", "utc", "When the upstream data was fetched, ISO 8601 UTC.",
+     "2026-10-22T00:00:00Z"),
+    ("builder_version", "string", None, "Version of bc-dataset that built the table.", "0.1.0"),
+    ("schema_version", "string", None, "Schema version of the tables.", SCHEMA_VERSION),
+)
+META_TABLES = {
+    "_columns": ("Column registry slice",
+                 "Every column of the clean tables with its raw source, meaning, status and "
+                 "source locations. Copied from registry/columns.yml.",
+                 ("table", "name"), COLUMNS_TABLE),
+    "_versions": ("Versions",
+                  "What source version and commit each table of a build was made from, with "
+                  "row counts and CSV hashes.",
+                  ("region", "table"), VERSIONS_TABLE),
+}
+ALL_TABLE_NAMES = tuple(t.name for t in CLEAN_TABLES) + tuple(META_TABLES)
+
+
+def column_order(registry: Registry, table: str) -> list[str]:
+    """Key columns first in KEY_ORDER, then the rest in registry order."""
+    if table in META_TABLES:
+        return [c[0] for c in META_TABLES[table][3]]
+    names = [c.name for c in registry.table_columns(table)]
+    keys = [k for k in KEY_ORDER if k in names]
+    return keys + [n for n in names if n not in keys]
+
+
+def dtypes(registry: Registry, table: str) -> dict[str, str]:
+    if table in META_TABLES:
+        return {c[0]: c[1] for c in META_TABLES[table][3]}
+    return {c.name: c.dtype for c in registry.table_columns(table)}
+
+
+def nullable_columns(table: str) -> set[str]:
+    """Columns that may be empty."""
+    if table == "names":
+        return {"unit_id", "form", "enemy_id"}
+    if table == "unit_form_abilities":
+        return {"chance_pct", "duration_frames", "level", "value_pct", "threshold_pct",
+                "distance_min", "distance_width"}
+    if table == "_columns":
+        return {"raw_file", "raw_index"}
+    return set()

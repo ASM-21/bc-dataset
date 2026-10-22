@@ -1,13 +1,27 @@
 [project]
 name = "bc-dataset"
 version = "0.1.0"
-description = "Shared starter folder for the Battle Cats community tool suite."
+description = "Clean, documented Battle Cats data tables (units, enemies) as CSV, Parquet and JSON, built from public decrypted game data."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 authors = [{ name = "Andrew Morrissey" }]
-# Runtime dependencies of the tool itself go here. The template has none.
-dependencies = []
+# Runtime dependencies of the pipeline (src/bc_dataset). bcds.py needs none.
+dependencies = [
+    "pyarrow>=17.0",
+    "pyyaml>=6.0",
+    "jsonschema>=4.23",
+]
+
+[project.scripts]
+bc-dataset = "bc_dataset.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bc_dataset"]
 
 [dependency-groups]
 # Used by the shared scripts in tools/ (schemas, data dictionary, social preview).
@@ -19,12 +33,14 @@ tools = [
 dev = [
     "pytest>=8.0",
     "ruff>=0.6",
+    # Used only by the README examples that `make examples` runs.
+    "pandas>=2.2",
+    "duckdb>=1.1",
 ]
 
 [tool.uv]
-# Not an installable package in the template. A tool repo that ships a
-# library sets this to true and adds a [build-system] table.
-package = false
+# The pipeline is an installable package (src/bc_dataset).
+package = true
 default-groups = ["dev", "tools"]
 # Resolve only releases at least two weeks old on the day the lock was made.
 # Bump this date on purpose when refreshing the lock (see docs/MAINTAINING.md).
@@ -48,5 +64,5 @@ ignore = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "src"]
 addopts = "-q --strict-markers"

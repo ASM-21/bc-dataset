@@ -1,0 +1,111 @@
+"""Glue for the build, validate, sample and release steps used by the CLI."""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+from pathlib import Path
+from typing import Any
+
+from . import build, fetch, output, release, state, validate, writers
+from .registry import Registry
+from .tables import ALL_TABLE_NAMES, column_order
+
+SAMPLE_ROWS = 20
+
+
+def build_all(input_dir: Path, out_root: Path, registry: Registry, state_dir: Path | None
+              ) -> dict[str, tuple[str, Path, dict[str, list[dict]]]]:
+    """Build every folder listed in the input's fetch_manifest.json.
+
+    Returns region -> (game_version, region build dir, tables).
+    """
+    manifest = fetch.load_manifest(input_dir)
+    root = input_dir / manifest.get("root", ".")
+    results = {}
+    for folder_name in manifest["folders"]:
+        folder = build.SourceFolder.from_path(root / folder_name)
+        previous = state.load(state_dir, folder.region) if state_dir else None
+        first_seen = state.merged_first_seen(previous, folder.game_version)
+        tables = build.build_region(folder, registry, first_seen)
+        source = output.SourceInfo(
+            source_name=manifest["source_name"], source_repo=manifest["source_repo"],
+            source_commit=manifest["source_commit"], source_folder=folder_name,
+            retrieved_utc=manifest["retrieved_utc"])
+        region_dir = output.write_region(out_root, registry, folder.region, folder.game_version,
+                                         tables, source)
+        results[folder.region] = (folder.game_version, region_dir, tables)
+    return results
+
+
+def validate_all(out_root: Path, registry: Registry, state_dir: Path | None,
+                 regional_differences: Path) -> list[validate.Failure]:
+    fails: list[validate.Failure] = []
+    builds = {}
+    for region_dir in sorted(p for p in out_root.iterdir() if p.is_dir()):
+        region, version = region_dir.name.split("-", 1)
+        previous = state.load(state_dir, region) if state_dir else None
+        fails += validate.check_region(region_dir, registry, previous)
+        builds[region] = (version, validate.load_build(region_dir, registry))
+    fails += validate.check_regions(builds, regional_differences)
+    return fails
+
+
+def _commit(region_dir: Path) -> str:
+    prov = json.loads((region_dir / "PROVENANCE.json").read_text(encoding="utf-8"))
+    return prov["source"]["source_commit"]
+
+
+def write_samples(out_root: Path, samples_dir: Path, registry: Registry) -> list[Path]:
+    """First 20 rows of every table per region, as CSV and JSON."""
+    changed = []
+    for region_dir in sorted(p for p in out_root.iterdir() if p.is_dir()):
+        region, version = region_dir.name.split("-", 1)
+        tables = validate.load_build(region_dir, registry)
+        for name in ALL_TABLE_NAMES:
+            rows = tables[name][:SAMPLE_ROWS]
+            cols = column_order(registry, name)
+            base = samples_dir / region
+            if writers.write_text_if_changed(base / f"{name}.csv", writers.csv_text(cols, rows)):
+                changed.append(base / f"{name}.csv")
+            payload = {"schema_version": "1.0.0", "table": name, "region": region,
+                       "game_version": version, "rows": rows}
+            if writers.write_text_if_changed(base / f"{name}.json", writers.json_text(payload)):
+                changed.append(base / f"{name}.json")
+    return changed
+
+
+def summary_rows(out_root: Path, registry: Registry) -> list[dict[str, Any]]:
+    rows = []
+    for region_dir in sorted(p for p in out_root.iterdir() if p.is_dir()):
+        tables = validate.load_build(region_dir, registry)
+        for r in tables["_versions"]:
+            rows.append({k: r[k] for k in ("region", "game_version", "table", "rows",
+                                           "source_commit")})
+    return rows
+
+
+def write_summary(out_root: Path, path: Path, registry: Registry) -> bool:
+    rows = summary_rows(out_root, registry)
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=["region", "game_version", "table", "rows",
+                                        "source_commit"], lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    return writers.write_text_if_changed(path, buf.getvalue())
+
+
+def save_state(out_root: Path, state_dir: Path, registry: Registry) -> list[Path]:
+    changed = []
+    for region_dir in sorted(p for p in out_root.iterdir() if p.is_dir()):
+        region, version = region_dir.name.split("-", 1)
+        tables = validate.load_build(region_dir, registry)
+        changed += state.save(state_dir, region, version, _commit(region_dir), tables)
+    return changed
+
+
+def release_all(out_root: Path, dist: Path, registry_path: Path, dictionary: Path
+                ) -> list[dict[str, Any]]:
+    return [release.package(region_dir, dist, registry_path, dictionary)
+            for region_dir in sorted(p for p in out_root.iterdir() if p.is_dir())]
