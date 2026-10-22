@@ -1,44 +1,150 @@
-<!-- skeleton -->
 # bc-dataset
 
-One sentence: what this Battle Cats tool is and who it is for, using the words players search for (for example "Battle Cats", the tool's job, the regions).
+Clean, documented Battle Cats data tables (units, unit forms, abilities, enemies and names) as CSV, Parquet and JSON for the EN, JP, KR and TW versions of the game, for spreadsheet users, analysts and tool authors.
+These are interpreted tables, not raw files: every column has a name, a unit, a meaning, its sources and a verification status. For the raw decrypted game files, see fieryhenry's BCData.
+Unofficial fan project for The Battle Cats (にゃんこ大戦争).
 
 > Warning: this tool never asks for, stores or sends transfer codes, confirmation codes or any account data. Never paste them anywhere.
 
+<!-- caveat:stale-mirror -->**Scope today.** The tables are built from the GitHub copy of BCData, which stopped updating in late 2025: EN, KR and TW are game version <!-- claim:version-en -->14.7.0<!-- /claim -->, JP is <!-- claim:version-jp -->15.0.0<!-- /claim -->. The live upstream (BCData on Forgejo) is not used until its maintainer has been asked (docs/DECISIONS.md D-2, D-13). Stages and stage spawns are not in this version (D-14). Releases are built but not yet published (D-3), so for now the data you can open is the 20-row samples in `samples/`.
+
 ## Use it in 30 seconds
 
-Copy-paste steps that work from a fresh clone, written as `console example` blocks so `make examples` runs them.
+Open `samples/en/unit_form_stats.csv` in Excel or Google Sheets (File, Import, Upload). Or, with Python and pandas:
+
+```python
+import pandas as pd
+stats = pd.read_csv("samples/en/unit_form_stats.csv")
+print(stats.loc[stats.unit_id == 0, ["form", "hp", "attack_1_damage", "range"]].to_string(index=False))
+```
+
+The same three lines are in `examples/quickstart_pandas.py`. Run from a clone of this repo, after `pip install pandas`:
+
+```console example
+$ python examples/quickstart_pandas.py
+ form  hp  attack_1_damage  range
+    0 100                8    140
+    1 100                8    140
+    2 200               16    140
+```
+
+Or with DuckDB (`pip install duckdb`), the three enemies with the most hit points in the EN sample:
+
+```python
+import duckdb
+sql = "SELECT enemy_id, hp, attack_1_damage, range FROM 'samples/en/enemy_stats.csv' ORDER BY hp DESC LIMIT 3"
+print(duckdb.sql(sql).fetchall())
+```
+
+```console example
+$ python examples/quickstart_duckdb.py
+[(18, 99999, 2000, 340), (17, 35000, 500, 150), (11, 15000, 500, 40)]
+```
+
+Values are level 1 for cats and 100% magnification for enemies. `unit_id` 0 is the Cat; IDs are 0-based (docs/ID_SCHEME.md).
 
 ## Example output
 
-Real output from the latest run. Every number sits inside a claim marker and is written by `make claims`.
+Rows per table in the current build (from `data/state/`, written by the pipeline):
+
+| Table | en | jp | kr | tw |
+|---|---|---|---|---|
+| units | <!-- claim:rows-en-units -->830<!-- /claim --> | <!-- claim:rows-jp-units -->837<!-- /claim --> | <!-- claim:rows-kr-units -->830<!-- /claim --> | <!-- claim:rows-tw-units -->830<!-- /claim --> |
+| unit_forms | <!-- claim:rows-en-unit_forms -->2,062<!-- /claim --> | <!-- claim:rows-jp-unit_forms -->2,080<!-- /claim --> | <!-- claim:rows-kr-unit_forms -->2,063<!-- /claim --> | <!-- claim:rows-tw-unit_forms -->2,062<!-- /claim --> |
+| unit_form_stats | <!-- claim:rows-en-unit_form_stats -->2,062<!-- /claim --> | <!-- claim:rows-jp-unit_form_stats -->2,080<!-- /claim --> | <!-- claim:rows-kr-unit_form_stats -->2,063<!-- /claim --> | <!-- claim:rows-tw-unit_form_stats -->2,062<!-- /claim --> |
+| unit_form_abilities | <!-- claim:rows-en-unit_form_abilities -->3,884<!-- /claim --> | <!-- claim:rows-jp-unit_form_abilities -->3,895<!-- /claim --> | <!-- claim:rows-kr-unit_form_abilities -->3,902<!-- /claim --> | <!-- claim:rows-tw-unit_form_abilities -->3,887<!-- /claim --> |
+| enemies | <!-- claim:rows-en-enemies -->750<!-- /claim --> | <!-- claim:rows-jp-enemies -->760<!-- /claim --> | <!-- claim:rows-kr-enemies -->750<!-- /claim --> | <!-- claim:rows-tw-enemies -->750<!-- /claim --> |
+| enemy_stats | <!-- claim:rows-en-enemy_stats -->750<!-- /claim --> | <!-- claim:rows-jp-enemy_stats -->760<!-- /claim --> | <!-- claim:rows-kr-enemy_stats -->750<!-- /claim --> | <!-- claim:rows-tw-enemy_stats -->750<!-- /claim --> |
+| names | <!-- claim:rows-en-names -->2,380<!-- /claim --> | <!-- claim:rows-jp-names -->2,604<!-- /claim --> | <!-- claim:rows-kr-names -->2,412<!-- /claim --> | <!-- claim:rows-tw-names -->2,432<!-- /claim --> |
+
+Each release also has `_columns` (the registry slice: every column with its meaning, sources and status) and `_versions` (source commit, retrieval time, row counts and CSV hashes).
 
 ## What it is not
 
-What this tool does not do, with links to the Battle Cats Wiki on Miraheze for explanations and to the sibling suite tools.
+- Not the raw game files. Those are in BCData (fieryhenry).
+- Not a wiki. For what an ability or stat does in battle, read the [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/).
+- Not a calculator. Stats are base values; level, treasure, talent and combo effects are left to tools such as bc-calc in this suite.
+- No images, sprites, animations, sounds or in-game descriptions. Names and numbers only.
+- No stages yet, no talents, combos, drops or banners (see ROADMAP.md).
+
+Sibling tools in this suite: bc-events, bc-calc, bc-changes, bc-checklist and bc-counters (repos under https://github.com/ASM-21). Other community projects: [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) (interpreted JP and TW tables and a site) and [Battle Cats Ultimate](https://github.com/battlecatsultimate).
 
 ## How accurate it is
 
-A status table (verified-in-game, cross-checked, single-source, unverified) with a link to [docs/ACCURACY.md](docs/ACCURACY.md).
+Every column and ability has two labels. The suite label says how many independent sources agree. The registry status says whether the wiki sample check has been recorded.
+
+| Suite label | What it means | Columns and abilities |
+|---|---|---|
+| verified-in-game | Matches a person's in-game observation stored in tests/golden/ | <!-- claim:verification-verified-in-game -->0<!-- /claim --> |
+| cross-checked | Two independent sources agree (BCU and nyanko read the index the same way) | <!-- claim:verification-cross-checked -->134<!-- /claim --> |
+| single-source | One source only, or a derived rule | <!-- claim:verification-single-source -->33<!-- /claim --> |
+| unverified | No source; never published | <!-- claim:verification-unverified -->0<!-- /claim --> |
+
+Numeric check: on EN 14.7.0, the stat columns agree with battlecatsinfo's own tables on <!-- claim:xcheck-range-en-unit_form_stats -->99.9% to 100.0%<!-- /claim --> of unit forms and <!-- claim:xcheck-range-en-enemy_stats -->100.0%<!-- /claim --> of enemies (battlecatsinfo is built from newer game versions, so a few differences are expected).
+
+<!-- caveat:not-wiki-checked -->No column has passed the wiki sample check yet, because the wiki could not be reached from the build environment. So every registry status is `single-source` until a person records the check (docs/HUMAN_VERIFICATION.md). Details: [docs/ACCURACY.md](docs/ACCURACY.md).
 
 ## Install and usage
 
-Install from a git tag (`pip install git+https://github.com/ASM-21/<repo>@vX.Y.Z` style) and the main commands, each with `--help`.
+**Just the data.** Once releases are published, each region and game version has a release tagged like `en-14.7.0` with `bc-dataset-en-14.7.0.zip` (CSV, Parquet and JSON for every table) and `SHA256SUMS`. `LATEST.json` lists the newest zip per region with its SHA-256. The single file `bcds.py` (standard library only) downloads a zip, checks the hash and loads a table:
+
+```python
+import bcds
+rows = bcds.load("unit_form_stats", region="en")   # list of dicts
+```
+
+**Excel or Google Sheets.** Unzip, then open or import a file from `csv/`. Empty cells mean "not applicable". Booleans are `true` or `false`.
+
+**SQL.** `examples/top_hp.sql` is plain SQL over `unit_form_stats`. With DuckDB:
+
+```console example
+$ python examples/run_sql.py
+4 2 1000
+3 2 800
+6 0 700
+6 1 700
+1 2 600
+```
+
+**The pipeline.** Python 3.12 or later:
+
+```sh
+pip install git+https://github.com/ASM-21/bc-dataset
+bc-dataset --help
+```
+
+```console example
+$ python -m bc_dataset run --input fixtures/SYNTHETIC_bcdata --work build/demo
+en-0.1.0: bc-dataset-en-0.1.0.zip ok
+jp-0.1.1: bc-dataset-jp-0.1.1.zip ok
+```
+
+That builds, validates and packages the SYNTHETIC fixture (made-up data that tests the plumbing). The real pipeline is `bc-dataset fetch`, `build`, `validate`, `release`; see docs/MAINTAINING.md. Exit codes: 0 ok, 1 a validation gate failed, 2 a setup or input problem, 3 the source is disabled.
 
 ## Data dictionary
 
-Link to [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md), generated from the JSON Schemas in `schemas/`.
+[docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) lists every column with its type, unit and status. It is generated from the JSON Schemas in `schemas/`, which are generated from the column registry `registry/columns.yml`. How a column gets its status: [docs/HOW_COLUMNS_WERE_CONFIRMED.md](docs/HOW_COLUMNS_WERE_CONFIRMED.md). IDs and keys: [docs/ID_SCHEME.md](docs/ID_SCHEME.md).
 
 ## FAQ
 
-Questions in the community's own words, with short answers and wiki links.
+- **How is this different from BCData?** BCData has the raw decrypted files. This repo turns some of them into tables with named, documented columns and a status per column.
+- **Why are some columns missing?** A raw column is published only when its meaning has a source. Others are listed by index in the registry and never published.
+- **Why no images or descriptions?** Names and numbers only, to respect PONOS's rights.
+- **Why does unit_id start at 0?** It follows the raw file number minus 1, as battlecatsinfo does.
+
+More: [docs/FAQ.md](docs/FAQ.md).
 
 ## Report a wrong value or contribute
 
-Use the "Report a wrong value" issue form. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Use the "Report a wrong value" issue form (game version, region, what the game or wiki shows, what this dataset shows, evidence). To suggest what an unpublished raw column means, use "Propose a column meaning". See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits, license and non-affiliation
 
-Credits to the projects this tool builds on, once confirmed in Stage 1. Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
+- Raw data: [BCData](https://github.com/fieryhenry/BCData) by fieryhenry (no licence file found).
+- Column meanings learned from [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common) (no licence file found; read only) and the nyanko data crate in [Battle-Cats-Complete](https://github.com/Battle-Cats-Complete/Battle-Cats-Complete) (Apache-2.0).
+- Values cross-checked against [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) (MIT).
+- Explanations of game terms: the [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/).
+
+No code was copied from any of them. Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). To ask for removal of any content, see [docs/TAKEDOWN.md](docs/TAKEDOWN.md).
 
 Unofficial fan project. Not affiliated with or endorsed by PONOS Corp. The Battle Cats, its names and its game data are the property of PONOS.
