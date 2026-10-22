@@ -1,4 +1,3 @@
 # Caveat IDs that must each appear exactly once in README.md or docs/ as a
 # caveat marker comment. tools/claims.py fails if one is missing, so a caveat
-# paragraph cannot be deleted by accident. Delete the template line in M1.
-template-demo-synthetic
+# paragraph cannot be deleted by accident.
