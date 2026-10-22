@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "bc-dataset"
 type: software
-abstract: "Shared starter folder for the Battle Cats community tool suite."
+abstract: "Clean, documented Battle Cats data tables (units, enemies, names) as CSV, Parquet and JSON for EN, JP, KR and TW. Every column explained and sourced."
 authors:
   - family-names: Morrissey
     given-names: Andrew
@@ -14,3 +14,5 @@ keywords:
   - battle-cats
   - the-battle-cats
   - nyanko-daisensou
+  - ponos
+  - dataset

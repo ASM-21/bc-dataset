@@ -1,7 +1,6 @@
-<!-- skeleton -->
 # First run checklist
 
-What a human checks after the first real run in GitHub Actions (CLAUDE.md A10). The first part comes from the template and applies to every repo. Add this repo's own checks in the second part, then remove the skeleton marker.
+What a human checks after the first real run in GitHub Actions (CLAUDE.md A10). The first part comes from the template and applies to every repo; the second is for this repo's build workflow.
 
 ## From the template
 
@@ -16,4 +15,13 @@ What a human checks after the first real run in GitHub Actions (CLAUDE.md A10). 
 
 ## This repo
 
-Checks specific to this repo's pipelines and outputs: what the first real output should contain, which counts to compare against the source, and what to do if the first run fails.
+The `build` workflow (.github/workflows/build.yml) is designed so that a failed run changes nothing: it commits only after every gate passed, and it never publishes unless the repository variable `BC_DATASET_PUBLISH` is `true`.
+
+9. Labels: create the label `pipeline-failure`, which the build workflow puts on failure issues.
+10. First build run: run `build` by hand (Actions tab, "Run workflow") with "force" ticked. Expected: it clones the BCData GitHub copy at its HEAD, builds en, jp, kr and tw, passes `validate`, and makes no commit, because the committed outputs already come from the same commit (ce139aac). If it commits, open the diff: a change in `LATEST.json` asset_sha256 only means the zip bytes differ between this sandbox and the runner (for example a different pyarrow build); the tables in `samples/` must not change. Record what you saw in docs/DECISIONS.md.
+11. Determinism on the runner: run `build` with "force" twice. The second run must make no commit.
+12. Row counts: the run log prints rows per table per region. Compare with README.md "Example output". They must be equal for the same source commit.
+13. Scheduled runs: after a day, confirm the twice-daily schedule ran and printed `changed=false` without cloning (the mirror has not moved since 2025).
+14. Gate thresholds (OQ-22): when the source does change, read the `validate` output. If a gate fails only because a normal game update added many units or changed many stats, adjust the threshold in src/bc_dataset/validate.py with a line in docs/DECISIONS.md, and rerun.
+15. Publishing: only after Andrew has told fieryhenry (D-3, D-13), set the repository variable `BC_DATASET_PUBLISH` to `true` and run `build` with "force". Check that one release per region appeared, tagged like `en-14.7.0`, with the zip and SHA256SUMS, that the `sha256sum` of the downloaded zip equals `SHA256SUMS` and `LATEST.json`, and that `LATEST.json` now has `asset_url` values and `published: true`. Then try `bcds.load("units")`.
+16. Forgejo stays off: do not set `BC_DATASET_FORGEJO_ENABLED` until step 10 of docs/HUMAN_VERIFICATION.md is done.

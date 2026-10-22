@@ -1,6 +1,6 @@
 {
   "_note": "Each new repo sets repo_name, repo_url, year and description to its own values. ship-check fails while repo_name is still the template's own name.",
-  "description": "Clean, documented Battle Cats data tables (units, enemies, stages) as CSV, Parquet and JSON for EN, JP, KR and TW. Every column explained and sourced.",
+  "description": "Clean, documented Battle Cats data tables (units, enemies, names) as CSV, Parquet and JSON for EN, JP, KR and TW. Every column explained and sourced.",
   "repo_name": "bc-dataset",
   "repo_url": "https://github.com/ASM-21/bc-dataset",
   "year": 2026

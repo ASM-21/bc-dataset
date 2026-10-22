@@ -9,14 +9,20 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
-- Shared tools in `tools/`: claims checker, console example runner, schema
-  validator, data dictionary generator, canonical JSON writer, polite HTTP
-  client, one-issue-per-failure GitHub issue tool, static site offline check,
-  social preview renderer, keepalive and ship check.
-- Makefile targets `verify`, `claims`, `examples`, `test`, `lint` and
-  `ship-check`.
-- CI and keepalive workflows with third-party actions pinned to commit SHAs.
-- "Report a wrong value" issue form.
-- Documentation skeletons, LICENSE, NOTICE, CITATION.cff, CONTRIBUTING.md and
-  ROADMAP.md.
-- A synthetic template demo that `make verify` runs through every tool.
+- Column registry `registry/columns.yml`: every published column with its raw
+  file, raw index, transform, unit, meaning, sources (BCU and nyanko lines at
+  pinned commits) and two labels (status and verification); the abilities
+  list; raw indices that are not published.
+- Tables `units`, `unit_forms`, `unit_form_stats`, `unit_form_abilities`,
+  `enemies`, `enemy_stats` and `names`, plus `_columns` and `_versions`, as CSV,
+  Parquet and JSON, schema version 1.0.0.
+- Pipeline `bc-dataset` (fetch from the BCData GitHub copy, build, validate
+  gates, release packaging in dry-run mode, samples, state, cross-check with
+  battlecatsinfo, golden cases).
+- Build workflow that fails closed, with publishing off by default.
+- `bcds.py` helper, examples for pandas, DuckDB and SQL.
+- Docs: ID scheme, accuracy, how columns were confirmed, FAQ, human
+  verification steps and check sheets, first run and launch checklists.
+- Issue form "Propose a column meaning".
+- Shared tools from bc-template (claims, examples, schema validation, data
+  dictionary, ship check and others).

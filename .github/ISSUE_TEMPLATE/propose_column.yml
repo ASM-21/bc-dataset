@@ -1,0 +1,38 @@
+name: Propose a column meaning
+description: You know what an unpublished raw column means, or a published meaning is wrong.
+title: "Column meaning: "
+labels: ["column-meaning"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A column is published only when its meaning has evidence, so please include some.
+        Unpublished raw indices are listed under not_published in registry/columns.yml.
+        Never paste a transfer code, a confirmation code or any account data here.
+  - type: input
+    id: raw_file
+    attributes:
+      label: Raw file
+      description: For example DataLocal/unitNNN.csv or DataLocal/t_unit.csv.
+    validations:
+      required: true
+  - type: input
+    id: raw_index
+    attributes:
+      label: Raw index (0-based)
+    validations:
+      required: true
+  - type: textarea
+    id: meaning
+    attributes:
+      label: What it means
+      description: One or two plain sentences, and the unit (frames, percent, none).
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A source path at a fixed commit (for example a parser line), or an in-game comparison with the game version, region and a screenshot. At least one is required.
+    validations:
+      required: true

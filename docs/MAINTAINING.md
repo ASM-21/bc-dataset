@@ -1,7 +1,6 @@
-<!-- skeleton -->
 # Maintaining
 
-How the shared machinery from bc-template works, and how to keep it working with almost no effort. The sections up to "Removing the template demo" come from the template and stay true in every repo. Add this repo's own pipelines in the last section, then remove the skeleton marker at the top.
+How the shared machinery from bc-template works, and how to keep it working with almost no effort. The sections up to "Removing the template demo" come from the template and stay true in every repo. The last sections describe this repo's own pipeline.
 
 ## Make targets
 
@@ -110,4 +109,41 @@ In M1, once the repo has its first real schema, output, claim and console exampl
 
 ## This repo's pipelines
 
-Each workflow this repo adds: what it fetches, its schedule, its sanity gates, its failure keys, and how to rerun it by hand.
+### The build workflow (.github/workflows/build.yml)
+
+- **Schedule:** twice a day at minute 41 of hours 5 and 17 UTC, plus "Run workflow" by hand (inputs: `commit`, default HEAD; `force`).
+- **Fetch:** `bc-dataset upstream` runs one `git ls-remote` of https://github.com/fieryhenry/BCData and compares HEAD with the commit in LATEST.json. Only if it moved (or `force` is set) does `bc-dataset fetch` make one blobless, sparse clone holding the `DataLocal/` and `resLocal/` folders named in `latest.txt`. The User-Agent names this repo. The Forgejo upstream is not used (D-2); `bc-dataset fetch --source forgejo` refuses unless `BC_DATASET_FORGEJO_ENABLED=1`, and even then only lists refs, because its layout is not verified (OQ-1).
+- **Build:** `bc-dataset build --input .cache/bcdata --out build/tables --state data/state`.
+- **Gates:** `bc-dataset validate` (see the module docstring of src/bc_dataset/validate.py): schema, formats (CSV, Parquet and JSON equal), registry coverage, keys, text, row counts (90% to 150% of the last build), changed rows (at most 25%), version not going back, and agreement between regions on the same game version except registry/regional_differences.yml.
+- **Failure keys:** `gate-<name>-<region>` (for example `gate-rowcount-en`), `gate-regions-<a>-<b>`, and `build:workflow` for anything outside the gates. One issue per key, labelled `pipeline-failure`, through tools/gh_issue.py. On failure nothing is committed or published.
+- **Package:** `bc-dataset release --out build/tables --dist dist --latest LATEST.json` writes `dist/<region>-<version>/bc-dataset-<region>-<version>.zip` and `SHA256SUMS`, and updates LATEST.json with `published: false`.
+- **Publish:** only when the repository variable `BC_DATASET_PUBLISH` is `true` (D-3). It runs `gh release create` per region and version, never replaces an existing release, then rewrites LATEST.json with asset URLs.
+- **Commit:** samples, state, LATEST.json and claim markers, as `github-actions[bot]`, only when something changed. `make verify` runs before the commit.
+
+### Rerun by hand
+
+```sh
+bc-dataset fetch --source github-mirror --dest .cache/bcdata --commit HEAD
+bc-dataset build --input .cache/bcdata --out build/tables --state data/state
+bc-dataset validate --out build/tables --state data/state
+bc-dataset release --out build/tables --dist dist --latest LATEST.json
+bc-dataset samples --out build/tables --samples samples
+bc-dataset save-state --out build/tables --state data/state
+make claims
+```
+
+To check against battlecatsinfo after a build, with its `data/` folder at the pinned commit: `bc-dataset crosscheck --out build/tables --battlecatsinfo path/to/data --write registry/checks/battlecatsinfo_crosscheck.yml`. To check golden cases against a full build: `bc-dataset golden --out build/tables`.
+
+### Changing the registry
+
+1. Edit `registry/columns.yml` (every entry needs a source with the line it quotes).
+2. `make registry-schemas` regenerates `schemas/table_*.schema.json`; `make dictionary` regenerates docs/DATA_DICTIONARY.md. `make verify` fails while either is stale.
+3. Rebuild, then commit the registry, schemas, dictionary, samples, state and LATEST.json together. LATEST.json's hashes change whenever the zip contents change, including the registry and dictionary copies inside it.
+
+### When upstream changes format
+
+The build stops with exit code 2 and a plain message when a raw file has an unexpected shape (blank lines inside data, non-integer cells, missing files, gaps in unit file numbers). Read the cited BCU and nyanko lines again at their newest commits, update the registry with new pins, and rebuild.
+
+### When a new region version appears with new regional differences
+
+The `regions` gate fails. Check whether the difference is real (wiki or game), then add it to registry/regional_differences.yml with a note in the commit message.
