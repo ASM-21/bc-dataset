@@ -1,0 +1,208 @@
+{
+  "game_version": "15.0.0", 
+  "region": "jp", 
+  "rows": [
+    {
+      "enemy_id": 0, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "わんこ", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 1, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "にょろ", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 2, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "例のヤツ", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 3, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "カバちゃん", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 4, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "ブタヤロウ", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 5, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "ジャッキー・ペン", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 6, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "ゴリさん", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 7, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "メェメェ", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 8, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "ゴマさま", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 9, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "パオン", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 10, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "カ・ンガリュ", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 11, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "一角くん", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 12, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "クマ先生", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 13, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "ワニック", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 14, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "ウサ銀", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 15, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "リッスントゥミー", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 16, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "ブラックマ", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 17, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "赤羅我王", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 18, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "カオル君", 
+      "region": "jp", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 21, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "15.0.0", 
+      "lang": "ja", 
+      "name": "カンバン娘", 
+      "region": "jp", 
+      "unit_id": null
+    }
+  ], 
+  "schema_version": "1.0.0", 
+  "table": "names"
+}

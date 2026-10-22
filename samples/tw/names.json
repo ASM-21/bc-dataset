@@ -1,0 +1,208 @@
+{
+  "game_version": "14.7.0", 
+  "region": "tw", 
+  "rows": [
+    {
+      "enemy_id": 0, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "狗仔", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 1, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "扭扭蛇", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 2, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "團結筷子幫", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 3, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "河馬將", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 4, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "豬野郎", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 5, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "企鵝大哥", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 6, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "大猩猩", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 7, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "咩咩", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 8, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "斑海豹桑", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 9, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "澎湃", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 10, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "袋拳", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 11, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "一角君", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 12, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "熊熊老師", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 13, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "鱷魚宅宅", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 14, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "臭老兔", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 15, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "松鼠阿嘎", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 16, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "黑熊", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 17, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "赤面歌王", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 18, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "臉君", 
+      "region": "tw", 
+      "unit_id": null
+    }, 
+    {
+      "enemy_id": 21, 
+      "entity_type": "enemy", 
+      "form": null, 
+      "game_version": "14.7.0", 
+      "lang": "tw", 
+      "name": "看板小妹", 
+      "region": "tw", 
+      "unit_id": null
+    }
+  ], 
+  "schema_version": "1.0.0", 
+  "table": "names"
+}

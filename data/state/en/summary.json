@@ -1,0 +1,17 @@
+{
+  "game_version": "14.7.0", 
+  "region": "en", 
+  "rows": {
+    "_columns": 120, 
+    "_versions": 8, 
+    "enemies": 750, 
+    "enemy_stats": 750, 
+    "names": 2380, 
+    "unit_form_abilities": 3884, 
+    "unit_form_stats": 2062, 
+    "unit_forms": 2062, 
+    "units": 830
+  }, 
+  "schema_version": "1.0.0", 
+  "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74"
+}

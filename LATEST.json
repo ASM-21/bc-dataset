@@ -1,0 +1,47 @@
+{
+  "dataset_repo": "https://github.com/ASM-21/bc-dataset",
+  "note": "asset_url is null while releases are not published (decision D-3). The sha256 is what the published zip will have, since builds are deterministic.",
+  "regions": {
+    "en": {
+      "asset_name": "bc-dataset-en-14.7.0.zip",
+      "asset_sha256": "f1e5b808899c01f662db5b7f92fcdd94ced92af5503af3c16ffdd65fedd1c982",
+      "asset_url": null,
+      "game_version": "14.7.0",
+      "published": false,
+      "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
+      "source_repo": "https://github.com/fieryhenry/BCData",
+      "tag": "en-14.7.0"
+    },
+    "jp": {
+      "asset_name": "bc-dataset-jp-15.0.0.zip",
+      "asset_sha256": "f17c5b4b2dcbc1439a9cd5348b4156dc39f7f6d12680ee4bfcf537d144822787",
+      "asset_url": null,
+      "game_version": "15.0.0",
+      "published": false,
+      "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
+      "source_repo": "https://github.com/fieryhenry/BCData",
+      "tag": "jp-15.0.0"
+    },
+    "kr": {
+      "asset_name": "bc-dataset-kr-14.7.0.zip",
+      "asset_sha256": "5e32ae1df13794adb7407b3b2b81e2b2230b09123fc7702acf17e856a6879227",
+      "asset_url": null,
+      "game_version": "14.7.0",
+      "published": false,
+      "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
+      "source_repo": "https://github.com/fieryhenry/BCData",
+      "tag": "kr-14.7.0"
+    },
+    "tw": {
+      "asset_name": "bc-dataset-tw-14.7.0.zip",
+      "asset_sha256": "e08a323e9b0d3aa378fb124ccf28e066c08bb623f7660b5b5715203f633efa3f",
+      "asset_url": null,
+      "game_version": "14.7.0",
+      "published": false,
+      "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
+      "source_repo": "https://github.com/fieryhenry/BCData",
+      "tag": "tw-14.7.0"
+    }
+  },
+  "schema_version": "1.0.0"
+}

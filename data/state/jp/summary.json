@@ -1,0 +1,17 @@
+{
+  "game_version": "15.0.0", 
+  "region": "jp", 
+  "rows": {
+    "_columns": 120, 
+    "_versions": 8, 
+    "enemies": 760, 
+    "enemy_stats": 760, 
+    "names": 2604, 
+    "unit_form_abilities": 3895, 
+    "unit_form_stats": 2080, 
+    "unit_forms": 2080, 
+    "units": 837
+  }, 
+  "schema_version": "1.0.0", 
+  "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74"
+}
