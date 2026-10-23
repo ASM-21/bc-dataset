@@ -1,6 +1,17 @@
-Status: STAGE 2 COMPLETE
+Status: STAGE 3 COMPLETE
 
 # Progress
+
+## Stage 3 (audit), complete on 2026-10-23
+
+- Verdict: ship after the listed fixes. Details, evidence and reproduction steps: docs/AUDIT.md.
+- Findings: 0 blockers, 3 major, 10 minor. Fixed: M1 (installed CLI, 5aced41), M2 (LATEST.json hash of published tags, b8153f8), caveats for M3 and m1 (7fd9624).
+- 20 random rows (seed 20261023) re-derived from raw BCData at ce139aac: 20 of 20 match.
+- `make verify` and `make ship-check` pass after the fixes.
+- Next: Andrew decides M3 (nyanko as a source and the `cross-checked` labels), m2 (form-count and name rules) and m8 (golden cases against an old data version); players run docs/HUMAN_VERIFICATION.md.
+- Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md and docs/AUDIT.md. Apply Andrew's decisions on the open audit items."
+
+## Stage 2 (build)
 
 - Stage: 2 (build), complete on 2026-10-22. Andrew's decisions of 2026-10-21 are recorded as D-13 in docs/DECISIONS.md.
 - Milestone: M1 to M4 done. `make verify` and `make ship-check` pass, including from a fresh local clone.
