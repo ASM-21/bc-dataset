@@ -168,6 +168,28 @@ def test_release_dry_run_assets(fixture_build, reg, tmp_path):
         "/releases/download/en-0.1.0/bc-dataset-en-0.1.0.zip")
 
 
+def test_published_entry_is_not_overwritten_by_a_rebuild():
+    # Stage 3 audit: a rebuild of an already published tag has a new retrieval
+    # time, so a new zip hash; the workflow does not replace the release, so
+    # LATEST.json must keep the published hash or bcds.py rejects the download.
+    old = {"region": "en", "game_version": "0.1.0", "tag": "en-0.1.0",
+           "asset_name": "bc-dataset-en-0.1.0.zip", "asset_sha256": "a" * 64,
+           "source_commit": "c1", "source_repo": "r"}
+    first = release.latest_json([old], published=True)
+    rebuilt = dict(old, asset_sha256="b" * 64)
+    for published in (False, True):
+        again = release.latest_json([rebuilt], published=published, previous=first)
+        assert again["regions"]["en"] == first["regions"]["en"]
+    newer = dict(rebuilt, game_version="0.2.0", tag="en-0.2.0",
+                 asset_name="bc-dataset-en-0.2.0.zip")
+    moved = release.latest_json([newer], published=False, previous=first)
+    assert moved["regions"]["en"]["tag"] == "en-0.2.0"
+    assert moved["regions"]["en"]["asset_sha256"] == "b" * 64
+    unpublished = release.latest_json([old], published=False)
+    assert release.latest_json([rebuilt], published=False, previous=unpublished)[
+        "regions"]["en"]["asset_sha256"] == "b" * 64
+
+
 def test_mislabelled_registry_is_caught(tmp_path, reg):
     """Swap the raw index of unit_form_stats.hp in a copy of the registry."""
     cols = tuple(dataclasses.replace(c, raw_index=1)

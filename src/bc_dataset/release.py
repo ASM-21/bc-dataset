@@ -96,9 +96,19 @@ def package(region_dir: Path, dist: Path, registry_path: Path, dictionary_path: 
 
 def latest_json(entries: list[dict[str, Any]], published: bool,
                 previous: dict[str, Any] | None = None) -> dict[str, Any]:
-    """LATEST.json content. Regions not rebuilt keep their previous entry."""
+    """LATEST.json content. Regions not rebuilt keep their previous entry.
+
+    A published release is never replaced (the workflow skips a tag that
+    exists), so an entry already marked published for the same tag is kept as
+    it is. A rebuild of the same tag has a new retrieval time inside
+    PROVENANCE.json and _versions, so its zip hash differs from the published
+    asset; writing that hash would make bcds.py reject the real download.
+    """
     regions: dict[str, Any] = dict((previous or {}).get("regions", {}))
     for e in entries:
+        prev = regions.get(e["region"])
+        if prev and prev.get("published") and prev.get("tag") == e["tag"]:
+            continue
         regions[e["region"]] = {
             "game_version": e["game_version"],
             "tag": e["tag"],
@@ -114,6 +124,8 @@ def latest_json(entries: list[dict[str, Any]], published: bool,
         "schema_version": SCHEMA_VERSION,
         "dataset_repo": REPO_URL,
         "note": ("asset_url is null while releases are not published (decision D-3). The sha256 "
-                 "is what the published zip will have, since builds are deterministic."),
+                 "is that of the zip built in the same run; the zip includes the retrieval time, "
+                 "so a later rebuild of the same source has a different hash. A published "
+                 "release is never replaced, and its entry is kept."),
         "regions": dict(sorted(regions.items())),
     }

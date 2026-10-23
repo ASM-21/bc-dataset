@@ -1,6 +1,6 @@
 {
   "dataset_repo": "https://github.com/ASM-21/bc-dataset",
-  "note": "asset_url is null while releases are not published (decision D-3). The sha256 is what the published zip will have, since builds are deterministic.",
+  "note": "asset_url is null while releases are not published (decision D-3). The sha256 is that of the zip built in the same run; the zip includes the retrieval time, so a later rebuild of the same source has a different hash. A published release is never replaced, and its entry is kept.",
   "regions": {
     "en": {
       "asset_name": "bc-dataset-en-14.7.0.zip",
