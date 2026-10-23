@@ -16,10 +16,9 @@ import yaml
 
 from . import __version__, crosscheck, fetch, golden, pipeline, rawio, release, schemagen, validate
 from .build import BuildError
-from .registry import DEFAULT_PATH, RegistryError
+from .registry import DEFAULT_PATH, ROOT, RegistryError
 from .registry import load as load_registry
 
-ROOT = Path(__file__).resolve().parents[2]
 EPILOG = """examples:
   bc-dataset run --input fixtures/SYNTHETIC_bcdata --work /tmp/bcds-demo
   bc-dataset fetch --source github-mirror --dest .cache/bcdata --commit ce139aac
@@ -103,6 +102,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--check", action="store_true")
 
     args = parser.parse_args(argv)
+    if not args.registry.is_file():
+        return _err(f"no column registry at {args.registry}",
+                    "the pipeline reads registry/, schemas/ and docs/ from a clone of the repo, "
+                    "and they are not installed with the package",
+                    "run bc-dataset from the root folder of a clone of "
+                    "https://github.com/ASM-21/bc-dataset", 2)
     try:
         registry = load_registry(args.registry)
         return _dispatch(args, registry)

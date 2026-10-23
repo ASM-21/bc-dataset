@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from bc_dataset import cli
+from bc_dataset import cli, registry
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -32,6 +32,24 @@ def test_forgejo_is_disabled(monkeypatch, tmp_path, capsys):
     code = cli.main(["fetch", "--source", "forgejo", "--dest", str(tmp_path)])
     assert code == 3
     assert "disabled" in capsys.readouterr().err
+
+
+def test_find_root_after_pip_install(tmp_path):
+    # Stage 3 audit: after `pip install`, the package has no registry/ next to it,
+    # so every command failed with a misleading "missing file" error.
+    site = tmp_path / "site-packages-parent"
+    site.mkdir()
+    assert registry.find_root(package_root=site, cwd=ROOT) == ROOT
+    assert registry.find_root(package_root=ROOT, cwd=site) == ROOT
+    assert registry.find_root(package_root=site, cwd=tmp_path) == site
+
+
+def test_missing_registry_says_run_from_a_clone(tmp_path, capsys):
+    code = cli.main(["--registry", str(tmp_path / "registry" / "columns.yml"), "schemas",
+                     "--check"])
+    err = capsys.readouterr().err
+    assert code == 2
+    assert "clone" in err and "Traceback" not in err
 
 
 def test_run_on_fixtures(tmp_path, capsys):

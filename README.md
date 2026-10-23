@@ -106,10 +106,12 @@ $ python examples/run_sql.py
 1 2 600
 ```
 
-**The pipeline.** Python 3.12 or later:
+**The pipeline.** Python 3.12 or later. The pipeline reads `registry/`, `schemas/` and `docs/` from the repo, so run it from the root folder of a clone:
 
 ```sh
-pip install git+https://github.com/ASM-21/bc-dataset
+git clone https://github.com/ASM-21/bc-dataset
+cd bc-dataset
+pip install .
 bc-dataset --help
 ```
 

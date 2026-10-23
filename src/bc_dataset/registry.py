@@ -13,8 +13,29 @@ from typing import Any
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_PATH = ROOT / "registry" / "columns.yml"
+REGISTRY_REL = Path("registry") / "columns.yml"
+
+
+def find_root(package_root: Path | None = None, cwd: Path | None = None) -> Path:
+    """The repo folder that holds registry/, schemas/ and docs/.
+
+    Run from a source checkout, that is two levels above this file. After
+    `pip install`, the package sits in site-packages without those folders, so
+    the current folder is used when it is a clone of the repo. If neither has
+    the registry, the package location is returned and the CLI reports that
+    it must be run from a clone.
+    """
+    package_root = package_root or Path(__file__).resolve().parents[2]
+    cwd = cwd or Path.cwd()
+    if (package_root / REGISTRY_REL).is_file():
+        return package_root
+    if (cwd / REGISTRY_REL).is_file():
+        return cwd.resolve()
+    return package_root
+
+
+ROOT = find_root()
+DEFAULT_PATH = ROOT / REGISTRY_REL
 PUBLISHABLE = {"confirmed", "single-source"}
 
 
