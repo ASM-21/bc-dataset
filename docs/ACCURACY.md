@@ -6,7 +6,7 @@ How far each output of this dataset can be trusted (CLAUDE.md A3). The full per-
 
 Verification (suite label):
 - **verified-in-game**: matches a person's in-game observation stored as a file in tests/golden/.
-- **cross-checked**: two independent sources agree (here: BCU and nyanko read the raw index the same way). Their independence has not been checked; see the caveat in README.md and docs/AUDIT.md.
+- **cross-checked**: two independent sources agree. Only the sources listed under `verification_rule` in registry/columns.yml count: BCU (read for understanding) and battlecatsinfo's value-by-value agreement. nyanko is cited but does not count (decision D-29). See the caveat in README.md.
 - **single-source**: one source only, or a rule derived for this dataset.
 - **unverified**: plausible, no source. Never published.
 
@@ -19,7 +19,7 @@ Registry status (spec label): **confirmed** needs two sources and a recorded wik
 
 ## Status table
 
-Counts over all <!-- claim:column-count -->120<!-- /claim --> columns and <!-- claim:ability-count -->47<!-- /claim --> abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->134<!-- /claim -->, single-source <!-- claim:verification-single-source -->33<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
+Counts over all <!-- claim:column-count -->120<!-- /claim --> columns and <!-- claim:ability-count -->47<!-- /claim --> abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->28<!-- /claim -->, single-source <!-- claim:verification-single-source -->139<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
 
 | Column group | Table | Verification | Basis | Numeric check against battlecatsinfo (EN 14.7.0) |
 |---|---|---|---|---|

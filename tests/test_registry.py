@@ -71,3 +71,28 @@ def test_generated_schemas_are_current(reg):
 def test_regional_differences_file_loads():
     data = yaml.safe_load((ROOT / "registry" / "regional_differences.yml").read_text())
     assert isinstance(data["differences"], list)
+
+
+def test_verification_labels_follow_the_recorded_rule(reg):
+    """D-29: only sources in verification_rule count; nyanko is not among them."""
+    from bc_dataset.registry import highest_label, independent_sources
+    counted, needed = independent_sources(reg.raw)
+    assert "nyanko" not in counted
+    assert needed == 2
+    for item in list(reg.columns) + list(reg.abilities):
+        assert item.verification == highest_label(reg.raw, item.sources) or (
+            item.verification == "single-source"), item
+
+
+def test_a_label_above_the_rule_is_refused(tmp_path):
+    import pytest
+
+    from bc_dataset import registry
+    data = yaml.safe_load((ROOT / "registry" / "columns.yml").read_text(encoding="utf-8"))
+    entry = next(c for c in data["columns"] if c["verification"] == "single-source"
+                 and {s["source"] for s in c["sources"]} == {"bcu", "nyanko"})
+    entry["verification"] = "cross-checked"
+    path = tmp_path / "columns.yml"
+    path.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    with pytest.raises(registry.RegistryError, match="allow only single-source"):
+        registry.load(path)

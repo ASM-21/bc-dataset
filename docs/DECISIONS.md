@@ -82,7 +82,7 @@ Also accepted: bc-calc's request for a per-form attack animation length, only if
 
 **D-18. Form count rule.** Raw unit files usually have 3 rows whether or not a unit has a true form (Stage 1, OQ-5). Rule (docs/ID_SCHEME.md): rows 0 and 1 are listed when present; row 2 when unitbuy shows true form evidence (index 23 non-zero, 25 or 20 not -1) or the region's name file has a real third name; row 3 likewise with ultra form evidence (24 non-zero or 26 not -1). It agrees with battlecatsinfo's form counts on <!-- claim:formcount-agree-en -->810 of 830<!-- /claim --> EN units. Disagreements are listed in registry/checks/battlecatsinfo_crosscheck.yml; most look like forms added after 14.7.0. It is a derived rule, labelled single-source.
 
-**D-19. Names.** Only each region's main language is used (en, ja, ko, tw files). The extra EN-build languages (de, es, fr, it, th) are left for later. Names follow nyanko's rules for dropping non-names (empty, digit-only, placeholder, same as the previous form, or a shifted description), and invisible variation selectors are removed, as nyanko does.
+**D-19. Names.** Only each region's main language is used (en, ja, ko, tw files). The extra EN-build languages (de, es, fr, it, th) are left for later. A name is dropped when it is empty, digit-only, a placeholder, the same as the previous form's name, or a shifted description, and invisible variation selectors are removed. The repeated-name rule is stricter than nyanko's: nyanko drops a repeated name only when the descriptions also match, this rule drops it whenever the name equals the previous form's (audit m2; kept by Andrew, D-31).
 
 **D-20. `first_seen_version` comes from this dataset's own build history** (data/state/), not from the game. The history starts at the first build, so every ID in the first build shows that build's version. The column description says so.
 
@@ -101,6 +101,18 @@ Also accepted: bc-calc's request for a per-form attack animation length, only if
 **D-27. Retrieval time of the committed build.** The mirror was cloned in this sandbox at 2026-10-22T00:33:32Z (the clone's .git/HEAD time); that value is in fetch_manifest.json and so in `_versions.retrieved_utc` and PROVENANCE.json.
 
 **D-28. Fixtures are synthetic.** No raw game rows are committed, not even small excerpts, because BCData has no licence and CLAUDE.md section 3 forbids raw files. `make verify` runs on fixtures/SYNTHETIC_bcdata. Real-data checks use the committed derived outputs (samples/, data/state/, LATEST.json, registry/checks/).
+
+## Stage 2 increment (2026-10-23)
+
+**D-29. nyanko does not count as an independent source (Andrew, 2026-10-23; audit finding M3).** Checked again in this increment: nyanko's `data/docs/GRAPHICS.md` line 3 says "`engine.rs` was derived from the game", and `data/src/graphics/tools/crash.rs` line 19 says "Only the states the decompilation settles are reported" (Battle-Cats-Complete at 9597acbc). CLAUDE.md section 3 bars decompilations as a source. So:
+- The rule is recorded once, as `verification_rule.independent_sources` in registry/columns.yml: `bcu` and `battlecatsinfo_xcheck`, at least two needed. `registry.load()` refuses any label above what that list allows, and tests/test_registry.py recomputes every label.
+- Items whose only second reading was nyanko are now `single-source`. Items that also have battlecatsinfo's value-by-value agreement keep `cross-checked`. Independence note: battlecatsinfo (MIT) publishes tables made by its own extractor, which is not public; its agreement shows the same raw index read with the same scale, independent of BCU's code, but not independent of the raw BCData files that every reader uses. This is the same basis on which Andrew accepted battlecatsinfo for bc-calc on 2026-10-21.
+- nyanko stays in NOTICE, RECON and the registry citations as a source read for understanding. Nothing from it decides a label.
+- The rule is final; to change it, edit the one list.
+
+**D-30. Form count rule kept (Andrew, 2026-10-23; audit m2).** The evidence-based rule in D-18 and docs/ID_SCHEME.md stays as it is.
+
+**D-31. Duplicate form names kept (Andrew, 2026-10-23; audit m2).** The stricter rule stays: a form name equal to the previous form's name is left blank. docs/ID_SCHEME.md, D-19 and the `rawio.form_names` docstring now say that this is stricter than nyanko's rule, which drops a repeated name only when the descriptions also match.
 
 ## Inherited from bc-template
 

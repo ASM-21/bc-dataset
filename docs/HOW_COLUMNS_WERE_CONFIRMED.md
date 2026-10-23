@@ -4,7 +4,7 @@ Every published column has an entry in `registry/columns.yml`. This page explain
 
 ## The steps
 
-1. **Find the raw index in two independent readers.** Battle Cats Ultimate (BCU, `BCU_java_util_common` at commit 8920447e) and the nyanko data crate (Battle-Cats-Complete at commit 9597acbc) both parse the decrypted game files. For each column, the registry quotes the line in each that reads the raw index, with a link to that line at the pinned commit. Both codebases were read to learn the formats; nothing was copied. They are separate codebases in different languages, but nyanko may have learned from BCU; that was not checked.
+1. **Find the raw index in two independent readers.** Battle Cats Ultimate (BCU, `BCU_java_util_common` at commit 8920447e) and the nyanko data crate (Battle-Cats-Complete at commit 9597acbc) both parse the decrypted game files. For each column, the registry quotes the line in each that reads the raw index, with a link to that line at the pinned commit. Both codebases were read to learn the formats; nothing was copied. nyanko is cited to help understanding only and does not count toward `cross-checked`: its own docs say parts of it were derived from the game, and a code comment mentions the decompilation (decision D-29).
 2. **Compare values with a third, independent output.** battlecatsinfo (MIT) publishes its own interpreted tables, built by an extractor that is not public. `bc-dataset crosscheck` compares this dataset with them value by value. The result is in `registry/checks/battlecatsinfo_crosscheck.yml`. battlecatsinfo is built from JP 15.7.1 and TW 15.5, newer than the BCData GitHub copy, so a few mismatches are expected from balance changes.
 3. **Sample against the wiki.** The spec asks for at least 10 units and 10 enemies to match the Miraheze wiki before a column is `confirmed`. The wiki could not be reached from the build environment, so this is a human step (docs/HUMAN_VERIFICATION.md). Its results go in `registry/checks/` and then the column's status changes.
 
@@ -12,7 +12,7 @@ Every published column has an entry in `registry/columns.yml`. This page explain
 
 | Field | Values | Rule |
 |---|---|---|
-| `verification` (suite label, CLAUDE.md A3) | verified-in-game, cross-checked, single-source, unverified | cross-checked when BCU and nyanko both read the index the same way; single-source when only one source supports the meaning or the column is a derived rule; verified-in-game only with a golden case in tests/golden/ |
+| `verification` (suite label, CLAUDE.md A3) | verified-in-game, cross-checked, single-source, unverified | cross-checked when at least two sources from the recorded list `verification_rule.independent_sources` (BCU and the battlecatsinfo value check) support it; single-source when only one source supports the meaning or the column is a derived rule; verified-in-game only with a golden case in tests/golden/ |
 | `status` (spec label) | confirmed, single-source | confirmed only when two sources agree and the wiki sample check is recorded; otherwise single-source |
 
 `unknown` columns are never published (decision D-4). They are listed by raw index under `not_published` in the registry.

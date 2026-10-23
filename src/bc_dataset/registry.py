@@ -43,6 +43,29 @@ class RegistryError(Exception):
     pass
 
 
+LABEL_RANK = {"unverified": 0, "single-source": 1, "cross-checked": 2, "verified-in-game": 3}
+
+
+def independent_sources(raw: dict[str, Any]) -> tuple[set[str], int]:
+    """The recorded list of source ids that count toward cross-checked, and how many are needed.
+
+    The list lives in registry/columns.yml under verification_rule, so the rule can be
+    changed in one place (docs/DECISIONS.md D-29).
+    """
+    rule = raw.get("verification_rule") or {}
+    return set(rule.get("independent_sources", [])), int(rule.get("min_independent_sources", 2))
+
+
+def highest_label(raw: dict[str, Any], sources: list[dict[str, str]] | tuple) -> str:
+    """The highest verification label the sources allow under the recorded rule.
+
+    verified-in-game needs a golden case and is never computed here.
+    """
+    counted, needed = independent_sources(raw)
+    found = {s["source"] for s in sources} & counted
+    return "cross-checked" if len(found) >= needed else "single-source"
+
+
 @dataclass(frozen=True)
 class Column:
     table: str
@@ -126,6 +149,13 @@ def load(path: Path = DEFAULT_PATH) -> Registry:
                 "columns may be listed as table columns (unknown ones go under not_published)")
         if not c.sources:
             raise RegistryError(f"{c.table}.{c.name} has no sources")
+    for item in list(columns) + list(abilities):
+        allowed = highest_label(data, item.sources)
+        if LABEL_RANK[item.verification] > LABEL_RANK[allowed]:
+            label = getattr(item, "name", None) or getattr(item, "ability", "")
+            raise RegistryError(
+                f"{label} is labelled {item.verification}, but its sources allow only {allowed} "
+                "under verification_rule in registry/columns.yml")
     names = [a.ability for a in abilities]
     if len(names) != len(set(names)):
         raise RegistryError("duplicate ability key in registry")

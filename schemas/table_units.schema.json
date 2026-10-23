@@ -63,7 +63,7 @@
             "x-unit": null
           },
           "growth_pct_lv001_010": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 1 to 10 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 1 to 10 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -72,7 +72,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv011_020": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 11 to 20 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 11 to 20 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -81,7 +81,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv021_030": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 21 to 30 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 21 to 30 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -90,7 +90,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv031_040": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 31 to 40 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 31 to 40 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -99,7 +99,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv041_050": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 41 to 50 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 41 to 50 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -108,7 +108,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv051_060": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 51 to 60 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 51 to 60 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -117,7 +117,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv061_070": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 61 to 70 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 61 to 70 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -126,7 +126,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv071_080": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 71 to 80 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 71 to 80 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -135,7 +135,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv081_090": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 81 to 90 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 81 to 90 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -144,7 +144,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv091_100": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 91 to 100 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 91 to 100 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -153,7 +153,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv101_110": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 101 to 110 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 101 to 110 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -162,7 +162,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv111_120": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 111 to 120 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 111 to 120 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -171,7 +171,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv121_130": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 121 to 130 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 121 to 130 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -180,7 +180,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv131_140": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 131 to 140 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 131 to 140 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -189,7 +189,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv141_150": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 141 to 150 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 141 to 150 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -198,7 +198,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv151_160": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 151 to 160 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 151 to 160 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -207,7 +207,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv161_170": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 161 to 170 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 161 to 170 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -216,7 +216,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv171_180": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 171 to 180 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 171 to 180 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -225,7 +225,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv181_190": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 181 to 190 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 181 to 190 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],
@@ -234,7 +234,7 @@
             "x-unit": "pct"
           },
           "growth_pct_lv191_200": {
-            "description": "[single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 191 to 200 (row = unit_id). Level 1 itself adds nothing.",
+            "description": "[single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 191 to 200 (row = unit_id). Level 1 itself adds nothing.",
             "examples": [
               0
             ],

@@ -36,7 +36,7 @@
         "additionalProperties": false,
         "properties": {
           "enemy_id": {
-            "description": "[single-source; cross-checked; derived] Enemy ID: row k of t_unit.csv after its 2 header lines.",
+            "description": "[single-source; single-source; derived] Enemy ID: row k of t_unit.csv after its 2 header lines.",
             "examples": [
               0
             ],
@@ -77,7 +77,7 @@
             "x-unit": null
           },
           "trait_aku": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the aku trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the aku trait.",
             "examples": [
               false
             ],
@@ -85,7 +85,7 @@
             "x-unit": null
           },
           "trait_alien": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the alien trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the alien trait.",
             "examples": [
               false
             ],
@@ -93,7 +93,7 @@
             "x-unit": null
           },
           "trait_angel": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the angel trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the angel trait.",
             "examples": [
               false
             ],
@@ -101,7 +101,7 @@
             "x-unit": null
           },
           "trait_behemoth": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the behemoth trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the behemoth trait.",
             "examples": [
               false
             ],
@@ -109,7 +109,7 @@
             "x-unit": null
           },
           "trait_black": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the black trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the black trait.",
             "examples": [
               false
             ],
@@ -117,7 +117,7 @@
             "x-unit": null
           },
           "trait_colossus": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the colossus trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the colossus trait.",
             "examples": [
               false
             ],
@@ -125,7 +125,7 @@
             "x-unit": null
           },
           "trait_eva": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the eva trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the eva trait.",
             "examples": [
               false
             ],
@@ -133,7 +133,7 @@
             "x-unit": null
           },
           "trait_floating": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the floating trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the floating trait.",
             "examples": [
               false
             ],
@@ -141,7 +141,7 @@
             "x-unit": null
           },
           "trait_metal": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the metal trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the metal trait.",
             "examples": [
               false
             ],
@@ -149,7 +149,7 @@
             "x-unit": null
           },
           "trait_red": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the red trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the red trait.",
             "examples": [
               false
             ],
@@ -157,7 +157,7 @@
             "x-unit": null
           },
           "trait_relic": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the relic trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the relic trait.",
             "examples": [
               false
             ],
@@ -165,7 +165,7 @@
             "x-unit": null
           },
           "trait_sage": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the sage trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the sage trait.",
             "examples": [
               false
             ],
@@ -173,7 +173,7 @@
             "x-unit": null
           },
           "trait_traitless": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the traitless trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the traitless trait.",
             "examples": [
               false
             ],
@@ -181,7 +181,7 @@
             "x-unit": null
           },
           "trait_witch": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the witch trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the witch trait.",
             "examples": [
               false
             ],
@@ -189,7 +189,7 @@
             "x-unit": null
           },
           "trait_zombie": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the enemy has the zombie trait.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the enemy has the zombie trait.",
             "examples": [
               false
             ],

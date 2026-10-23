@@ -639,6 +639,51 @@
       ],
       "type": "object",
       "x-unit": null
+    },
+    "verification_rule": {
+      "additionalProperties": false,
+      "description": "The one recorded rule for the cross-checked label: which source ids count as independent and how many must agree (docs/DECISIONS.md D-29).",
+      "examples": [
+        {
+          "independent_sources": [
+            "bcu",
+            "battlecatsinfo_xcheck"
+          ],
+          "min_independent_sources": 2
+        }
+      ],
+      "properties": {
+        "independent_sources": {
+          "description": "Source ids (keys of sources) that count toward cross-checked.",
+          "examples": [
+            [
+              "bcu",
+              "battlecatsinfo_xcheck"
+            ]
+          ],
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-unit": null
+        },
+        "min_independent_sources": {
+          "description": "How many of them an entry must cite.",
+          "examples": [
+            2
+          ],
+          "minimum": 2,
+          "type": "integer",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "independent_sources",
+        "min_independent_sources"
+      ],
+      "type": "object",
+      "x-unit": null
     }
   },
   "required": [
@@ -646,7 +691,8 @@
     "sources",
     "columns",
     "abilities",
-    "not_published"
+    "not_published",
+    "verification_rule"
   ],
   "title": "Column registry",
   "type": "object"

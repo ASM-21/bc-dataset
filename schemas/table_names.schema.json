@@ -96,7 +96,7 @@
             "x-unit": null
           },
           "name": {
-            "description": "[single-source; cross-checked; source] Display name in the region's main language. Unit files: first field of row k is the name of form k of unit_id N-1. Enemyname.tsv: line k is the name of enemy_id k.",
+            "description": "[single-source; single-source; source] Display name in the region's main language. Unit files: first field of row k is the name of form k of unit_id N-1. Enemyname.tsv: line k is the name of enemy_id k.",
             "examples": [
               "(a display name)"
             ],

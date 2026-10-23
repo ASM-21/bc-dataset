@@ -86,11 +86,15 @@ def explanation_rows(path: Path) -> list[list[str]]:
 
 
 def form_names(path: Path) -> list[str | None]:
-    """Name per form row, following nyanko's rules for dropping non-names.
+    """Name per form row, with non-names dropped.
 
     A name is dropped when it is empty, digit-only or a placeholder, when it
     equals the previous form's name, or when it equals the first description
     field of the previous row (a shifted description, not a name).
+
+    The repeated-name rule is stricter than nyanko's: nyanko drops a repeated
+    name only when the descriptions also match, while this rule drops it
+    whenever it equals the previous form's name (Andrew, 2026-10-23, D-31).
     """
     if not path.is_file():
         return []

@@ -125,6 +125,7 @@ What the mismatches look like:
 Two caveats on independence:
 1. battlecatsinfo's extractor is not public. The agreement shows that it reads the same raw index with the same x2 scale, under the column names it chose.
 2. BCU and nyanko are separate codebases in different languages, but nyanko may have learned from BCU. This was not checked.
+3. Update, 2026-10-23 (decision D-29): nyanko says parts of it were derived from the game, and a comment mentions the decompilation, so it is kept as a source read for understanding only. It does not count toward `cross-checked`; BCU plus the battlecatsinfo value agreement does.
 
 Together, three readings agree on the index-to-meaning mapping for every core column. Under the spec's registry rules a column still needs the wiki sample check before `confirmed`, so in the registry these stay `single-source` until a human records that check.
 

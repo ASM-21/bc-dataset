@@ -76,13 +76,13 @@ Every column and ability has two labels. The suite label says how many independe
 | Suite label | What it means | Columns and abilities |
 |---|---|---|
 | verified-in-game | Matches a person's in-game observation stored in tests/golden/ | <!-- claim:verification-verified-in-game -->0<!-- /claim --> |
-| cross-checked | Two independent sources agree (BCU and nyanko read the index the same way) | <!-- claim:verification-cross-checked -->134<!-- /claim --> |
-| single-source | One source only, or a derived rule | <!-- claim:verification-single-source -->33<!-- /claim --> |
+| cross-checked | Two independent sources agree: BCU reads the index that way and battlecatsinfo's own tables hold the same values | <!-- claim:verification-cross-checked -->28<!-- /claim --> |
+| single-source | One source only, or a derived rule | <!-- claim:verification-single-source -->139<!-- /claim --> |
 | unverified | No source; never published | <!-- claim:verification-unverified -->0<!-- /claim --> |
 
 Numeric check: on EN 14.7.0, the stat columns agree with battlecatsinfo's own tables on <!-- claim:xcheck-range-en-unit_form_stats -->99.9% to 100.0%<!-- /claim --> of unit forms and <!-- claim:xcheck-range-en-enemy_stats -->100.0%<!-- /claim --> of enemies (battlecatsinfo is built from newer game versions, so a few differences are expected).
 
-<!-- caveat:xcheck-independence -->`cross-checked` rests on BCU and nyanko being independent readings of the raw files. That has not been checked: nyanko may have learned from BCU, and parts of nyanko say they were derived from the game itself (its `data/docs/GRAPHICS.md` and a comment in `data/src/graphics/tools/crash.rs` mention the decompilation). If the two are not independent, most `cross-checked` columns are really `single-source`. Details: [docs/AUDIT.md](docs/AUDIT.md).
+<!-- caveat:xcheck-independence -->`cross-checked` here means that Battle Cats Ultimate (BCU) reads a raw index with that meaning and that battlecatsinfo's published tables hold the same values. battlecatsinfo's extractor is not public, so its agreement shows the same reading of the same raw files, not a check against the game. The nyanko crate is cited only to help understanding and never counts as a second source, because parts of it say they were derived from the game itself (decision D-29). Details: [docs/ACCURACY.md](docs/ACCURACY.md) and [docs/AUDIT.md](docs/AUDIT.md).
 
 <!-- caveat:not-wiki-checked -->No column has passed the wiki sample check yet, because the wiki could not be reached from the build environment. So every registry status is `single-source` until a person records the check (docs/HUMAN_VERIFICATION.md). Details: [docs/ACCURACY.md](docs/ACCURACY.md).
 

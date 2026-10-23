@@ -36,7 +36,7 @@
         "additionalProperties": false,
         "properties": {
           "area_attack": {
-            "description": "[single-source; cross-checked; source] True when the raw value is 1: the attack hits every enemy in its hitbox (area attack); false means single target.",
+            "description": "[single-source; single-source; source] True when the raw value is 1: the attack hits every enemy in its hitbox (area attack); false means single target.",
             "examples": [
               false
             ],
@@ -107,7 +107,7 @@
             "x-unit": "frames"
           },
           "form": {
-            "description": "[single-source; cross-checked; derived] Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra).",
+            "description": "[single-source; single-source; derived] Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra).",
             "examples": [
               0
             ],
@@ -144,7 +144,7 @@
             "x-unit": null
           },
           "long_distance_start": {
-            "description": "[single-source; cross-checked; source] Start of the first long-distance (or omni-strike) attack band, in game distance units. 0 when the form has none.",
+            "description": "[single-source; single-source; source] Start of the first long-distance (or omni-strike) attack band, in game distance units. 0 when the form has none.",
             "examples": [
               0
             ],
@@ -152,7 +152,7 @@
             "x-unit": null
           },
           "long_distance_width": {
-            "description": "[single-source; cross-checked; source] Width of the first long-distance attack band, in game distance units; negative values reach back toward the form. 0 when the form has none.",
+            "description": "[single-source; single-source; source] Width of the first long-distance attack band, in game distance units; negative values reach back toward the form. 0 when the form has none.",
             "examples": [
               0
             ],

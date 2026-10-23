@@ -36,7 +36,7 @@
         "additionalProperties": false,
         "properties": {
           "form": {
-            "description": "[single-source; cross-checked; derived] Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra).",
+            "description": "[single-source; single-source; derived] Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra).",
             "examples": [
               0
             ],

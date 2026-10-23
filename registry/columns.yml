@@ -30,6 +30,17 @@ sources:
     commit: null
     licence: Apache-2.0
     kind: derived
+verification_rule:
+  # One recorded rule (Andrew, 2026-10-23; audit finding M3). An entry may be labelled
+  # cross-checked only when its sources include at least two of the ids listed here.
+  # nyanko is cited for understanding but does not count: its own docs say parts of it
+  # were derived from the game, and a code comment mentions the decompilation
+  # (CLAUDE.md section 3). To change the rule, edit this list; tests/test_registry.py
+  # recomputes every label from it.
+  independent_sources:
+  - bcu
+  - battlecatsinfo_xcheck
+  min_independent_sources: 2
 columns:
 - table: unit_form_stats
   name: hp
@@ -235,7 +246,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L45
     showed: 'area_attack: 12;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -279,7 +290,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L77
     showed: 'long_distance_1_anchor: 44;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -300,7 +311,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L78
     showed: 'long_distance_1_span: 45;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: The sign convention is read from BCU; the meaning of negative widths is single-source. Registry
     status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in
     registry/checks/.
@@ -808,7 +819,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L66
     showed: 'area_attack: 11;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -852,7 +863,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L90
     showed: 'long_distance_1_anchor: 35;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -873,7 +884,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L91
     showed: 'long_distance_1_span: 36;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -893,7 +904,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L110
     showed: 'attack_2_damage: 55;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -913,7 +924,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L111
     showed: 'attack_3_damage: 56;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -934,7 +945,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L112
     showed: 'time_until_attack_2: 57;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -955,7 +966,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L113
     showed: 'time_until_attack_3: 58;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemies
@@ -975,7 +986,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L65
     showed: 'trait_red: 10;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -997,7 +1008,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L68
     showed: 'trait_floating: 13;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1019,7 +1030,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L69
     showed: 'trait_dark: 14;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1041,7 +1052,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L70
     showed: 'trait_metal: 15;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1063,7 +1074,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L71
     showed: 'trait_traitless: 16;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1085,7 +1096,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L72
     showed: 'trait_angel: 17;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1107,7 +1118,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L73
     showed: 'trait_alien: 18;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1129,7 +1140,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L74
     showed: 'trait_zombie: 19;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1151,7 +1162,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L103
     showed: 'trait_witch: 48;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1173,7 +1184,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L126
     showed: 'trait_eva: 71;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1195,7 +1206,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L127
     showed: 'trait_relic: 72;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1217,7 +1228,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L148
     showed: 'trait_aku: 93;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1239,7 +1250,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L149
     showed: 'trait_colossus: 94;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1261,7 +1272,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L156
     showed: 'trait_behemoth: 101;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1283,7 +1294,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L159
     showed: 'trait_sage: 104;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1379,7 +1390,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1404,7 +1415,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1429,7 +1440,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1454,7 +1465,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1479,7 +1490,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1504,7 +1515,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1529,7 +1540,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1554,7 +1565,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1579,7 +1590,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1604,7 +1615,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1629,7 +1640,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1654,7 +1665,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1679,7 +1690,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1704,7 +1715,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1729,7 +1740,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1754,7 +1765,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1779,7 +1790,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1804,7 +1815,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1829,7 +1840,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1854,7 +1865,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1880,7 +1891,7 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: JP names compared with cat.tsv name_jp and enemy.tsv name_jp
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: 'Separator: ''|'' in en, kr and tw files and '','' in jp files (nyanko detects it from the content).
     Empty names, names equal to the previous form, digit-only names and the placeholder ダミー are dropped,
     following nyanko. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1899,7 +1910,7 @@ columns:
     path: registry/columns.yml#abilities
     showed: per-ability raw indices and sources
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: chance_pct
@@ -1915,7 +1926,7 @@ columns:
     path: registry/columns.yml#abilities
     showed: per-ability raw indices and sources
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: duration_frames
@@ -1931,7 +1942,7 @@ columns:
     path: registry/columns.yml#abilities
     showed: per-ability raw indices and sources
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: level
@@ -1947,7 +1958,7 @@ columns:
     path: registry/columns.yml#abilities
     showed: per-ability raw indices and sources
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: value_pct
@@ -1963,7 +1974,7 @@ columns:
     path: registry/columns.yml#abilities
     showed: per-ability raw indices and sources
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: threshold_pct
@@ -1979,7 +1990,7 @@ columns:
     path: registry/columns.yml#abilities
     showed: per-ability raw indices and sources
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: distance_min
@@ -1996,7 +2007,7 @@ columns:
     path: registry/columns.yml#abilities
     showed: per-ability raw indices and sources
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: distance_width
@@ -2012,7 +2023,7 @@ columns:
     path: registry/columns.yml#abilities
     showed: per-ability raw indices and sources
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: units
   name: region
@@ -2351,7 +2362,7 @@ columns:
     path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L136
     showed: forms[i] = new Form(this, i, str + SUFX[i] + "/", qs.poll());
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: See docs/ID_SCHEME.md.
 - table: unit_form_stats
   name: form
@@ -2370,7 +2381,7 @@ columns:
     path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L136
     showed: forms[i] = new Form(this, i, str + SUFX[i] + "/", qs.poll());
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: See docs/ID_SCHEME.md.
 - table: unit_form_abilities
   name: form
@@ -2389,7 +2400,7 @@ columns:
     path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/Unit.java#L136
     showed: forms[i] = new Form(this, i, str + SUFX[i] + "/", qs.poll());
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: See docs/ID_SCHEME.md.
 - table: enemies
   name: enemy_id
@@ -2408,7 +2419,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L10
     showed: 'const HEADER_LINES: usize = 2;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: See docs/ID_SCHEME.md.
 - table: enemy_stats
   name: enemy_id
@@ -2427,7 +2438,7 @@ columns:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L10
     showed: 'const HEADER_LINES: usize = 2;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: See docs/ID_SCHEME.md.
 - table: units
   name: form_count
@@ -2622,7 +2633,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L56
     showed: 'strong_against: 23;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: resistant
@@ -2641,7 +2652,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L62
     showed: 'resist: 29;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: massive_damage
@@ -2660,7 +2671,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L63
     showed: 'massive_damage: 30;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: attacks_only
@@ -2679,7 +2690,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L65
     showed: 'attack_only: 32;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: extra_money
@@ -2698,7 +2709,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L66
     showed: 'double_bounty: 33;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: base_destroyer
@@ -2717,7 +2728,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L67
     showed: 'base_destroyer: 34;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: metal
@@ -2736,7 +2747,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L76
     showed: 'is_metal: 43;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: wave_immune
@@ -2755,7 +2766,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L79
     showed: 'wave_immune: 46;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: wave_block
@@ -2774,7 +2785,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L80
     showed: 'wave_block: 47;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: knockback_immune
@@ -2793,7 +2804,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L81
     showed: 'knockback_immune: 48;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: freeze_immune
@@ -2812,7 +2823,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L82
     showed: 'freeze_immune: 49;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: slow_immune
@@ -2831,7 +2842,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L83
     showed: 'slow_immune: 50;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: weaken_immune
@@ -2850,7 +2861,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L84
     showed: 'weaken_immune: 51;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: zombie_killer
@@ -2869,7 +2880,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L85
     showed: 'zombie_killer: 52;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: witch_killer
@@ -2888,7 +2899,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L86
     showed: 'witch_killer: 53;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: boss_wave_immune
@@ -2907,7 +2918,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L89
     showed: 'boss_wave_immune: 56;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU tests the value for non-zero and nyanko reads it as a boolean equal to 1; the build checks
     that every value is 0 or 1 so both readings agree. Registry status stays single-source until the wiki
     sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -2927,7 +2938,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L108
     showed: 'warp_immune: 75;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: eva_killer
@@ -2946,7 +2957,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L110
     showed: 'eva_killer: 77;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: curse_immune
@@ -2965,7 +2976,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L112
     showed: 'curse_immune: 79;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: insanely_tough
@@ -2984,7 +2995,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L113
     showed: 'insanely_tough: 80;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: insane_damage
@@ -3003,7 +3014,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L114
     showed: 'insane_damage: 81;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: toxic_immune
@@ -3022,7 +3033,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L123
     showed: 'toxic_immune: 90;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: surge_immune
@@ -3041,7 +3052,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L124
     showed: 'surge_immune: 91;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: colossus_slayer
@@ -3060,7 +3071,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L130
     showed: 'colossus_slayer: 97;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: soulstrike
@@ -3079,7 +3090,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L131
     showed: 'soulstrike: 98;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: counter_surge
@@ -3098,7 +3109,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L142
     showed: 'counter_surge: 109;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: sage_slayer
@@ -3117,7 +3128,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L144
     showed: 'sage_slayer: 111;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: explosion_immune
@@ -3136,7 +3147,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L149
     showed: 'explosion_immune: 116;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU tests the value for non-zero and nyanko reads it as a boolean equal to 1; the build checks
     that every value is 0 or 1. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
@@ -3159,7 +3170,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L57
     showed: 'knockback_chance: 24;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: freeze
@@ -3190,7 +3201,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L59
     showed: 'freeze_duration: 26;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: slow
@@ -3221,7 +3232,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L61
     showed: 'slow_duration: 28;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: critical
@@ -3243,7 +3254,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L64
     showed: 'critical_chance: 31;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: wave
@@ -3276,7 +3287,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L69
     showed: 'wave_level: 36;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: mini_wave
@@ -3310,7 +3321,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L127
     showed: 'mini_wave_flag: 94;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: weaken
@@ -3350,7 +3361,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L72
     showed: 'weaken_to: 39;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: strengthen
@@ -3381,7 +3392,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L74
     showed: 'strengthen_boost: 41;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: survive
@@ -3403,7 +3414,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L75
     showed: 'survive: 42;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: barrier_breaker
@@ -3425,7 +3436,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L103
     showed: 'barrier_breaker_chance: 70;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: savage_blow
@@ -3456,7 +3467,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L116
     showed: 'savage_blow_boost: 83;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: dodge
@@ -3487,7 +3498,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L118
     showed: 'dodge_duration: 85;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: surge
@@ -3542,7 +3553,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L122
     showed: 'surge_level: 89;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: BCU turns the level into a duration of level x 20 frames; this table keeps the level. Registry
     status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in
     registry/checks/.
@@ -3588,7 +3599,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L141
     showed: 'mini_surge_flag: 108;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: curse
@@ -3619,7 +3630,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L126
     showed: 'curse_duration: 93;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: shield_pierce
@@ -3641,7 +3652,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L128
     showed: 'shield_pierce_chance: 95;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: behemoth_slayer
@@ -3679,7 +3690,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L140
     showed: 'behemoth_dodge_duration: 107;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: metal_killer
@@ -3701,7 +3712,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L145
     showed: 'metal_killer_percent: 112;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: explosion
@@ -3741,7 +3752,7 @@ abilities:
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L148
     showed: 'explosion_spawn_span: 115, Quarter;'
   status: single-source
-  verification: cross-checked
+  verification: single-source
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 not_published:

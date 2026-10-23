@@ -103,6 +103,9 @@ registry/columns.yml: every column of the clean tables, the abilities list and t
 | `not_published[].reason` | string | yes | no | none | Why they are not published. | `"No v1 column reads these indices."` |
 | `schema_version` | string | yes | no | none | Version of this file's schema, SemVer. | `"1.0.0"` |
 | `sources` | object | yes | no | none | Source key to source details. | `{}` |
+| `verification_rule` | object | yes | no | none | The one recorded rule for the cross-checked label: which source ids count as independent and how many must agree (docs/DECISIONS.md D-29). | `{"independent_sources": ["bcu", "battlecatsinfo_xcheck"],...` |
+| `verification_rule.independent_sources` | array | yes | no | none | Source ids (keys of sources) that count toward cross-checked. | `["bcu", "battlecatsinfo_xcheck"]` |
+| `verification_rule.min_independent_sources` | integer | yes | no | none | How many of them an entry must cite. | `2` |
 
 ## Build state summary
 
@@ -155,25 +158,25 @@ One row per enemy in a region's data, with its trait flags. Columns: region, gam
 | `game_version` | string | yes | no | none | Game version of the source data. | `"14.7.0"` |
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
-| `rows[].enemy_id` | integer | yes | no | none | [single-source; cross-checked; derived] Enemy ID: row k of t_unit.csv after its 2 header lines. | `0` |
+| `rows[].enemy_id` | integer | yes | no | none | [single-source; single-source; derived] Enemy ID: row k of t_unit.csv after its 2 header lines. | `0` |
 | `rows[].first_seen_version` | string | yes | no | none | [single-source; single-source; derived] Earliest game version, among the builds this dataset has made for this region, in which the ID appears. It is not the version that added it to the game. | `"14.7.0"` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
-| `rows[].trait_aku` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the aku trait. | `false` |
-| `rows[].trait_alien` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the alien trait. | `false` |
-| `rows[].trait_angel` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the angel trait. | `false` |
-| `rows[].trait_behemoth` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the behemoth trait. | `false` |
-| `rows[].trait_black` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the black trait. | `false` |
-| `rows[].trait_colossus` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the colossus trait. | `false` |
-| `rows[].trait_eva` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the eva trait. | `false` |
-| `rows[].trait_floating` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the floating trait. | `false` |
-| `rows[].trait_metal` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the metal trait. | `false` |
-| `rows[].trait_red` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the red trait. | `false` |
-| `rows[].trait_relic` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the relic trait. | `false` |
-| `rows[].trait_sage` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the sage trait. | `false` |
-| `rows[].trait_traitless` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the traitless trait. | `false` |
-| `rows[].trait_witch` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the witch trait. | `false` |
-| `rows[].trait_zombie` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the enemy has the zombie trait. | `false` |
+| `rows[].trait_aku` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the aku trait. | `false` |
+| `rows[].trait_alien` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the alien trait. | `false` |
+| `rows[].trait_angel` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the angel trait. | `false` |
+| `rows[].trait_behemoth` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the behemoth trait. | `false` |
+| `rows[].trait_black` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the black trait. | `false` |
+| `rows[].trait_colossus` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the colossus trait. | `false` |
+| `rows[].trait_eva` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the eva trait. | `false` |
+| `rows[].trait_floating` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the floating trait. | `false` |
+| `rows[].trait_metal` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the metal trait. | `false` |
+| `rows[].trait_red` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the red trait. | `false` |
+| `rows[].trait_relic` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the relic trait. | `false` |
+| `rows[].trait_sage` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the sage trait. | `false` |
+| `rows[].trait_traitless` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the traitless trait. | `false` |
+| `rows[].trait_witch` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the witch trait. | `false` |
+| `rows[].trait_zombie` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the zombie trait. | `false` |
 | `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.0.0"` |
 | `table` | string | yes | no | none | Table name. | `"enemies"` |
 
@@ -188,19 +191,19 @@ Base stats per enemy at 100% magnification, read from DataLocal/t_unit.csv. Colu
 | `game_version` | string | yes | no | none | Game version of the source data. | `"14.7.0"` |
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
-| `rows[].area_attack` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the attack hits every cat in its hitbox (area attack). | `false` |
+| `rows[].area_attack` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the attack hits every cat in its hitbox (area attack). | `false` |
 | `rows[].attack_1_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the first hit at 100% magnification. | `0` |
-| `rows[].attack_2_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the second hit at 100% magnification. 0 when the enemy has a single hit. | `0` |
-| `rows[].attack_2_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the second hit lands. 0 when there is no second hit. | `0` |
-| `rows[].attack_3_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the third hit at 100% magnification. 0 when the enemy has fewer than three hits. | `0` |
-| `rows[].attack_3_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the third hit lands. 0 when there is no third hit. | `0` |
-| `rows[].enemy_id` | integer | yes | no | none | [single-source; cross-checked; derived] Enemy ID: row k of t_unit.csv after its 2 header lines. | `0` |
+| `rows[].attack_2_damage` | integer | yes | no | none | [single-source; single-source; source] Damage of the second hit at 100% magnification. 0 when the enemy has a single hit. | `0` |
+| `rows[].attack_2_foreswing_frames` | integer | yes | no | frames | [single-source; single-source; source] Frames from the start of the attack animation until the second hit lands. 0 when there is no second hit. | `0` |
+| `rows[].attack_3_damage` | integer | yes | no | none | [single-source; single-source; source] Damage of the third hit at 100% magnification. 0 when the enemy has fewer than three hits. | `0` |
+| `rows[].attack_3_foreswing_frames` | integer | yes | no | frames | [single-source; single-source; source] Frames from the start of the attack animation until the third hit lands. 0 when there is no third hit. | `0` |
+| `rows[].enemy_id` | integer | yes | no | none | [single-source; single-source; derived] Enemy ID: row k of t_unit.csv after its 2 header lines. | `0` |
 | `rows[].foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the first hit lands. | `0` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
 | `rows[].hp` | integer | yes | no | none | [single-source; cross-checked; source] Hit points of the enemy at 100% magnification. | `0` |
 | `rows[].knockbacks` | integer | yes | no | none | [single-source; cross-checked; source] How many times the enemy is knocked back while losing its hit points. | `0` |
-| `rows[].long_distance_start` | integer | yes | no | none | [single-source; cross-checked; source] Start of the first long-distance attack band, in game distance units. 0 when the enemy has none. | `0` |
-| `rows[].long_distance_width` | integer | yes | no | none | [single-source; cross-checked; source] Width of the first long-distance attack band, in game distance units. 0 when the enemy has none. | `0` |
+| `rows[].long_distance_start` | integer | yes | no | none | [single-source; single-source; source] Start of the first long-distance attack band, in game distance units. 0 when the enemy has none. | `0` |
+| `rows[].long_distance_width` | integer | yes | no | none | [single-source; single-source; source] Width of the first long-distance attack band, in game distance units. 0 when the enemy has none. | `0` |
 | `rows[].money_drop_raw` | integer | yes | no | none | [single-source; cross-checked; source] Money for defeating the enemy, as stored. BCU multiplies it by 100 and then applies treasure and other effects, so the in-game amount differs. | `0` |
 | `rows[].range` | integer | yes | no | none | [single-source; cross-checked; source] Standing range in game distance units. | `0` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
@@ -225,7 +228,7 @@ Display names of unit forms and enemies in the region's main language. Names onl
 | `rows[].form` | integer or null | yes | yes | none | [single-source; single-source; derived] Form index for unit_form names (row of the file); empty for enemy names. | `0` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
 | `rows[].lang` | string | yes | no | none | [single-source; single-source; derived] Language code of the name file: en, ja, ko or tw (the suffix in the file name). | `"en"` |
-| `rows[].name` | string | yes | no | none | [single-source; cross-checked; source] Display name in the region's main language. Unit files: first field of row k is the name of form k of unit_id N-1. Enemyname.tsv: line k is the name of enemy_id k. | `"(a display name)"` |
+| `rows[].name` | string | yes | no | none | [single-source; single-source; source] Display name in the region's main language. Unit files: first field of row k is the name of form k of unit_id N-1. Enemyname.tsv: line k is the name of enemy_id k. | `"(a display name)"` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
 | `rows[].unit_id` | integer or null | yes | yes | none | [single-source; single-source; derived] Unit ID for unit_form names; empty for enemy names. Taken from the N in Unit_Explanation<N>_<lang>.csv minus 1. | `0` |
 | `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.0.0"` |
@@ -242,18 +245,18 @@ One row per unit form and ability, with the ability's parameters. Only abilities
 | `game_version` | string | yes | no | none | Game version of the source data. | `"14.7.0"` |
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
-| `rows[].ability` | string | yes | no | none | [single-source; cross-checked; derived] Ability key from the abilities list in registry/columns.yml. | `"freeze"` |
-| `rows[].chance_pct` | integer or null | yes | yes | pct | [single-source; cross-checked; derived] Chance that the ability triggers, in percent. Empty when the ability has no chance. | `0` |
-| `rows[].distance_min` | integer or null | yes | yes | none | [single-source; cross-checked; derived] Nearest distance of the effect, in game distance units (raw value divided by 4). Empty when not applicable. | `0` |
-| `rows[].distance_width` | integer or null | yes | yes | none | [single-source; cross-checked; derived] Width of the effect band, in game distance units (raw value divided by 4). Empty when not applicable. | `0` |
-| `rows[].duration_frames` | integer or null | yes | yes | frames | [single-source; cross-checked; derived] How long the effect lasts, in frames. Empty when not applicable. | `0` |
-| `rows[].form` | integer | yes | no | none | [single-source; cross-checked; derived] Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra). | `0` |
+| `rows[].ability` | string | yes | no | none | [single-source; single-source; derived] Ability key from the abilities list in registry/columns.yml. | `"freeze"` |
+| `rows[].chance_pct` | integer or null | yes | yes | pct | [single-source; single-source; derived] Chance that the ability triggers, in percent. Empty when the ability has no chance. | `0` |
+| `rows[].distance_min` | integer or null | yes | yes | none | [single-source; single-source; derived] Nearest distance of the effect, in game distance units (raw value divided by 4). Empty when not applicable. | `0` |
+| `rows[].distance_width` | integer or null | yes | yes | none | [single-source; single-source; derived] Width of the effect band, in game distance units (raw value divided by 4). Empty when not applicable. | `0` |
+| `rows[].duration_frames` | integer or null | yes | yes | frames | [single-source; single-source; derived] How long the effect lasts, in frames. Empty when not applicable. | `0` |
+| `rows[].form` | integer | yes | no | none | [single-source; single-source; derived] Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra). | `0` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
-| `rows[].level` | integer or null | yes | yes | none | [single-source; cross-checked; derived] Wave or surge level. Empty when not applicable. | `0` |
+| `rows[].level` | integer or null | yes | yes | none | [single-source; single-source; derived] Wave or surge level. Empty when not applicable. | `0` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
-| `rows[].threshold_pct` | integer or null | yes | yes | pct | [single-source; cross-checked; derived] Hit point percent at which the ability starts. Empty when not applicable. | `0` |
+| `rows[].threshold_pct` | integer or null | yes | yes | pct | [single-source; single-source; derived] Hit point percent at which the ability starts. Empty when not applicable. | `0` |
 | `rows[].unit_id` | integer | yes | no | none | [single-source; cross-checked; derived] Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is 0. | `0` |
-| `rows[].value_pct` | integer or null | yes | yes | pct | [single-source; cross-checked; derived] The ability's percent value (see the ability's meaning). Empty when not applicable. | `0` |
+| `rows[].value_pct` | integer or null | yes | yes | pct | [single-source; single-source; derived] The ability's percent value (see the ability's meaning). Empty when not applicable. | `0` |
 | `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.0.0"` |
 | `table` | string | yes | no | none | Table name. | `"unit_form_abilities"` |
 
@@ -268,7 +271,7 @@ Base stats per unit form at level 1, read from DataLocal/unitNNN.csv. Columns: r
 | `game_version` | string | yes | no | none | Game version of the source data. | `"14.7.0"` |
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
-| `rows[].area_attack` | boolean | yes | no | none | [single-source; cross-checked; source] True when the raw value is 1: the attack hits every enemy in its hitbox (area attack); false means single target. | `false` |
+| `rows[].area_attack` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the attack hits every enemy in its hitbox (area attack); false means single target. | `false` |
 | `rows[].attack_1_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the first hit at level 1, before level, treasure or talent bonuses. | `0` |
 | `rows[].attack_2_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the second hit at level 1. 0 when the form has a single hit. | `0` |
 | `rows[].attack_2_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the second hit lands. 0 when there is no second hit. | `0` |
@@ -276,12 +279,12 @@ Base stats per unit form at level 1, read from DataLocal/unitNNN.csv. Columns: r
 | `rows[].attack_3_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the third hit lands. 0 when there is no third hit. | `0` |
 | `rows[].cost_eoc1_raw` | integer | yes | no | cost | [single-source; cross-checked; source] Deployment cost as stored, before the chapter cost multiplier. The cost shown in a battle can differ (see docs/OPEN_QUESTIONS.md OQ-3). | `0` |
 | `rows[].foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the first hit lands. | `0` |
-| `rows[].form` | integer | yes | no | none | [single-source; cross-checked; derived] Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra). | `0` |
+| `rows[].form` | integer | yes | no | none | [single-source; single-source; derived] Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra). | `0` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
 | `rows[].hp` | integer | yes | no | none | [single-source; cross-checked; source] Hit points of the form at level 1, before level, treasure or talent bonuses. | `0` |
 | `rows[].knockbacks` | integer | yes | no | none | [single-source; cross-checked; source] How many times the form is knocked back while losing its hit points. | `0` |
-| `rows[].long_distance_start` | integer | yes | no | none | [single-source; cross-checked; source] Start of the first long-distance (or omni-strike) attack band, in game distance units. 0 when the form has none. | `0` |
-| `rows[].long_distance_width` | integer | yes | no | none | [single-source; cross-checked; source] Width of the first long-distance attack band, in game distance units; negative values reach back toward the form. 0 when the form has none. | `0` |
+| `rows[].long_distance_start` | integer | yes | no | none | [single-source; single-source; source] Start of the first long-distance (or omni-strike) attack band, in game distance units. 0 when the form has none. | `0` |
+| `rows[].long_distance_width` | integer | yes | no | none | [single-source; single-source; source] Width of the first long-distance attack band, in game distance units; negative values reach back toward the form. 0 when the form has none. | `0` |
 | `rows[].range` | integer | yes | no | none | [single-source; cross-checked; source] Standing range: the distance at which the form stops and attacks, in game distance units. | `0` |
 | `rows[].recharge_frames` | integer | yes | no | frames | [single-source; cross-checked; derived] Raw index 7 times 2: the redeploy wait in frames before level, treasure or talent effects. | `0` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
@@ -312,7 +315,7 @@ One row per unit and form that this dataset lists (see docs/ID_SCHEME.md for the
 | `game_version` | string | yes | no | none | Game version of the source data. | `"14.7.0"` |
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
-| `rows[].form` | integer | yes | no | none | [single-source; cross-checked; derived] Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra). | `0` |
+| `rows[].form` | integer | yes | no | none | [single-source; single-source; derived] Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra). | `0` |
 | `rows[].form_label` | string | yes | no | none | [single-source; single-source; derived] Plain label for the form index: normal, evolved, true or ultra. | `"normal"` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
@@ -334,26 +337,26 @@ One row per unit in a region's data: rarity, level caps, level growth and how ma
 | `rows[].first_seen_version` | string | yes | no | none | [single-source; single-source; derived] Earliest game version, among the builds this dataset has made for this region, in which the ID appears. It is not the version that added it to the game. | `"14.7.0"` |
 | `rows[].form_count` | integer | yes | no | none | [single-source; single-source; derived] Number of forms this dataset lists for the unit, by the rule in docs/ID_SCHEME.md (raw rows, unitbuy evolution fields and regional names). | `0` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
-| `rows[].growth_pct_lv001_010` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 1 to 10 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv011_020` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 11 to 20 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv021_030` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 21 to 30 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv031_040` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 31 to 40 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv041_050` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 41 to 50 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv051_060` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 51 to 60 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv061_070` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 61 to 70 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv071_080` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 71 to 80 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv081_090` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 81 to 90 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv091_100` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 91 to 100 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv101_110` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 101 to 110 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv111_120` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 111 to 120 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv121_130` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 121 to 130 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv131_140` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 131 to 140 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv141_150` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 141 to 150 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv151_160` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 151 to 160 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv161_170` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 161 to 170 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv171_180` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 171 to 180 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv181_190` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 181 to 190 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].growth_pct_lv191_200` | integer | yes | no | pct | [single-source; cross-checked; source] Percent of the level-1 stat added for each level gained within levels 191 to 200 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv001_010` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 1 to 10 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv011_020` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 11 to 20 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv021_030` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 21 to 30 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv031_040` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 31 to 40 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv041_050` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 41 to 50 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv051_060` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 51 to 60 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv061_070` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 61 to 70 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv071_080` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 71 to 80 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv081_090` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 81 to 90 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv091_100` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 91 to 100 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv101_110` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 101 to 110 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv111_120` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 111 to 120 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv121_130` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 121 to 130 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv131_140` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 131 to 140 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv141_150` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 141 to 150 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv151_160` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 151 to 160 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv161_170` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 161 to 170 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv171_180` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 171 to 180 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv181_190` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 181 to 190 (row = unit_id). Level 1 itself adds nothing. | `0` |
+| `rows[].growth_pct_lv191_200` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 191 to 200 (row = unit_id). Level 1 itself adds nothing. | `0` |
 | `rows[].max_level` | integer | yes | no | none | [single-source; cross-checked; source] Highest ordinary level the unit can reach (before plus levels), as stored. | `0` |
 | `rows[].max_plus_level` | integer | yes | no | none | [single-source; cross-checked; source] Highest plus level the unit can reach, as stored. | `0` |
 | `rows[].rarity_code` | integer | yes | no | none | [single-source; cross-checked; source] Rarity tier as a code (row = unit_id). The code-to-name list is in docs/ID_SCHEME.md. | `0` |
