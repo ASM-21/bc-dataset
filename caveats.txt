@@ -7,3 +7,5 @@ not-wiki-checked
 cost-not-in-game
 no-attack-frequency
 first-seen-history
+xcheck-independence
+unnamed-rows

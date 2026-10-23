@@ -82,6 +82,8 @@ Every column and ability has two labels. The suite label says how many independe
 
 Numeric check: on EN 14.7.0, the stat columns agree with battlecatsinfo's own tables on <!-- claim:xcheck-range-en-unit_form_stats -->99.9% to 100.0%<!-- /claim --> of unit forms and <!-- claim:xcheck-range-en-enemy_stats -->100.0%<!-- /claim --> of enemies (battlecatsinfo is built from newer game versions, so a few differences are expected).
 
+<!-- caveat:xcheck-independence -->`cross-checked` rests on BCU and nyanko being independent readings of the raw files. That has not been checked: nyanko may have learned from BCU, and parts of nyanko say they were derived from the game itself (its `data/docs/GRAPHICS.md` and a comment in `data/src/graphics/tools/crash.rs` mention the decompilation). If the two are not independent, most `cross-checked` columns are really `single-source`. Details: [docs/AUDIT.md](docs/AUDIT.md).
+
 <!-- caveat:not-wiki-checked -->No column has passed the wiki sample check yet, because the wiki could not be reached from the build environment. So every registry status is `single-source` until a person records the check (docs/HUMAN_VERIFICATION.md). Details: [docs/ACCURACY.md](docs/ACCURACY.md).
 
 ## Install and usage

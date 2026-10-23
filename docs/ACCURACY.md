@@ -6,7 +6,7 @@ How far each output of this dataset can be trusted (CLAUDE.md A3). The full per-
 
 Verification (suite label):
 - **verified-in-game**: matches a person's in-game observation stored as a file in tests/golden/.
-- **cross-checked**: two independent sources agree (here: BCU and nyanko read the raw index the same way).
+- **cross-checked**: two independent sources agree (here: BCU and nyanko read the raw index the same way). Their independence has not been checked; see the caveat in README.md and docs/AUDIT.md.
 - **single-source**: one source only, or a rule derived for this dataset.
 - **unverified**: plausible, no source. Never published.
 
@@ -45,6 +45,7 @@ Every column group with a numeric check agrees on almost every row. The largest 
 - **units**: one row per `unitNNN.csv` file in the region's DataLocal folder. The build checks that file numbers run without gaps from 001 and that unitbuy.csv and unitlevel.csv have a row for each.
 - **unit_forms, unit_form_stats**: the forms listed by the form_count rule. Raw rows beyond it are not published.
 - **enemies, enemy_stats**: one row per row of t_unit.csv after its 2 header lines.
+- <!-- caveat:unnamed-rows -->**Rows are not proof that a unit or enemy is in the game.** A raw file row can belong to a unit or enemy that is not in that region's game yet, or be a placeholder. Such rows have stats but usually no row in `names`; one EN unit, for example, repeats the Cat's stats (see the unit_id check in docs/HUMAN_VERIFICATION.md). Join on `names` if you only want named units and enemies. Counts of unnamed rows per region are in docs/AUDIT.md.
 - **names**: every non-empty name for a listed form or an existing enemy, in the region's main language. Names for enemy rows that have no stats row are dropped.
 - **unit_form_abilities**: only the abilities in the registry's list. Abilities that only one source maps are not published (D-17).
 
