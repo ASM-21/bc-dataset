@@ -214,16 +214,28 @@ def _dispatch(args: argparse.Namespace, registry) -> int:
             print(f"{e['tag']}: {Path(e['zip_path']).name} ok")
         return 0
     if args.command == "golden":
-        failed = 0
         builds = {}
         for d in sorted(p for p in args.out.iterdir() if p.is_dir()):
             region, version = d.name.split("-", 1)
             builds[region] = (version, validate.load_build(d, registry))
-        for path, case in golden.load_cases(args.cases):
-            version, tables = builds.get(case["region"], ("", {}))
-            res = golden.check_case(path, case, case["region"], version, tables)
-            failed += res.outcome == "fail"
+        cases = golden.load_cases(args.cases)
+        if not cases:
+            print(f"no golden cases in {args.cases}; nothing to compare. How to record one: "
+                  "docs/HUMAN_VERIFICATION.md")
+            return 0
+        counts = {"pass": 0, "fail": 0, "skip": 0}
+        for path, case in cases:
+            if case["region"] not in builds:
+                res = golden.Result(path.name, "skip",
+                                    f"no build for region {case['region']} in {args.out}")
+            else:
+                version, tables = builds[case["region"]]
+                res = golden.check_case(path, case, case["region"], version, tables)
+            counts[res.outcome] += 1
             print(f"{res.outcome.upper():4} {res.path}: {res.detail}")
+        print(f"golden: {counts['pass']} passed, {counts['fail']} failed, {counts['skip']} waiting "
+              "for a build of their own region and game version")
+        failed = counts["fail"]
         return 1 if failed else 0
     if args.command == "crosscheck":
         results = [crosscheck.compare(d, args.battlecatsinfo, registry)

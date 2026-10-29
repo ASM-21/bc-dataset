@@ -55,3 +55,28 @@ def test_harness_on_synthetic_case(fixture_build, reg, tmp_path):
     assert golden.check_case(p, dict(case, expected=999), "en", "0.1.0", tables).outcome == "fail"
     assert golden.check_case(p, case, "en", "0.2.0", tables).outcome == "skip"
     assert golden.check_case(p, case, "jp", "0.1.0", tables).outcome == "skip"
+
+
+def test_golden_cli_with_no_cases_says_so(fixture_build, tmp_path, capsys):
+    """Audit m9: an empty case folder prints a plain note, exit 0."""
+    from bc_dataset import cli
+    assert cli.main(["golden", "--out", str(fixture_build), "--cases", str(tmp_path)]) == 0
+    assert "no golden cases" in capsys.readouterr().out
+
+
+def test_golden_cli_compares_only_same_region_and_version(fixture_build, tmp_path, capsys):
+    """A case for another game version or region waits; it never fails against other data."""
+    import yaml
+
+    from bc_dataset import cli
+    base = {"schema_version": "1.0.0", "observed_by": "SYNTHETIC", "observed_on": "2026-01-01",
+            "kind": "in-game", "evidence": "SYNTHETIC", "table": "unit_form_stats",
+            "key": {"unit_id": 0, "form": 0}, "column": "hp", "expected": 1000}
+    cases = {"SYNTHETIC_a.yml": dict(base, region="en", game_version="0.1.0"),
+             "SYNTHETIC_b.yml": dict(base, region="en", game_version="15.6.0", expected=1),
+             "SYNTHETIC_c.yml": dict(base, region="kr", game_version="0.1.0", expected=1)}
+    for name, case in cases.items():
+        (tmp_path / name).write_text(yaml.safe_dump(case), encoding="utf-8")
+    assert cli.main(["golden", "--out", str(fixture_build), "--cases", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "1 passed, 0 failed, 2 waiting" in out

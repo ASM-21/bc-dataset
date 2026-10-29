@@ -57,3 +57,16 @@ def test_run_on_fixtures(tmp_path, capsys):
                      "--work", str(tmp_path)])
     assert code == 0
     assert (tmp_path / "dist" / "en-0.1.0" / "bc-dataset-en-0.1.0.zip").is_file()
+
+
+def test_build_workflow_has_a_fixtures_dry_run():
+    """Audit m10 / spec criterion 5: build.yml can run the release path on the fixtures alone."""
+    import yaml
+    wf = yaml.safe_load((ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8"))
+    on = wf.get("on", wf.get(True))
+    assert on["workflow_dispatch"]["inputs"]["fixtures"]["default"] is False
+    job = wf["jobs"]["fixtures-dry-run"]
+    assert job["if"] == "${{ inputs.fixtures }}"
+    assert job["permissions"] == {"contents": "read"}
+    assert any(step.get("run") == "make fixtures-run" for step in job["steps"])
+    assert wf["jobs"]["build"]["if"] == "${{ !inputs.fixtures }}"
