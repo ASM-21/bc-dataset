@@ -9,6 +9,12 @@ registry/columns.yml for the cited lines). Nothing here copies their code.
   defaults inside a try block) and nyanko (column default "0") do this.
 - Unit_Explanation<N>_<lang>.csv: "|" separated in en, kr and tw, "," in jp.
 - Enemyname.tsv: one whole name per line, no separator.
+- stage<family><map>_<stage>.csv (map-based stage families): line 1 is the
+  castle line, line 2 the stage line, then one spawn line per enemy until a
+  line that is empty of digits or starts with "0," (BCU Stage.java reads them
+  this way). Comments after "//" are dropped.
+- StageName_<family>_<lang>.csv: row m names the stages of map m, one field
+  per stage, separated like Unit_Explanation files; "＠" marks the end.
 """
 
 from __future__ import annotations
@@ -23,6 +29,17 @@ REGION_LANG = {"en": "en", "jp": "ja", "kr": "ko", "tw": "tw"}
 _SELECTORS = re.compile("[︀-️\U000e0100-\U000e01ef]")
 _GARBAGE_ID = re.compile(r"^[0-9_-]+$")
 PLACEHOLDER_NAMES = {"ダミー"}
+
+
+STAGE_FILE_RE = re.compile(r"^stage(?P<family>[A-Z]+)(?P<map>\d{3})_(?P<stage>\d{2})\.csv$")
+# Map-based stage families published in stages and stage_spawns (docs/ID_SCHEME.md).
+# Each one was matched family by family with battlecatsinfo's stage tables. Left out:
+# the main chapters (stageNN, stageW, stageSpace, stageZ, stageNormal files, which
+# use other layouts) and DM, which battlecatsinfo does not publish and BCU skips.
+STAGE_FAMILIES = ("EX", "G", "L", "RA", "RB", "RC", "RCA", "RH", "RM", "RN", "RNA", "RND",
+                  "RQ", "RR", "RS", "RSR", "RT", "RV")
+STAGE_NAME_FILE = {"EX": "RE"}
+STAGE_NAME_END = "＠"
 
 
 class RawFormatError(Exception):
@@ -109,6 +126,59 @@ def form_names(path: Path) -> list[str | None]:
                 name = None
         names.append(name)
     return names
+
+
+def stage_files(data_local: Path) -> dict[tuple[str, int, int], Path]:
+    """(family, map, stage) -> path, for the published stage families."""
+    found = {}
+    for path in data_local.iterdir():
+        match = STAGE_FILE_RE.match(path.name)
+        if match and match.group("family") in STAGE_FAMILIES:
+            key = (match.group("family"), int(match.group("map")), int(match.group("stage")))
+            found[key] = path
+    return dict(sorted(found.items()))
+
+
+def stage_lines(path: Path) -> tuple[list[str], list[str], list[list[str]]]:
+    """(castle line, stage line, spawn lines) of a map-based stage file, as cells."""
+    lines = []
+    for line in read_text(path).split("\n"):
+        body = line.split("//", 1)[0].strip()
+        if body:
+            lines.append(body)
+    if len(lines) < 2:
+        raise RawFormatError(f"{path.name}: fewer than 2 lines (castle line and stage line)")
+
+    def cells(body: str) -> list[str]:
+        return [c.strip() for c in body.split(",")]
+
+    spawns = []
+    for body in lines[2:]:
+        if not body[0].isdigit() or body.startswith("0,"):
+            break
+        spawns.append(cells(body))
+    return cells(lines[0]), cells(lines[1]), spawns
+
+
+def stage_names(path: Path) -> dict[tuple[int, int], str]:
+    """(map, stage) -> name from StageName_<family>_<lang>.csv; missing file gives {}."""
+    if not path.is_file():
+        return {}
+    text = read_text(path)
+    sep = "|" if "|" in text else ","
+    lines = text.split("\n")
+    while lines and not lines[-1].strip():
+        lines.pop()
+    out = {}
+    # Every line is kept, even an empty one, so that line m stays map m.
+    for map_index, parts in enumerate(line.split(sep) for line in lines):
+        for stage_index, part in enumerate(parts):
+            if part.strip() == STAGE_NAME_END:
+                break
+            name = clean_name(part)
+            if name is not None:
+                out[(map_index, stage_index)] = name
+    return out
 
 
 def enemy_names(path: Path) -> list[str | None]:

@@ -10,6 +10,7 @@
       "lang": "ja", 
       "name": "わんこ", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -20,6 +21,7 @@
       "lang": "ja", 
       "name": "にょろ", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -30,6 +32,7 @@
       "lang": "ja", 
       "name": "例のヤツ", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -40,6 +43,7 @@
       "lang": "ja", 
       "name": "カバちゃん", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -50,6 +54,7 @@
       "lang": "ja", 
       "name": "ブタヤロウ", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -60,6 +65,7 @@
       "lang": "ja", 
       "name": "ジャッキー・ペン", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -70,6 +76,7 @@
       "lang": "ja", 
       "name": "ゴリさん", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -80,6 +87,7 @@
       "lang": "ja", 
       "name": "メェメェ", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -90,6 +98,7 @@
       "lang": "ja", 
       "name": "ゴマさま", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -100,6 +109,7 @@
       "lang": "ja", 
       "name": "パオン", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -110,6 +120,7 @@
       "lang": "ja", 
       "name": "カ・ンガリュ", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -120,6 +131,7 @@
       "lang": "ja", 
       "name": "一角くん", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -130,6 +142,7 @@
       "lang": "ja", 
       "name": "クマ先生", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -140,6 +153,7 @@
       "lang": "ja", 
       "name": "ワニック", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -150,6 +164,7 @@
       "lang": "ja", 
       "name": "ウサ銀", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -160,6 +175,7 @@
       "lang": "ja", 
       "name": "リッスントゥミー", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -170,6 +186,7 @@
       "lang": "ja", 
       "name": "ブラックマ", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -180,6 +197,7 @@
       "lang": "ja", 
       "name": "赤羅我王", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -190,6 +208,7 @@
       "lang": "ja", 
       "name": "カオル君", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -200,9 +219,10 @@
       "lang": "ja", 
       "name": "カンバン娘", 
       "region": "jp", 
+      "stage_id": null, 
       "unit_id": null
     }
   ], 
-  "schema_version": "1.0.0", 
+  "schema_version": "1.1.0", 
   "table": "names"
 }

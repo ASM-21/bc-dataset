@@ -97,6 +97,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--battlecatsinfo", type=Path, required=True,
                    help="data/ folder of a battlecatsinfo checkout at the pinned commit")
     p.add_argument("--write", type=Path, help="YAML file for the result")
+    p.add_argument("--write-stages", type=Path,
+                   help="YAML file for the stage comparison (stages, stage_spawns, names)")
 
     p = sub.add_parser("schemas", help="write or check schemas generated from the registry")
     p.add_argument("--check", action="store_true")
@@ -237,6 +239,16 @@ def _dispatch(args: argparse.Namespace, registry) -> int:
                           "public."),
                "results": results}
         text = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=100)
+        if args.write_stages:
+            dirs = sorted(p for p in args.out.iterdir() if p.is_dir())
+            sdoc = dict(doc, what=("Value-by-value comparison of the stage tables and stage names "
+                                   "with battlecatsinfo's stage.tsv."),
+                        results=[crosscheck.compare_stages(d, args.battlecatsinfo, registry)
+                                 for d in dirs])
+            args.write_stages.write_text(
+                yaml.safe_dump(sdoc, sort_keys=False, allow_unicode=True, width=100),
+                encoding="utf-8")
+            print(f"wrote {args.write_stages}")
         if args.write:
             args.write.write_text(text, encoding="utf-8")
             print(f"wrote {args.write}")

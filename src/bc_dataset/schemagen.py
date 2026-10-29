@@ -19,11 +19,17 @@ UNIT_MAP = {"frames": "frames", "percent": "pct", "cost": "cost", "seconds": "se
 JSON_TYPES = {"integer": "integer", "boolean": "boolean", "string": "string"}
 STRING_EXAMPLES = {"region": "en", "game_version": "14.7.0", "lang": "en",
                    "entity_type": "unit_form", "form_label": "normal", "ability": "freeze",
-                   "first_seen_version": "14.7.0", "name": "(a display name)"}
+                   "first_seen_version": "14.7.0", "name": "(a display name)",
+                   "stage_id": "RS-000-00", "stage_family": "RS"}
 ENUMS = {"region": ["en", "jp", "kr", "tw"], "lang": ["en", "ja", "ko", "tw"],
-         "entity_type": ["unit_form", "enemy"],
+         "entity_type": ["unit_form", "enemy", "stage"],
          "form_label": ["normal", "evolved", "true", "ultra"]}
 VERSION_PATTERN = r"^[0-9]+(\.[0-9]+)+$"
+STAGE_ID_PATTERN = r"^[A-Z]+-[0-9]{3}-[0-9]{2}$"
+STAGE_MINIMUM_0 = {"map_index", "stage_index", "line_index", "stage_width", "enemy_base_hp",
+                   "max_enemies", "time_limit_min", "enemy_base_enemy_id", "spawn_count",
+                   "layer_front", "layer_back", "boss_code", "magnification_hp_pct",
+                   "magnification_atk_pct", "cat_deaths_trigger", "base_hp_trigger"}
 
 
 def _prop(name: str, dtype: str, unit: str | None, description: str, nullable: bool,
@@ -54,6 +60,14 @@ def _prop(name: str, dtype: str, unit: str | None, description: str, nullable: b
         prop["minimum"] = 0
     if name.startswith("attack_") and name.endswith("_damage"):
         prop["minimum"] = 0
+    if name in STAGE_MINIMUM_0 and dtype == "integer":
+        prop["minimum"] = 0
+    if name == "boss_code":
+        prop["maximum"] = 2
+    if name == "stage_id":
+        prop["pattern"] = STAGE_ID_PATTERN
+    if name == "stage_family":
+        prop["pattern"] = r"^[A-Z]+$"
     return prop
 
 

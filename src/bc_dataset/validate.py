@@ -34,7 +34,7 @@ ROWCOUNT_MIN = 0.90
 ROWCOUNT_MAX = 1.50
 CHANGED_MAX = 0.25
 TEXT_COLUMNS = {"region", "game_version", "lang", "entity_type", "form_label", "ability",
-                "first_seen_version", "name"}
+                "first_seen_version", "name", "stage_id", "stage_family"}
 NAME_MAX_LEN = 120
 
 
@@ -121,9 +121,14 @@ def check_keys(tables: dict[str, list[dict]], tag: str) -> list[Failure]:
                                      f"{t.name}: {len(missing)} rows point to no {target} row"))
     forms = {(r["region"], r["unit_id"], r["form"]) for r in tables["unit_forms"]}
     enemies = {(r["region"], r["enemy_id"]) for r in tables["enemies"]}
+    stages = {(r["region"], r["stage_id"]) for r in tables["stages"]}
     for r in tables["names"]:
-        ok = ((r["region"], r["unit_id"], r["form"]) in forms if r["entity_type"] == "unit_form"
-              else (r["region"], r["enemy_id"]) in enemies)
+        if r["entity_type"] == "unit_form":
+            ok = (r["region"], r["unit_id"], r["form"]) in forms
+        elif r["entity_type"] == "stage":
+            ok = (r["region"], r["stage_id"]) in stages
+        else:
+            ok = (r["region"], r["enemy_id"]) in enemies
         if not ok:
             fails.append(Failure(f"gate-keys-{tag}", f"names: {r} points to no row"))
             break
@@ -193,7 +198,8 @@ def regional_differences(path: Path) -> set[tuple[str, str, str, str]]:
 
 REGION_TABLES = {"units": ("unit_id",), "unit_forms": ("unit_id", "form"),
                  "unit_form_stats": ("unit_id", "form"), "enemies": ("enemy_id",),
-                 "enemy_stats": ("enemy_id",)}
+                 "enemy_stats": ("enemy_id",), "stages": ("stage_id",),
+                 "stage_spawns": ("stage_id", "line_index")}
 
 
 def region_diffs(a: dict[str, list[dict]], b: dict[str, list[dict]]

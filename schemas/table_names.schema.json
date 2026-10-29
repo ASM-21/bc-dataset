@@ -2,7 +2,7 @@
   "$id": "https://github.com/ASM-21/bc-dataset/schemas/names.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Display names of unit forms and enemies in the region's main language. Names only, no descriptions. Columns: region, game_version, lang, entity_type, unit_id, form, enemy_id, name.",
+  "description": "Display names of unit forms, enemies and stages in the region's main language. Names only, no descriptions. Columns: region, game_version, lang, entity_type, unit_id, form, enemy_id, stage_id, name.",
   "properties": {
     "game_version": {
       "description": "Game version of the source data.",
@@ -48,10 +48,11 @@
             "x-unit": null
           },
           "entity_type": {
-            "description": "[single-source; single-source; derived] What the name belongs to: unit_form or enemy.",
+            "description": "[single-source; single-source; derived] What the name belongs to: unit_form, enemy or stage.",
             "enum": [
               "unit_form",
-              "enemy"
+              "enemy",
+              "stage"
             ],
             "examples": [
               "unit_form"
@@ -96,7 +97,7 @@
             "x-unit": null
           },
           "name": {
-            "description": "[single-source; single-source; source] Display name in the region's main language. Unit files: first field of row k is the name of form k of unit_id N-1. Enemyname.tsv: line k is the name of enemy_id k.",
+            "description": "[single-source; single-source; source] Display name in the region's main language. Unit files: first field of row k is the name of form k of unit_id N-1. Enemyname.tsv: line k is the name of enemy_id k. StageName files: field s of line m is the name of stage s of map m.",
             "examples": [
               "(a display name)"
             ],
@@ -115,6 +116,18 @@
               "en"
             ],
             "type": "string",
+            "x-unit": null
+          },
+          "stage_id": {
+            "description": "[single-source; single-source; derived] Stage ID for stage names (empty for unit and enemy names). Row m, field s of resLocal/StageName_<family>_<lang>.csv names map m, stage s of the family; the EX family uses the file StageName_RE.",
+            "examples": [
+              "RS-000-00"
+            ],
+            "pattern": "^[A-Z]+-[0-9]{3}-[0-9]{2}$",
+            "type": [
+              "string",
+              "null"
+            ],
             "x-unit": null
           },
           "unit_id": {
@@ -138,6 +151,7 @@
           "unit_id",
           "form",
           "enemy_id",
+          "stage_id",
           "name"
         ],
         "type": "object"
@@ -148,7 +162,7 @@
     "schema_version": {
       "description": "Version of the table schemas, SemVer.",
       "examples": [
-        "1.0.0"
+        "1.1.0"
       ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",

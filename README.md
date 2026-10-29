@@ -55,7 +55,7 @@ Rows per table in the current build (from `data/state/`, written by the pipeline
 | unit_form_abilities | <!-- claim:rows-en-unit_form_abilities -->3,884<!-- /claim --> | <!-- claim:rows-jp-unit_form_abilities -->3,895<!-- /claim --> | <!-- claim:rows-kr-unit_form_abilities -->3,902<!-- /claim --> | <!-- claim:rows-tw-unit_form_abilities -->3,887<!-- /claim --> |
 | enemies | <!-- claim:rows-en-enemies -->750<!-- /claim --> | <!-- claim:rows-jp-enemies -->760<!-- /claim --> | <!-- claim:rows-kr-enemies -->750<!-- /claim --> | <!-- claim:rows-tw-enemies -->750<!-- /claim --> |
 | enemy_stats | <!-- claim:rows-en-enemy_stats -->750<!-- /claim --> | <!-- claim:rows-jp-enemy_stats -->760<!-- /claim --> | <!-- claim:rows-kr-enemy_stats -->750<!-- /claim --> | <!-- claim:rows-tw-enemy_stats -->750<!-- /claim --> |
-| names | <!-- claim:rows-en-names -->2,380<!-- /claim --> | <!-- claim:rows-jp-names -->2,604<!-- /claim --> | <!-- claim:rows-kr-names -->2,412<!-- /claim --> | <!-- claim:rows-tw-names -->2,432<!-- /claim --> |
+| names | <!-- claim:rows-en-names -->6,932<!-- /claim --> | <!-- claim:rows-jp-names -->7,566<!-- /claim --> | <!-- claim:rows-kr-names -->6,942<!-- /claim --> | <!-- claim:rows-tw-names -->7,008<!-- /claim --> |
 
 Each release also has `_columns` (the registry slice: every column with its meaning, sources and status) and `_versions` (source commit, retrieval time, row counts and CSV hashes).
 
@@ -76,8 +76,8 @@ Every column and ability has two labels. The suite label says how many independe
 | Suite label | What it means | Columns and abilities |
 |---|---|---|
 | verified-in-game | Matches a person's in-game observation stored in tests/golden/ | <!-- claim:verification-verified-in-game -->0<!-- /claim --> |
-| cross-checked | Two independent sources agree: BCU reads the index that way and battlecatsinfo's own tables hold the same values | <!-- claim:verification-cross-checked -->28<!-- /claim --> |
-| single-source | One source only, or a derived rule | <!-- claim:verification-single-source -->139<!-- /claim --> |
+| cross-checked | Two independent sources agree: BCU reads the index that way and battlecatsinfo's own tables hold the same values | <!-- claim:verification-cross-checked -->49<!-- /claim --> |
+| single-source | One source only, or a derived rule | <!-- claim:verification-single-source -->148<!-- /claim --> |
 | unverified | No source; never published | <!-- claim:verification-unverified -->0<!-- /claim --> |
 
 Numeric check: on EN 14.7.0, the stat columns agree with battlecatsinfo's own tables on <!-- claim:xcheck-range-en-unit_form_stats -->99.9% to 100.0%<!-- /claim --> of unit forms and <!-- claim:xcheck-range-en-enemy_stats -->100.0%<!-- /claim --> of enemies (battlecatsinfo is built from newer game versions, so a few differences are expected).

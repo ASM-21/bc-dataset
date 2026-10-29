@@ -1871,13 +1871,14 @@ columns:
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
 - table: names
   name: name
-  raw_file: resLocal/Unit_Explanation<N>_<lang>.csv | resLocal/Enemyname.tsv
+  raw_file: resLocal/Unit_Explanation<N>_<lang>.csv | resLocal/Enemyname.tsv | resLocal/StageName_<family>_<lang>.csv
   raw_index: 0
   transform: raw
   dtype: string
   unit: none
   meaning: 'Display name in the region''s main language. Unit files: first field of row k is the name
-    of form k of unit_id N-1. Enemyname.tsv: line k is the name of enemy_id k.'
+    of form k of unit_id N-1. Enemyname.tsv: line k is the name of enemy_id k. StageName files: field
+    s of line m is the name of stage s of map m.'
   higher_is_better: neutral
   sources:
   - source: nyanko
@@ -1890,11 +1891,15 @@ columns:
   - source: battlecatsinfo_xcheck
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: JP names compared with cat.tsv name_jp and enemy.tsv name_jp
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: jp and tw stage names compared with stage.tsv name_jp and name_tw (stage_names)
   status: single-source
   verification: single-source
   notes: 'Separator: ''|'' in en, kr and tw files and '','' in jp files (nyanko detects it from the content).
-    Empty names, names equal to the previous form, digit-only names and the placeholder ダミー are dropped,
-    following nyanko. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    Empty names, names equal to the previous form, digit-only names and the placeholder ダミー are dropped;
+    the repeated-name rule is stricter than nyanko''s (D-31). In StageName files the field ＠ ends a line.
+    Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.'
 - table: unit_form_abilities
   name: ability
@@ -2548,7 +2553,7 @@ columns:
   transform: derived
   dtype: string
   unit: none
-  meaning: 'What the name belongs to: unit_form or enemy.'
+  meaning: 'What the name belongs to: unit_form, enemy or stage.'
   higher_is_better: neutral
   sources:
   - source: registry
@@ -2616,6 +2621,688 @@ columns:
   status: single-source
   verification: single-source
   notes: ''
+- table: stages
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources: &id001
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: stages
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources: *id001
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: stages
+  name: stage_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for
+    example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md.'
+  higher_is_better: neutral
+  sources:
+  - &id002
+    source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L1388
+    showed: String[] segments = str.replaceAll("stage[A-Z]+", "").replace(".csv", "").split("_");
+  - &id003
+    source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L1391
+    showed: id0 = Integer.parseInt(segments[0]);
+  - &id004
+    source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L1392
+    showed: id1 = Integer.parseInt(segments[1]);
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: family_pairing per region (jp, 15.0.0) - in every family most stages have the same enemy
+      list as battlecatsinfo's stage with the same map and stage number
+  status: single-source
+  verification: cross-checked
+  notes: The family code is kept as written in the file name.
+- table: stages
+  name: stage_family
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: The family code from the raw file name, for example RS in stageRS000_00.csv. Each family is
+    one group of maps (docs/ID_SCHEME.md lists them).
+  higher_is_better: neutral
+  sources:
+  - *id002
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: each family matches exactly one battlecatsinfo stage category
+  status: single-source
+  verification: cross-checked
+  notes: ''
+- table: stages
+  name: map_index
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: 'Map number inside the family: the three digits after the family code in the file name.'
+  higher_is_better: neutral
+  sources:
+  - *id003
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: map numbers line up with battlecatsinfo's map numbers
+  status: single-source
+  verification: cross-checked
+  notes: ''
+- table: stages
+  name: stage_index
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: 'Stage number inside the map: the two digits after the underscore in the file name.'
+  higher_is_better: neutral
+  sources:
+  - *id004
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: stage numbers line up with battlecatsinfo's stage numbers
+  status: single-source
+  verification: cross-checked
+  notes: ''
+- table: stages
+  name: stage_width
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, line 2
+  raw_index: 0
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Length of the battlefield, as stored in the raw file.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L176
+    showed: len = Integer.parseInt(strs[0]);
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/stage.js#L68
+    showed: 'len: parseInt(entry.len, 10),'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L2
+    showed: 幅 (width)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: stage_width agreement
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stages
+  name: enemy_base_hp
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, line 2
+  raw_index: 1
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Hit points of the enemy base. In timed stages (time_limit_min above 0) the base cannot be destroyed
+    in BCU, which ignores this value there.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L177
+    showed: health = Integer.parseInt(strs[1]);
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/stage.js#L66
+    showed: 'hp: parseInt(entry.health, 10),'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L2
+    showed: 城体力 (castle hit points)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: enemy_base_hp agreement
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stages
+  name: max_enemies
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, line 2
+  raw_index: 5
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Most enemies on the field at once, as stored in the raw file. BCU caps the value at 50 and
+    battlecatsinfo shows 50 for the larger raw values; the raw value is published.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L181
+    showed: max = Math.min(50, Integer.parseInt(strs[5]));
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/stage.js#L76
+    showed: 'max: parseInt(entry.max, 10),'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L2
+    showed: 出現最大数 (most appearances)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: max_enemies agreement (after the cap)
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stages
+  name: enemy_base_enemy_id
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, line 2
+  raw_index: 6
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: enemy_id of the enemy that stands in for the enemy base (raw value minus 2), or empty when
+    the raw value is below 2 and the stage has an ordinary base.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L194
+    showed: int isBase = Integer.parseInt(strs[6]) - 2;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1401
+    showed: if (strs[6].length == 2) { ... （敵塔）
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: spawn lines whose enemy equals this id are exactly battlecatsinfo's enemy-base lines
+  status: single-source
+  verification: cross-checked
+  notes: The raw file's own comment on this line says the fields from here on are unused, but both sources
+    read it; the comment is out of date for this field.
+- table: stages
+  name: time_limit_min
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, line 2
+  raw_index: 7
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Time limit in minutes for timed stages; 0 means no time limit. BCU multiplies it by 60 and
+    by 30 frames per second.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L182
+    showed: 'timeLimit = strs.length >= 8 ? Math.max(Integer.parseInt(strs[7]), 0) : 0;'
+  status: single-source
+  verification: single-source
+  notes: battlecatsinfo does not publish this field, so only BCU supports it.
+- table: stage_spawns
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources: *id001
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: stage_spawns
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources: *id001
+  status: single-source
+  verification: single-source
+  notes: ''
+- table: stage_spawns
+  name: stage_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for
+    example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md.'
+  higher_is_better: neutral
+  sources:
+  - *id002
+  - *id003
+  - *id004
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: family_pairing per region (jp, 15.0.0) - in every family most stages have the same enemy
+      list as battlecatsinfo's stage with the same map and stage number
+  status: single-source
+  verification: cross-checked
+  notes: The family code is kept as written in the file name.
+- table: stage_spawns
+  name: line_index
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Position of the spawn line in the stage file, from 0, in file order.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L198
+    showed: while (!qs.isEmpty()) ... ll.add(data);
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: battlecatsinfo lists the lines in the same order
+  status: single-source
+  verification: cross-checked
+  notes: BCU stores the lines in reverse order internally; this table keeps the file order.
+- table: stage_spawns
+  name: enemy_id
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 0
+  transform: minus2
+  dtype: integer
+  unit: none
+  meaning: 'enemy_id of the enemy this line spawns: the raw value minus 2.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L219
+    showed: data[0] -= 2;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1343
+    showed: const enemy = parseInt(strs[0], 36);
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L3
+    showed: ID
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: enemy_id agreement
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stage_spawns
+  name: spawn_count
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 1
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: How many of this enemy the line spawns; 0 means no limit.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/SCDef.java#L71
+    showed: N = 1
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1382
+    showed: makeTd(tr, strs[1] || "無限"); // count
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L3
+    showed: 出現数(0で無制限) (appearances, 0 = unlimited)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: spawn_count agreement
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stage_spawns
+  name: first_spawn_frames
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 2
+  transform: x2
+  dtype: integer
+  unit: frames
+  meaning: 'Time of the first spawn: raw value times 2, in frames (30 per second). See first_spawn_after_trigger
+    for when the count starts.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L220
+    showed: data[2] *= 2;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1389
+    showed: makeTd(tr, TI(strs[2]));
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L3
+    showed: 初登場F (first appearance)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: first_spawn_frames agreement (sign aside)
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stage_spawns
+  name: respawn_min_frames
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 3
+  transform: x2
+  dtype: integer
+  unit: frames
+  meaning: 'Shortest wait before the line spawns again: raw value times 2, in frames.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L221
+    showed: data[3] *= 2;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1392
+    showed: if (strs[3]) { ... strs[3] + '~' + strs[4]
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L3
+    showed: 再登場最低F (shortest re-appearance)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: respawn_min_frames agreement
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stage_spawns
+  name: respawn_max_frames
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 4
+  transform: x2
+  dtype: integer
+  unit: frames
+  meaning: 'Longest wait before the line spawns again: raw value times 2, in frames.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L222
+    showed: data[4] *= 2;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1392
+    showed: if (strs[3]) { ... strs[3] + '~' + strs[4]
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L3
+    showed: 再登場最高F (longest re-appearance)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: respawn_max_frames agreement
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stage_spawns
+  name: base_hp_trigger
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 5
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: The line spawns only once the enemy base is at or below this percent of its hit points. In
+    timed stages (time_limit_min above 0) BCU reads it as damage dealt to the base instead. Set to 0 on
+    the enemy-base line. See docs/ID_SCHEME.md for the swap rule.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L164
+    showed: 'int c0 = !s.trail ? Math.min(line.castle_0, 100) : line.castle_0;'
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L225
+    showed: data[9] = data[5]; data[5] = 100;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L250
+    showed: data[SCDef.C0] = 0;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1384
+    showed: const tower = strs[5];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/layouts/stage.html.hbs#L371
+    showed: 城堡體力觸發 (castle hit point trigger)
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L3
+    showed: 城連動出現％ (appearance linked to castle, percent)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: base_hp_trigger agreement
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stage_spawns
+  name: layer_front
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 6
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Frontmost lane layer the enemy may appear on.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L84
+    showed: e.getEntity(b, data, multi, mulatk, data.layer_0, data.layer_1, ...)
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L3
+    showed: 手前ライン (front line)
+  status: single-source
+  verification: single-source
+  notes: battlecatsinfo does not publish layers. The raw file's own comment names the field; it is supporting
+    evidence, not a counted source.
+- table: stage_spawns
+  name: layer_back
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 7
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Backmost lane layer the enemy may appear on.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L84
+    showed: e.getEntity(b, data, multi, mulatk, data.layer_0, data.layer_1, ...)
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L3
+    showed: 奥ライン (back line)
+  status: single-source
+  verification: single-source
+  notes: battlecatsinfo does not publish layers. The raw file's own comment names the field; it is supporting
+    evidence, not a counted source.
+- table: stage_spawns
+  name: boss_code
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 8
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: 0 for an ordinary enemy, 1 for a boss, 2 for a boss whose arrival also shakes the screen with
+    a boss shockwave.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L70
+    showed: if (data.boss >= 1 && !b.shock)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L73
+    showed: data.boss == 2 ... SHAKE_MODE_BOSS
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1406
+    showed: if (strs[6][0] == '2') ... （魔王、震波）; '1' ... （魔王）
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L3
+    showed: ボスフラグ (boss flag)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: boss_code agreement
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stage_spawns
+  name: magnification_hp_pct
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 9
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: Hit point magnification of the enemy on this line, in percent, before any star or crown multiplier.
+    100 when the line has no value. See docs/ID_SCHEME.md for the swap rule.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L217
+    showed: data[i] = 100;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L225
+    showed: data[9] = data[5]; data[5] = 100;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1353
+    showed: '[stageMult, stageAtkMult] = strs[7].split(''+'');'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/stageRN000_00.csv#L3
+    showed: 強さ倍率 (strength multiplier)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: magnification_hp_pct agreement
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stage_spawns
+  name: magnification_atk_pct
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 11
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: 'Attack magnification in percent: raw index 11 when it is present and not 0, otherwise the
+    same as magnification_hp_pct.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L234
+    showed: data[SCDef.M1] = Integer.parseInt(ss[11]); (0 -> M)
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1353
+    showed: '[stageMult, stageAtkMult] = strs[7].split(''+'');'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: magnification_atk_pct agreement
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stage_spawns
+  name: first_spawn_after_trigger
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 12
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: True when raw index 12 is 1. BCU then counts the first-spawn time only from the moment the
+    base_hp_trigger is reached, instead of from the start of the battle.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L242
+    showed: data[SCDef.S0] *= -1;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L156
+    showed: if (inHealth(data, i, true) && rem[i] < 0) rem[i] *= -1;
+  status: single-source
+  verification: single-source
+  notes: battlecatsinfo shows a negative first-spawn time on exactly these lines (see
+    first_spawn_after_trigger in registry/checks/battlecatsinfo_stage_crosscheck.yml), but it does
+    not say what the sign means, so the meaning rests on BCU alone.
+- table: stage_spawns
+  name: cat_deaths_trigger
+  raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_index: 13
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: How many cat units must be defeated before this line can spawn; 0 means no such condition.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L55
+    showed: '... && killCounter[i] == 0'
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L246
+    showed: data[SCDef.KC] = Integer.parseInt(ss[13]);
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/layouts/stage.html.hbs#L374
+    showed: 貓咪陣亡總數 (total cats defeated)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: cat_deaths_trigger agreement
+  status: single-source
+  verification: cross-checked
+  notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
+    is recorded in registry/checks/.
+- table: stage_spawns
+  name: is_enemy_base
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: boolean
+  unit: none
+  meaning: True when this line's enemy is the stage's enemy_base_enemy_id, so the enemy stands in for
+    the enemy base.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L249
+    showed: if (data[0] == isBase) data[SCDef.C0] = 0;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1401
+    showed: if (strs[6].length == 2) ... （敵塔）
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: is_enemy_base agreement (battlecatsinfo marks these lines as the enemy base)
+  status: single-source
+  verification: cross-checked
+  notes: ''
+- table: names
+  name: stage_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Stage ID for stage names (empty for unit and enemy names). Row m, field s of resLocal/StageName_<family>_<lang>.csv
+    names map m, stage s of the family; the EX family uses the file StageName_RE.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/resLocal/StageName_RS_en.csv#L1
+    showed: Rich Cat (Easy)|Rich Cat (Normal)|Rich Cat (Hard)|＠
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: jp stage names equal battlecatsinfo's name_jp for the same stage
+  status: single-source
+  verification: single-source
+  notes: BCU does not read these files in the code that was read, so only one counted source supports
+    the layout.
 abilities:
 - ability: strong_against
   kind: flag
@@ -3941,3 +4628,33 @@ not_published:
   - 62
   reason: Not published in v1. Indices 20, 23, 24, 25 and 26 are read only to derive units.form_count
     (docs/ID_SCHEME.md).
+- raw_file: DataLocal/stage<family><map>_<stage>.csv, line 1
+  raw_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  reason: The castle line. Index 0 is a castle image number (graphics, not a game fact this dataset
+    needs) and BCU reads index 1 as a continuation flag; battlecatsinfo does not publish either, so
+    neither has a second source. Not published in v1.
+- raw_file: DataLocal/stage<family><map>_<stage>.csv, line 2
+  raw_indices:
+  - 2
+  - 3
+  - 4
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  reason: Indices 2 and 3 (enemy production minimum and maximum) and 4 (background number) are read by
+    both BCU and battlecatsinfo, but neither says how they act in battle; index 8 is BCU's boss guard
+    flag with no second source; indices 9 to 12 are not read by BCU. Not published in v1.
+- raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
+  raw_indices:
+  - 10
+  - 14
+  reason: BCU reads index 10 as a score value for score-type stages, with no second source; index 14
+    and later are not read by BCU. Not published in v1.

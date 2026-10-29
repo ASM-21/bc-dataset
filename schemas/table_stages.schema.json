@@ -1,0 +1,192 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/stages.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One row per stage of the map-based stage families (not the main chapters), with the base data from the stage file's second line. See docs/ID_SCHEME.md for stage_id. Columns: region, game_version, stage_id, stage_family, map_index, stage_index, stage_width, enemy_base_hp, max_enemies, enemy_base_enemy_id, time_limit_min.",
+  "properties": {
+    "game_version": {
+      "description": "Game version of the source data.",
+      "examples": [
+        "14.7.0"
+      ],
+      "pattern": "^[0-9]+(\\.[0-9]+)+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "region": {
+      "description": "Region code.",
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "rows": {
+      "description": "The table rows, sorted by primary key.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "enemy_base_enemy_id": {
+            "description": "[single-source; cross-checked; derived] enemy_id of the enemy that stands in for the enemy base (raw value minus 2), or empty when the raw value is below 2 and the stage has an ordinary base.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "enemy_base_hp": {
+            "description": "[single-source; cross-checked; source] Hit points of the enemy base. In timed stages (time_limit_min above 0) the base cannot be destroyed in BCU, which ignores this value there.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "game_version": {
+            "description": "[single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name.",
+            "examples": [
+              "14.7.0"
+            ],
+            "pattern": "^[0-9]+(\\.[0-9]+)+$",
+            "type": "string",
+            "x-unit": null
+          },
+          "map_index": {
+            "description": "[single-source; cross-checked; derived] Map number inside the family: the three digits after the family code in the file name.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "max_enemies": {
+            "description": "[single-source; cross-checked; source] Most enemies on the field at once, as stored in the raw file. BCU caps the value at 50 and battlecatsinfo shows 50 for the larger raw values; the raw value is published.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "region": {
+            "description": "[single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name.",
+            "enum": [
+              "en",
+              "jp",
+              "kr",
+              "tw"
+            ],
+            "examples": [
+              "en"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "stage_family": {
+            "description": "[single-source; cross-checked; derived] The family code from the raw file name, for example RS in stageRS000_00.csv. Each family is one group of maps (docs/ID_SCHEME.md lists them).",
+            "examples": [
+              "RS"
+            ],
+            "pattern": "^[A-Z]+$",
+            "type": "string",
+            "x-unit": null
+          },
+          "stage_id": {
+            "description": "[single-source; cross-checked; derived] Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md.",
+            "examples": [
+              "RS-000-00"
+            ],
+            "pattern": "^[A-Z]+-[0-9]{3}-[0-9]{2}$",
+            "type": "string",
+            "x-unit": null
+          },
+          "stage_index": {
+            "description": "[single-source; cross-checked; derived] Stage number inside the map: the two digits after the underscore in the file name.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "stage_width": {
+            "description": "[single-source; cross-checked; source] Length of the battlefield, as stored in the raw file.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "time_limit_min": {
+            "description": "[single-source; single-source; source] Time limit in minutes for timed stages; 0 means no time limit. BCU multiplies it by 60 and by 30 frames per second.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "region",
+          "game_version",
+          "stage_id",
+          "stage_family",
+          "map_index",
+          "stage_index",
+          "stage_width",
+          "enemy_base_hp",
+          "max_enemies",
+          "enemy_base_enemy_id",
+          "time_limit_min"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of the table schemas, SemVer.",
+      "examples": [
+        "1.1.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "table": {
+      "const": "stages",
+      "description": "Table name.",
+      "examples": [
+        "stages"
+      ],
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "table",
+    "region",
+    "game_version",
+    "rows"
+  ],
+  "title": "Table: Stages (stages)",
+  "type": "object"
+}

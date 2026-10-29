@@ -92,7 +92,7 @@ def test_abilities(fixture_build, reg):
 
 
 def test_names(fixture_build, reg):
-    en = en_tables(fixture_build, reg)["names"]
+    en = [r for r in en_tables(fixture_build, reg)["names"] if r["entity_type"] != "stage"]
     assert [(r["entity_type"], r["unit_id"], r["form"], r["enemy_id"]) for r in en] == [
         ("enemy", None, None, 0), ("enemy", None, None, 1),
         ("unit_form", 0, 0, None), ("unit_form", 0, 1, None), ("unit_form", 1, 0, None),

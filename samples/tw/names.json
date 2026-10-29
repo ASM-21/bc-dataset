@@ -10,6 +10,7 @@
       "lang": "tw", 
       "name": "狗仔", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -20,6 +21,7 @@
       "lang": "tw", 
       "name": "扭扭蛇", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -30,6 +32,7 @@
       "lang": "tw", 
       "name": "團結筷子幫", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -40,6 +43,7 @@
       "lang": "tw", 
       "name": "河馬將", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -50,6 +54,7 @@
       "lang": "tw", 
       "name": "豬野郎", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -60,6 +65,7 @@
       "lang": "tw", 
       "name": "企鵝大哥", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -70,6 +76,7 @@
       "lang": "tw", 
       "name": "大猩猩", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -80,6 +87,7 @@
       "lang": "tw", 
       "name": "咩咩", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -90,6 +98,7 @@
       "lang": "tw", 
       "name": "斑海豹桑", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -100,6 +109,7 @@
       "lang": "tw", 
       "name": "澎湃", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -110,6 +120,7 @@
       "lang": "tw", 
       "name": "袋拳", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -120,6 +131,7 @@
       "lang": "tw", 
       "name": "一角君", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -130,6 +142,7 @@
       "lang": "tw", 
       "name": "熊熊老師", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -140,6 +153,7 @@
       "lang": "tw", 
       "name": "鱷魚宅宅", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -150,6 +164,7 @@
       "lang": "tw", 
       "name": "臭老兔", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -160,6 +175,7 @@
       "lang": "tw", 
       "name": "松鼠阿嘎", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -170,6 +186,7 @@
       "lang": "tw", 
       "name": "黑熊", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -180,6 +197,7 @@
       "lang": "tw", 
       "name": "赤面歌王", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -190,6 +208,7 @@
       "lang": "tw", 
       "name": "臉君", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -200,9 +219,10 @@
       "lang": "tw", 
       "name": "看板小妹", 
       "region": "tw", 
+      "stage_id": null, 
       "unit_id": null
     }
   ], 
-  "schema_version": "1.0.0", 
+  "schema_version": "1.1.0", 
   "table": "names"
 }

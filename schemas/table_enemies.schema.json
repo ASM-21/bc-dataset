@@ -226,7 +226,7 @@
     "schema_version": {
       "description": "Version of the table schemas, SemVer.",
       "examples": [
-        "1.0.0"
+        "1.1.0"
       ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",

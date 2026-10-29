@@ -444,7 +444,9 @@
               "unit_form_abilities",
               "enemies",
               "enemy_stats",
-              "names"
+              "names",
+              "stages",
+              "stage_spawns"
             ],
             "examples": [
               "unit_form_stats"
@@ -453,13 +455,14 @@
             "x-unit": null
           },
           "transform": {
-            "description": "raw, x2 (doubled), div4 (divided by 4, toward zero), flag (0 or 1 to boolean) or derived.",
+            "description": "raw, x2 (doubled), div4 (divided by 4, toward zero), flag (0 or 1 to boolean), minus2 (raw value minus 2, for enemy IDs in stage files) or derived.",
             "enum": [
               "raw",
               "x2",
               "div4",
               "flag",
-              "derived"
+              "derived",
+              "minus2"
             ],
             "examples": [
               "raw"

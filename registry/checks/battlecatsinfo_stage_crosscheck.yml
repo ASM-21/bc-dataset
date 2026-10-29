@@ -1,0 +1,717 @@
+schema_version: 1.0.0
+what: Value-by-value comparison of the stage tables and stage names with battlecatsinfo's stage.tsv.
+battlecatsinfo_repo: https://github.com/battlecatsinfo/battlecatsinfo.github.io
+battlecatsinfo_commit: 4baf8c1b468230a14f9350d646f60d888e3fe75d
+battlecatsinfo_versions: JP 15.7.1 and TW 15.5 (data/config.json)
+source_commits:
+- ce139aac2d644ecca895e90fc1151f8f1729ae74
+caveat: battlecatsinfo is built from newer game versions than the BCData GitHub copy, so mismatches can
+  be balance changes. Its extractor is not public.
+results:
+- region: en
+  game_version: 14.7.0
+  family_pairing:
+    EX:
+      battlecatsinfo_category: 4
+      stages_with_equal_enemy_lists: 169
+      stages_in_family: 169
+    G:
+      battlecatsinfo_category: 18
+      stages_with_equal_enemy_lists: 29
+      stages_in_family: 29
+    L:
+      battlecatsinfo_category: 15
+      stages_with_equal_enemy_lists: 100
+      stages_in_family: 100
+    RA:
+      battlecatsinfo_category: 11
+      stages_with_equal_enemy_lists: 1062
+      stages_in_family: 1062
+    RB:
+      battlecatsinfo_category: 10
+      stages_with_equal_enemy_lists: 74
+      stages_in_family: 74
+    RC:
+      battlecatsinfo_category: 2
+      stages_with_equal_enemy_lists: 782
+      stages_in_family: 784
+    RCA:
+      battlecatsinfo_category: 13
+      stages_with_equal_enemy_lists: 419
+      stages_in_family: 419
+    RH:
+      battlecatsinfo_category: 12
+      stages_with_equal_enemy_lists: 85
+      stages_in_family: 85
+    RM:
+      battlecatsinfo_category: 8
+      stages_with_equal_enemy_lists: 1
+      stages_in_family: 1
+    RN:
+      battlecatsinfo_category: 0
+      stages_with_equal_enemy_lists: 324
+      stages_in_family: 324
+    RNA:
+      battlecatsinfo_category: 9
+      stages_with_equal_enemy_lists: 281
+      stages_in_family: 286
+    RND:
+      battlecatsinfo_category: 16
+      stages_with_equal_enemy_lists: 145
+      stages_in_family: 145
+    RQ:
+      battlecatsinfo_category: 14
+      stages_with_equal_enemy_lists: 60
+      stages_in_family: 60
+    RR:
+      battlecatsinfo_category: 7
+      stages_with_equal_enemy_lists: 34
+      stages_in_family: 38
+    RS:
+      battlecatsinfo_category: 1
+      stages_with_equal_enemy_lists: 1116
+      stages_in_family: 1119
+    RSR:
+      battlecatsinfo_category: 17
+      stages_with_equal_enemy_lists: 85
+      stages_in_family: 85
+    RT:
+      battlecatsinfo_category: 5
+      stages_with_equal_enemy_lists: 2
+      stages_in_family: 2
+    RV:
+      battlecatsinfo_category: 6
+      stages_with_equal_enemy_lists: 230
+      stages_in_family: 230
+  stages_paired: 5004
+  stages_with_different_enemy_lists: 6
+  stages:
+    enemy_base_hp:
+      compared: 5004
+      equal: 5003
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-402-00: ours 7777, battlecatsinfo 777'
+    max_enemies:
+      compared: 5004
+      equal: 5004
+      agreement_pct: 100.0
+      mismatch_examples: []
+    stage_width:
+      compared: 5004
+      equal: 4981
+      agreement_pct: 99.5
+      mismatch_examples:
+      - 'EX-075-00: ours 4500, battlecatsinfo 4600'
+      - 'EX-076-00: ours 4500, battlecatsinfo 4600'
+      - 'RNA-031-00: ours 4100, battlecatsinfo 4200'
+      - 'RNA-031-01: ours 4500, battlecatsinfo 4600'
+      - 'RNA-031-02: ours 4800, battlecatsinfo 4900'
+      - 'RNA-031-03: ours 4000, battlecatsinfo 4100'
+      - 'RNA-031-04: ours 4500, battlecatsinfo 4600'
+      - 'RNA-031-05: ours 4200, battlecatsinfo 4300'
+  stage_spawns:
+    base_hp_trigger:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    boss_code:
+      compared: 48674
+      equal: 48673
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-267-02 line 0: ours 0, battlecatsinfo 1'
+    cat_deaths_trigger:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    enemy_id:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_spawn_after_trigger:
+      compared: 37524
+      equal: 37524
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_spawn_frames:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    is_enemy_base:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    magnification_atk_pct:
+      compared: 48674
+      equal: 48673
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+    magnification_hp_pct:
+      compared: 48674
+      equal: 48673
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+    respawn_max_frames:
+      compared: 22798
+      equal: 22798
+      agreement_pct: 100.0
+      mismatch_examples: []
+    respawn_min_frames:
+      compared: 32271
+      equal: 32271
+      agreement_pct: 100.0
+      mismatch_examples: []
+    spawn_count:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+  stage_names: {}
+- region: jp
+  game_version: 15.0.0
+  family_pairing:
+    EX:
+      battlecatsinfo_category: 4
+      stages_with_equal_enemy_lists: 179
+      stages_in_family: 179
+    G:
+      battlecatsinfo_category: 18
+      stages_with_equal_enemy_lists: 29
+      stages_in_family: 29
+    L:
+      battlecatsinfo_category: 15
+      stages_with_equal_enemy_lists: 100
+      stages_in_family: 100
+    RA:
+      battlecatsinfo_category: 11
+      stages_with_equal_enemy_lists: 1082
+      stages_in_family: 1082
+    RB:
+      battlecatsinfo_category: 10
+      stages_with_equal_enemy_lists: 74
+      stages_in_family: 74
+    RC:
+      battlecatsinfo_category: 2
+      stages_with_equal_enemy_lists: 766
+      stages_in_family: 783
+    RCA:
+      battlecatsinfo_category: 13
+      stages_with_equal_enemy_lists: 409
+      stages_in_family: 419
+    RH:
+      battlecatsinfo_category: 12
+      stages_with_equal_enemy_lists: 85
+      stages_in_family: 85
+    RM:
+      battlecatsinfo_category: 8
+      stages_with_equal_enemy_lists: 1
+      stages_in_family: 1
+    RN:
+      battlecatsinfo_category: 0
+      stages_with_equal_enemy_lists: 324
+      stages_in_family: 324
+    RNA:
+      battlecatsinfo_category: 9
+      stages_with_equal_enemy_lists: 281
+      stages_in_family: 286
+    RND:
+      battlecatsinfo_category: 16
+      stages_with_equal_enemy_lists: 151
+      stages_in_family: 151
+    RQ:
+      battlecatsinfo_category: 14
+      stages_with_equal_enemy_lists: 60
+      stages_in_family: 60
+    RR:
+      battlecatsinfo_category: 7
+      stages_with_equal_enemy_lists: 35
+      stages_in_family: 40
+    RS:
+      battlecatsinfo_category: 1
+      stages_with_equal_enemy_lists: 1154
+      stages_in_family: 1154
+    RSR:
+      battlecatsinfo_category: 17
+      stages_with_equal_enemy_lists: 90
+      stages_in_family: 90
+    RT:
+      battlecatsinfo_category: 5
+      stages_with_equal_enemy_lists: 2
+      stages_in_family: 2
+    RV:
+      battlecatsinfo_category: 6
+      stages_with_equal_enemy_lists: 230
+      stages_in_family: 230
+  stages_paired: 5084
+  stages_with_different_enemy_lists: 32
+  stages:
+    enemy_base_hp:
+      compared: 5084
+      equal: 5056
+      agreement_pct: 99.4
+      mismatch_examples:
+      - 'RC-101-00: ours 4000, battlecatsinfo 20000'
+      - 'RC-101-01: ours 60000, battlecatsinfo 30000'
+      - 'RC-105-00: ours 4000, battlecatsinfo 2500'
+      - 'RC-105-01: ours 25000, battlecatsinfo 20000'
+      - 'RC-105-02: ours 50000, battlecatsinfo 80000'
+      - 'RC-105-03: ours 100000, battlecatsinfo 160000'
+      - 'RC-105-04: ours 300000, battlecatsinfo 240000'
+      - 'RC-214-00: ours 1000, battlecatsinfo 2000'
+    max_enemies:
+      compared: 5084
+      equal: 5060
+      agreement_pct: 99.5
+      mismatch_examples:
+      - 'RC-101-00: ours 12, battlecatsinfo 10'
+      - 'RC-101-01: ours 15, battlecatsinfo 8'
+      - 'RC-105-00: ours 7, battlecatsinfo 6'
+      - 'RC-105-01: ours 10, battlecatsinfo 9'
+      - 'RC-105-03: ours 7, battlecatsinfo 12'
+      - 'RC-105-04: ours 7, battlecatsinfo 10'
+      - 'RC-214-00: ours 10, battlecatsinfo 7'
+      - 'RC-214-01: ours 10, battlecatsinfo 7'
+    stage_width:
+      compared: 5084
+      equal: 5041
+      agreement_pct: 99.2
+      mismatch_examples:
+      - 'EX-075-00: ours 4500, battlecatsinfo 4600'
+      - 'EX-076-00: ours 4500, battlecatsinfo 4600'
+      - 'RC-101-00: ours 4000, battlecatsinfo 3600'
+      - 'RC-101-01: ours 4000, battlecatsinfo 4500'
+      - 'RC-105-00: ours 4200, battlecatsinfo 3200'
+      - 'RC-105-01: ours 5000, battlecatsinfo 3600'
+      - 'RC-105-02: ours 4600, battlecatsinfo 4000'
+      - 'RC-105-03: ours 5500, battlecatsinfo 5000'
+  stage_spawns:
+    base_hp_trigger:
+      compared: 49328
+      equal: 49328
+      agreement_pct: 100.0
+      mismatch_examples: []
+    boss_code:
+      compared: 49328
+      equal: 49328
+      agreement_pct: 100.0
+      mismatch_examples: []
+    cat_deaths_trigger:
+      compared: 49328
+      equal: 49328
+      agreement_pct: 100.0
+      mismatch_examples: []
+    enemy_id:
+      compared: 49328
+      equal: 49328
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_spawn_after_trigger:
+      compared: 38133
+      equal: 38133
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_spawn_frames:
+      compared: 49328
+      equal: 49327
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RND-025-04 line 0: ours 400, battlecatsinfo 200'
+    is_enemy_base:
+      compared: 49328
+      equal: 49328
+      agreement_pct: 100.0
+      mismatch_examples: []
+    magnification_atk_pct:
+      compared: 49328
+      equal: 49327
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+    magnification_hp_pct:
+      compared: 49328
+      equal: 49327
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+    respawn_max_frames:
+      compared: 23153
+      equal: 23153
+      agreement_pct: 100.0
+      mismatch_examples: []
+    respawn_min_frames:
+      compared: 32695
+      equal: 32695
+      agreement_pct: 100.0
+      mismatch_examples: []
+    spawn_count:
+      compared: 49328
+      equal: 49328
+      agreement_pct: 100.0
+      mismatch_examples: []
+  stage_names:
+    stage_name:
+      compared: 4962
+      equal: 4923
+      agreement_pct: 99.2
+      mismatch_examples:
+      - 'RR-000-00: ours ''赤てん大会'', battlecatsinfo '' 赤てん大会'''
+      - 'RR-001-00: ours ''メン・イン・ブラック大会'', battlecatsinfo '' メン・イン・ブラック大会'''
+      - 'RR-002-00: ours ''不死鳥大会'', battlecatsinfo '' 不死鳥大会'''
+      - 'RR-003-00: ours ''5周年記念大会'', battlecatsinfo '' 5周年記念大会'''
+      - 'RR-004-00: ours ''無気力修行'', battlecatsinfo '' 無気力修行'''
+      - 'RR-005-00: ours ''6周年記念大会'', battlecatsinfo '' 6周年記念大会'''
+      - 'RR-006-00: ours ''乱闘！サーヴァント大襲来！'', battlecatsinfo '' 乱闘！サーヴァント大襲来！'''
+      - 'RR-007-00: ours ''おさかな天国'', battlecatsinfo '' おさかな天国'''
+- region: kr
+  game_version: 14.7.0
+  family_pairing:
+    EX:
+      battlecatsinfo_category: 4
+      stages_with_equal_enemy_lists: 169
+      stages_in_family: 169
+    G:
+      battlecatsinfo_category: 18
+      stages_with_equal_enemy_lists: 29
+      stages_in_family: 29
+    L:
+      battlecatsinfo_category: 15
+      stages_with_equal_enemy_lists: 100
+      stages_in_family: 100
+    RA:
+      battlecatsinfo_category: 11
+      stages_with_equal_enemy_lists: 1062
+      stages_in_family: 1062
+    RB:
+      battlecatsinfo_category: 10
+      stages_with_equal_enemy_lists: 74
+      stages_in_family: 74
+    RC:
+      battlecatsinfo_category: 2
+      stages_with_equal_enemy_lists: 782
+      stages_in_family: 784
+    RCA:
+      battlecatsinfo_category: 13
+      stages_with_equal_enemy_lists: 419
+      stages_in_family: 419
+    RH:
+      battlecatsinfo_category: 12
+      stages_with_equal_enemy_lists: 85
+      stages_in_family: 85
+    RM:
+      battlecatsinfo_category: 8
+      stages_with_equal_enemy_lists: 1
+      stages_in_family: 1
+    RN:
+      battlecatsinfo_category: 0
+      stages_with_equal_enemy_lists: 324
+      stages_in_family: 324
+    RNA:
+      battlecatsinfo_category: 9
+      stages_with_equal_enemy_lists: 281
+      stages_in_family: 286
+    RND:
+      battlecatsinfo_category: 16
+      stages_with_equal_enemy_lists: 145
+      stages_in_family: 145
+    RQ:
+      battlecatsinfo_category: 14
+      stages_with_equal_enemy_lists: 60
+      stages_in_family: 60
+    RR:
+      battlecatsinfo_category: 7
+      stages_with_equal_enemy_lists: 34
+      stages_in_family: 38
+    RS:
+      battlecatsinfo_category: 1
+      stages_with_equal_enemy_lists: 1116
+      stages_in_family: 1119
+    RSR:
+      battlecatsinfo_category: 17
+      stages_with_equal_enemy_lists: 85
+      stages_in_family: 85
+    RT:
+      battlecatsinfo_category: 5
+      stages_with_equal_enemy_lists: 2
+      stages_in_family: 2
+    RV:
+      battlecatsinfo_category: 6
+      stages_with_equal_enemy_lists: 230
+      stages_in_family: 230
+  stages_paired: 5004
+  stages_with_different_enemy_lists: 6
+  stages:
+    enemy_base_hp:
+      compared: 5004
+      equal: 5003
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-402-00: ours 7777, battlecatsinfo 777'
+    max_enemies:
+      compared: 5004
+      equal: 5004
+      agreement_pct: 100.0
+      mismatch_examples: []
+    stage_width:
+      compared: 5004
+      equal: 4981
+      agreement_pct: 99.5
+      mismatch_examples:
+      - 'EX-075-00: ours 4500, battlecatsinfo 4600'
+      - 'EX-076-00: ours 4500, battlecatsinfo 4600'
+      - 'RNA-031-00: ours 4100, battlecatsinfo 4200'
+      - 'RNA-031-01: ours 4500, battlecatsinfo 4600'
+      - 'RNA-031-02: ours 4800, battlecatsinfo 4900'
+      - 'RNA-031-03: ours 4000, battlecatsinfo 4100'
+      - 'RNA-031-04: ours 4500, battlecatsinfo 4600'
+      - 'RNA-031-05: ours 4200, battlecatsinfo 4300'
+  stage_spawns:
+    base_hp_trigger:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    boss_code:
+      compared: 48674
+      equal: 48673
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-267-02 line 0: ours 0, battlecatsinfo 1'
+    cat_deaths_trigger:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    enemy_id:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_spawn_after_trigger:
+      compared: 37524
+      equal: 37524
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_spawn_frames:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    is_enemy_base:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    magnification_atk_pct:
+      compared: 48674
+      equal: 48673
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+    magnification_hp_pct:
+      compared: 48674
+      equal: 48673
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+    respawn_max_frames:
+      compared: 22798
+      equal: 22798
+      agreement_pct: 100.0
+      mismatch_examples: []
+    respawn_min_frames:
+      compared: 32271
+      equal: 32271
+      agreement_pct: 100.0
+      mismatch_examples: []
+    spawn_count:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+  stage_names: {}
+- region: tw
+  game_version: 14.7.0
+  family_pairing:
+    EX:
+      battlecatsinfo_category: 4
+      stages_with_equal_enemy_lists: 169
+      stages_in_family: 169
+    G:
+      battlecatsinfo_category: 18
+      stages_with_equal_enemy_lists: 29
+      stages_in_family: 29
+    L:
+      battlecatsinfo_category: 15
+      stages_with_equal_enemy_lists: 100
+      stages_in_family: 100
+    RA:
+      battlecatsinfo_category: 11
+      stages_with_equal_enemy_lists: 1062
+      stages_in_family: 1062
+    RB:
+      battlecatsinfo_category: 10
+      stages_with_equal_enemy_lists: 74
+      stages_in_family: 74
+    RC:
+      battlecatsinfo_category: 2
+      stages_with_equal_enemy_lists: 782
+      stages_in_family: 784
+    RCA:
+      battlecatsinfo_category: 13
+      stages_with_equal_enemy_lists: 419
+      stages_in_family: 419
+    RH:
+      battlecatsinfo_category: 12
+      stages_with_equal_enemy_lists: 85
+      stages_in_family: 85
+    RM:
+      battlecatsinfo_category: 8
+      stages_with_equal_enemy_lists: 1
+      stages_in_family: 1
+    RN:
+      battlecatsinfo_category: 0
+      stages_with_equal_enemy_lists: 324
+      stages_in_family: 324
+    RNA:
+      battlecatsinfo_category: 9
+      stages_with_equal_enemy_lists: 281
+      stages_in_family: 286
+    RND:
+      battlecatsinfo_category: 16
+      stages_with_equal_enemy_lists: 145
+      stages_in_family: 145
+    RQ:
+      battlecatsinfo_category: 14
+      stages_with_equal_enemy_lists: 60
+      stages_in_family: 60
+    RR:
+      battlecatsinfo_category: 7
+      stages_with_equal_enemy_lists: 34
+      stages_in_family: 38
+    RS:
+      battlecatsinfo_category: 1
+      stages_with_equal_enemy_lists: 1116
+      stages_in_family: 1119
+    RSR:
+      battlecatsinfo_category: 17
+      stages_with_equal_enemy_lists: 85
+      stages_in_family: 85
+    RT:
+      battlecatsinfo_category: 5
+      stages_with_equal_enemy_lists: 2
+      stages_in_family: 2
+    RV:
+      battlecatsinfo_category: 6
+      stages_with_equal_enemy_lists: 230
+      stages_in_family: 230
+  stages_paired: 5004
+  stages_with_different_enemy_lists: 6
+  stages:
+    enemy_base_hp:
+      compared: 5004
+      equal: 5003
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-402-00: ours 7777, battlecatsinfo 777'
+    max_enemies:
+      compared: 5004
+      equal: 5004
+      agreement_pct: 100.0
+      mismatch_examples: []
+    stage_width:
+      compared: 5004
+      equal: 4981
+      agreement_pct: 99.5
+      mismatch_examples:
+      - 'EX-075-00: ours 4500, battlecatsinfo 4600'
+      - 'EX-076-00: ours 4500, battlecatsinfo 4600'
+      - 'RNA-031-00: ours 4100, battlecatsinfo 4200'
+      - 'RNA-031-01: ours 4500, battlecatsinfo 4600'
+      - 'RNA-031-02: ours 4800, battlecatsinfo 4900'
+      - 'RNA-031-03: ours 4000, battlecatsinfo 4100'
+      - 'RNA-031-04: ours 4500, battlecatsinfo 4600'
+      - 'RNA-031-05: ours 4200, battlecatsinfo 4300'
+  stage_spawns:
+    base_hp_trigger:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    boss_code:
+      compared: 48674
+      equal: 48673
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-267-02 line 0: ours 0, battlecatsinfo 1'
+    cat_deaths_trigger:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    enemy_id:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_spawn_after_trigger:
+      compared: 37524
+      equal: 37524
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_spawn_frames:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    is_enemy_base:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+    magnification_atk_pct:
+      compared: 48674
+      equal: 48673
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+    magnification_hp_pct:
+      compared: 48674
+      equal: 48673
+      agreement_pct: 100.0
+      mismatch_examples:
+      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+    respawn_max_frames:
+      compared: 22798
+      equal: 22798
+      agreement_pct: 100.0
+      mismatch_examples: []
+    respawn_min_frames:
+      compared: 32271
+      equal: 32271
+      agreement_pct: 100.0
+      mismatch_examples: []
+    spawn_count:
+      compared: 48674
+      equal: 48674
+      agreement_pct: 100.0
+      mismatch_examples: []
+  stage_names:
+    stage_name:
+      compared: 4576
+      equal: 4570
+      agreement_pct: 99.9
+      mismatch_examples:
+      - 'RC-077-00: ours ''蛋黃貓進化之路 超高級'', battlecatsinfo ''蛋黃貓進化之路 超高級 '''
+      - 'RC-077-01: ours ''蛋黃貓進化之路 超級難'', battlecatsinfo ''蛋黃貓進化之路 超級難 '''
+      - 'RNA-017-05: ours ''本能僧侣'', battlecatsinfo ''本能僧侶'''
+      - 'RS-166-04: ours ''殺灘'', battlecatsinfo ''殺灘 '''
+      - 'RS-189-00: ours ''原始的古漩渦  超極難'', battlecatsinfo ''原始的古漩渦  超極難 '''
+      - 'RS-192-02: ours ''酸民的無情吐槽'', battlecatsinfo ''酸民的無情吐槽 '''

@@ -19,7 +19,7 @@ Registry status (spec label): **confirmed** needs two sources and a recorded wik
 
 ## Status table
 
-Counts over all <!-- claim:column-count -->120<!-- /claim --> columns and <!-- claim:ability-count -->47<!-- /claim --> abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->28<!-- /claim -->, single-source <!-- claim:verification-single-source -->139<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
+Counts over all <!-- claim:column-count -->150<!-- /claim --> columns and <!-- claim:ability-count -->47<!-- /claim --> abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->49<!-- /claim -->, single-source <!-- claim:verification-single-source -->148<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
 
 | Column group | Table | Verification | Basis | Numeric check against battlecatsinfo (EN 14.7.0) |
 |---|---|---|---|---|

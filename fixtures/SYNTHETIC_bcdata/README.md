@@ -15,3 +15,12 @@ What it exercises:
 - jp folder: "," separated explanation files
 - the value 7777777 sits in raw indices 14 and 118 of unit 0, form 0, which no
   column publishes; a test checks it never reaches an output
+- stageRS000_00.csv: a spawn line after the terminating "0," line (ignored), the
+  magnification swap rule (trigger 150 with magnification 100), the enemy-base
+  line (stage line index 6 = 4, so enemy 2), raw index 12 = 1, an attack
+  magnification, a cat-deaths trigger, an attack magnification of 0 (falls back
+  to the hit point magnification) and a 9-field line (magnification 100)
+- stageRS000_01.csv: a timed stage (time limit 2), where a trigger of 500 is not swapped
+- stageDM000_00.csv: a family that is not published
+- StageName_RS_en.csv: two stage names, then the end marker ＠
+- the jp folder holds the same stage files, and a "," separated StageName_RS_ja.csv

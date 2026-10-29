@@ -10,6 +10,7 @@
       "lang": "ko", 
       "name": "멍뭉이", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -20,6 +21,7 @@
       "lang": "ko", 
       "name": "낼름이", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -30,6 +32,7 @@
       "lang": "ko", 
       "name": "놈놈놈", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -40,6 +43,7 @@
       "lang": "ko", 
       "name": "하마양", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -50,6 +54,7 @@
       "lang": "ko", 
       "name": "돼지새끼", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -60,6 +65,7 @@
       "lang": "ko", 
       "name": "재키 펭", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -70,6 +76,7 @@
       "lang": "ko", 
       "name": "고릴라저씨", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -80,6 +87,7 @@
       "lang": "ko", 
       "name": "메에메에", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -90,6 +98,7 @@
       "lang": "ko", 
       "name": "바・다레오파드", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -100,6 +109,7 @@
       "lang": "ko", 
       "name": "빠옹", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -110,6 +120,7 @@
       "lang": "ko", 
       "name": "캥거류", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -120,6 +131,7 @@
       "lang": "ko", 
       "name": "투뿔소", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -130,6 +142,7 @@
       "lang": "ko", 
       "name": "곰 선생", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -140,6 +153,7 @@
       "lang": "ko", 
       "name": "아거", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -150,6 +164,7 @@
       "lang": "ko", 
       "name": "엘리트래빗", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -160,6 +175,7 @@
       "lang": "ko", 
       "name": "다람・G", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -170,6 +186,7 @@
       "lang": "ko", 
       "name": "블랙쿠마", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -180,6 +197,7 @@
       "lang": "ko", 
       "name": "홍당무왕", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -190,6 +208,7 @@
       "lang": "ko", 
       "name": "대갈이군", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }, 
     {
@@ -200,9 +219,10 @@
       "lang": "ko", 
       "name": "간판 아가씨", 
       "region": "kr", 
+      "stage_id": null, 
       "unit_id": null
     }
   ], 
-  "schema_version": "1.0.0", 
+  "schema_version": "1.1.0", 
   "table": "names"
 }

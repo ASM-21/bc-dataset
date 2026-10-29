@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from .registry import Registry
 
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
 
 
 @dataclass(frozen=True)
@@ -49,15 +49,25 @@ CLEAN_TABLES: tuple[Table, ...] = (
           ("region", "enemy_id"),
           ((("region", "enemy_id"), "enemies", ("region", "enemy_id")),)),
     Table("names", "Names",
-          "Display names of unit forms and enemies in the region's main language. Names only, "
-          "no descriptions.",
-          ("region", "lang", "entity_type", "unit_id", "form", "enemy_id")),
+          "Display names of unit forms, enemies and stages in the region's main language. Names "
+          "only, no descriptions.",
+          ("region", "lang", "entity_type", "unit_id", "form", "enemy_id", "stage_id")),
+    Table("stages", "Stages",
+          "One row per stage of the map-based stage families (not the main chapters), with the "
+          "base data from the stage file's second line. See docs/ID_SCHEME.md for stage_id.",
+          ("region", "stage_id")),
+    Table("stage_spawns", "Stage spawns",
+          "One row per enemy spawn line of a stage, in file order: which enemy, how many, when, "
+          "at what magnification and under which triggers.",
+          ("region", "stage_id", "line_index"),
+          ((("region", "stage_id"), "stages", ("region", "stage_id")),
+           (("region", "enemy_id"), "enemies", ("region", "enemy_id")))),
 )
 
 TABLE_BY_NAME = {t.name: t for t in CLEAN_TABLES}
 
 KEY_ORDER = ("region", "game_version", "lang", "entity_type", "unit_id", "form", "enemy_id",
-             "ability")
+             "stage_id", "line_index", "ability")
 
 # Metadata tables: (name, dtype, unit, description, example)
 COLUMNS_TABLE = (
@@ -115,11 +125,12 @@ ALL_TABLE_NAMES = tuple(t.name for t in CLEAN_TABLES) + tuple(META_TABLES)
 
 
 def column_order(registry: Registry, table: str) -> list[str]:
-    """Key columns first in KEY_ORDER, then the rest in registry order."""
+    """Primary key columns and game_version first, in KEY_ORDER; then registry order."""
     if table in META_TABLES:
         return [c[0] for c in META_TABLES[table][3]]
     names = [c.name for c in registry.table_columns(table)]
-    keys = [k for k in KEY_ORDER if k in names]
+    pk = set(TABLE_BY_NAME[table].primary_key) | {"game_version"}
+    keys = [k for k in KEY_ORDER if k in names and k in pk]
     return keys + [n for n in names if n not in keys]
 
 
@@ -132,7 +143,9 @@ def dtypes(registry: Registry, table: str) -> dict[str, str]:
 def nullable_columns(table: str) -> set[str]:
     """Columns that may be empty."""
     if table == "names":
-        return {"unit_id", "form", "enemy_id"}
+        return {"unit_id", "form", "enemy_id", "stage_id"}
+    if table == "stages":
+        return {"enemy_base_enemy_id"}
     if table == "unit_form_abilities":
         return {"chance_pct", "duration_frames", "level", "value_pct", "threshold_pct",
                 "distance_min", "distance_width"}

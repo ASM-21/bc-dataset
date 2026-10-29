@@ -10,7 +10,7 @@ from typing import Any
 
 from . import build, fetch, output, release, state, validate, writers
 from .registry import Registry
-from .tables import ALL_TABLE_NAMES, column_order
+from .tables import ALL_TABLE_NAMES, SCHEMA_VERSION, column_order
 
 SAMPLE_ROWS = 20
 
@@ -69,7 +69,7 @@ def write_samples(out_root: Path, samples_dir: Path, registry: Registry) -> list
             base = samples_dir / region
             if writers.write_text_if_changed(base / f"{name}.csv", writers.csv_text(cols, rows)):
                 changed.append(base / f"{name}.csv")
-            payload = {"schema_version": "1.0.0", "table": name, "region": region,
+            payload = {"schema_version": SCHEMA_VERSION, "table": name, "region": region,
                        "game_version": version, "rows": rows}
             if writers.write_text_if_changed(base / f"{name}.json", writers.json_text(payload)):
                 changed.append(base / f"{name}.json")

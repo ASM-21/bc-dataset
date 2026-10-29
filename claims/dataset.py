@@ -16,7 +16,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 REGIONS = ("en", "jp", "kr", "tw")
 CLEAN = ("units", "unit_forms", "unit_form_stats", "unit_form_abilities", "enemies",
-         "enemy_stats", "names")
+         "enemy_stats", "names", "stages", "stage_spawns")
 
 
 def _summary(region: str) -> dict:

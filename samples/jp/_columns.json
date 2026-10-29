@@ -98,7 +98,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -112,7 +112,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -126,7 +126,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -140,7 +140,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -154,7 +154,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -168,7 +168,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -182,7 +182,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -196,7 +196,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -210,7 +210,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -224,7 +224,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -238,7 +238,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -252,7 +252,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -266,7 +266,7 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -280,9 +280,9 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "cross-checked"
+      "verification": "single-source"
     }
   ], 
-  "schema_version": "1.0.0", 
+  "schema_version": "1.1.0", 
   "table": "_columns"
 }
