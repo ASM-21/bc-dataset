@@ -903,8 +903,11 @@ columns:
   - source: nyanko
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L110
     showed: 'attack_2_damage: 55;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
-  verification: single-source
+  verification: cross-checked
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -923,8 +926,11 @@ columns:
   - source: nyanko
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L111
     showed: 'attack_3_damage: 56;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
-  verification: single-source
+  verification: cross-checked
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -944,8 +950,11 @@ columns:
   - source: nyanko
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L112
     showed: 'time_until_attack_2: 57;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
-  verification: single-source
+  verification: cross-checked
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -965,8 +974,11 @@ columns:
   - source: nyanko
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L113
     showed: 'time_until_attack_3: 58;'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
-  verification: single-source
+  verification: cross-checked
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemies

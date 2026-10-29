@@ -25,7 +25,13 @@ Not published. Both sources compute it from the attack animation length, and the
 The rule that decides which forms to list uses each region's own names (docs/ID_SCHEME.md). A third form name that exists in one region but not another changes the count. These cases are listed in registry/regional_differences.yml.
 
 **Why is the data from 14.7.0 when the game is newer?**
-The GitHub copy of BCData stopped updating in late 2025. The live copy is on another host whose robots.txt appears to refuse automated downloads, so it is not used until its maintainer has been asked (D-2).
+The GitHub copy of BCData stopped updating in late 2025. The live copy is on another host (Forgejo). Its robots.txt disallows the web paths for raw files and downloads, though not git fetches, and its maintainer has not been asked yet, so it is not used until Andrew decides (D-2, D-38).
+
+**Which stages are in the tables?**
+The map-based stage families, 18 in all, listed by their file code in docs/ID_SCHEME.md. The main chapters are not in yet, and neither are star or crown multipliers and stage restrictions. `stage_id` comes from the stage file name, for example `RS-000-00`.
+
+**Why are there no rarity names, only codes?**
+The game files hold two different sets of rarity labels, and no second source says which set the game shows. Until someone checks in game, only `rarity_code` is published (OQ-16).
 
 **Can I use it for my bot or site?**
 The code is Apache-2.0. The game data belongs to PONOS. Credit BCData and this repo, and keep the non-affiliation notice.

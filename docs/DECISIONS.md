@@ -6,7 +6,7 @@ Entries marked "for Andrew" need his explicit choice before Stage 2. Each one na
 
 **D-1. Verdict GO WITH CHANGES, not INCONCLUSIVE.** Three hosts were blocked: Forgejo, Codeberg and Miraheze. Even so, the GitHub copy of BCData and three independent column readings could be read and cross-checked. Neither NO-GO condition holds (see STAGE1_REPORT).
 
-**D-2 (for Andrew). How to get current-version data.** Forgejo robots.txt appears to disallow raw files, archives, release downloads and the API for all user agents. This is a lead read through a summarizing tool. Default:
+**D-2 (for Andrew). How to get current-version data.** Stage 1 read Forgejo's robots.txt only through a summarizing tool, and the lead said it barred automated pulls. Update, 2026-10-23: the exact file was fetched from GitHub Actions on 2026-10-22 (see D-38 and docs/RECON.md section 3b). It is Forgejo's default robots.txt. For all user agents it disallows the web paths for the API, source views, raw files, commits, tags, branches, archives and release downloads; it does not list git's smart-HTTP clone and fetch paths. So the lead was too broad: robots.txt bars those web paths, not a git fetch. Default (unchanged):
 - Stage 2 builds against the GitHub copy (EN, KR and TW at 14.7.0; JP at 15.0.0) and labels it stale.
 - The live Forgejo fetch is written but ships disabled (`workflow_dispatch` only, no schedule).
 - It is enabled only after (a) a human reads robots.txt and (b) fieryhenry agrees, or names a preferred method such as `git clone`.
@@ -72,7 +72,7 @@ Entries marked "for Andrew" need his explicit choice before Stage 2. Each one na
 6. D-9: keep the name bc-dataset.
 Also accepted: bc-calc's request for a per-form attack animation length, only if it can be sourced (see D-22).
 
-**D-14. `stages` and `stage_spawns` are deferred.** The `stage_id` composition (OQ-7) and the spawn line quirks (OQ-8) are not settled from two sources. `stage_id` is a suite contract that other tools will join on, so a guessed scheme would be worse than none. The spec allows shipping fewer tables. Listed in ROADMAP.md.
+**D-14. `stages` and `stage_spawns` are deferred.** (Superseded by D-32 on 2026-10-23.) The `stage_id` composition (OQ-7) and the spawn line quirks (OQ-8) are not settled from two sources. `stage_id` is a suite contract that other tools will join on, so a guessed scheme would be worse than none. The spec allows shipping fewer tables. Listed in ROADMAP.md.
 
 **D-15. Level curve lives in `units`, not `unit_form_stats`.** unitlevel.csv has one row per unit, not per form (BCU and nyanko both key it by unit). Copying it to every form would allow forms of one unit to disagree. It is published as 20 columns `growth_pct_lv001_010` to `growth_pct_lv191_200`.
 
@@ -113,6 +113,33 @@ Also accepted: bc-calc's request for a per-form attack animation length, only if
 **D-30. Form count rule kept (Andrew, 2026-10-23; audit m2).** The evidence-based rule in D-18 and docs/ID_SCHEME.md stays as it is.
 
 **D-31. Duplicate form names kept (Andrew, 2026-10-23; audit m2).** The stricter rule stays: a form name equal to the previous form's name is left blank. docs/ID_SCHEME.md, D-19 and the `rawio.form_names` docstring now say that this is stricter than nyanko's rule, which drops a repeated name only when the descriptions also match.
+
+**D-32. `stages` and `stage_spawns` are built (supersedes D-14).** Andrew asked on 2026-10-22 to build everything in the v1 spec.
+- `stage_id` is the string `<family>-<map>-<stage>` taken from the stage file name (OQ-7). A string, not a number, so that it cannot be confused with another tool's numeric stage IDs, which use other category numbers.
+- Sources: BCU (Stage.java, SCDef.java, EStage.java, MapColc.java at 8920447e, read for understanding) and battlecatsinfo's `stage.tsv` at 4baf8c1b, compared value by value by `bc-dataset crosscheck --write-stages` (registry/checks/battlecatsinfo_stage_crosscheck.yml). battlecatsinfo's stage line format was learned from its MIT-licensed display code (`template/js/stage.js`); none of it was copied. nyanko's stage parser was not used (D-29).
+- The raw files' own Japanese comment headers name most fields (for example 初登場F, 城連動出現％, ボスフラグ, 強さ倍率). They are cited as supporting evidence in the registry and do not count toward a label.
+- Published families: the 18 map-based families whose stages pair with a battlecatsinfo category. Left out: the main chapters (other layouts, hard-coded in BCU) and DM (no second reading). docs/ID_SCHEME.md lists which stage features are and are not in the tables.
+- BCU's special case for stages whose base enemy raw value is 317 (Stage.java line 259) is covered by the enemy-base rule: in every such stage in the mirror, the first line's enemy is the base enemy.
+- The row-count gate saw `names` grow about threefold when stage names were added; this build was validated without the previous state, and the committed state now holds the new counts.
+
+**D-33. The game's numeric map IDs are not published.** Map_option.csv and Stage_option.csv key maps by a number (collection times 1,000 plus map). Matching JP map names in Map_option.csv with battlecatsinfo's map names pairs each stage family with one collection number (for example RS with 1, RNA with 13, RA with 24). BCU's ID table gives the same numbers for most families, but its codes are its own asset folder names, and for A, NA and RA they do not match the file families literally. One counted source plus a name match is not enough for a suite key, so the number is left out (OQ-24), and with it the Stage_option.csv restrictions.
+
+**D-34. Stage names are added to `names`; schema version 1.1.0.** Stage names come from `StageName_<family>_<lang>.csv` (EX uses the file `StageName_RE`). `names` gains a nullable `stage_id` column and the entity type `stage`. Existing columns, IDs and rows are unchanged, so the change is additive and the table schema version moves from 1.0.0 to 1.1.0. Column order rule refined: only primary key columns and `game_version` come first, so in `stage_spawns` the keys `stage_id, line_index` precede `enemy_id`; no existing table's column order changed.
+
+**D-35. No `in_cat_guide` flag (bc-checklist Q13).** `nyankoPictureBookData.csv` index 0 is 1 for most units, but battlecatsinfo's `cat_guide_ids` list holds units where it is 0, and BCU does not read the file. No source states what the field means, so it is UNKNOWN and not published (OQ-23, HUMAN_VERIFICATION step 13).
+
+**D-36. Rarity names stay unpublished (bc-checklist Q14).** Each region's localizable.tsv holds two rarity label sets that disagree (EN for codes 4 and 5; JP, KR and TW for code 0), and no second source says which one the game shows. Per Andrew's rule for this increment, `units` keeps `rarity_code` only and the names stay UNKNOWN (OQ-16, HUMAN_VERIFICATION step 12). D-21 stands.
+
+**D-37. Golden cases while the data is older than the game (audit m8).** Every golden case records its game version and region, and the harness compares a case only with tables of the same version and region; any other case is reported as waiting, never as failed. `bc-dataset golden` now prints a pass, fail and waiting summary, and a plain note when there are no cases (audit m9). docs/HUMAN_VERIFICATION.md says that in-game checks of today's game wait for current data.
+
+**D-38. Forgejo robots.txt read exactly.** A recon run in GitHub Actions from Andrew's private workspace fetched https://git.battlecatsmodding.org/robots.txt from GitHub Actions on 2026-10-22: HTTP 200, 1,489 bytes, SHA-256 83e400f6d6889795dc289e78c84681912a5816bed8877aebbd2bd05c4cf26102 (rechecked on the capture file). D-2, RECON and HUMAN_VERIFICATION step 11 are updated. The live fetch stays disabled until Andrew decides; asking fieryhenry is on hold by his choice.
+
+**D-39. Audit minor findings, disposition.**
+- Fixed with a test: m5 (raw format errors name the file; tests/test_stages.py), m9 (golden CLI; tests/test_golden.py), m10 (fixtures dry-run job in build.yml; tests/test_cli.py).
+- Fixed in docs: m1 (caveat, in the audit), m2 (wording, D-31), m6 (part of M3: the 8 generic ability columns and `names.name` are single-source under D-29), m8 (D-37).
+- Left as they are: m3 (the claim is scoped and holds under the variation); m4 (the README numbers outside markers are decision numbers, exit codes and similar; the two data facts are stable descriptions of the ID scheme); m7 (range gates from observed distributions are new work beyond this increment; the schemas' minimum and maximum checks stay, and the new stage columns got minimum 0 and `boss_code` maximum 2).
+
+**D-40. State fingerprints are not extended to the stage tables.** The changed-share gate keeps covering units, unit_form_stats and enemy_stats. Stage tables are covered by the row-count, key, schema and cross-region gates. Event stages are reworked often, so a changed-share threshold for them would need real update history first (OQ-22).
 
 ## Inherited from bc-template
 

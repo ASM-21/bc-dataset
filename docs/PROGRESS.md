@@ -2,6 +2,18 @@ Status: STAGE 2 IN PROGRESS
 
 # Progress
 
+## Stage 2 increment (started 2026-10-23)
+
+Prompt: the orchestrator's "Stage 2 increment" (M1 to M4 of CLAUDE.md section 9), on Andrew's instruction of 2026-10-22 to build everything in the v1 spec.
+
+- M1 done (4f6a8da): recorded source rule `verification_rule` in registry/columns.yml; nyanko does not count (D-29, Andrew 2026-10-23); form-count and duplicate-name rules kept (D-30, D-31); m2 wording fixed.
+- M2 done (c26055e): `stages` and `stage_spawns` tables, stage names in `names`, stage cross-check against battlecatsinfo (registry/checks/battlecatsinfo_stage_crosscheck.yml), raw format errors name the file (m5), schema 1.1.0. Real outputs rebuilt from the BCData GitHub copy at ce139aac.
+- M3 done (e57e70d): `bc-dataset golden` prints a note with no cases and a pass/fail/waiting summary (m9); build.yml has a fixtures dry-run job (m10).
+- M4 next: docs (README, ID_SCHEME stage_id, ACCURACY, HUMAN_VERIFICATION incl. golden version rule and the robots.txt evidence, RECON and D-2 robots update, OPEN_QUESTIONS, DECISIONS D-32 on, FAQ, MAINTAINING, CHANGELOG, ROADMAP, NOTICE), 5-record self-check of the new tables, ship-check, Increment section in docs/STAGE2_REPORT.md.
+- Not published, with reasons recorded in M4 docs: `in_cat_guide` and rarity names (no second source).
+- The audit of this increment has not been run.
+- Resume prompt: paste the orchestrator's increment prompt again; it resumes at the first milestone not marked done here.
+
 ## Stage 3 (audit), complete on 2026-10-23
 
 - Verdict: ship after the listed fixes. Details, evidence and reproduction steps: docs/AUDIT.md.

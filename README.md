@@ -1,12 +1,12 @@
 # bc-dataset
 
-Clean, documented Battle Cats data tables (units, unit forms, abilities, enemies and names) as CSV, Parquet and JSON for the EN, JP, KR and TW versions of the game, for spreadsheet users, analysts and tool authors.
+Clean, documented Battle Cats data tables (units, unit forms, abilities, enemies, stages, stage enemy spawns and names) as CSV, Parquet and JSON for the EN, JP, KR and TW versions of the game, for spreadsheet users, analysts and tool authors.
 These are interpreted tables, not raw files: every column has a name, a unit, a meaning, its sources and a verification status. For the raw decrypted game files, see fieryhenry's BCData.
 Unofficial fan project for The Battle Cats (にゃんこ大戦争).
 
 > Warning: this tool never asks for, stores or sends transfer codes, confirmation codes or any account data. Never paste them anywhere.
 
-<!-- caveat:stale-mirror -->**Scope today.** The tables are built from the GitHub copy of BCData, which stopped updating in late 2025: EN, KR and TW are game version <!-- claim:version-en -->14.7.0<!-- /claim -->, JP is <!-- claim:version-jp -->15.0.0<!-- /claim -->. The live upstream (BCData on Forgejo) is not used until its maintainer has been asked (docs/DECISIONS.md D-2, D-13). Stages and stage spawns are not in this version (D-14). Releases are built but not yet published (D-3), so for now the data you can open is the 20-row samples in `samples/`.
+<!-- caveat:stale-mirror -->**Scope today.** The tables are built from the GitHub copy of BCData, which stopped updating in late 2025: EN, KR and TW are game version <!-- claim:version-en -->14.7.0<!-- /claim -->, JP is <!-- claim:version-jp -->15.0.0<!-- /claim -->. The live upstream (BCData on Forgejo) is not used until its maintainer has been asked (docs/DECISIONS.md D-2, D-13). Stages cover the map-based stage families only, not the main chapters (docs/ID_SCHEME.md). Releases are built but not yet published (D-3), so for now the data you can open is the 20-row samples in `samples/`.
 
 ## Use it in 30 seconds
 
@@ -56,6 +56,8 @@ Rows per table in the current build (from `data/state/`, written by the pipeline
 | enemies | <!-- claim:rows-en-enemies -->750<!-- /claim --> | <!-- claim:rows-jp-enemies -->760<!-- /claim --> | <!-- claim:rows-kr-enemies -->750<!-- /claim --> | <!-- claim:rows-tw-enemies -->750<!-- /claim --> |
 | enemy_stats | <!-- claim:rows-en-enemy_stats -->750<!-- /claim --> | <!-- claim:rows-jp-enemy_stats -->760<!-- /claim --> | <!-- claim:rows-kr-enemy_stats -->750<!-- /claim --> | <!-- claim:rows-tw-enemy_stats -->750<!-- /claim --> |
 | names | <!-- claim:rows-en-names -->6,932<!-- /claim --> | <!-- claim:rows-jp-names -->7,566<!-- /claim --> | <!-- claim:rows-kr-names -->6,942<!-- /claim --> | <!-- claim:rows-tw-names -->7,008<!-- /claim --> |
+| stages | <!-- claim:rows-en-stages -->5,012<!-- /claim --> | <!-- claim:rows-jp-stages -->5,089<!-- /claim --> | <!-- claim:rows-kr-stages -->5,012<!-- /claim --> | <!-- claim:rows-tw-stages -->5,012<!-- /claim --> |
+| stage_spawns | <!-- claim:rows-en-stage_spawns -->48,940<!-- /claim --> | <!-- claim:rows-jp-stage_spawns -->49,718<!-- /claim --> | <!-- claim:rows-kr-stage_spawns -->48,940<!-- /claim --> | <!-- claim:rows-tw-stage_spawns -->48,940<!-- /claim --> |
 
 Each release also has `_columns` (the registry slice: every column with its meaning, sources and status) and `_versions` (source commit, retrieval time, row counts and CSV hashes).
 
@@ -65,7 +67,7 @@ Each release also has `_columns` (the registry slice: every column with its mean
 - Not a wiki. For what an ability or stat does in battle, read the [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/).
 - Not a calculator. Stats are base values; level, treasure, talent and combo effects are left to tools such as bc-calc in this suite.
 - No images, sprites, animations, sounds or in-game descriptions. Names and numbers only.
-- No stages yet, no talents, combos, drops or banners (see ROADMAP.md).
+- No main-chapter stages yet, no stage restrictions or star multipliers, no talents, combos, drops or banners (see ROADMAP.md).
 
 Sibling tools in this suite: bc-events, bc-calc, bc-changes, bc-checklist and bc-counters (repos under https://github.com/ASM-21). Other community projects: [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) (interpreted JP and TW tables and a site) and [Battle Cats Ultimate](https://github.com/battlecatsultimate).
 
@@ -76,11 +78,11 @@ Every column and ability has two labels. The suite label says how many independe
 | Suite label | What it means | Columns and abilities |
 |---|---|---|
 | verified-in-game | Matches a person's in-game observation stored in tests/golden/ | <!-- claim:verification-verified-in-game -->0<!-- /claim --> |
-| cross-checked | Two independent sources agree: BCU reads the index that way and battlecatsinfo's own tables hold the same values | <!-- claim:verification-cross-checked -->49<!-- /claim --> |
-| single-source | One source only, or a derived rule | <!-- claim:verification-single-source -->148<!-- /claim --> |
+| cross-checked | Two independent sources agree: BCU reads the index that way and battlecatsinfo's own tables hold the same values | <!-- claim:verification-cross-checked -->53<!-- /claim --> |
+| single-source | One source only, or a derived rule | <!-- claim:verification-single-source -->144<!-- /claim --> |
 | unverified | No source; never published | <!-- claim:verification-unverified -->0<!-- /claim --> |
 
-Numeric check: on EN 14.7.0, the stat columns agree with battlecatsinfo's own tables on <!-- claim:xcheck-range-en-unit_form_stats -->99.9% to 100.0%<!-- /claim --> of unit forms and <!-- claim:xcheck-range-en-enemy_stats -->100.0%<!-- /claim --> of enemies (battlecatsinfo is built from newer game versions, so a few differences are expected).
+Numeric check: on EN 14.7.0, the stat columns agree with battlecatsinfo's own tables on <!-- claim:xcheck-range-en-unit_form_stats -->99.9% to 100.0%<!-- /claim --> of unit forms and <!-- claim:xcheck-range-en-enemy_stats -->100.0%<!-- /claim --> of enemies (battlecatsinfo is built from newer game versions, so a few differences are expected). For stages, on JP 15.0.0, <!-- claim:stagecheck-jp-stages_paired -->5,084<!-- /claim --> stages were paired with battlecatsinfo's `stage.tsv`; on the <!-- claim:stagecheck-jp-lines -->49,328<!-- /claim --> spawn lines of the stages whose enemy lists match, agreement per spawn column, rounded to one decimal, is <!-- claim:stagecheck-range-jp-stage_spawns -->100.0%<!-- /claim --> (a handful of single-line differences are listed in registry/checks/battlecatsinfo_stage_crosscheck.yml).
 
 <!-- caveat:xcheck-independence -->`cross-checked` here means that Battle Cats Ultimate (BCU) reads a raw index with that meaning and that battlecatsinfo's published tables hold the same values. battlecatsinfo's extractor is not public, so its agreement shows the same reading of the same raw files, not a check against the game. The nyanko crate is cited only to help understanding and never counts as a second source, because parts of it say they were derived from the game itself (decision D-29). Details: [docs/ACCURACY.md](docs/ACCURACY.md) and [docs/AUDIT.md](docs/AUDIT.md).
 
@@ -145,8 +147,8 @@ Use the "Report a wrong value" issue form (game version, region, what the game o
 ## Credits, license and non-affiliation
 
 - Raw data: [BCData](https://github.com/fieryhenry/BCData) by fieryhenry (no licence file found).
-- Column meanings learned from [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common) (no licence file found; read only) and the nyanko data crate in [Battle-Cats-Complete](https://github.com/Battle-Cats-Complete/Battle-Cats-Complete) (Apache-2.0).
-- Values cross-checked against [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) (MIT).
+- Column meanings learned from [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common) (no licence file found; read only) and the nyanko data crate in [Battle-Cats-Complete](https://github.com/Battle-Cats-Complete/Battle-Cats-Complete) (Apache-2.0; cited for understanding, not counted as a source, D-29).
+- Values, including stage spawn lines, cross-checked against [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) (MIT).
 - Explanations of game terms: the [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/).
 
 No code was copied from any of them. Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). To ask for removal of any content, see [docs/TAKEDOWN.md](docs/TAKEDOWN.md).

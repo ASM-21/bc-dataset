@@ -193,10 +193,10 @@ Base stats per enemy at 100% magnification, read from DataLocal/t_unit.csv. Colu
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
 | `rows[].area_attack` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the attack hits every cat in its hitbox (area attack). | `false` |
 | `rows[].attack_1_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the first hit at 100% magnification. | `0` |
-| `rows[].attack_2_damage` | integer | yes | no | none | [single-source; single-source; source] Damage of the second hit at 100% magnification. 0 when the enemy has a single hit. | `0` |
-| `rows[].attack_2_foreswing_frames` | integer | yes | no | frames | [single-source; single-source; source] Frames from the start of the attack animation until the second hit lands. 0 when there is no second hit. | `0` |
-| `rows[].attack_3_damage` | integer | yes | no | none | [single-source; single-source; source] Damage of the third hit at 100% magnification. 0 when the enemy has fewer than three hits. | `0` |
-| `rows[].attack_3_foreswing_frames` | integer | yes | no | frames | [single-source; single-source; source] Frames from the start of the attack animation until the third hit lands. 0 when there is no third hit. | `0` |
+| `rows[].attack_2_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the second hit at 100% magnification. 0 when the enemy has a single hit. | `0` |
+| `rows[].attack_2_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the second hit lands. 0 when there is no second hit. | `0` |
+| `rows[].attack_3_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the third hit at 100% magnification. 0 when the enemy has fewer than three hits. | `0` |
+| `rows[].attack_3_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the third hit lands. 0 when there is no third hit. | `0` |
 | `rows[].enemy_id` | integer | yes | no | none | [single-source; single-source; derived] Enemy ID: row k of t_unit.csv after its 2 header lines. | `0` |
 | `rows[].foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the first hit lands. | `0` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |

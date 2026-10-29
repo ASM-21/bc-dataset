@@ -66,6 +66,7 @@ Process notes:
   - the README describes tagging per region and version, and attaching a tar.xz archive with `DataLocal`, `resLocal` and `resLocal_<lang>` to each release
 - Second lead, S1 for what it claims: `scripts/game-data/README.md` in thasmin/bcplanner at `128e2b2acbafbc21ad4e4a1a2525bc399648d810` documents the layout `game_data/<lang>/<version>/DataLocal/` and gives `git clone https://git.battlecatsmodding.org/fieryhenry/BCData.git` as the way to get it. This is one consumer's description, not the upstream itself.
 - Version-to-commit mapping, tag names and the `metadata.json` schema are **unverified**. WebFetch was robots-refused on those paths.
+- **robots.txt, read exactly (added 2026-10-23).** A recon run in GitHub Actions fetched https://git.battlecatsmodding.org/robots.txt on 2026-10-22: HTTP 200, 1,489 bytes, SHA-256 83e400f6d6889795dc289e78c84681912a5816bed8877aebbd2bd05c4cf26102. Its first line reads "# The default Forgejo robots.txt". For `User-agent: *` it disallows, among others, `/api/`, `/*/*/src/`, `/*/*/raw/`, `/*/*/commit/`, `/*/*/commits/`, `/*/*/tags`, `/*/*/branches`, `/*/*/archive/`, `/*/*/releases/download` and `/*.bundle$`. It does not list git's smart-HTTP clone and fetch paths. So the Stage 1 lead that robots.txt "bars automated pulls" was too broad: it bars those web paths, not a git fetch. The live fetch stays off until Andrew decides (D-2, D-38).
 
 ### 3c. Codeberg BCData
 
@@ -155,7 +156,7 @@ Together, three readings agree on the index-to-meaning mapping for every core co
 | Upstream | What I would depend on | Licence | Terms signals |
 |---|---|---|---|
 | BCData (GitHub copy) | raw decrypted files (input only, never committed) | **none found** in any commit | README says the copy is no longer used. Upstream code is not copied. |
-| BCData (Forgejo) | raw files for current versions | **none found**. Lead only: no licence file shown on the repo page. | **robots.txt (lead):** the summarizer reports one group for all user agents that disallows raw files, archives, release downloads, the API and source views. The header links to Forgejo's indexing docs, which suggests a default template. The exact text was not seen. A scheduled bot fetch of releases or raw files would go against it. See decision D-2. |
+| BCData (Forgejo) | raw files for current versions | **none found**. Lead only: no licence file shown on the repo page. | **robots.txt (read exactly on 2026-10-22, section 3b):** Forgejo's default file. For all user agents it disallows the web paths for raw files, source views, archives, release downloads, tags, branches and the API; it does not list git's clone and fetch paths. A scheduled bot fetch of releases or raw files through the web paths would go against it; a git fetch is not covered. See decisions D-2 and D-38. |
 | Codeberg (BCData, bccsv) | none in v1 | bccsv: GPLv3 per the README (lead) | not reachable |
 | Battle Cats Ultimate (both repos) | understanding only (S2) | **none found** | Not copied (CLAUDE.md section 3). |
 | nyanko (`data/` crate in Battle-Cats-Complete) | understanding (S2). Could be cited as a column source. | **Apache-2.0** (S1: `data/LICENSE`, `data/Cargo.toml`). The rest of the repo is PolyForm Noncommercial. | The README asks users to supply their own game files and keys. Our tool uses no keys. |

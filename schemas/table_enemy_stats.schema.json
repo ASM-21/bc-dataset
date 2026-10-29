@@ -53,7 +53,7 @@
             "x-unit": null
           },
           "attack_2_damage": {
-            "description": "[single-source; single-source; source] Damage of the second hit at 100% magnification. 0 when the enemy has a single hit.",
+            "description": "[single-source; cross-checked; source] Damage of the second hit at 100% magnification. 0 when the enemy has a single hit.",
             "examples": [
               0
             ],
@@ -62,7 +62,7 @@
             "x-unit": null
           },
           "attack_2_foreswing_frames": {
-            "description": "[single-source; single-source; source] Frames from the start of the attack animation until the second hit lands. 0 when there is no second hit.",
+            "description": "[single-source; cross-checked; source] Frames from the start of the attack animation until the second hit lands. 0 when there is no second hit.",
             "examples": [
               0
             ],
@@ -71,7 +71,7 @@
             "x-unit": "frames"
           },
           "attack_3_damage": {
-            "description": "[single-source; single-source; source] Damage of the third hit at 100% magnification. 0 when the enemy has fewer than three hits.",
+            "description": "[single-source; cross-checked; source] Damage of the third hit at 100% magnification. 0 when the enemy has fewer than three hits.",
             "examples": [
               0
             ],
@@ -80,7 +80,7 @@
             "x-unit": null
           },
           "attack_3_foreswing_frames": {
-            "description": "[single-source; single-source; source] Frames from the start of the attack animation until the third hit lands. 0 when there is no third hit.",
+            "description": "[single-source; cross-checked; source] Frames from the start of the attack animation until the third hit lands. 0 when there is no third hit.",
             "examples": [
               0
             ],

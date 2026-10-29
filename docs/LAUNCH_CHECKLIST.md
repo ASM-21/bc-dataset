@@ -13,7 +13,7 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 
 ## Before announcing
 
-- Tell fieryhenry (BCData) about the dataset and ask how it may fetch from the Forgejo copy, if at all (D-2, D-3, docs/HUMAN_VERIFICATION.md step 10). Only then publish releases.
+- Tell fieryhenry (BCData) about the dataset and ask how it may fetch from the Forgejo copy, if at all (D-2, D-3, docs/HUMAN_VERIFICATION.md step 11). Only then publish releases.
 - Tell the battlecatsinfo maintainers that their tables are used as a value cross-check and are credited (D-10).
 - Optionally tell the Battle Cats Ultimate and Battle-Cats-Complete (nyanko) maintainers that their parsers are cited line by line.
 - Make sure at least steps 1 and 2 of docs/HUMAN_VERIFICATION.md are recorded, so some columns are `confirmed`.

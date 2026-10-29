@@ -155,3 +155,38 @@ for _table in CLEAN + ("abilities",):
 for _name, _file in (("unit", "DataLocal/unitNNN.csv"), ("tunit", "DataLocal/t_unit.csv"),
                      ("unitbuy", "DataLocal/unitbuy.csv")):
     CLAIMS[f"notpub-{_name}"] = not_published(_file)
+
+
+def _stage_result(region: str) -> dict:
+    path = ROOT / "registry" / "checks" / "battlecatsinfo_stage_crosscheck.yml"
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    return next(r for r in doc["results"] if r["region"] == region)
+
+
+def stage_range(region: str, table: str) -> Callable[[], str]:
+    def produce() -> str:
+        pcts = [v["agreement_pct"] for v in _stage_result(region)[table].values()]
+        lo, hi = min(pcts), max(pcts)
+        return f"{lo}%" if lo == hi else f"{lo}% to {hi}%"
+    return produce
+
+
+def stage_number(region: str, field: str) -> Callable[[], str]:
+    return lambda: _num(_stage_result(region)[field])
+
+
+def stage_family_count() -> str:
+    return str(len(_stage_result("jp")["family_pairing"]))
+
+
+def stage_lines_compared(region: str) -> Callable[[], str]:
+    return lambda: _num(_stage_result(region)["stage_spawns"]["enemy_id"]["compared"])
+
+
+CLAIMS["stagecheck-family-count"] = stage_family_count
+for _region in REGIONS:
+    for _table in ("stages", "stage_spawns", "stage_names"):
+        CLAIMS[f"stagecheck-range-{_region}-{_table}"] = stage_range(_region, _table)
+    for _field in ("stages_paired", "stages_with_different_enemy_lists"):
+        CLAIMS[f"stagecheck-{_region}-{_field}"] = stage_number(_region, _field)
+    CLAIMS[f"stagecheck-{_region}-lines"] = stage_lines_compared(_region)
