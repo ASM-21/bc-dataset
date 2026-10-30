@@ -31,7 +31,11 @@ _GARBAGE_ID = re.compile(r"^[0-9_-]+$")
 PLACEHOLDER_NAMES = {"ダミー"}
 
 
-STAGE_FILE_RE = re.compile(r"^stage(?P<family>[A-Z]+)(?P<map>\d{3})_(?P<stage>\d{2})\.csv$")
+# The stage number has at least 2 digits: the L family also has stageL000_100.csv to _112.csv
+# (Stage 3 audit 2, finding A2-M1). BCU parses the number after the underscore as an integer.
+STAGE_FILE_RE = re.compile(r"^stage(?P<family>[A-Z]+)(?P<map>\d{3})_(?P<stage>\d{2,})\.csv$")
+# Any file that starts like a stage file of a published family (stage<family><digit>).
+_STAGE_PREFIX_RE = re.compile(r"^stage(?P<family>[A-Z]+)\d")
 # Map-based stage families published in stages and stage_spawns (docs/ID_SCHEME.md).
 # Each one was matched family by family with battlecatsinfo's stage tables. Left out:
 # the main chapters (stageNN, stageW, stageSpace, stageZ, stageNormal files, which
@@ -129,10 +133,18 @@ def form_names(path: Path) -> list[str | None]:
 
 
 def stage_files(data_local: Path) -> dict[tuple[str, int, int], Path]:
-    """(family, map, stage) -> path, for the published stage families."""
+    """(family, map, stage) -> path, for the published stage families.
+
+    A file of a published family whose name does not fit the pattern is an error, so that a
+    new naming scheme fails the build instead of silently dropping stages.
+    """
     found = {}
     for path in data_local.iterdir():
         match = STAGE_FILE_RE.match(path.name)
+        prefix = _STAGE_PREFIX_RE.match(path.name)
+        if match is None and prefix and prefix.group("family") in STAGE_FAMILIES:
+            raise RawFormatError(f"{path.name}: a stage file of family {prefix.group('family')} "
+                                 "whose name is not stage<family><3-digit map>_<stage>.csv")
         if match and match.group("family") in STAGE_FAMILIES:
             key = (match.group("family"), int(match.group("map")), int(match.group("stage")))
             found[key] = path

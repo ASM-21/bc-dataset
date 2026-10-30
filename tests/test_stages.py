@@ -26,6 +26,27 @@ def test_stage_id_rule():
     assert build.stage_id("RNA", 12, 3) == "RNA-012-03"
 
 
+def test_three_digit_stage_numbers_are_read(tmp_path):
+    """Audit 2, A2-M1: stageL000_100.csv and up were silently left out of `stages`."""
+    for name in ("stageL000_99.csv", "stageL000_100.csv", "stageL000_112.csv",
+                 "stageNormal0_0_Z.csv", "stageW04_00.csv", "stageDM000_00.csv"):
+        (tmp_path / name).write_text("0\n", encoding="utf-8")
+    assert list(rawio.stage_files(tmp_path)) == [("L", 0, 99), ("L", 0, 100), ("L", 0, 112)]
+    assert build.stage_id("L", 0, 100) == "L-000-100"
+    import re
+
+    from bc_dataset.schemagen import STAGE_ID_PATTERN
+    assert re.match(STAGE_ID_PATTERN, "L-000-100") and re.match(STAGE_ID_PATTERN, "RS-000-00")
+    assert not re.match(STAGE_ID_PATTERN, "RS-000-0")
+
+
+def test_unexpected_stage_file_name_fails(tmp_path):
+    """A published family's file that does not fit the name pattern stops the build."""
+    (tmp_path / "stageRS000_00_Z.csv").write_text("0\n", encoding="utf-8")
+    with pytest.raises(rawio.RawFormatError, match="stageRS000_00_Z.csv"):
+        rawio.stage_files(tmp_path)
+
+
 def test_only_published_families(en):
     assert [s["stage_id"] for s in en["stages"]] == ["RS-000-00", "RS-000-01"]
     assert "DM" not in rawio.STAGE_FAMILIES

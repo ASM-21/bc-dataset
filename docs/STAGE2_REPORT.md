@@ -74,7 +74,7 @@ Run on Andrew's instruction of 2026-10-22 to build everything in the v1 spec. **
 ### 1. What was built and how to run it
 
 - `stages` and `stage_spawns` for the 18 map-based stage families, with `stage_id` = `<family>-<map>-<stage>` from the stage file name (OQ-7 and OQ-8 settled; docs/ID_SCHEME.md, "Stages"), and stage names in `names`. Table schema 1.1.0, additive: existing columns, IDs and rows are unchanged.
-- Rows (EN): stages <!-- claim:rows-en-stages -->5,012<!-- /claim -->, stage_spawns <!-- claim:rows-en-stage_spawns -->48,940<!-- /claim -->; JP: stages <!-- claim:rows-jp-stages -->5,089<!-- /claim -->, stage_spawns <!-- claim:rows-jp-stage_spawns -->49,718<!-- /claim -->.
+- Rows (EN): stages <!-- claim:rows-en-stages -->5,025<!-- /claim -->, stage_spawns <!-- claim:rows-en-stage_spawns -->49,043<!-- /claim -->; JP: stages <!-- claim:rows-jp-stages -->5,102<!-- /claim -->, stage_spawns <!-- claim:rows-jp-stage_spawns -->49,821<!-- /claim -->.
 - One recorded source rule, `verification_rule` in registry/columns.yml: only BCU and the battlecatsinfo value check count toward `cross-checked`; nyanko does not (D-29). The loader refuses labels above the rule.
 - Stage cross-check against battlecatsinfo's `stage.tsv` (registry/checks/battlecatsinfo_stage_crosscheck.yml).
 - Audit fixes with tests: m5 (raw format errors name the file), m9 (golden CLI summary), m10 (fixtures dry-run job in build.yml). Golden cases compare only with tables of the same version and region (m8, D-37).

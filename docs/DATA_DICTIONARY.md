@@ -286,7 +286,7 @@ One row per stage of the map-based stage families (not the main chapters), with 
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
 | `rows[].stage_family` | string | yes | no | none | [single-source; cross-checked; derived] The family code from the raw file name, for example RS in stageRS000_00.csv. Each family is one group of maps (docs/ID_SCHEME.md lists them). | `"RS"` |
 | `rows[].stage_id` | string | yes | no | none | [single-source; cross-checked; derived] Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md. | `"RS-000-00"` |
-| `rows[].stage_index` | integer | yes | no | none | [single-source; cross-checked; derived] Stage number inside the map: the two digits after the underscore in the file name. | `0` |
+| `rows[].stage_index` | integer | yes | no | none | [single-source; cross-checked; derived] Stage number inside the map: the digits after the underscore in the file name (two, or three for stage numbers above 99). | `0` |
 | `rows[].stage_width` | integer | yes | no | none | [single-source; cross-checked; source] Length of the battlefield, as stored in the raw file. | `0` |
 | `rows[].time_limit_min` | integer | yes | no | none | [single-source; single-source; source] Time limit in minutes for timed stages; 0 means no time limit. BCU multiplies it by 60 and by 30 frames per second. | `0` |
 | `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |

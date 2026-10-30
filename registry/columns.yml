@@ -2734,7 +2734,8 @@ columns:
   transform: derived
   dtype: integer
   unit: none
-  meaning: 'Stage number inside the map: the two digits after the underscore in the file name.'
+  meaning: 'Stage number inside the map: the digits after the underscore in the file name (two, or three
+    for stage numbers above 99).'
   higher_is_better: neutral
   sources:
   - *id004

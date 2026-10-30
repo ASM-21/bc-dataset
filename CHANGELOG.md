@@ -21,6 +21,14 @@ Breaking changes to outputs or schemas happen only in major versions.
   count toward `cross-checked`; the registry loader refuses higher labels.
 - A fixtures dry-run job in the build workflow (`fixtures` input).
 
+### Fixed
+
+- Stage files with a three-digit stage number (`stageL000_100.csv` to
+  `stageL000_112.csv`, 13 stages and 103 spawn lines per region) were left out of
+  `stages` and `stage_spawns`; they are now read, and a stage file of a published
+  family whose name does not fit the pattern fails the build (Stage 3 audit 2,
+  A2-M1). The `stage_id` pattern allows a stage number of 2 or more digits.
+
 ### Changed
 
 - nyanko no longer counts as an independent source (decision D-29). Items whose

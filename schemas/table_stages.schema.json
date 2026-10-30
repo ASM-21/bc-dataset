@@ -111,12 +111,12 @@
             "examples": [
               "RS-000-00"
             ],
-            "pattern": "^[A-Z]+-[0-9]{3}-[0-9]{2}$",
+            "pattern": "^[A-Z]+-[0-9]{3}-[0-9]{2,}$",
             "type": "string",
             "x-unit": null
           },
           "stage_index": {
-            "description": "[single-source; cross-checked; derived] Stage number inside the map: the two digits after the underscore in the file name.",
+            "description": "[single-source; cross-checked; derived] Stage number inside the map: the digits after the underscore in the file name (two, or three for stage numbers above 99).",
             "examples": [
               0
             ],
