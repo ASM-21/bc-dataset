@@ -6,9 +6,10 @@ Sources:
                  blobless, sparse `git clone` per run (only DataLocal/ and
                  resLocal/ of the folders named in latest.txt).
   forgejo        https://git.battlecatsmodding.org/fieryhenry/BCData, the live
-                 upstream. Disabled (decision D-2): its robots.txt appears to
-                 refuse automated fetches, and its layout is not verified
-                 (docs/OPEN_QUESTIONS.md OQ-1, OQ-2). Even when enabled with
+                 upstream. Disabled (decisions D-2, D-38): its robots.txt bars
+                 the web paths for raw files and downloads (not git fetches),
+                 the maintainer has not been asked, and its layout is not
+                 verified (docs/OPEN_QUESTIONS.md OQ-1, OQ-2). Even when enabled with
                  BC_DATASET_FORGEJO_ENABLED=1 this only lists refs with
                  `git ls-remote`; building from it needs a verified layout first.
 
@@ -89,9 +90,10 @@ def fetch_mirror(dest: Path, commit: str, regions: list[str] | None = None) -> d
 def forgejo_probe() -> str:
     if os.environ.get("BC_DATASET_FORGEJO_ENABLED") != "1":
         raise FetchError(
-            "the Forgejo source is disabled. Why: its robots.txt appears to refuse automated "
-            "fetches and the maintainer has not been asked yet (decision D-2). What to do: build "
-            "from the GitHub mirror, or see docs/MAINTAINING.md before enabling it.")
+            "the Forgejo source is disabled until Andrew decides how to fetch it (decisions D-2, "
+            "D-38): its robots.txt bars the web paths for raw files and downloads, though not git "
+            "fetches, and its maintainer has not been asked yet. Build from the GitHub mirror, or "
+            "see docs/MAINTAINING.md before enabling it.")
     return _git(["ls-remote", "--tags", FORGEJO_REPO])
 
 

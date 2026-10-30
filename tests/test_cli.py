@@ -31,7 +31,10 @@ def test_forgejo_is_disabled(monkeypatch, tmp_path, capsys):
     monkeypatch.delenv("BC_DATASET_FORGEJO_ENABLED", raising=False)
     code = cli.main(["fetch", "--source", "forgejo", "--dest", str(tmp_path)])
     assert code == 3
-    assert "disabled" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "disabled" in err
+    # Audit 2 (A2-m2): robots.txt was read exactly (D-38); it does not bar git fetches.
+    assert "appears to refuse" not in err and "D-38" in err
 
 
 def test_find_root_after_pip_install(tmp_path):
