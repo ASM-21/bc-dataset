@@ -15,3 +15,19 @@ Method, 2026-10-22: five output rows were drawn at random (Python `random.Random
 All five records match. Nothing was changed as a result.
 
 What this does not cover: the meaning of each column (that rests on the cited sources and the human checks), the other three regions for each table, abilities with distances or variants, and every gate. Those are for the audit.
+
+## Increment self-check (5 records of the new tables)
+
+**This is not the audit.** The audit of this increment has not been run.
+
+Method, 2026-10-29: five rows were drawn with Python `random.Random(20261029).sample(pool, 5)`, where the pool is every row of `stages`, `stage_spawns` and the stage rows of `names`, in all four regions, from a local build of the BCData GitHub copy at ce139aac. Each value was then read from the raw file with `sed`, without the builder's code, and compared by hand with the rules in docs/ID_SCHEME.md ("Stages").
+
+| # | Record | Raw source read | Result |
+|---|---|---|---|
+| 1 | kr `stage_spawns`, RC-149-00, line_index 1 | `14.7.0kr/DataLocal/stageRC149_00.csv`, line 4 (the second spawn line) | match: raw enemy 48 minus 2 = 46, count 3, first spawn 500 x2 = 1000, respawn 120 and 180 x2 = 240 and 360, trigger 100, layers 0 and 9, boss 0, magnification 400 (no index 11, so attack 400); stage line index 6 is 0, so no enemy-base line |
+| 2 | jp `names`, stage RN-015-01 | `15.0.0jp/resLocal/StageName_RN_ja.csv`, line 16 (map 15), second `,` field | match |
+| 3 | jp `stages`, RA-018-04 | `15.0.0jp/DataLocal/stageRA018_04.csv`, line 2 | match: width 4500, enemy base hp 375000, most enemies 12, index 6 is 0 so no base enemy, index 7 is 0 so no time limit |
+| 4 | kr `stage_spawns`, RS-343-03, line_index 0 | `14.7.0kr/DataLocal/stageRS343_03.csv`, line 3 | match: enemy 38 minus 2 = 36, count 0 (no limit), first spawn 0, respawn 400 and 500 x2 = 800 and 1000, layers 4 and 9, magnification 100; the stage's base enemy is 650 minus 2 = 648, not 36, so `is_enemy_base` is false |
+| 5 | jp `stage_spawns`, RNA-006-00, line_index 2 | `15.0.0jp/DataLocal/stageRNA006_00.csv`, line 5 | match: enemy 4 minus 2 = 2, count 0, first spawn 0, respawn 90 and 300 x2 = 180 and 600, layers 0 and 8, magnification 4000 |
+
+All five records match. Nothing was changed as a result. Not covered: the swap rule, the enemy-base line, timed stages and the cat-deaths trigger on real rows (the stage cross-check and tests/test_stages.py cover them), and whether the field meanings are right in the game (HUMAN_VERIFICATION step 4).

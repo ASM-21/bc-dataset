@@ -9,6 +9,26 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- Tables `stages` and `stage_spawns` for the 18 map-based stage families, with
+  `stage_id` = `<family>-<map>-<stage>` from the stage file name, and stage
+  names in `names` (new nullable column `stage_id`, entity type `stage`).
+  Table schema version 1.1.0 (additive; existing columns and IDs unchanged).
+- Stage cross-check against battlecatsinfo's `stage.tsv`
+  (`bc-dataset crosscheck --write-stages`,
+  registry/checks/battlecatsinfo_stage_crosscheck.yml) and a stage wiki check
+  sheet (registry/checks/wiki_sample_stages.csv).
+- `verification_rule` in registry/columns.yml: the one list of sources that
+  count toward `cross-checked`; the registry loader refuses higher labels.
+- A fixtures dry-run job in the build workflow (`fixtures` input).
+
+### Changed
+
+- nyanko no longer counts as an independent source (decision D-29). Items whose
+  only second reading was nyanko are now `single-source`.
+- `bc-dataset golden` prints a note when there are no cases and a summary of
+  passed, failed and waiting cases.
+- Raw format errors name the raw file.
+
 - Column registry `registry/columns.yml`: every published column with its raw
   file, raw index, transform, unit, meaning, sources (BCU and nyanko lines at
   pinned commits) and two labels (status and verification); the abilities

@@ -132,9 +132,15 @@ bc-dataset save-state --out build/tables --state data/state
 make claims
 ```
 
-To check against battlecatsinfo after a build, with its `data/` folder at the pinned commit: `bc-dataset crosscheck --out build/tables --battlecatsinfo path/to/data --write registry/checks/battlecatsinfo_crosscheck.yml`. To check golden cases against a full build: `bc-dataset golden --out build/tables`.
+To check against battlecatsinfo after a build, with its `data/` folder at the pinned commit: `bc-dataset crosscheck --out build/tables --battlecatsinfo path/to/data --write registry/checks/battlecatsinfo_crosscheck.yml --write-stages registry/checks/battlecatsinfo_stage_crosscheck.yml`. To check golden cases against a full build: `bc-dataset golden --out build/tables` (it prints how many cases passed, failed or wait for a build of their own region and game version).
+
+To run the release path on the SYNTHETIC fixtures in Actions, start the build workflow by hand with the `fixtures` input set; it builds, validates and packages the fixtures and stops, with read-only permissions. Locally, `make fixtures-run` does the same.
+
+When a change adds rows on purpose (a new table, or a new entity type in `names`), the row-count gate fails against the previous state. Validate that one build without `--state`, check the new counts by hand, then run `save-state` so the next build compares against them (this is what D-32 records for the stage names).
 
 ### Changing the registry
+
+Labels follow one recorded rule: `verification_rule.independent_sources` at the top of registry/columns.yml lists the sources that count toward `cross-checked` (now `bcu` and `battlecatsinfo_xcheck`; nyanko does not count, D-29). `registry.load()` refuses an entry labelled higher than its sources allow. Editing that list changes what every label may be; then fix the labels the loader names and rerun `make claims`.
 
 1. Edit `registry/columns.yml` (every entry needs a source with the line it quotes).
 2. `make registry-schemas` regenerates `schemas/table_*.schema.json`; `make dictionary` regenerates docs/DATA_DICTIONARY.md. `make verify` fails while either is stale.
