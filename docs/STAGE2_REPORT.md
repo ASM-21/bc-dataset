@@ -40,7 +40,7 @@ Unknown raw columns, never published (D-4), listed by index in the registry: uni
 | 6 | Every README number is produced by `make claims` | Yes for counts and versions; example outputs are checked by `make examples`. |
 | 7 | The final report lists, per column group, confirmed, single-source and unknown counts | Yes, the table above. |
 
-Not met from the v1 scope: `stages` and `stage_spawns` (deferred, D-14) and attack animation length for bc-calc (unsourced, D-22).
+Not met from the v1 scope at that time: `stages` and `stage_spawns` (deferred, D-14; built in the increment below) and attack animation length for bc-calc (unsourced, D-22).
 
 ## What could not be verified, and why
 
@@ -53,7 +53,7 @@ Not met from the v1 scope: `stages` and `stage_spawns` (deferred, D-14) and atta
 ## Top human tasks (by impact)
 
 1. Wiki sample of 10 units and 10 enemies (docs/HUMAN_VERIFICATION.md steps 1, 2).
-2. Ask fieryhenry about Forgejo access and publishing; read its robots.txt (step 10).
+2. Ask fieryhenry about Forgejo access and publishing; read its robots.txt (now step 11; robots.txt read on 2026-10-22, D-38).
 3. Check form counts for the disagreeing units (step 3).
 4. One in-game or wiki check per ability (step 6).
 5. Displayed cost against `cost_eoc1_raw` (step 5).
@@ -66,3 +66,59 @@ Not met from the v1 scope: `stages` and `stage_spawns` (deferred, D-14) and atta
 ## Name collision
 
 No repo named bc-dataset was found in Stage 1; the check was partial because GitHub search was unavailable. Kept as decided (D-9, D-13).
+
+## Increment (2026-10-23 to 2026-10-30)
+
+Run on Andrew's instruction of 2026-10-22 to build everything in the v1 spec. **The audit of this increment has not been run.** The 5-record self-check of the new tables (docs/SELF_CHECK.md) is not the audit.
+
+### 1. What was built and how to run it
+
+- `stages` and `stage_spawns` for the 18 map-based stage families, with `stage_id` = `<family>-<map>-<stage>` from the stage file name (OQ-7 and OQ-8 settled; docs/ID_SCHEME.md, "Stages"), and stage names in `names`. Table schema 1.1.0, additive: existing columns, IDs and rows are unchanged.
+- Rows (EN): stages <!-- claim:rows-en-stages -->5,012<!-- /claim -->, stage_spawns <!-- claim:rows-en-stage_spawns -->48,940<!-- /claim -->; JP: stages <!-- claim:rows-jp-stages -->5,089<!-- /claim -->, stage_spawns <!-- claim:rows-jp-stage_spawns -->49,718<!-- /claim -->.
+- One recorded source rule, `verification_rule` in registry/columns.yml: only BCU and the battlecatsinfo value check count toward `cross-checked`; nyanko does not (D-29). The loader refuses labels above the rule.
+- Stage cross-check against battlecatsinfo's `stage.tsv` (registry/checks/battlecatsinfo_stage_crosscheck.yml).
+- Audit fixes with tests: m5 (raw format errors name the file), m9 (golden CLI summary), m10 (fixtures dry-run job in build.yml). Golden cases compare only with tables of the same version and region (m8, D-37).
+- Run: `make verify` from a clone. Rebuild the real tables: docs/MAINTAINING.md.
+
+### 2. Status counts (all columns and abilities)
+
+verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->53<!-- /claim -->, single-source <!-- claim:verification-single-source -->144<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->. Registry status confirmed <!-- claim:status-confirmed -->0<!-- /claim -->.
+
+| Group | confirmed | single-source (status) | cross-checked | single-source (verification) |
+|---|---|---|---|---|
+| stages | <!-- claim:table-stages-status-confirmed -->0<!-- /claim --> | <!-- claim:table-stages-status-single-source -->11<!-- /claim --> | <!-- claim:table-stages-verification-cross-checked -->8<!-- /claim --> | <!-- claim:table-stages-verification-single-source -->3<!-- /claim --> |
+| stage_spawns | <!-- claim:table-stage_spawns-status-confirmed -->0<!-- /claim --> | <!-- claim:table-stage_spawns-status-single-source -->18<!-- /claim --> | <!-- claim:table-stage_spawns-verification-cross-checked -->13<!-- /claim --> | <!-- claim:table-stage_spawns-verification-single-source -->5<!-- /claim --> |
+
+The table "Columns per group" above is regenerated from the same registry, so its counts already reflect D-29.
+
+Stage features represented: enemy, count, first spawn and respawn timing, base hit point trigger, cat-deaths trigger, boss flags (boss and boss with shockwave), per-line hit point and attack magnification, enemy base hit points, field width, most enemies at once, the enemy standing in for the base (all cross-checked); time limit, lane layers and the "first spawn counts from the trigger" flag (single-source). Not represented: star or crown magnification, restrictions (rarity, cost, deploy limits), boss guard, score values, main chapter stages and the DM family (docs/ID_SCHEME.md lists the reasons).
+
+### 3. Not verified, and why
+
+- No wiki or in-game check of any stage value: the wiki is blocked here (HUMAN_VERIFICATION step 4).
+- The game's numeric map IDs, and with them stage restrictions: only one counted source plus a name match (D-33, OQ-24).
+- `in_cat_guide` (bc-checklist Q13): no source states what the raw field means (D-35, OQ-23).
+- Rarity names (bc-checklist Q14): two label sets in the game files disagree and no second source settles which is shown (D-36, OQ-16). Codes only.
+- Data is still the stale BCData GitHub copy; golden checks of today's game wait for current data (D-37).
+
+### 4. Top five human tasks
+
+1. Wiki sample of 10 units and 10 enemies (HUMAN_VERIFICATION steps 1, 2).
+2. Wiki check of 5 stages (step 4).
+3. Rarity word shown in game for codes 4 and 5 (step 12) and Cat Guide membership of three units (step 13).
+4. Form counts for disagreeing units (step 3).
+5. One in-game or wiki check per ability (step 7).
+
+### 5. Decisions needed from Andrew
+
+- Forgejo access (D-2): robots.txt is now read exactly (D-38); asking fieryhenry stays on hold by his choice, and the live fetch stays off.
+- Publishing releases (D-3), unchanged.
+- Settled on 2026-10-23 and logged: nyanko not counted (D-29), form-count rule kept (D-30), stricter duplicate-name rule kept (D-31).
+
+### 6. Name collision
+
+Unchanged from Stage 1: no collision found for bc-dataset (partial check).
+
+### 7. Audit
+
+The audit of this increment has not been run. Remaining audit minor findings and their disposition: D-39.
