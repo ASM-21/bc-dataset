@@ -66,6 +66,27 @@ def highest_label(raw: dict[str, Any], sources: list[dict[str, str]] | tuple) ->
     return "cross-checked" if len(found) >= needed else "single-source"
 
 
+def independence_unproven(raw: dict[str, Any], verification: str, status: str,
+                          sources: list[dict[str, str]] | tuple) -> bool:
+    """Whether a cross-checked entry still waits for its sources' independence (D-41).
+
+    True for a cross-checked entry unless a wiki check has made it confirmed, or one of
+    its counted sources is listed under verification_rule.independence_confirmed.
+    """
+    if verification != "cross-checked" or status == "confirmed":
+        return False
+    rule = raw.get("verification_rule") or {}
+    counted, _needed = independent_sources(raw)
+    shown = set(rule.get("independence_confirmed", []))
+    found = {s["source"] for s in sources} & counted
+    return not (found & shown)
+
+
+def shown_label(verification: str, unproven: bool) -> str:
+    """The label as people read it: cross-checked* while independence is unproven."""
+    return f"{verification}*" if unproven else verification
+
+
 @dataclass(frozen=True)
 class Column:
     table: str
@@ -81,6 +102,11 @@ class Column:
     verification: str
     sources: tuple[dict[str, str], ...]
     notes: str
+    independence_unproven: bool = False
+
+    @property
+    def label(self) -> str:
+        return shown_label(self.verification, self.independence_unproven)
 
 
 @dataclass(frozen=True)
@@ -94,6 +120,11 @@ class Ability:
     status: str
     verification: str
     sources: tuple[dict[str, str], ...]
+    independence_unproven: bool = False
+
+    @property
+    def label(self) -> str:
+        return shown_label(self.verification, self.independence_unproven)
 
 
 @dataclass(frozen=True)
@@ -126,6 +157,7 @@ def load(path: Path = DEFAULT_PATH) -> Registry:
             unit=e["unit"], meaning=e["meaning"], higher_is_better=e["higher_is_better"],
             status=e["status"], verification=e["verification"],
             sources=tuple(e["sources"]), notes=e.get("notes", ""),
+            independence_unproven=e["independence_unproven"],
         )
         for e in data["columns"]
     )
@@ -134,6 +166,7 @@ def load(path: Path = DEFAULT_PATH) -> Registry:
             ability=a["ability"], kind=a["kind"], meaning=a["meaning"], present=a["present"],
             when=a.get("when"), params=a["params"], status=a["status"],
             verification=a["verification"], sources=tuple(a["sources"]),
+            independence_unproven=a["independence_unproven"],
         )
         for a in data["abilities"]
     )
@@ -156,6 +189,12 @@ def load(path: Path = DEFAULT_PATH) -> Registry:
             raise RegistryError(
                 f"{label} is labelled {item.verification}, but its sources allow only {allowed} "
                 "under verification_rule in registry/columns.yml")
+        want = independence_unproven(data, item.verification, item.status, item.sources)
+        if item.independence_unproven is not want:
+            label = getattr(item, "name", None) or getattr(item, "ability", "")
+            raise RegistryError(
+                f"{label} has independence_unproven {item.independence_unproven}, but the "
+                f"recorded rule gives {want} (verification_rule in registry/columns.yml, D-41)")
     names = [a.ability for a in abilities]
     if len(names) != len(set(names)):
         raise RegistryError("duplicate ability key in registry")

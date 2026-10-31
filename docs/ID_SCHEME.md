@@ -10,11 +10,11 @@ Sources are cited in registry/columns.yml under each key column. "BCU" is Battle
 |---|---|---|---|
 | `region` | string | `en`, `jp`, `kr` or `tw`, from the BCData folder name (for example `14.7.0en`). | single-source (BCData layout) |
 | `game_version` | string | The version part of the folder name, as written, for example `14.7.0`. Compare as integer tuples. | single-source |
-| `unit_id` | integer | The number in the raw file name `unitNNN.csv` minus 1. The Cat, `unit001.csv`, is `unit_id` 0. | cross-checked: BCU reads unit folder N as unit N and file `unit` + N + 1; battlecatsinfo's id 0 is the Cat (decision D-6) |
+| `unit_id` | integer | The number in the raw file name `unitNNN.csv` minus 1. The Cat, `unit001.csv`, is `unit_id` 0. | cross-checked\*: BCU reads unit folder N as unit N and file `unit` + N + 1; battlecatsinfo's id 0 is the Cat (decision D-6) |
 | `form` | integer | Row k of `unitNNN.csv` is form k: 0 normal, 1 evolved, 2 true, 3 ultra. | single-source: BCU (form i reads row i); nyanko says the same ("each row describes one form in ascending order beginning with the normal form") but does not count (D-29) |
 | `enemy_id` | integer | Row k of `t_unit.csv` after its 2 header lines. | single-source: BCU skips 2 lines; nyanko `HEADER_LINES = 2` agrees but does not count (D-29). The enemy value check against battlecatsinfo (100% on 750 enemies) uses this numbering. |
-| `stage_id` | string | `<family>-<map>-<stage>` from the raw file name `stage<family><map>_<stage>.csv`, with the map as 3 digits and the stage as written in the file name (2 digits, or 3 for stage numbers above 99, such as `L-000-100` for `stageL000_100.csv`), for example `RS-000-00` for `stageRS000_00.csv`. See "Stages" below. | cross-checked: BCU splits the file name into map and stage (MapColc.java lines 1388 to 1392); battlecatsinfo's stages with the same map and stage numbers hold the same enemy lists, family by family |
-| `line_index` | integer | Position of a spawn line in its stage file, from 0, in file order. | cross-checked: BCU reads the lines in this order (and stores them reversed); battlecatsinfo lists them in file order |
+| `stage_id` | string | `<family>-<map>-<stage>` from the raw file name `stage<family><map>_<stage>.csv`, with the map as 3 digits and the stage as written in the file name (2 digits, or 3 for stage numbers above 99, such as `L-000-100` for `stageL000_100.csv`), for example `RS-000-00` for `stageRS000_00.csv`. See "Stages" below. | cross-checked\*: BCU splits the file name into map and stage (MapColc.java lines 1388 to 1392); battlecatsinfo's stages with the same map and stage numbers hold the same enemy lists, family by family |
+| `line_index` | integer | Position of a spawn line in its stage file, from 0, in file order. | cross-checked\*: BCU reads the lines in this order (and stores them reversed); battlecatsinfo lists them in file order |
 
 IDs never change across versions or regions. A region that lacks an ID simply has no row for it. Regional differences are rows with a different `region` value, never different IDs.
 
@@ -91,14 +91,14 @@ Spawn line rules, each followed by both BCU and battlecatsinfo (agreement in the
 
 | Feature | In the tables? | Where, and status |
 |---|---|---|
-| Enemy, count, first spawn and respawn timing | yes | `stage_spawns`; cross-checked |
-| Base hit point trigger | yes | `stage_spawns.base_hp_trigger`; cross-checked |
+| Enemy, count, first spawn and respawn timing | yes | `stage_spawns`; cross-checked\* |
+| Base hit point trigger | yes | `stage_spawns.base_hp_trigger`; cross-checked\* |
 | "First spawn counts from the trigger" flag | yes | `stage_spawns.first_spawn_after_trigger`; single-source (BCU explains it, battlecatsinfo only shows the sign) |
-| Cat deaths trigger | yes | `stage_spawns.cat_deaths_trigger`; cross-checked |
-| Boss flags (boss, boss with shockwave) | yes | `stage_spawns.boss_code`; cross-checked |
-| Magnification per spawn line (hit points and attack) | yes | `stage_spawns.magnification_hp_pct`, `magnification_atk_pct`; cross-checked |
-| Enemy base hit points, field width, most enemies at once | yes | `stages`; cross-checked |
-| Enemy standing in for the base | yes | `stages.enemy_base_enemy_id`, `stage_spawns.is_enemy_base`; cross-checked |
+| Cat deaths trigger | yes | `stage_spawns.cat_deaths_trigger`; cross-checked\* |
+| Boss flags (boss, boss with shockwave) | yes | `stage_spawns.boss_code`; cross-checked\* |
+| Magnification per spawn line (hit points and attack) | yes | `stage_spawns.magnification_hp_pct`, `magnification_atk_pct`; cross-checked\* |
+| Enemy base hit points, field width, most enemies at once | yes | `stages`; cross-checked\* |
+| Enemy standing in for the base | yes | `stages.enemy_base_enemy_id`, `stage_spawns.is_enemy_base`; cross-checked\* |
 | Time limit | yes | `stages.time_limit_min`; single-source |
 | Lane layers | yes | `stage_spawns.layer_front`, `layer_back`; single-source |
 | Star or crown magnification (per map difficulty) | no | lives in MapStageData files; not read in v1 |

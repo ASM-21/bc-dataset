@@ -9,6 +9,12 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- `independence_unproven` (boolean) on every column and ability in
+  registry/columns.yml, and two new `_columns` fields, `independence_unproven`
+  and `verification_shown`. Every entry that BCU and battlecatsinfo agree on is
+  shown as `cross-checked*` until their independence is shown (decision D-41).
+  `verification` keeps the four CLAUDE.md A3 values. Table schema version
+  1.2.0 (additive).
 - Tables `stages` and `stage_spawns` for the 18 map-based stage families, with
   `stage_id` = `<family>-<map>-<stage>` from the stage file name, and stage
   names in `names` (new nullable column `stage_id`, entity type `stage`).

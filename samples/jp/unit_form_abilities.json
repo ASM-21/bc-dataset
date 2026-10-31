@@ -283,6 +283,6 @@
       "value_pct": null
     }
   ], 
-  "schema_version": "1.1.0", 
+  "schema_version": "1.2.0", 
   "table": "unit_form_abilities"
 }

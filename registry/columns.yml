@@ -41,6 +41,12 @@ verification_rule:
   - bcu
   - battlecatsinfo_xcheck
   min_independent_sources: 2
+  # Andrew, 2026-10-31 (D-41): when two sources agree but their independence is not shown,
+  # an entry keeps verification cross-checked and gets independence_unproven: true, shown
+  # to people as "cross-checked*". List here a source id once that source has confirmed
+  # it worked independently of the others (none has yet). A wiki or in-game check of a
+  # column (status confirmed, or verification verified-in-game) also lifts the asterisk.
+  independence_confirmed: []
 columns:
 - table: unit_form_stats
   name: hp
@@ -63,6 +69,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -86,6 +93,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -109,6 +117,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: nyanko describes it as engine distance units per frame. Registry status stays single-source until
     the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
 - table: unit_form_stats
@@ -132,6 +141,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -156,6 +166,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: BCU doubles it in DefaultData.getTBA(); nyanko declares the column Double. Registry status stays
     single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
 - table: unit_form_stats
@@ -179,6 +190,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -203,6 +215,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: BCU multiplies it by (1 + chapter * 0.5) in Form.getDefaultPrice. Registry status stays single-source
     until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
 - table: unit_form_stats
@@ -226,6 +239,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -247,6 +261,7 @@ columns:
     showed: 'area_attack: 12;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -270,6 +285,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -291,6 +307,7 @@ columns:
     showed: 'long_distance_1_anchor: 44;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -312,6 +329,7 @@ columns:
     showed: 'long_distance_1_span: 45;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: The sign convention is read from BCU; the meaning of negative widths is single-source. Registry
     status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in
     registry/checks/.
@@ -336,6 +354,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -359,6 +378,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -383,6 +403,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -407,6 +428,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -428,6 +450,7 @@ columns:
     showed: 'trait_red: 10;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
     BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
     trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -451,6 +474,7 @@ columns:
     showed: 'trait_floating: 16;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
     BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
     trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -474,6 +498,7 @@ columns:
     showed: 'trait_dark: 17;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
     BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
     trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -497,6 +522,7 @@ columns:
     showed: 'trait_metal: 18;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
     BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
     trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -520,6 +546,7 @@ columns:
     showed: 'trait_traitless: 19;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
     BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
     trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -543,6 +570,7 @@ columns:
     showed: 'trait_angel: 20;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
     BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
     trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -566,6 +594,7 @@ columns:
     showed: 'trait_alien: 21;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
     BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
     trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -589,6 +618,7 @@ columns:
     showed: 'trait_zombie: 22;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
     BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
     trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -612,6 +642,7 @@ columns:
     showed: 'trait_relic: 78;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
     BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
     trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -635,6 +666,7 @@ columns:
     showed: 'trait_aku: 96;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Both sources read this index as the trait flag. Reading it as a target list for cats comes from
     BCU, which stores it in the unit's traits used for targeting; nyanko's field note says 'carries the
     trait'. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -660,6 +692,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -683,6 +716,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -706,6 +740,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -729,6 +764,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -753,6 +789,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -776,6 +813,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -800,6 +838,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -820,6 +859,7 @@ columns:
     showed: 'area_attack: 11;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -843,6 +883,7 @@ columns:
     showed: see the per-column agreement in that file
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -864,6 +905,7 @@ columns:
     showed: 'long_distance_1_anchor: 35;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -885,6 +927,7 @@ columns:
     showed: 'long_distance_1_span: 36;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -908,6 +951,7 @@ columns:
     showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -931,6 +975,7 @@ columns:
     showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -955,6 +1000,7 @@ columns:
     showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -979,6 +1025,7 @@ columns:
     showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemies
@@ -999,6 +1046,7 @@ columns:
     showed: 'trait_red: 10;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1021,6 +1069,7 @@ columns:
     showed: 'trait_floating: 13;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1043,6 +1092,7 @@ columns:
     showed: 'trait_dark: 14;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1065,6 +1115,7 @@ columns:
     showed: 'trait_metal: 15;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1087,6 +1138,7 @@ columns:
     showed: 'trait_traitless: 16;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1109,6 +1161,7 @@ columns:
     showed: 'trait_angel: 17;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1131,6 +1184,7 @@ columns:
     showed: 'trait_alien: 18;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1153,6 +1207,7 @@ columns:
     showed: 'trait_zombie: 19;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1175,6 +1230,7 @@ columns:
     showed: 'trait_witch: 48;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1197,6 +1253,7 @@ columns:
     showed: 'trait_eva: 71;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1219,6 +1276,7 @@ columns:
     showed: 'trait_relic: 72;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1241,6 +1299,7 @@ columns:
     showed: 'trait_aku: 93;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1263,6 +1322,7 @@ columns:
     showed: 'trait_colossus: 94;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1285,6 +1345,7 @@ columns:
     showed: 'trait_behemoth: 101;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1307,6 +1368,7 @@ columns:
     showed: 'trait_sage: 104;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU's internal names differ for some traits (black is BLACK in BCU and dark in nyanko; traitless
     is WHITE in BCU; aku is DEMON; colossus is BARON; behemoth is BEAST). The column names here are labels,
     not in-game text. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
@@ -1332,6 +1394,7 @@ columns:
     showed: cat.tsv column rarity
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: units
@@ -1355,6 +1418,7 @@ columns:
     showed: cat.tsv column max_base_level
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: nyanko names it the cap once Catseyes are applied. Registry status stays single-source until
     the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
 - table: units
@@ -1378,6 +1442,7 @@ columns:
     showed: cat.tsv column max_plus_level
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: battlecatsinfo keeps a separate max_plus_level_tw column, so this value may differ by region.
     Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded
     in registry/checks/.
@@ -1403,6 +1468,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1428,6 +1494,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1453,6 +1520,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1478,6 +1546,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1503,6 +1572,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1528,6 +1598,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1553,6 +1624,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1578,6 +1650,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1603,6 +1676,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1628,6 +1702,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1653,6 +1728,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1678,6 +1754,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1703,6 +1780,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1728,6 +1806,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1753,6 +1832,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1778,6 +1858,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1803,6 +1884,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1828,6 +1910,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1853,6 +1936,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1878,6 +1962,7 @@ columns:
     showed: let curve_index = ((level_step as f64 / 10.0).ceil() as usize).saturating_sub(1);
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU reads exactly 20 values per row; nyanko reads every value. How the game rounds the result
     is for bc-calc, not this table. Registry status stays single-source until the wiki sample check in
     docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -1908,6 +1993,7 @@ columns:
     showed: jp and tw stage names compared with stage.tsv name_jp and name_tw (stage_names)
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: 'Separator: ''|'' in en, kr and tw files and '','' in jp files (nyanko detects it from the content).
     Empty names, names equal to the previous form, digit-only names and the placeholder ダミー are dropped;
     the repeated-name rule is stricter than nyanko''s (D-31). In StageName files the field ＠ ends a line.
@@ -1928,6 +2014,7 @@ columns:
     showed: per-ability raw indices and sources
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: chance_pct
@@ -1944,6 +2031,7 @@ columns:
     showed: per-ability raw indices and sources
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: duration_frames
@@ -1960,6 +2048,7 @@ columns:
     showed: per-ability raw indices and sources
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: level
@@ -1976,6 +2065,7 @@ columns:
     showed: per-ability raw indices and sources
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: value_pct
@@ -1992,6 +2082,7 @@ columns:
     showed: per-ability raw indices and sources
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: threshold_pct
@@ -2008,6 +2099,7 @@ columns:
     showed: per-ability raw indices and sources
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: distance_min
@@ -2025,6 +2117,7 @@ columns:
     showed: per-ability raw indices and sources
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: unit_form_abilities
   name: distance_width
@@ -2041,6 +2134,7 @@ columns:
     showed: per-ability raw indices and sources
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Filled from the abilities list; each ability entry carries its own sources.
 - table: units
   name: region
@@ -2057,6 +2151,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: units
   name: game_version
@@ -2073,6 +2168,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: unit_forms
   name: region
@@ -2089,6 +2185,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: unit_forms
   name: game_version
@@ -2105,6 +2202,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: unit_form_stats
   name: region
@@ -2121,6 +2219,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: unit_form_stats
   name: game_version
@@ -2137,6 +2236,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: unit_form_abilities
   name: region
@@ -2153,6 +2253,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: unit_form_abilities
   name: game_version
@@ -2169,6 +2270,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: enemies
   name: region
@@ -2185,6 +2287,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: enemies
   name: game_version
@@ -2201,6 +2304,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: enemy_stats
   name: region
@@ -2217,6 +2321,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: enemy_stats
   name: game_version
@@ -2233,6 +2338,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: names
   name: region
@@ -2249,6 +2355,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: names
   name: game_version
@@ -2265,6 +2372,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: units
   name: unit_id
@@ -2289,6 +2397,7 @@ columns:
       forms with id = file number - 1
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: See docs/ID_SCHEME.md.
 - table: unit_forms
   name: unit_id
@@ -2313,6 +2422,7 @@ columns:
       forms with id = file number - 1
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: See docs/ID_SCHEME.md.
 - table: unit_form_stats
   name: unit_id
@@ -2337,6 +2447,7 @@ columns:
       forms with id = file number - 1
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: See docs/ID_SCHEME.md.
 - table: unit_form_abilities
   name: unit_id
@@ -2361,6 +2472,7 @@ columns:
       forms with id = file number - 1
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: See docs/ID_SCHEME.md.
 - table: unit_forms
   name: form
@@ -2380,6 +2492,7 @@ columns:
     showed: forms[i] = new Form(this, i, str + SUFX[i] + "/", qs.poll());
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: See docs/ID_SCHEME.md.
 - table: unit_form_stats
   name: form
@@ -2399,6 +2512,7 @@ columns:
     showed: forms[i] = new Form(this, i, str + SUFX[i] + "/", qs.poll());
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: See docs/ID_SCHEME.md.
 - table: unit_form_abilities
   name: form
@@ -2418,6 +2532,7 @@ columns:
     showed: forms[i] = new Form(this, i, str + SUFX[i] + "/", qs.poll());
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: See docs/ID_SCHEME.md.
 - table: enemies
   name: enemy_id
@@ -2437,6 +2552,7 @@ columns:
     showed: 'const HEADER_LINES: usize = 2;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: See docs/ID_SCHEME.md.
 - table: enemy_stats
   name: enemy_id
@@ -2456,6 +2572,7 @@ columns:
     showed: 'const HEADER_LINES: usize = 2;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: See docs/ID_SCHEME.md.
 - table: units
   name: form_count
@@ -2489,6 +2606,7 @@ columns:
     showed: form counts compared with catstat.tsv rows per id
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: A derived rule, not a raw column. Disagreements with battlecatsinfo are listed in registry/checks/battlecatsinfo_crosscheck.yml.
 - table: unit_forms
   name: form_label
@@ -2506,6 +2624,7 @@ columns:
       was deduplicated.
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: From nyanko's note 'indexed by form (0 = Normal, 1 = Evolved, 2 = True, 3 = Ultra)'. BCU uses
     the suffixes f, c, s, u in the same order.
 - table: units
@@ -2524,6 +2643,7 @@ columns:
     showed: kept by the pipeline across builds
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: History starts at this dataset's first build, so early IDs all show that build's version.
 - table: enemies
   name: first_seen_version
@@ -2541,6 +2661,7 @@ columns:
     showed: kept by the pipeline across builds
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: History starts at this dataset's first build, so early IDs all show that build's version.
 - table: names
   name: lang
@@ -2557,6 +2678,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: names
   name: entity_type
@@ -2573,6 +2695,7 @@ columns:
     showed: set by the builder from the file family
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: names
   name: unit_id
@@ -2597,6 +2720,7 @@ columns:
       forms with id = file number - 1
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: names
   name: form
@@ -2616,6 +2740,7 @@ columns:
     showed: forms[i] = new Form(this, i, str + SUFX[i] + "/", qs.poll());
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: names
   name: enemy_id
@@ -2632,6 +2757,7 @@ columns:
     showed: /// position in the returned vector is its internal enemy identifier. The
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: stages
   name: region
@@ -2648,6 +2774,7 @@ columns:
     showed: one folder per <version><region>, for example 14.7.0en
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: stages
   name: game_version
@@ -2661,6 +2788,7 @@ columns:
   sources: *id001
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: stages
   name: stage_id
@@ -2691,6 +2819,7 @@ columns:
       list as battlecatsinfo's stage with the same map and stage number
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: The family code is kept as written in the file name.
 - table: stages
   name: stage_family
@@ -2709,6 +2838,7 @@ columns:
     showed: each family matches exactly one battlecatsinfo stage category
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: ''
 - table: stages
   name: map_index
@@ -2726,6 +2856,7 @@ columns:
     showed: map numbers line up with battlecatsinfo's map numbers
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: ''
 - table: stages
   name: stage_index
@@ -2744,6 +2875,7 @@ columns:
     showed: stage numbers line up with battlecatsinfo's stage numbers
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: ''
 - table: stages
   name: stage_width
@@ -2769,6 +2901,7 @@ columns:
     showed: stage_width agreement
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stages
@@ -2796,6 +2929,7 @@ columns:
     showed: enemy_base_hp agreement
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stages
@@ -2823,6 +2957,7 @@ columns:
     showed: max_enemies agreement (after the cap)
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stages
@@ -2847,6 +2982,7 @@ columns:
     showed: spawn lines whose enemy equals this id are exactly battlecatsinfo's enemy-base lines
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: The raw file's own comment on this line says the fields from here on are unused, but both sources
     read it; the comment is out of date for this field.
 - table: stages
@@ -2865,6 +3001,7 @@ columns:
     showed: 'timeLimit = strs.length >= 8 ? Math.max(Integer.parseInt(strs[7]), 0) : 0;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: battlecatsinfo does not publish this field, so only BCU supports it.
 - table: stage_spawns
   name: region
@@ -2878,6 +3015,7 @@ columns:
   sources: *id001
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: stage_spawns
   name: game_version
@@ -2891,6 +3029,7 @@ columns:
   sources: *id001
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: ''
 - table: stage_spawns
   name: stage_id
@@ -2912,6 +3051,7 @@ columns:
       list as battlecatsinfo's stage with the same map and stage number
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: The family code is kept as written in the file name.
 - table: stage_spawns
   name: line_index
@@ -2931,6 +3071,7 @@ columns:
     showed: battlecatsinfo lists the lines in the same order
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: BCU stores the lines in reverse order internally; this table keeps the file order.
 - table: stage_spawns
   name: enemy_id
@@ -2956,6 +3097,7 @@ columns:
     showed: enemy_id agreement
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -2982,6 +3124,7 @@ columns:
     showed: spawn_count agreement
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3009,6 +3152,7 @@ columns:
     showed: first_spawn_frames agreement (sign aside)
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3035,6 +3179,7 @@ columns:
     showed: respawn_min_frames agreement
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3061,6 +3206,7 @@ columns:
     showed: respawn_max_frames agreement
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3098,6 +3244,7 @@ columns:
     showed: base_hp_trigger agreement
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3118,6 +3265,7 @@ columns:
     showed: 手前ライン (front line)
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: battlecatsinfo does not publish layers. The raw file's own comment names the field; it is supporting
     evidence, not a counted source.
 - table: stage_spawns
@@ -3138,6 +3286,7 @@ columns:
     showed: 奥ライン (back line)
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: battlecatsinfo does not publish layers. The raw file's own comment names the field; it is supporting
     evidence, not a counted source.
 - table: stage_spawns
@@ -3168,6 +3317,7 @@ columns:
     showed: boss_code agreement
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3198,6 +3348,7 @@ columns:
     showed: magnification_hp_pct agreement
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3222,6 +3373,7 @@ columns:
     showed: magnification_atk_pct agreement
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3243,6 +3395,7 @@ columns:
     showed: if (inHealth(data, i, true) && rem[i] < 0) rem[i] *= -1;
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: battlecatsinfo shows a negative first-spawn time on exactly these lines (see
     first_spawn_after_trigger in registry/checks/battlecatsinfo_stage_crosscheck.yml), but it does
     not say what the sign means, so the meaning rests on BCU alone.
@@ -3270,6 +3423,7 @@ columns:
     showed: cat_deaths_trigger agreement
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3294,6 +3448,7 @@ columns:
     showed: is_enemy_base agreement (battlecatsinfo marks these lines as the enemy base)
   status: single-source
   verification: cross-checked
+  independence_unproven: true
   notes: ''
 - table: names
   name: stage_id
@@ -3314,6 +3469,7 @@ columns:
     showed: jp stage names equal battlecatsinfo's name_jp for the same stage
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU does not read these files in the code that was read, so only one counted source supports
     the layout.
 abilities:
@@ -3334,6 +3490,7 @@ abilities:
     showed: 'strong_against: 23;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: resistant
@@ -3353,6 +3510,7 @@ abilities:
     showed: 'resist: 29;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: massive_damage
@@ -3372,6 +3530,7 @@ abilities:
     showed: 'massive_damage: 30;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: attacks_only
@@ -3391,6 +3550,7 @@ abilities:
     showed: 'attack_only: 32;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: extra_money
@@ -3410,6 +3570,7 @@ abilities:
     showed: 'double_bounty: 33;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: base_destroyer
@@ -3429,6 +3590,7 @@ abilities:
     showed: 'base_destroyer: 34;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: metal
@@ -3448,6 +3610,7 @@ abilities:
     showed: 'is_metal: 43;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: wave_immune
@@ -3467,6 +3630,7 @@ abilities:
     showed: 'wave_immune: 46;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: wave_block
@@ -3486,6 +3650,7 @@ abilities:
     showed: 'wave_block: 47;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: knockback_immune
@@ -3505,6 +3670,7 @@ abilities:
     showed: 'knockback_immune: 48;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: freeze_immune
@@ -3524,6 +3690,7 @@ abilities:
     showed: 'freeze_immune: 49;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: slow_immune
@@ -3543,6 +3710,7 @@ abilities:
     showed: 'slow_immune: 50;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: weaken_immune
@@ -3562,6 +3730,7 @@ abilities:
     showed: 'weaken_immune: 51;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: zombie_killer
@@ -3581,6 +3750,7 @@ abilities:
     showed: 'zombie_killer: 52;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: witch_killer
@@ -3600,6 +3770,7 @@ abilities:
     showed: 'witch_killer: 53;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: boss_wave_immune
@@ -3619,6 +3790,7 @@ abilities:
     showed: 'boss_wave_immune: 56;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU tests the value for non-zero and nyanko reads it as a boolean equal to 1; the build checks
     that every value is 0 or 1 so both readings agree. Registry status stays single-source until the wiki
     sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
@@ -3639,6 +3811,7 @@ abilities:
     showed: 'warp_immune: 75;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: eva_killer
@@ -3658,6 +3831,7 @@ abilities:
     showed: 'eva_killer: 77;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: curse_immune
@@ -3677,6 +3851,7 @@ abilities:
     showed: 'curse_immune: 79;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: insanely_tough
@@ -3696,6 +3871,7 @@ abilities:
     showed: 'insanely_tough: 80;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: insane_damage
@@ -3715,6 +3891,7 @@ abilities:
     showed: 'insane_damage: 81;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: toxic_immune
@@ -3734,6 +3911,7 @@ abilities:
     showed: 'toxic_immune: 90;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: surge_immune
@@ -3753,6 +3931,7 @@ abilities:
     showed: 'surge_immune: 91;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: colossus_slayer
@@ -3772,6 +3951,7 @@ abilities:
     showed: 'colossus_slayer: 97;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: soulstrike
@@ -3791,6 +3971,7 @@ abilities:
     showed: 'soulstrike: 98;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: counter_surge
@@ -3810,6 +3991,7 @@ abilities:
     showed: 'counter_surge: 109;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: sage_slayer
@@ -3829,6 +4011,7 @@ abilities:
     showed: 'sage_slayer: 111;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: explosion_immune
@@ -3848,6 +4031,7 @@ abilities:
     showed: 'explosion_immune: 116;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU tests the value for non-zero and nyanko reads it as a boolean equal to 1; the build checks
     that every value is 0 or 1. Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
@@ -3871,6 +4055,7 @@ abilities:
     showed: 'knockback_chance: 24;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: freeze
@@ -3902,6 +4087,7 @@ abilities:
     showed: 'freeze_duration: 26;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: slow
@@ -3933,6 +4119,7 @@ abilities:
     showed: 'slow_duration: 28;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: critical
@@ -3955,6 +4142,7 @@ abilities:
     showed: 'critical_chance: 31;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: wave
@@ -3988,6 +4176,7 @@ abilities:
     showed: 'wave_level: 36;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: mini_wave
@@ -4022,6 +4211,7 @@ abilities:
     showed: 'mini_wave_flag: 94;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: weaken
@@ -4062,6 +4252,7 @@ abilities:
     showed: 'weaken_to: 39;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: strengthen
@@ -4093,6 +4284,7 @@ abilities:
     showed: 'strengthen_boost: 41;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: survive
@@ -4115,6 +4307,7 @@ abilities:
     showed: 'survive: 42;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: barrier_breaker
@@ -4137,6 +4330,7 @@ abilities:
     showed: 'barrier_breaker_chance: 70;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: savage_blow
@@ -4168,6 +4362,7 @@ abilities:
     showed: 'savage_blow_boost: 83;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: dodge
@@ -4199,6 +4394,7 @@ abilities:
     showed: 'dodge_duration: 85;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: surge
@@ -4254,6 +4450,7 @@ abilities:
     showed: 'surge_level: 89;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: BCU turns the level into a duration of level x 20 frames; this table keeps the level. Registry
     status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in
     registry/checks/.
@@ -4300,6 +4497,7 @@ abilities:
     showed: 'mini_surge_flag: 108;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: curse
@@ -4331,6 +4529,7 @@ abilities:
     showed: 'curse_duration: 93;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: shield_pierce
@@ -4353,6 +4552,7 @@ abilities:
     showed: 'shield_pierce_chance: 95;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: behemoth_slayer
@@ -4391,6 +4591,7 @@ abilities:
     showed: 'behemoth_dodge_duration: 107;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: metal_killer
@@ -4413,6 +4614,7 @@ abilities:
     showed: 'metal_killer_percent: 112;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - ability: explosion
@@ -4453,6 +4655,7 @@ abilities:
     showed: 'explosion_spawn_span: 115, Quarter;'
   status: single-source
   verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 not_published:

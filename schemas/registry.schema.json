@@ -21,6 +21,14 @@
             "type": "string",
             "x-unit": null
           },
+          "independence_unproven": {
+            "description": "True when verification is cross-checked but the sources' independence is not shown; people read it as cross-checked* (decision D-41).",
+            "examples": [
+              true
+            ],
+            "type": "boolean",
+            "x-unit": null
+          },
           "kind": {
             "description": "flag, chance, threshold or value.",
             "enum": [
@@ -279,7 +287,8 @@
           "sources",
           "status",
           "verification",
-          "notes"
+          "notes",
+          "independence_unproven"
         ],
         "type": "object"
       },
@@ -319,6 +328,14 @@
               "true"
             ],
             "type": "string",
+            "x-unit": null
+          },
+          "independence_unproven": {
+            "description": "True when verification is cross-checked but the sources' independence is not shown; people read it as cross-checked* (decision D-41).",
+            "examples": [
+              true
+            ],
+            "type": "boolean",
             "x-unit": null
           },
           "meaning": {
@@ -513,7 +530,8 @@
           "sources",
           "status",
           "verification",
-          "notes"
+          "notes",
+          "independence_unproven"
         ],
         "type": "object"
       },
@@ -656,6 +674,17 @@
         }
       ],
       "properties": {
+        "independence_confirmed": {
+          "description": "Source ids that have confirmed they worked independently; a cross-checked entry citing one of them loses the asterisk (D-41).",
+          "examples": [
+            []
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-unit": null
+        },
         "independent_sources": {
           "description": "Source ids (keys of sources) that count toward cross-checked.",
           "examples": [
@@ -683,7 +712,8 @@
       },
       "required": [
         "independent_sources",
-        "min_independent_sources"
+        "min_independent_sources",
+        "independence_confirmed"
       ],
       "type": "object",
       "x-unit": null

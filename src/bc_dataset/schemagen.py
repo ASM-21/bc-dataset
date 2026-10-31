@@ -83,7 +83,7 @@ def table_schema(registry: Registry, table: str) -> dict[str, Any]:
         title, description = spec.title, spec.description
         for name in column_order(registry, table):
             c = registry.column(table, name)
-            desc = f"[{c.status}; {c.verification}; {_basis(c.transform)}] {c.meaning}"
+            desc = f"[{c.status}; {c.label}; {_basis(c.transform)}] {c.meaning}"
             props[name] = _prop(name, c.dtype, UNIT_MAP[c.unit], desc, name in nullable)
     order = list(props)
     row_schema = {"additionalProperties": False, "properties": props, "required": order,

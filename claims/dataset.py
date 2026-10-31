@@ -79,11 +79,15 @@ def ability_count() -> str:
     return str(len(_registry()["abilities"]))
 
 
+def _shown(entry: dict) -> str:
+    """The label people read: cross-checked* while independence is unproven (D-41)."""
+    return entry["verification"] + ("*" if entry.get("independence_unproven") else "")
+
+
 def verification_count(label: str) -> Callable[[], str]:
     def produce() -> str:
         reg = _registry()
-        items = [c["verification"] for c in reg["columns"]] + [
-            a["verification"] for a in reg["abilities"]]
+        items = [_shown(c) for c in reg["columns"]] + [_shown(a) for a in reg["abilities"]]
         return str(Counter(items)[label])
     return produce
 
@@ -109,6 +113,7 @@ CLAIMS: dict[str, Callable[[], str]] = {
 }
 for _label in ("verified-in-game", "cross-checked", "single-source", "unverified"):
     CLAIMS[f"verification-{_label}"] = verification_count(_label)
+CLAIMS["verification-cross-checked-star"] = verification_count("cross-checked*")
 for _label in ("confirmed", "single-source"):
     CLAIMS[f"status-{_label}"] = status_count(_label)
 for _region in REGIONS:
@@ -132,9 +137,11 @@ for _region in REGIONS:
 def table_count(table: str, field: str, label: str) -> Callable[[], str]:
     def produce() -> str:
         reg = _registry()
+        def value(e: dict) -> str:
+            return _shown(e) if field == "verification" else e[field]
         if table == "abilities":
-            return str(sum(1 for a in reg["abilities"] if a[field] == label))
-        return str(sum(1 for c in reg["columns"] if c["table"] == table and c[field] == label))
+            return str(sum(1 for a in reg["abilities"] if value(a) == label))
+        return str(sum(1 for c in reg["columns"] if c["table"] == table and value(c) == label))
     return produce
 
 
@@ -149,9 +156,11 @@ def not_published(raw_file: str) -> Callable[[], str]:
 
 for _table in CLEAN + ("abilities",):
     for _field, _labels in (("status", ("confirmed", "single-source")),
-                            ("verification", ("cross-checked", "single-source"))):
+                            ("verification", ("cross-checked", "cross-checked*",
+                                              "single-source"))):
         for _label in _labels:
-            CLAIMS[f"table-{_table}-{_field}-{_label}"] = table_count(_table, _field, _label)
+            _key = _label.replace("*", "-star")
+            CLAIMS[f"table-{_table}-{_field}-{_key}"] = table_count(_table, _field, _label)
 for _name, _file in (("unit", "DataLocal/unitNNN.csv"), ("tunit", "DataLocal/t_unit.csv"),
                      ("unitbuy", "DataLocal/unitbuy.csv")):
     CLAIMS[f"notpub-{_name}"] = not_published(_file)
@@ -183,6 +192,13 @@ def stage_lines_compared(region: str) -> Callable[[], str]:
     return lambda: _num(_stage_result(region)["stage_spawns"]["enemy_id"]["compared"])
 
 
+def stage_equal_lists(region: str) -> Callable[[], str]:
+    def produce() -> str:
+        r = _stage_result(region)
+        return _num(r["stages_paired"] - r["stages_with_different_enemy_lists"])
+    return produce
+
+
 CLAIMS["stagecheck-family-count"] = stage_family_count
 for _region in REGIONS:
     for _table in ("stages", "stage_spawns", "stage_names"):
@@ -190,3 +206,4 @@ for _region in REGIONS:
     for _field in ("stages_paired", "stages_with_different_enemy_lists"):
         CLAIMS[f"stagecheck-{_region}-{_field}"] = stage_number(_region, _field)
     CLAIMS[f"stagecheck-{_region}-lines"] = stage_lines_compared(_region)
+    CLAIMS[f"stagecheck-{_region}-equal_lists"] = stage_equal_lists(_region)

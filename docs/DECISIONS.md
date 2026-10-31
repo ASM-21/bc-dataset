@@ -141,6 +141,14 @@ Also accepted: bc-calc's request for a per-form attack animation length, only if
 
 **D-40. State fingerprints are not extended to the stage tables.** The changed-share gate keeps covering units, unit_form_stats and enemy_stats. Stage tables are covered by the row-count, key, schema and cross-region gates. Event stages are reworked often, so a changed-share threshold for them would need real update history first (OQ-22).
 
+## After audit 2 (2026-10-31)
+
+**D-41. cross-checked\* while independence is unproven (Andrew, 2026-10-31, suite-wide).** Andrew decided: when two sources agree but their independence is not shown, the label is `cross-checked*` everywhere, until the second source confirms it worked independently.
+- Here the two counted sources are BCU and battlecatsinfo's value-by-value agreement. battlecatsinfo's extractor is not public, so it is not shown that it worked without reading BCU. All 53 cross-checked entries are affected.
+- The registry keeps `verification` to the four CLAUDE.md A3 values and adds a boolean `independence_unproven` per column and per ability. The loader recomputes it from `verification_rule` and refuses a wrong value. `_columns` carries it and `verification_shown` (`cross-checked*`). Schema descriptions, the data dictionary, README, ACCURACY, HOW_COLUMNS_WERE_CONFIRMED, ID_SCHEME and STAGE2_REPORT show the asterisk.
+- What lifts it: battlecatsinfo confirming that it worked independently (then `battlecatsinfo_xcheck` is added to `verification_rule.independence_confirmed`, which clears the field on every entry that cites it), or a wiki or in-game check of that column (status `confirmed` or verification `verified-in-game`).
+- bc-calc, bc-changes, bc-checklist and bc-counters read `independence_unproven`. Additive change: table schema 1.2.0.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

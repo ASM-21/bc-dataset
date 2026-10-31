@@ -36,7 +36,7 @@
         "additionalProperties": false,
         "properties": {
           "base_hp_trigger": {
-            "description": "[single-source; cross-checked; derived] The line spawns only once the enemy base is at or below this percent of its hit points. In timed stages (time_limit_min above 0) BCU reads it as damage dealt to the base instead. Set to 0 on the enemy-base line. See docs/ID_SCHEME.md for the swap rule.",
+            "description": "[single-source; cross-checked*; derived] The line spawns only once the enemy base is at or below this percent of its hit points. In timed stages (time_limit_min above 0) BCU reads it as damage dealt to the base instead. Set to 0 on the enemy-base line. See docs/ID_SCHEME.md for the swap rule.",
             "examples": [
               0
             ],
@@ -45,7 +45,7 @@
             "x-unit": null
           },
           "boss_code": {
-            "description": "[single-source; cross-checked; source] 0 for an ordinary enemy, 1 for a boss, 2 for a boss whose arrival also shakes the screen with a boss shockwave.",
+            "description": "[single-source; cross-checked*; source] 0 for an ordinary enemy, 1 for a boss, 2 for a boss whose arrival also shakes the screen with a boss shockwave.",
             "examples": [
               0
             ],
@@ -55,7 +55,7 @@
             "x-unit": null
           },
           "cat_deaths_trigger": {
-            "description": "[single-source; cross-checked; source] How many cat units must be defeated before this line can spawn; 0 means no such condition.",
+            "description": "[single-source; cross-checked*; source] How many cat units must be defeated before this line can spawn; 0 means no such condition.",
             "examples": [
               0
             ],
@@ -64,7 +64,7 @@
             "x-unit": null
           },
           "enemy_id": {
-            "description": "[single-source; cross-checked; derived] enemy_id of the enemy this line spawns: the raw value minus 2.",
+            "description": "[single-source; cross-checked*; derived] enemy_id of the enemy this line spawns: the raw value minus 2.",
             "examples": [
               0
             ],
@@ -81,7 +81,7 @@
             "x-unit": null
           },
           "first_spawn_frames": {
-            "description": "[single-source; cross-checked; derived] Time of the first spawn: raw value times 2, in frames (30 per second). See first_spawn_after_trigger for when the count starts.",
+            "description": "[single-source; cross-checked*; derived] Time of the first spawn: raw value times 2, in frames (30 per second). See first_spawn_after_trigger for when the count starts.",
             "examples": [
               0
             ],
@@ -99,7 +99,7 @@
             "x-unit": null
           },
           "is_enemy_base": {
-            "description": "[single-source; cross-checked; derived] True when this line's enemy is the stage's enemy_base_enemy_id, so the enemy stands in for the enemy base.",
+            "description": "[single-source; cross-checked*; derived] True when this line's enemy is the stage's enemy_base_enemy_id, so the enemy stands in for the enemy base.",
             "examples": [
               false
             ],
@@ -125,7 +125,7 @@
             "x-unit": null
           },
           "line_index": {
-            "description": "[single-source; cross-checked; derived] Position of the spawn line in the stage file, from 0, in file order.",
+            "description": "[single-source; cross-checked*; derived] Position of the spawn line in the stage file, from 0, in file order.",
             "examples": [
               0
             ],
@@ -134,7 +134,7 @@
             "x-unit": null
           },
           "magnification_atk_pct": {
-            "description": "[single-source; cross-checked; derived] Attack magnification in percent: raw index 11 when it is present and not 0, otherwise the same as magnification_hp_pct.",
+            "description": "[single-source; cross-checked*; derived] Attack magnification in percent: raw index 11 when it is present and not 0, otherwise the same as magnification_hp_pct.",
             "examples": [
               0
             ],
@@ -143,7 +143,7 @@
             "x-unit": "pct"
           },
           "magnification_hp_pct": {
-            "description": "[single-source; cross-checked; derived] Hit point magnification of the enemy on this line, in percent, before any star or crown multiplier. 100 when the line has no value. See docs/ID_SCHEME.md for the swap rule.",
+            "description": "[single-source; cross-checked*; derived] Hit point magnification of the enemy on this line, in percent, before any star or crown multiplier. 100 when the line has no value. See docs/ID_SCHEME.md for the swap rule.",
             "examples": [
               0
             ],
@@ -166,7 +166,7 @@
             "x-unit": null
           },
           "respawn_max_frames": {
-            "description": "[single-source; cross-checked; derived] Longest wait before the line spawns again: raw value times 2, in frames.",
+            "description": "[single-source; cross-checked*; derived] Longest wait before the line spawns again: raw value times 2, in frames.",
             "examples": [
               0
             ],
@@ -175,7 +175,7 @@
             "x-unit": "frames"
           },
           "respawn_min_frames": {
-            "description": "[single-source; cross-checked; derived] Shortest wait before the line spawns again: raw value times 2, in frames.",
+            "description": "[single-source; cross-checked*; derived] Shortest wait before the line spawns again: raw value times 2, in frames.",
             "examples": [
               0
             ],
@@ -184,7 +184,7 @@
             "x-unit": "frames"
           },
           "spawn_count": {
-            "description": "[single-source; cross-checked; source] How many of this enemy the line spawns; 0 means no limit.",
+            "description": "[single-source; cross-checked*; source] How many of this enemy the line spawns; 0 means no limit.",
             "examples": [
               0
             ],
@@ -193,7 +193,7 @@
             "x-unit": null
           },
           "stage_id": {
-            "description": "[single-source; cross-checked; derived] Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md.",
+            "description": "[single-source; cross-checked*; derived] Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md.",
             "examples": [
               "RS-000-00"
             ],
@@ -230,7 +230,7 @@
     "schema_version": {
       "description": "Version of the table schemas, SemVer.",
       "examples": [
-        "1.1.0"
+        "1.2.0"
       ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",

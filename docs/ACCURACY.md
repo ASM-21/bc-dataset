@@ -6,7 +6,8 @@ How far each output of this dataset can be trusted (CLAUDE.md A3). The full per-
 
 Verification (suite label):
 - **verified-in-game**: matches a person's in-game observation stored as a file in tests/golden/.
-- **cross-checked**: two independent sources agree. Only the sources listed under `verification_rule` in registry/columns.yml count: BCU (read for understanding) and battlecatsinfo's value-by-value agreement. nyanko is cited but does not count (decision D-29). See the caveat in README.md.
+- **cross-checked\**: two independent sources agree, and their independence has been shown. None yet.
+- **cross-checked\***: two sources agree, but it has not been shown that they worked independently of each other (Andrew, 2026-10-31, D-41). Every item that agrees under BCU plus battlecatsinfo carries the asterisk, marked `independence_unproven: true` in registry/columns.yml and `_columns`. It is lifted when battlecatsinfo confirms it worked independently, or when a wiki or in-game check of that column is recorded. Only the sources listed under `verification_rule` in registry/columns.yml count: BCU (read for understanding) and battlecatsinfo's value-by-value agreement. nyanko is cited but does not count (decision D-29). See the caveat in README.md.
 - **single-source**: one source only, or a rule derived for this dataset.
 - **unverified**: plausible, no source. Never published.
 
@@ -19,29 +20,29 @@ Registry status (spec label): **confirmed** needs two sources and a recorded wik
 
 ## Status table
 
-Counts over all <!-- claim:column-count -->150<!-- /claim --> columns and <!-- claim:ability-count -->47<!-- /claim --> abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->53<!-- /claim -->, single-source <!-- claim:verification-single-source -->144<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
+Counts over all <!-- claim:column-count -->150<!-- /claim --> columns and <!-- claim:ability-count -->47<!-- /claim --> abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->53<!-- /claim -->, single-source <!-- claim:verification-single-source -->144<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
 
 | Column group | Table | Verification | Basis | Numeric check against battlecatsinfo |
 |---|---|---|---|---|
-| hp, knockbacks, speed, attack_1_damage, range, foreswing_frames, attack_2/3_damage, attack_2/3_foreswing_frames | unit_form_stats | cross-checked | source | EN 14.7.0: <!-- claim:xcheck-range-en-unit_form_stats -->99.9% to 100.0%<!-- /claim --> of unit forms (all compared stat columns) |
-| time_between_attacks_frames, recharge_frames | unit_form_stats | cross-checked | derived (raw x2) | included above |
-| cost_eoc1_raw | unit_form_stats | cross-checked (raw value) | source | included above; in-game cost UNKNOWN (OQ-3) |
+| hp, knockbacks, speed, attack_1_damage, range, foreswing_frames, attack_2/3_damage, attack_2/3_foreswing_frames | unit_form_stats | cross-checked\* | source | EN 14.7.0: <!-- claim:xcheck-range-en-unit_form_stats -->99.9% to 100.0%<!-- /claim --> of unit forms (all compared stat columns) |
+| time_between_attacks_frames, recharge_frames | unit_form_stats | cross-checked\* | derived (raw x2) | included above |
+| cost_eoc1_raw | unit_form_stats | cross-checked\* (raw value) | source | included above; in-game cost UNKNOWN (OQ-3) |
 | area_attack, long_distance_start, long_distance_width | unit_form_stats, enemy_stats | single-source | source | not compared |
 | targets_* | unit_form_stats | single-source | source | not compared (OQ-19) |
 | all abilities and their parameter columns | unit_form_abilities | single-source | source, distances derived (div4) | not compared |
-| rarity_code, max_level, max_plus_level | units | cross-checked | source | EN: rarity <!-- claim:xcheck-en-units-rarity_code -->830 of 830<!-- /claim -->, max level <!-- claim:xcheck-en-units-max_level -->830 of 830<!-- /claim -->, plus level <!-- claim:xcheck-en-units-max_plus_level -->800 of 830<!-- /claim --> |
+| rarity_code, max_level, max_plus_level | units | cross-checked\* | source | EN: rarity <!-- claim:xcheck-en-units-rarity_code -->830 of 830<!-- /claim -->, max level <!-- claim:xcheck-en-units-max_level -->830 of 830<!-- /claim -->, plus level <!-- claim:xcheck-en-units-max_plus_level -->800 of 830<!-- /claim --> |
 | growth_pct_* | units | single-source | source | not compared (battlecatsinfo stores a curve index, not values) |
 | form_count, unit_forms rows | units, unit_forms | single-source | derived (rule in docs/ID_SCHEME.md) | EN: <!-- claim:xcheck-en-units-form_count -->810 of 830<!-- /claim --> units |
-| hp, knockbacks, speed, attack_1_damage, time_between_attacks_frames, range, money_drop_raw, foreswing_frames, attack_2/3_damage, attack_2/3_foreswing_frames | enemy_stats | cross-checked | source, tba derived (x2) | EN: <!-- claim:xcheck-range-en-enemy_stats -->100.0%<!-- /claim --> of enemies |
+| hp, knockbacks, speed, attack_1_damage, time_between_attacks_frames, range, money_drop_raw, foreswing_frames, attack_2/3_damage, attack_2/3_foreswing_frames | enemy_stats | cross-checked\* | source, tba derived (x2) | EN: <!-- claim:xcheck-range-en-enemy_stats -->100.0%<!-- /claim --> of enemies |
 | trait_* | enemies | single-source | source | not compared |
 | name (units, enemies, stages) | names | single-source | source | JP unit form names <!-- claim:xcheck-jp-names-unit_form_name -->1,878 of 1,881<!-- /claim -->; TW <!-- claim:xcheck-range-tw-names -->99.6% to 100.0%<!-- /claim -->; JP stage names <!-- claim:stagecheck-range-jp-stage_names -->99.2%<!-- /claim --> (most differences are spaces around names; the rest differ in wording, likely renamed in the newer version, not verified) |
-| stage_id, stage_family, map_index, stage_index | stages | cross-checked | derived (file name) | stage pairing per family: `family_pairing` in the stage check file |
-| stage_width, enemy_base_hp, max_enemies, enemy_base_enemy_id | stages | cross-checked | source, base enemy derived (minus 2) | JP 15.0.0: <!-- claim:stagecheck-range-jp-stages -->99.2% to 99.5%<!-- /claim --> of <!-- claim:stagecheck-jp-stages_paired -->5,097<!-- /claim --> paired stages |
+| stage_id, stage_family, map_index, stage_index | stages | cross-checked\* | derived (file name) | stage pairing per family: `family_pairing` in the stage check file |
+| stage_width, enemy_base_hp, max_enemies, enemy_base_enemy_id | stages | cross-checked\* | source, base enemy derived (minus 2) | JP 15.0.0: <!-- claim:stagecheck-range-jp-stages -->99.2% to 99.5%<!-- /claim --> of <!-- claim:stagecheck-jp-stages_paired -->5,097<!-- /claim --> paired stages |
 | time_limit_min | stages | single-source | source | not published by battlecatsinfo |
-| enemy_id, spawn_count, first_spawn_frames, respawn_min/max_frames, base_hp_trigger, boss_code, magnification_hp_pct, magnification_atk_pct, cat_deaths_trigger, is_enemy_base | stage_spawns | cross-checked | source; times x2, enemy_id minus 2, trigger and magnifications derived (swap rule) | JP 15.0.0: <!-- claim:stagecheck-range-jp-stage_spawns -->100.0%<!-- /claim --> per column (rounded) on <!-- claim:stagecheck-jp-lines -->49,431<!-- /claim --> spawn lines |
+| enemy_id, spawn_count, first_spawn_frames, respawn_min/max_frames, base_hp_trigger, boss_code, magnification_hp_pct, magnification_atk_pct, cat_deaths_trigger, is_enemy_base | stage_spawns | cross-checked\* | source; times x2, enemy_id minus 2, trigger and magnifications derived (swap rule) | JP 15.0.0: <!-- claim:stagecheck-range-jp-stage_spawns -->100.0%<!-- /claim --> per column (rounded) on <!-- claim:stagecheck-jp-lines -->49,431<!-- /claim --> spawn lines |
 | first_spawn_after_trigger | stage_spawns | single-source | source (flag) | battlecatsinfo shows the sign only; meaning from BCU |
 | layer_front, layer_back | stage_spawns | single-source | source | not published by battlecatsinfo |
-| unit_id | all unit tables | cross-checked | derived | values line up with battlecatsinfo under these IDs |
+| unit_id | all unit tables | cross-checked\* | derived | values line up with battlecatsinfo under these IDs |
 | form, enemy_id (keys), stage_id in names | unit, enemy and names tables | single-source | derived | BCU only among counted sources |
 | region, game_version, lang, entity_type, form_label, first_seen_version | all | single-source | derived | n/a |
 

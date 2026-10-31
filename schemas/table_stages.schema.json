@@ -36,7 +36,7 @@
         "additionalProperties": false,
         "properties": {
           "enemy_base_enemy_id": {
-            "description": "[single-source; cross-checked; derived] enemy_id of the enemy that stands in for the enemy base (raw value minus 2), or empty when the raw value is below 2 and the stage has an ordinary base.",
+            "description": "[single-source; cross-checked*; derived] enemy_id of the enemy that stands in for the enemy base (raw value minus 2), or empty when the raw value is below 2 and the stage has an ordinary base.",
             "examples": [
               0
             ],
@@ -48,7 +48,7 @@
             "x-unit": null
           },
           "enemy_base_hp": {
-            "description": "[single-source; cross-checked; source] Hit points of the enemy base. In timed stages (time_limit_min above 0) the base cannot be destroyed in BCU, which ignores this value there.",
+            "description": "[single-source; cross-checked*; source] Hit points of the enemy base. In timed stages (time_limit_min above 0) the base cannot be destroyed in BCU, which ignores this value there.",
             "examples": [
               0
             ],
@@ -66,7 +66,7 @@
             "x-unit": null
           },
           "map_index": {
-            "description": "[single-source; cross-checked; derived] Map number inside the family: the three digits after the family code in the file name.",
+            "description": "[single-source; cross-checked*; derived] Map number inside the family: the three digits after the family code in the file name.",
             "examples": [
               0
             ],
@@ -75,7 +75,7 @@
             "x-unit": null
           },
           "max_enemies": {
-            "description": "[single-source; cross-checked; source] Most enemies on the field at once, as stored in the raw file. BCU caps the value at 50 and battlecatsinfo shows 50 for the larger raw values; the raw value is published.",
+            "description": "[single-source; cross-checked*; source] Most enemies on the field at once, as stored in the raw file. BCU caps the value at 50 and battlecatsinfo shows 50 for the larger raw values; the raw value is published.",
             "examples": [
               0
             ],
@@ -98,7 +98,7 @@
             "x-unit": null
           },
           "stage_family": {
-            "description": "[single-source; cross-checked; derived] The family code from the raw file name, for example RS in stageRS000_00.csv. Each family is one group of maps (docs/ID_SCHEME.md lists them).",
+            "description": "[single-source; cross-checked*; derived] The family code from the raw file name, for example RS in stageRS000_00.csv. Each family is one group of maps (docs/ID_SCHEME.md lists them).",
             "examples": [
               "RS"
             ],
@@ -107,7 +107,7 @@
             "x-unit": null
           },
           "stage_id": {
-            "description": "[single-source; cross-checked; derived] Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md.",
+            "description": "[single-source; cross-checked*; derived] Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md.",
             "examples": [
               "RS-000-00"
             ],
@@ -116,7 +116,7 @@
             "x-unit": null
           },
           "stage_index": {
-            "description": "[single-source; cross-checked; derived] Stage number inside the map: the digits after the underscore in the file name (two, or three for stage numbers above 99).",
+            "description": "[single-source; cross-checked*; derived] Stage number inside the map: the digits after the underscore in the file name (two, or three for stage numbers above 99).",
             "examples": [
               0
             ],
@@ -125,7 +125,7 @@
             "x-unit": null
           },
           "stage_width": {
-            "description": "[single-source; cross-checked; source] Length of the battlefield, as stored in the raw file.",
+            "description": "[single-source; cross-checked*; source] Length of the battlefield, as stored in the raw file.",
             "examples": [
               0
             ],
@@ -164,7 +164,7 @@
     "schema_version": {
       "description": "Version of the table schemas, SemVer.",
       "examples": [
-        "1.1.0"
+        "1.2.0"
       ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",

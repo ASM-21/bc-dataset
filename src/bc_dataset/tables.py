@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from .registry import Registry
 
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "1.2.0"
 
 
 @dataclass(frozen=True)
@@ -89,6 +89,12 @@ COLUMNS_TABLE = (
     ("verification", "string", None,
      "Suite verification label: verified-in-game, cross-checked, single-source or unverified.",
      "cross-checked"),
+    ("independence_unproven", "boolean", None,
+     "True when the column is cross-checked but its two sources have not been shown to work "
+     "independently (decision D-41). People read the label as cross-checked*.", True),
+    ("verification_shown", "string", None,
+     "The verification label as shown to people: cross-checked* when independence_unproven "
+     "is true, otherwise the same as verification.", "cross-checked*"),
     ("source_paths", "string", None, "Source locations, separated by ' ; '.",
      "https://github.com/battlecatsultimate/BCU_java_util_common/blob/..."),
 )

@@ -2,7 +2,7 @@
   "$id": "https://github.com/ASM-21/bc-dataset/schemas/_columns.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Every column of the clean tables with its raw source, meaning, status and source locations. Copied from registry/columns.yml. Columns: table, name, raw_file, raw_index, transform, dtype, unit, meaning, higher_is_better, status, verification, source_paths.",
+  "description": "Every column of the clean tables with its raw source, meaning, status and source locations. Copied from registry/columns.yml. Columns: table, name, raw_file, raw_index, transform, dtype, unit, meaning, higher_is_better, status, verification, independence_unproven, verification_shown, source_paths.",
   "properties": {
     "game_version": {
       "description": "Game version of the source data.",
@@ -49,6 +49,14 @@
               "true"
             ],
             "type": "string",
+            "x-unit": null
+          },
+          "independence_unproven": {
+            "description": "True when the column is cross-checked but its two sources have not been shown to work independently (decision D-41). People read the label as cross-checked*.",
+            "examples": [
+              true
+            ],
+            "type": "boolean",
             "x-unit": null
           },
           "meaning": {
@@ -136,6 +144,14 @@
             ],
             "type": "string",
             "x-unit": null
+          },
+          "verification_shown": {
+            "description": "The verification label as shown to people: cross-checked* when independence_unproven is true, otherwise the same as verification.",
+            "examples": [
+              "cross-checked*"
+            ],
+            "type": "string",
+            "x-unit": null
           }
         },
         "required": [
@@ -150,6 +166,8 @@
           "higher_is_better",
           "status",
           "verification",
+          "independence_unproven",
+          "verification_shown",
           "source_paths"
         ],
         "type": "object"
@@ -160,7 +178,7 @@
     "schema_version": {
       "description": "Version of the table schemas, SemVer.",
       "examples": [
-        "1.1.0"
+        "1.2.0"
       ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",

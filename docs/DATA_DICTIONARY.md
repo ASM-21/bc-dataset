@@ -64,6 +64,7 @@ registry/columns.yml: every column of the clean tables, the abilities list and t
 |---|---|---|---|---|---|---|
 | `abilities` | array | yes | no | none | Abilities listed in unit_form_abilities. | `[]` |
 | `abilities[].ability` | string | yes | no | none | Ability key used in unit_form_abilities.ability. | `"freeze"` |
+| `abilities[].independence_unproven` | boolean | yes | no | none | True when verification is cross-checked but the sources' independence is not shown; people read it as cross-checked* (decision D-41). | `true` |
 | `abilities[].kind` | string | yes | no | none | flag, chance, threshold or value. | `"chance"` |
 | `abilities[].meaning` | string | yes | no | none | One sentence in plain words. | `"Chance to freeze the target for a time."` |
 | `abilities[].notes` | string | yes | no | none | Anything a reader should know. | `""` |
@@ -83,6 +84,7 @@ registry/columns.yml: every column of the clean tables, the abilities list and t
 | `columns` | array | yes | no | none | One entry per clean table column. | `[]` |
 | `columns[].dtype` | string | yes | no | none | integer, boolean or string. | `"integer"` |
 | `columns[].higher_is_better` | string | yes | no | none | true, false, neutral or unknown. | `"true"` |
+| `columns[].independence_unproven` | boolean | yes | no | none | True when verification is cross-checked but the sources' independence is not shown; people read it as cross-checked* (decision D-41). | `true` |
 | `columns[].meaning` | string | yes | no | none | One sentence in plain words. | `"Hit points of the form at level 1."` |
 | `columns[].name` | string | yes | no | none | Column name, with the unit in the name where it has one. | `"hp"` |
 | `columns[].notes` | string | yes | no | none | Anything a reader should know. | `""` |
@@ -104,6 +106,7 @@ registry/columns.yml: every column of the clean tables, the abilities list and t
 | `schema_version` | string | yes | no | none | Version of this file's schema, SemVer. | `"1.0.0"` |
 | `sources` | object | yes | no | none | Source key to source details. | `{}` |
 | `verification_rule` | object | yes | no | none | The one recorded rule for the cross-checked label: which source ids count as independent and how many must agree (docs/DECISIONS.md D-29). | `{"independent_sources": ["bcu", "battlecatsinfo_xcheck"],...` |
+| `verification_rule.independence_confirmed` | array | yes | no | none | Source ids that have confirmed they worked independently; a cross-checked entry citing one of them loses the asterisk (D-41). | `[]` |
 | `verification_rule.independent_sources` | array | yes | no | none | Source ids (keys of sources) that count toward cross-checked. | `["bcu", "battlecatsinfo_xcheck"]` |
 | `verification_rule.min_independent_sources` | integer | yes | no | none | How many of them an entry must cite. | `2` |
 
@@ -125,7 +128,7 @@ data/state/<region>/summary.json: what the last good build of a region was made 
 
 File: `schemas/table_columns_meta.schema.json`
 
-Every column of the clean tables with its raw source, meaning, status and source locations. Copied from registry/columns.yml. Columns: table, name, raw_file, raw_index, transform, dtype, unit, meaning, higher_is_better, status, verification, source_paths.
+Every column of the clean tables with its raw source, meaning, status and source locations. Copied from registry/columns.yml. Columns: table, name, raw_file, raw_index, transform, dtype, unit, meaning, higher_is_better, status, verification, independence_unproven, verification_shown, source_paths.
 
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
@@ -134,6 +137,7 @@ Every column of the clean tables with its raw source, meaning, status and source
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
 | `rows[].dtype` | string | yes | no | none | integer, boolean or string. | `"integer"` |
 | `rows[].higher_is_better` | string | yes | no | none | true, false, neutral or unknown. | `"true"` |
+| `rows[].independence_unproven` | boolean | yes | no | none | True when the column is cross-checked but its two sources have not been shown to work independently (decision D-41). People read the label as cross-checked*. | `true` |
 | `rows[].meaning` | string | yes | no | none | One sentence on what the column means. | `"Hit points of the form at level 1."` |
 | `rows[].name` | string | yes | no | none | Column name in that table. | `"hp"` |
 | `rows[].raw_file` | string or null | yes | yes | none | Raw file the column is read from; empty for derived columns. | `"DataLocal/unitNNN.csv"` |
@@ -144,7 +148,8 @@ Every column of the clean tables with its raw source, meaning, status and source
 | `rows[].transform` | string | yes | no | none | How the raw value becomes the clean value: raw, x2, div4, flag or derived. | `"raw"` |
 | `rows[].unit` | string | yes | no | none | frames, seconds, cost, percent or none. | `"none"` |
 | `rows[].verification` | string | yes | no | none | Suite verification label: verified-in-game, cross-checked, single-source or unverified. | `"cross-checked"` |
-| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |
+| `rows[].verification_shown` | string | yes | no | none | The verification label as shown to people: cross-checked* when independence_unproven is true, otherwise the same as verification. | `"cross-checked*"` |
+| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.2.0"` |
 | `table` | string | yes | no | none | Table name. | `"_columns"` |
 
 ## Table: Enemies (enemies)
@@ -177,7 +182,7 @@ One row per enemy in a region's data, with its trait flags. Columns: region, gam
 | `rows[].trait_traitless` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the traitless trait. | `false` |
 | `rows[].trait_witch` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the witch trait. | `false` |
 | `rows[].trait_zombie` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the enemy has the zombie trait. | `false` |
-| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |
+| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.2.0"` |
 | `table` | string | yes | no | none | Table name. | `"enemies"` |
 
 ## Table: Enemy stats (enemy_stats)
@@ -192,24 +197,24 @@ Base stats per enemy at 100% magnification, read from DataLocal/t_unit.csv. Colu
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
 | `rows[].area_attack` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the attack hits every cat in its hitbox (area attack). | `false` |
-| `rows[].attack_1_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the first hit at 100% magnification. | `0` |
-| `rows[].attack_2_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the second hit at 100% magnification. 0 when the enemy has a single hit. | `0` |
-| `rows[].attack_2_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the second hit lands. 0 when there is no second hit. | `0` |
-| `rows[].attack_3_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the third hit at 100% magnification. 0 when the enemy has fewer than three hits. | `0` |
-| `rows[].attack_3_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the third hit lands. 0 when there is no third hit. | `0` |
+| `rows[].attack_1_damage` | integer | yes | no | none | [single-source; cross-checked*; source] Damage of the first hit at 100% magnification. | `0` |
+| `rows[].attack_2_damage` | integer | yes | no | none | [single-source; cross-checked*; source] Damage of the second hit at 100% magnification. 0 when the enemy has a single hit. | `0` |
+| `rows[].attack_2_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked*; source] Frames from the start of the attack animation until the second hit lands. 0 when there is no second hit. | `0` |
+| `rows[].attack_3_damage` | integer | yes | no | none | [single-source; cross-checked*; source] Damage of the third hit at 100% magnification. 0 when the enemy has fewer than three hits. | `0` |
+| `rows[].attack_3_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked*; source] Frames from the start of the attack animation until the third hit lands. 0 when there is no third hit. | `0` |
 | `rows[].enemy_id` | integer | yes | no | none | [single-source; single-source; derived] Enemy ID: row k of t_unit.csv after its 2 header lines. | `0` |
-| `rows[].foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the first hit lands. | `0` |
+| `rows[].foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked*; source] Frames from the start of the attack animation until the first hit lands. | `0` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
-| `rows[].hp` | integer | yes | no | none | [single-source; cross-checked; source] Hit points of the enemy at 100% magnification. | `0` |
-| `rows[].knockbacks` | integer | yes | no | none | [single-source; cross-checked; source] How many times the enemy is knocked back while losing its hit points. | `0` |
+| `rows[].hp` | integer | yes | no | none | [single-source; cross-checked*; source] Hit points of the enemy at 100% magnification. | `0` |
+| `rows[].knockbacks` | integer | yes | no | none | [single-source; cross-checked*; source] How many times the enemy is knocked back while losing its hit points. | `0` |
 | `rows[].long_distance_start` | integer | yes | no | none | [single-source; single-source; source] Start of the first long-distance attack band, in game distance units. 0 when the enemy has none. | `0` |
 | `rows[].long_distance_width` | integer | yes | no | none | [single-source; single-source; source] Width of the first long-distance attack band, in game distance units. 0 when the enemy has none. | `0` |
-| `rows[].money_drop_raw` | integer | yes | no | none | [single-source; cross-checked; source] Money for defeating the enemy, as stored. BCU multiplies it by 100 and then applies treasure and other effects, so the in-game amount differs. | `0` |
-| `rows[].range` | integer | yes | no | none | [single-source; cross-checked; source] Standing range in game distance units. | `0` |
+| `rows[].money_drop_raw` | integer | yes | no | none | [single-source; cross-checked*; source] Money for defeating the enemy, as stored. BCU multiplies it by 100 and then applies treasure and other effects, so the in-game amount differs. | `0` |
+| `rows[].range` | integer | yes | no | none | [single-source; cross-checked*; source] Standing range in game distance units. | `0` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
-| `rows[].speed` | integer | yes | no | none | [single-source; cross-checked; source] Movement speed as stored in the raw file. | `0` |
-| `rows[].time_between_attacks_frames` | integer | yes | no | frames | [single-source; cross-checked; derived] Raw index 4 times 2: the wait in frames that both sources read as the gap between attack sequences. It is not the full attack cycle. | `0` |
-| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |
+| `rows[].speed` | integer | yes | no | none | [single-source; cross-checked*; source] Movement speed as stored in the raw file. | `0` |
+| `rows[].time_between_attacks_frames` | integer | yes | no | frames | [single-source; cross-checked*; derived] Raw index 4 times 2: the wait in frames that both sources read as the gap between attack sequences. It is not the full attack cycle. | `0` |
+| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.2.0"` |
 | `table` | string | yes | no | none | Table name. | `"enemy_stats"` |
 
 ## Table: Names (names)
@@ -232,7 +237,7 @@ Display names of unit forms, enemies and stages in the region's main language. N
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
 | `rows[].stage_id` | string or null | yes | yes | none | [single-source; single-source; derived] Stage ID for stage names (empty for unit and enemy names). Row m, field s of resLocal/StageName_<family>_<lang>.csv names map m, stage s of the family; the EX family uses the file StageName_RE. | `"RS-000-00"` |
 | `rows[].unit_id` | integer or null | yes | yes | none | [single-source; single-source; derived] Unit ID for unit_form names; empty for enemy names. Taken from the N in Unit_Explanation<N>_<lang>.csv minus 1. | `0` |
-| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |
+| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.2.0"` |
 | `table` | string | yes | no | none | Table name. | `"names"` |
 
 ## Table: Stage spawns (stage_spawns)
@@ -246,25 +251,25 @@ One row per enemy spawn line of a stage, in file order: which enemy, how many, w
 | `game_version` | string | yes | no | none | Game version of the source data. | `"14.7.0"` |
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
-| `rows[].base_hp_trigger` | integer | yes | no | none | [single-source; cross-checked; derived] The line spawns only once the enemy base is at or below this percent of its hit points. In timed stages (time_limit_min above 0) BCU reads it as damage dealt to the base instead. Set to 0 on the enemy-base line. See docs/ID_SCHEME.md for the swap rule. | `0` |
-| `rows[].boss_code` | integer | yes | no | none | [single-source; cross-checked; source] 0 for an ordinary enemy, 1 for a boss, 2 for a boss whose arrival also shakes the screen with a boss shockwave. | `0` |
-| `rows[].cat_deaths_trigger` | integer | yes | no | none | [single-source; cross-checked; source] How many cat units must be defeated before this line can spawn; 0 means no such condition. | `0` |
-| `rows[].enemy_id` | integer | yes | no | none | [single-source; cross-checked; derived] enemy_id of the enemy this line spawns: the raw value minus 2. | `0` |
+| `rows[].base_hp_trigger` | integer | yes | no | none | [single-source; cross-checked*; derived] The line spawns only once the enemy base is at or below this percent of its hit points. In timed stages (time_limit_min above 0) BCU reads it as damage dealt to the base instead. Set to 0 on the enemy-base line. See docs/ID_SCHEME.md for the swap rule. | `0` |
+| `rows[].boss_code` | integer | yes | no | none | [single-source; cross-checked*; source] 0 for an ordinary enemy, 1 for a boss, 2 for a boss whose arrival also shakes the screen with a boss shockwave. | `0` |
+| `rows[].cat_deaths_trigger` | integer | yes | no | none | [single-source; cross-checked*; source] How many cat units must be defeated before this line can spawn; 0 means no such condition. | `0` |
+| `rows[].enemy_id` | integer | yes | no | none | [single-source; cross-checked*; derived] enemy_id of the enemy this line spawns: the raw value minus 2. | `0` |
 | `rows[].first_spawn_after_trigger` | boolean | yes | no | none | [single-source; single-source; source] True when raw index 12 is 1. BCU then counts the first-spawn time only from the moment the base_hp_trigger is reached, instead of from the start of the battle. | `false` |
-| `rows[].first_spawn_frames` | integer | yes | no | frames | [single-source; cross-checked; derived] Time of the first spawn: raw value times 2, in frames (30 per second). See first_spawn_after_trigger for when the count starts. | `0` |
+| `rows[].first_spawn_frames` | integer | yes | no | frames | [single-source; cross-checked*; derived] Time of the first spawn: raw value times 2, in frames (30 per second). See first_spawn_after_trigger for when the count starts. | `0` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
-| `rows[].is_enemy_base` | boolean | yes | no | none | [single-source; cross-checked; derived] True when this line's enemy is the stage's enemy_base_enemy_id, so the enemy stands in for the enemy base. | `false` |
+| `rows[].is_enemy_base` | boolean | yes | no | none | [single-source; cross-checked*; derived] True when this line's enemy is the stage's enemy_base_enemy_id, so the enemy stands in for the enemy base. | `false` |
 | `rows[].layer_back` | integer | yes | no | none | [single-source; single-source; source] Backmost lane layer the enemy may appear on. | `0` |
 | `rows[].layer_front` | integer | yes | no | none | [single-source; single-source; source] Frontmost lane layer the enemy may appear on. | `0` |
-| `rows[].line_index` | integer | yes | no | none | [single-source; cross-checked; derived] Position of the spawn line in the stage file, from 0, in file order. | `0` |
-| `rows[].magnification_atk_pct` | integer | yes | no | pct | [single-source; cross-checked; derived] Attack magnification in percent: raw index 11 when it is present and not 0, otherwise the same as magnification_hp_pct. | `0` |
-| `rows[].magnification_hp_pct` | integer | yes | no | pct | [single-source; cross-checked; derived] Hit point magnification of the enemy on this line, in percent, before any star or crown multiplier. 100 when the line has no value. See docs/ID_SCHEME.md for the swap rule. | `0` |
+| `rows[].line_index` | integer | yes | no | none | [single-source; cross-checked*; derived] Position of the spawn line in the stage file, from 0, in file order. | `0` |
+| `rows[].magnification_atk_pct` | integer | yes | no | pct | [single-source; cross-checked*; derived] Attack magnification in percent: raw index 11 when it is present and not 0, otherwise the same as magnification_hp_pct. | `0` |
+| `rows[].magnification_hp_pct` | integer | yes | no | pct | [single-source; cross-checked*; derived] Hit point magnification of the enemy on this line, in percent, before any star or crown multiplier. 100 when the line has no value. See docs/ID_SCHEME.md for the swap rule. | `0` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
-| `rows[].respawn_max_frames` | integer | yes | no | frames | [single-source; cross-checked; derived] Longest wait before the line spawns again: raw value times 2, in frames. | `0` |
-| `rows[].respawn_min_frames` | integer | yes | no | frames | [single-source; cross-checked; derived] Shortest wait before the line spawns again: raw value times 2, in frames. | `0` |
-| `rows[].spawn_count` | integer | yes | no | none | [single-source; cross-checked; source] How many of this enemy the line spawns; 0 means no limit. | `0` |
-| `rows[].stage_id` | string | yes | no | none | [single-source; cross-checked; derived] Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md. | `"RS-000-00"` |
-| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |
+| `rows[].respawn_max_frames` | integer | yes | no | frames | [single-source; cross-checked*; derived] Longest wait before the line spawns again: raw value times 2, in frames. | `0` |
+| `rows[].respawn_min_frames` | integer | yes | no | frames | [single-source; cross-checked*; derived] Shortest wait before the line spawns again: raw value times 2, in frames. | `0` |
+| `rows[].spawn_count` | integer | yes | no | none | [single-source; cross-checked*; source] How many of this enemy the line spawns; 0 means no limit. | `0` |
+| `rows[].stage_id` | string | yes | no | none | [single-source; cross-checked*; derived] Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md. | `"RS-000-00"` |
+| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.2.0"` |
 | `table` | string | yes | no | none | Table name. | `"stage_spawns"` |
 
 ## Table: Stages (stages)
@@ -278,18 +283,18 @@ One row per stage of the map-based stage families (not the main chapters), with 
 | `game_version` | string | yes | no | none | Game version of the source data. | `"14.7.0"` |
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
-| `rows[].enemy_base_enemy_id` | integer or null | yes | yes | none | [single-source; cross-checked; derived] enemy_id of the enemy that stands in for the enemy base (raw value minus 2), or empty when the raw value is below 2 and the stage has an ordinary base. | `0` |
-| `rows[].enemy_base_hp` | integer | yes | no | none | [single-source; cross-checked; source] Hit points of the enemy base. In timed stages (time_limit_min above 0) the base cannot be destroyed in BCU, which ignores this value there. | `0` |
+| `rows[].enemy_base_enemy_id` | integer or null | yes | yes | none | [single-source; cross-checked*; derived] enemy_id of the enemy that stands in for the enemy base (raw value minus 2), or empty when the raw value is below 2 and the stage has an ordinary base. | `0` |
+| `rows[].enemy_base_hp` | integer | yes | no | none | [single-source; cross-checked*; source] Hit points of the enemy base. In timed stages (time_limit_min above 0) the base cannot be destroyed in BCU, which ignores this value there. | `0` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
-| `rows[].map_index` | integer | yes | no | none | [single-source; cross-checked; derived] Map number inside the family: the three digits after the family code in the file name. | `0` |
-| `rows[].max_enemies` | integer | yes | no | none | [single-source; cross-checked; source] Most enemies on the field at once, as stored in the raw file. BCU caps the value at 50 and battlecatsinfo shows 50 for the larger raw values; the raw value is published. | `0` |
+| `rows[].map_index` | integer | yes | no | none | [single-source; cross-checked*; derived] Map number inside the family: the three digits after the family code in the file name. | `0` |
+| `rows[].max_enemies` | integer | yes | no | none | [single-source; cross-checked*; source] Most enemies on the field at once, as stored in the raw file. BCU caps the value at 50 and battlecatsinfo shows 50 for the larger raw values; the raw value is published. | `0` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
-| `rows[].stage_family` | string | yes | no | none | [single-source; cross-checked; derived] The family code from the raw file name, for example RS in stageRS000_00.csv. Each family is one group of maps (docs/ID_SCHEME.md lists them). | `"RS"` |
-| `rows[].stage_id` | string | yes | no | none | [single-source; cross-checked; derived] Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md. | `"RS-000-00"` |
-| `rows[].stage_index` | integer | yes | no | none | [single-source; cross-checked; derived] Stage number inside the map: the digits after the underscore in the file name (two, or three for stage numbers above 99). | `0` |
-| `rows[].stage_width` | integer | yes | no | none | [single-source; cross-checked; source] Length of the battlefield, as stored in the raw file. | `0` |
+| `rows[].stage_family` | string | yes | no | none | [single-source; cross-checked*; derived] The family code from the raw file name, for example RS in stageRS000_00.csv. Each family is one group of maps (docs/ID_SCHEME.md lists them). | `"RS"` |
+| `rows[].stage_id` | string | yes | no | none | [single-source; cross-checked*; derived] Stage ID: <family>-<map>-<stage> from the raw file name stage<family><map>_<stage>.csv, for example RS-000-00 for stageRS000_00.csv. See docs/ID_SCHEME.md. | `"RS-000-00"` |
+| `rows[].stage_index` | integer | yes | no | none | [single-source; cross-checked*; derived] Stage number inside the map: the digits after the underscore in the file name (two, or three for stage numbers above 99). | `0` |
+| `rows[].stage_width` | integer | yes | no | none | [single-source; cross-checked*; source] Length of the battlefield, as stored in the raw file. | `0` |
 | `rows[].time_limit_min` | integer | yes | no | none | [single-source; single-source; source] Time limit in minutes for timed stages; 0 means no time limit. BCU multiplies it by 60 and by 30 frames per second. | `0` |
-| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |
+| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.2.0"` |
 | `table` | string | yes | no | none | Table name. | `"stages"` |
 
 ## Table: Unit form abilities (unit_form_abilities)
@@ -313,9 +318,9 @@ One row per unit form and ability, with the ability's parameters. Only abilities
 | `rows[].level` | integer or null | yes | yes | none | [single-source; single-source; derived] Wave or surge level. Empty when not applicable. | `0` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
 | `rows[].threshold_pct` | integer or null | yes | yes | pct | [single-source; single-source; derived] Hit point percent at which the ability starts. Empty when not applicable. | `0` |
-| `rows[].unit_id` | integer | yes | no | none | [single-source; cross-checked; derived] Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is 0. | `0` |
+| `rows[].unit_id` | integer | yes | no | none | [single-source; cross-checked*; derived] Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is 0. | `0` |
 | `rows[].value_pct` | integer or null | yes | yes | pct | [single-source; single-source; derived] The ability's percent value (see the ability's meaning). Empty when not applicable. | `0` |
-| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |
+| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.2.0"` |
 | `table` | string | yes | no | none | Table name. | `"unit_form_abilities"` |
 
 ## Table: Unit form stats (unit_form_stats)
@@ -330,23 +335,23 @@ Base stats per unit form at level 1, read from DataLocal/unitNNN.csv. Columns: r
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
 | `rows[].area_attack` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the attack hits every enemy in its hitbox (area attack); false means single target. | `false` |
-| `rows[].attack_1_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the first hit at level 1, before level, treasure or talent bonuses. | `0` |
-| `rows[].attack_2_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the second hit at level 1. 0 when the form has a single hit. | `0` |
-| `rows[].attack_2_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the second hit lands. 0 when there is no second hit. | `0` |
-| `rows[].attack_3_damage` | integer | yes | no | none | [single-source; cross-checked; source] Damage of the third hit at level 1. 0 when the form has fewer than three hits. | `0` |
-| `rows[].attack_3_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the third hit lands. 0 when there is no third hit. | `0` |
-| `rows[].cost_eoc1_raw` | integer | yes | no | cost | [single-source; cross-checked; source] Deployment cost as stored, before the chapter cost multiplier. The cost shown in a battle can differ (see docs/OPEN_QUESTIONS.md OQ-3). | `0` |
-| `rows[].foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked; source] Frames from the start of the attack animation until the first hit lands. | `0` |
+| `rows[].attack_1_damage` | integer | yes | no | none | [single-source; cross-checked*; source] Damage of the first hit at level 1, before level, treasure or talent bonuses. | `0` |
+| `rows[].attack_2_damage` | integer | yes | no | none | [single-source; cross-checked*; source] Damage of the second hit at level 1. 0 when the form has a single hit. | `0` |
+| `rows[].attack_2_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked*; source] Frames from the start of the attack animation until the second hit lands. 0 when there is no second hit. | `0` |
+| `rows[].attack_3_damage` | integer | yes | no | none | [single-source; cross-checked*; source] Damage of the third hit at level 1. 0 when the form has fewer than three hits. | `0` |
+| `rows[].attack_3_foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked*; source] Frames from the start of the attack animation until the third hit lands. 0 when there is no third hit. | `0` |
+| `rows[].cost_eoc1_raw` | integer | yes | no | cost | [single-source; cross-checked*; source] Deployment cost as stored, before the chapter cost multiplier. The cost shown in a battle can differ (see docs/OPEN_QUESTIONS.md OQ-3). | `0` |
+| `rows[].foreswing_frames` | integer | yes | no | frames | [single-source; cross-checked*; source] Frames from the start of the attack animation until the first hit lands. | `0` |
 | `rows[].form` | integer | yes | no | none | [single-source; single-source; derived] Form index: row k of unitNNN.csv is form k (0 normal, 1 evolved, 2 true, 3 ultra). | `0` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
-| `rows[].hp` | integer | yes | no | none | [single-source; cross-checked; source] Hit points of the form at level 1, before level, treasure or talent bonuses. | `0` |
-| `rows[].knockbacks` | integer | yes | no | none | [single-source; cross-checked; source] How many times the form is knocked back while losing its hit points. | `0` |
+| `rows[].hp` | integer | yes | no | none | [single-source; cross-checked*; source] Hit points of the form at level 1, before level, treasure or talent bonuses. | `0` |
+| `rows[].knockbacks` | integer | yes | no | none | [single-source; cross-checked*; source] How many times the form is knocked back while losing its hit points. | `0` |
 | `rows[].long_distance_start` | integer | yes | no | none | [single-source; single-source; source] Start of the first long-distance (or omni-strike) attack band, in game distance units. 0 when the form has none. | `0` |
 | `rows[].long_distance_width` | integer | yes | no | none | [single-source; single-source; source] Width of the first long-distance attack band, in game distance units; negative values reach back toward the form. 0 when the form has none. | `0` |
-| `rows[].range` | integer | yes | no | none | [single-source; cross-checked; source] Standing range: the distance at which the form stops and attacks, in game distance units. | `0` |
-| `rows[].recharge_frames` | integer | yes | no | frames | [single-source; cross-checked; derived] Raw index 7 times 2: the redeploy wait in frames before level, treasure or talent effects. | `0` |
+| `rows[].range` | integer | yes | no | none | [single-source; cross-checked*; source] Standing range: the distance at which the form stops and attacks, in game distance units. | `0` |
+| `rows[].recharge_frames` | integer | yes | no | frames | [single-source; cross-checked*; derived] Raw index 7 times 2: the redeploy wait in frames before level, treasure or talent effects. | `0` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
-| `rows[].speed` | integer | yes | no | none | [single-source; cross-checked; source] Movement speed as stored in the raw file. | `0` |
+| `rows[].speed` | integer | yes | no | none | [single-source; cross-checked*; source] Movement speed as stored in the raw file. | `0` |
 | `rows[].targets_aku` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the form's trait-specific abilities apply to aku enemies (its target traits). | `false` |
 | `rows[].targets_alien` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the form's trait-specific abilities apply to alien enemies (its target traits). | `false` |
 | `rows[].targets_angel` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the form's trait-specific abilities apply to angel enemies (its target traits). | `false` |
@@ -357,9 +362,9 @@ Base stats per unit form at level 1, read from DataLocal/unitNNN.csv. Columns: r
 | `rows[].targets_relic` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the form's trait-specific abilities apply to relic enemies (its target traits). | `false` |
 | `rows[].targets_traitless` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the form's trait-specific abilities apply to traitless enemies (its target traits). | `false` |
 | `rows[].targets_zombie` | boolean | yes | no | none | [single-source; single-source; source] True when the raw value is 1: the form's trait-specific abilities apply to zombie enemies (its target traits). | `false` |
-| `rows[].time_between_attacks_frames` | integer | yes | no | frames | [single-source; cross-checked; derived] Raw index 4 times 2: the wait in frames that both sources read as the gap between attack sequences (BCU calls it tba). It is not the full attack cycle. | `0` |
-| `rows[].unit_id` | integer | yes | no | none | [single-source; cross-checked; derived] Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is 0. | `0` |
-| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |
+| `rows[].time_between_attacks_frames` | integer | yes | no | frames | [single-source; cross-checked*; derived] Raw index 4 times 2: the wait in frames that both sources read as the gap between attack sequences (BCU calls it tba). It is not the full attack cycle. | `0` |
+| `rows[].unit_id` | integer | yes | no | none | [single-source; cross-checked*; derived] Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is 0. | `0` |
+| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.2.0"` |
 | `table` | string | yes | no | none | Table name. | `"unit_form_stats"` |
 
 ## Table: Unit forms (unit_forms)
@@ -377,8 +382,8 @@ One row per unit and form that this dataset lists (see docs/ID_SCHEME.md for the
 | `rows[].form_label` | string | yes | no | none | [single-source; single-source; derived] Plain label for the form index: normal, evolved, true or ultra. | `"normal"` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
-| `rows[].unit_id` | integer | yes | no | none | [single-source; cross-checked; derived] Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is 0. | `0` |
-| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |
+| `rows[].unit_id` | integer | yes | no | none | [single-source; cross-checked*; derived] Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is 0. | `0` |
+| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.2.0"` |
 | `table` | string | yes | no | none | Table name. | `"unit_forms"` |
 
 ## Table: Units (units)
@@ -415,12 +420,12 @@ One row per unit in a region's data: rarity, level caps, level growth and how ma
 | `rows[].growth_pct_lv171_180` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 171 to 180 (row = unit_id). Level 1 itself adds nothing. | `0` |
 | `rows[].growth_pct_lv181_190` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 181 to 190 (row = unit_id). Level 1 itself adds nothing. | `0` |
 | `rows[].growth_pct_lv191_200` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 191 to 200 (row = unit_id). Level 1 itself adds nothing. | `0` |
-| `rows[].max_level` | integer | yes | no | none | [single-source; cross-checked; source] Highest ordinary level the unit can reach (before plus levels), as stored. | `0` |
-| `rows[].max_plus_level` | integer | yes | no | none | [single-source; cross-checked; source] Highest plus level the unit can reach, as stored. | `0` |
-| `rows[].rarity_code` | integer | yes | no | none | [single-source; cross-checked; source] Rarity tier as a code (row = unit_id). The code-to-name list is in docs/ID_SCHEME.md. | `0` |
+| `rows[].max_level` | integer | yes | no | none | [single-source; cross-checked*; source] Highest ordinary level the unit can reach (before plus levels), as stored. | `0` |
+| `rows[].max_plus_level` | integer | yes | no | none | [single-source; cross-checked*; source] Highest plus level the unit can reach, as stored. | `0` |
+| `rows[].rarity_code` | integer | yes | no | none | [single-source; cross-checked*; source] Rarity tier as a code (row = unit_id). The code-to-name list is in docs/ID_SCHEME.md. | `0` |
 | `rows[].region` | string | yes | no | none | [single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name. | `"en"` |
-| `rows[].unit_id` | integer | yes | no | none | [single-source; cross-checked; derived] Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is 0. | `0` |
-| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |
+| `rows[].unit_id` | integer | yes | no | none | [single-source; cross-checked*; derived] Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is 0. | `0` |
+| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.2.0"` |
 | `table` | string | yes | no | none | Table name. | `"units"` |
 
 ## Table: Versions (_versions)
@@ -440,11 +445,11 @@ What source version and commit each table of a build was made from, with row cou
 | `rows[].region` | string | yes | no | none | Region code. | `"en"` |
 | `rows[].retrieved_utc` | string | yes | no | utc | When the upstream data was fetched, ISO 8601 UTC. | `"2026-10-22T00:00:00Z"` |
 | `rows[].rows` | integer | yes | no | none | Number of rows in that table. | `830` |
-| `rows[].schema_version` | string | yes | no | none | Schema version of the tables. | `"1.1.0"` |
+| `rows[].schema_version` | string | yes | no | none | Schema version of the tables. | `"1.2.0"` |
 | `rows[].source_commit` | string | yes | no | none | Upstream commit the data was read from. | `"ce139aac2d644ecca895e90fc1151f8f1729ae74"` |
 | `rows[].source_folder` | string | yes | no | none | Folder inside the upstream repository. | `"14.7.0en"` |
 | `rows[].source_name` | string | yes | no | none | Name of the upstream source. | `"BCData (fieryhenry), GitHub copy"` |
 | `rows[].source_repo` | string | yes | no | none | Upstream repository URL. | `"https://github.com/fieryhenry/BCData"` |
 | `rows[].table` | string | yes | no | none | Table name. | `"units"` |
-| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.1.0"` |
+| `schema_version` | string | yes | no | none | Version of the table schemas, SemVer. | `"1.2.0"` |
 | `table` | string | yes | no | none | Table name. | `"_versions"` |

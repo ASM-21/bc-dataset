@@ -43,6 +43,7 @@ def columns_rows(registry: Registry) -> list[dict[str, Any]]:
                 "raw_index": c.raw_index, "transform": c.transform, "dtype": c.dtype,
                 "unit": c.unit, "meaning": c.meaning, "higher_is_better": c.higher_is_better,
                 "status": c.status, "verification": c.verification,
+                "independence_unproven": c.independence_unproven, "verification_shown": c.label,
                 "source_paths": " ; ".join(s["path"] for s in c.sources),
             })
     return rows

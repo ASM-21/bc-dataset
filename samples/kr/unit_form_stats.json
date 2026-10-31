@@ -643,6 +643,6 @@
       "unit_id": 6
     }
   ], 
-  "schema_version": "1.1.0", 
+  "schema_version": "1.2.0", 
   "table": "unit_form_stats"
 }

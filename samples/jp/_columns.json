@@ -5,6 +5,7 @@
     {
       "dtype": "string", 
       "higher_is_better": "neutral", 
+      "independence_unproven": false, 
       "meaning": "Region code: en, jp, kr or tw. Taken from the source folder name.", 
       "name": "region", 
       "raw_file": null, 
@@ -14,11 +15,13 @@
       "table": "units", 
       "transform": "derived", 
       "unit": "none", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "string", 
       "higher_is_better": "neutral", 
+      "independence_unproven": false, 
       "meaning": "Game version of the source data for this region, as written in the source folder name.", 
       "name": "game_version", 
       "raw_file": null, 
@@ -28,11 +31,13 @@
       "table": "units", 
       "transform": "derived", 
       "unit": "none", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "neutral", 
+      "independence_unproven": true, 
       "meaning": "Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is 0.", 
       "name": "unit_id", 
       "raw_file": null, 
@@ -42,11 +47,13 @@
       "table": "units", 
       "transform": "derived", 
       "unit": "none", 
-      "verification": "cross-checked"
+      "verification": "cross-checked", 
+      "verification_shown": "cross-checked*"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "neutral", 
+      "independence_unproven": true, 
       "meaning": "Rarity tier as a code (row = unit_id). The code-to-name list is in docs/ID_SCHEME.md.", 
       "name": "rarity_code", 
       "raw_file": "DataLocal/unitbuy.csv", 
@@ -56,11 +63,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "none", 
-      "verification": "cross-checked"
+      "verification": "cross-checked", 
+      "verification_shown": "cross-checked*"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": true, 
       "meaning": "Highest ordinary level the unit can reach (before plus levels), as stored.", 
       "name": "max_level", 
       "raw_file": "DataLocal/unitbuy.csv", 
@@ -70,11 +79,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "none", 
-      "verification": "cross-checked"
+      "verification": "cross-checked", 
+      "verification_shown": "cross-checked*"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": true, 
       "meaning": "Highest plus level the unit can reach, as stored.", 
       "name": "max_plus_level", 
       "raw_file": "DataLocal/unitbuy.csv", 
@@ -84,11 +95,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "none", 
-      "verification": "cross-checked"
+      "verification": "cross-checked", 
+      "verification_shown": "cross-checked*"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 1 to 10 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv001_010", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -98,11 +111,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 11 to 20 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv011_020", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -112,11 +127,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 21 to 30 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv021_030", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -126,11 +143,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 31 to 40 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv031_040", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -140,11 +159,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 41 to 50 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv041_050", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -154,11 +175,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 51 to 60 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv051_060", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -168,11 +191,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 61 to 70 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv061_070", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -182,11 +207,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 71 to 80 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv071_080", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -196,11 +223,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 81 to 90 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv081_090", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -210,11 +239,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 91 to 100 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv091_100", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -224,11 +255,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 101 to 110 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv101_110", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -238,11 +271,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 111 to 120 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv111_120", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -252,11 +287,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 121 to 130 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv121_130", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -266,11 +303,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
+      "independence_unproven": false, 
       "meaning": "Percent of the level-1 stat added for each level gained within levels 131 to 140 (row = unit_id). Level 1 itself adds nothing.", 
       "name": "growth_pct_lv131_140", 
       "raw_file": "DataLocal/unitlevel.csv", 
@@ -280,9 +319,10 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "percent", 
-      "verification": "single-source"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }
   ], 
-  "schema_version": "1.1.0", 
+  "schema_version": "1.2.0", 
   "table": "_columns"
 }

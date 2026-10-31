@@ -12,7 +12,8 @@ Every published column has an entry in `registry/columns.yml`. This page explain
 
 | Field | Values | Rule |
 |---|---|---|
-| `verification` (suite label, CLAUDE.md A3) | verified-in-game, cross-checked, single-source, unverified | cross-checked when at least two sources from the recorded list `verification_rule.independent_sources` (BCU and the battlecatsinfo value check) support it; single-source when only one source supports the meaning or the column is a derived rule; verified-in-game only with a golden case in tests/golden/ |
+| `verification` (suite label, CLAUDE.md A3) | verified-in-game, cross-checked, single-source, unverified (shown as cross-checked\* while `independence_unproven` is true, D-41) | cross-checked when at least two sources from the recorded list `verification_rule.independent_sources` (BCU and the battlecatsinfo value check) support it; single-source when only one source supports the meaning or the column is a derived rule; verified-in-game only with a golden case in tests/golden/ |
+| `independence_unproven` (D-41) | true, false | true for a cross-checked entry until one of its counted sources is listed under `verification_rule.independence_confirmed` or the column is confirmed by a wiki check; every cross-checked entry today is true, so people read it as cross-checked\* |
 | `status` (spec label) | confirmed, single-source | confirmed only when two sources agree and the wiki sample check is recorded; otherwise single-source |
 
 `unknown` columns are never published (decision D-4). They are listed by raw index under `not_published` in the registry.

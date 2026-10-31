@@ -96,3 +96,61 @@ def test_a_label_above_the_rule_is_refused(tmp_path):
     path.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
     with pytest.raises(registry.RegistryError, match="allow only single-source"):
         registry.load(path)
+
+
+def test_cross_checked_entries_carry_the_asterisk(reg):
+    """D-41: cross-checked with unproven independence is shown as cross-checked*."""
+    for item in list(reg.columns) + list(reg.abilities):
+        assert item.independence_unproven is (item.verification == "cross-checked"), item
+        if item.independence_unproven:
+            assert item.label == "cross-checked*"
+        else:
+            assert item.label == item.verification
+
+
+def _registry_copy(tmp_path, change):
+    from bc_dataset import registry
+    data = yaml.safe_load((ROOT / "registry" / "columns.yml").read_text(encoding="utf-8"))
+    change(data)
+    path = tmp_path / "columns.yml"
+    path.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    return registry.load, path
+
+
+def test_a_missing_asterisk_is_refused(tmp_path):
+    import pytest
+
+    from bc_dataset.registry import RegistryError
+
+    def drop(data):
+        entry = next(c for c in data["columns"] if c["independence_unproven"])
+        entry["independence_unproven"] = False
+    load, path = _registry_copy(tmp_path, drop)
+    with pytest.raises(RegistryError, match="independence_unproven"):
+        load(path)
+
+
+def test_confirmed_independence_lifts_the_asterisk(tmp_path):
+    """Listing a source under independence_confirmed is the one place that lifts it."""
+    def confirm(data):
+        data["verification_rule"]["independence_confirmed"] = ["battlecatsinfo_xcheck"]
+        for item in data["columns"] + data["abilities"]:
+            item["independence_unproven"] = False
+    load, path = _registry_copy(tmp_path, confirm)
+    reg2 = load(path)
+    assert not any(c.independence_unproven for c in reg2.columns)
+    assert {c.label for c in reg2.columns} <= {"cross-checked", "single-source"}
+
+
+def test_columns_table_and_schemas_show_the_asterisk(reg):
+    import csv
+    import json
+    with (ROOT / "samples" / "en" / "_columns.csv").open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    starred = [r for r in rows if r["independence_unproven"] == "true"]
+    assert starred and all(r["verification_shown"] == "cross-checked*" for r in starred)
+    assert all(r["verification"] in {"verified-in-game", "cross-checked", "single-source",
+                                     "unverified"} for r in rows)
+    schema = json.loads((ROOT / "schemas" / "table_unit_form_stats.schema.json").read_text())
+    hp = schema["properties"]["rows"]["items"]["properties"]["hp"]["description"]
+    assert "cross-checked*" in hp
