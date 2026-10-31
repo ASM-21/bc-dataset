@@ -198,6 +198,18 @@ The headline row counts for `stages` and `stage_spawns` changed in bd23848; the 
 3. For the whole-table stage check: read each `stage<family><map>_<stage>.csv` of the 18 families with BCU Stage.java's rules (lines 170 to 253) and compare every column of `stages` and `stage_spawns`.
 4. For the cross-check: `bc-dataset crosscheck --out <scratch>/tables --battlecatsinfo <battlecatsinfo at 4baf8c1b>/data --write <a> --write-stages <b>` and diff with registry/checks/.
 
+## Post-audit changes (2026-10-31)
+
+Made after this audit, on Andrew's decision of 2026-10-31 and the conservative defaults for the open items. Not audited.
+
+| Commit | Change |
+|---|---|
+| 6d3ef62 | `cross-checked*` while independence is unproven (D-41): `independence_unproven` on every registry entry (true for all 53 entries resting on BCU plus battlecatsinfo), `_columns` fields `independence_unproven` and `verification_shown`, table schema 1.2.0, claims, docs |
+| baf11f3 | A2-m1: stage rows without a name documented (caveat `unnamed-stage-rows`), counts recorded in the state summary (state schema 1.1.0) |
+| 03718b0 | A2-m3: the evidence for stage `enemy_id` is the stage pairing rate, not the per-line figure |
+| 61f9f4e | A2-m4: plan for a changed-share gate on stage tables recorded (OQ-22, docs/MAINTAINING.md, D-42) |
+| 6d6bb47 | "Needs a browser or a human" item 2 settled: robots.txt capture hash confirmed (RECON section 3b) |
+
 # Stage 3 audit: bc-dataset
 
 Audit date: 2026-10-22 to 2026-10-23. Run by a fresh session that did not build this repo, following CLAUDE.md A12 and the Stage 3 prompt. Audited commit: `17e53266ed28a26d561f740e82436f2a8b1d763b` (Stage 2 complete). Every "done", "verified" and "passes" claim in the repo was treated as unverified and re-checked. docs/DECISIONS.md and docs/PROGRESS.md were read only after the checks in sections 2 to 6 below were done.

@@ -2,6 +2,12 @@ Status: STAGE 3 COMPLETE
 
 # Progress
 
+## After audit 2 (2026-10-31)
+
+- Andrew's suite-wide decision D-41 applied: `cross-checked*` while independence is unproven (`independence_unproven` in the registry and `_columns`; table schema 1.2.0).
+- Audit 2 open items A2-m1, A2-m3 and A2-m4 handled with conservative defaults (D-42); robots.txt capture hash confirmed (RECON 3b). Commits are listed in docs/AUDIT.md, "Post-audit changes". These changes have not been audited.
+- Outputs were rebuilt from audit 2's fetch of ce139aac (retrieval time 2026-10-30T21:02:13Z unchanged).
+
 ## Stage 3 audit 2 (increment), complete on 2026-10-31
 
 - Verdict: ship after the listed fixes (both committed). Details: docs/AUDIT.md, section "Audit 2: increment".
