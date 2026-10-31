@@ -136,6 +136,8 @@ To check against battlecatsinfo after a build, with its `data/` folder at the pi
 
 To run the release path on the SYNTHETIC fixtures in Actions, start the build workflow by hand with the `fixtures` input set; it builds, validates and packages the fixtures and stops, with read-only permissions. Locally, `make fixtures-run` does the same.
 
+**Planned: a changed-share gate for the stage tables (D-42, OQ-22).** Today the changed-share gate covers only units, unit_form_stats and enemy_stats (D-40), so a registry error in a stage column passes every gate on real data (audit 2, A2-m4). Once data/state holds two game versions of history for a region: add `stages` (key `stage_id`) and `stage_spawns` (key `stage_id`, `line_index`) to `FINGERPRINT_TABLES` in src/bc_dataset/state.py, look at the changed share between the two versions, set a threshold for each table in src/bc_dataset/validate.py from what was seen, record it in docs/DECISIONS.md, and add a test that a swapped pair of stage columns trips it. Until then, rerun `bc-dataset crosscheck --write-stages` after any registry change to a stage column and compare the result with the committed file.
+
 When a change adds rows on purpose (a new table, or a new entity type in `names`), the row-count gate fails against the previous state. Validate that one build without `--state`, check the new counts by hand, then run `save-state` so the next build compares against them (this is what D-32 records for the stage names).
 
 ### Changing the registry

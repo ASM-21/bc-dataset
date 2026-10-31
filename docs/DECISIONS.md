@@ -149,6 +149,11 @@ Also accepted: bc-calc's request for a per-form attack animation length, only if
 - What lifts it: battlecatsinfo confirming that it worked independently (then `battlecatsinfo_xcheck` is added to `verification_rule.independence_confirmed`, which clears the field on every entry that cites it), or a wiki or in-game check of that column (status `confirmed` or verification `verified-in-game`).
 - bc-calc, bc-changes, bc-checklist and bc-counters read `independence_unproven`. Additive change: table schema 1.2.0.
 
+**D-42. Audit 2 open items, conservative defaults (2026-10-31).**
+- A2-m1: stage rows without a name are documented (ACCURACY caveat `unnamed-stage-rows`), with counts per region recorded in the state summary (`rows_without_name`, state schema 1.1.0) and shown through `make claims`. No names were added, since no source says where they live.
+- A2-m3: the evidence cited for `stage_spawns.enemy_id` is the stage pairing rate (stages whose whole enemy list equals battlecatsinfo's, of all paired stages), not the per-line figure, which is 100% by construction.
+- A2-m4: plan recorded in OQ-22 and docs/MAINTAINING.md: add a changed-share gate for `stages` and `stage_spawns` once the state holds two game versions of history, with the threshold set from what that history shows. Until then the stage cross-check is rerun by hand after any change to a stage column.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.
