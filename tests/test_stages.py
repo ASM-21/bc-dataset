@@ -129,3 +129,15 @@ def test_jp_stage_names_use_commas(fixture_build, reg):
     jp = validate.load_build(fixture_build / "jp-0.1.1", reg)
     got = {r["stage_id"]: r["name"] for r in jp["names"] if r["entity_type"] == "stage"}
     assert got == {"RS-000-00": "SYNTHETIC ステージA", "RS-000-01": "SYNTHETIC ステージB"}
+
+
+def test_rows_without_name_are_counted(en):
+    """Audit 2 A2-m1: the state records unnamed units, enemies and stages."""
+    from bc_dataset import state
+    counts = state.rows_without_name(en)
+    assert counts["stages"] == 0  # both SYNTHETIC stages have names
+    named_enemies = {r["enemy_id"] for r in en["names"] if r["entity_type"] == "enemy"}
+    assert counts["enemies"] == len([r for r in en["enemies"]
+                                     if r["enemy_id"] not in named_enemies])
+    without = dict(en, names=[r for r in en["names"] if r["entity_type"] != "stage"])
+    assert state.rows_without_name(without)["stages"] == len(en["stages"])

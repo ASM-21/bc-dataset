@@ -56,14 +56,28 @@ def fingerprints(tables: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str,
     return out
 
 
+def rows_without_name(tables: dict[str, list[dict[str, Any]]]) -> dict[str, int]:
+    """How many units, enemies and stages have no row in `names` (docs/ACCURACY.md)."""
+    names = tables.get("names", [])
+    named = {
+        "units": {r["unit_id"] for r in names if r["entity_type"] == "unit_form"},
+        "enemies": {r["enemy_id"] for r in names if r["entity_type"] == "enemy"},
+        "stages": {r["stage_id"] for r in names if r["entity_type"] == "stage"},
+    }
+    keys = {"units": "unit_id", "enemies": "enemy_id", "stages": "stage_id"}
+    return {table: sum(1 for r in tables.get(table, []) if r[key] not in named[table])
+            for table, key in keys.items()}
+
+
 def save(state_dir: Path, region: str, game_version: str, source_commit: str,
          tables: dict[str, list[dict[str, Any]]]) -> list[Path]:
     """Write the state for this build. Returns the files that changed."""
     base = state_dir / region
     changed = []
-    summary = {"schema_version": "1.0.0", "region": region, "game_version": game_version,
+    summary = {"schema_version": "1.1.0", "region": region, "game_version": game_version,
                "source_commit": source_commit,
-               "rows": {name: len(rows) for name, rows in sorted(tables.items())}}
+               "rows": {name: len(rows) for name, rows in sorted(tables.items())},
+               "rows_without_name": rows_without_name(tables)}
     if writers.write_text_if_changed(base / "summary.json", writers.json_text(summary)):
         changed.append(base / "summary.json")
     seen = []

@@ -40,6 +40,53 @@
       "type": "object",
       "x-unit": null
     },
+    "rows_without_name": {
+      "additionalProperties": false,
+      "description": "How many units, enemies and stages of the build have no row in names (unnamed rows; docs/ACCURACY.md caveat unnamed-rows). Added in state schema 1.1.0.",
+      "examples": [
+        {
+          "enemies": 205,
+          "stages": 20,
+          "units": 114
+        }
+      ],
+      "properties": {
+        "enemies": {
+          "description": "enemies without a name",
+          "examples": [
+            0
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "stages": {
+          "description": "stages without a name",
+          "examples": [
+            0
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "units": {
+          "description": "units without a name",
+          "examples": [
+            0
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "units",
+        "enemies",
+        "stages"
+      ],
+      "type": "object",
+      "x-unit": null
+    },
     "schema_version": {
       "description": "Version of this file's schema, SemVer.",
       "examples": [

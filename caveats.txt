@@ -10,3 +10,4 @@ first-seen-history
 xcheck-independence
 unnamed-rows
 golden-old-data
+unnamed-stage-rows

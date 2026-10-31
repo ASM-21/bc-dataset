@@ -53,7 +53,15 @@ Every column group with a numeric check agrees on almost every row. The largest 
 - **units**: one row per `unitNNN.csv` file in the region's DataLocal folder. The build checks that file numbers run without gaps from 001 and that unitbuy.csv and unitlevel.csv have a row for each.
 - **unit_forms, unit_form_stats**: the forms listed by the form_count rule. Raw rows beyond it are not published.
 - **enemies, enemy_stats**: one row per row of t_unit.csv after its 2 header lines.
-- <!-- caveat:unnamed-rows -->**Rows are not proof that a unit or enemy is in the game.** A raw file row can belong to a unit or enemy that is not in that region's game yet, or be a placeholder. Such rows have stats but usually no row in `names`; one EN unit, for example, repeats the Cat's stats (see the unit_id check in docs/HUMAN_VERIFICATION.md). Join on `names` if you only want named units and enemies. Counts of unnamed rows per region are in docs/AUDIT.md.
+- <!-- caveat:unnamed-rows -->**Rows are not proof that a unit or enemy is in the game.** A raw file row can belong to a unit or enemy that is not in that region's game yet, or be a placeholder. Such rows have stats but usually no row in `names`; one EN unit, for example, repeats the Cat's stats (see the unit_id check in docs/HUMAN_VERIFICATION.md). Join on `names` if you only want named units and enemies. Counts of unnamed rows per region are in the table below.
+- <!-- caveat:unnamed-stage-rows -->**Stage rows without a name.** The same holds for stages: a stage file can have no name in the region's StageName file, for example the Underground Labyrinth files `L-000-100` to `L-000-112` and collaboration maps that the region has not run. Such stages have full `stages` and `stage_spawns` rows but no `names` row. No source in reach says where their names live, so none were added. Rows without a name, per region (from `data/state/<region>/summary.json`):
+
+  | Table | en | jp | kr | tw |
+  |---|---|---|---|---|
+  | units | <!-- claim:unnamed-en-units -->114<!-- /claim --> | <!-- claim:unnamed-jp-units -->36<!-- /claim --> | <!-- claim:unnamed-kr-units -->99<!-- /claim --> | <!-- claim:unnamed-tw-units -->90<!-- /claim --> |
+  | enemies | <!-- claim:unnamed-en-enemies -->205<!-- /claim --> | <!-- claim:unnamed-jp-enemies -->178<!-- /claim --> | <!-- claim:unnamed-kr-enemies -->206<!-- /claim --> | <!-- claim:unnamed-tw-enemies -->212<!-- /claim --> |
+  | stages | <!-- claim:unnamed-en-stages -->473<!-- /claim --> | <!-- claim:unnamed-jp-stages -->140<!-- /claim --> | <!-- claim:unnamed-kr-stages -->495<!-- /claim --> | <!-- claim:unnamed-tw-stages -->449<!-- /claim --> |
+
 - **names**: every non-empty name for a listed form or an existing enemy, in the region's main language. Names for enemy rows that have no stats row are dropped.
 - **unit_form_abilities**: only the abilities in the registry's list. Abilities that only one source maps are not published (D-17).
 - **stages, stage_spawns**: one `stages` row per stage file of the 18 published families, and one `stage_spawns` row per spawn line up to the file's first empty slot. Main chapter stages and the DM family are not included (docs/ID_SCHEME.md, "Stages").

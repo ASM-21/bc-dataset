@@ -121,6 +121,10 @@ data/state/<region>/summary.json: what the last good build of a region was made 
 | `game_version` | string | yes | no | none | Game version. | `"14.7.0"` |
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | object | yes | no | none | Table name to row count. | `{"units": 830}` |
+| `rows_without_name` | object | no | no | none | How many units, enemies and stages of the build have no row in names (unnamed rows; docs/ACCURACY.md caveat unnamed-rows). Added in state schema 1.1.0. | `{"enemies": 205, "stages": 20, "units": 114}` |
+| `rows_without_name.enemies` | integer | yes | no | none | enemies without a name | `0` |
+| `rows_without_name.stages` | integer | yes | no | none | stages without a name | `0` |
+| `rows_without_name.units` | integer | yes | no | none | units without a name | `0` |
 | `schema_version` | string | yes | no | none | Version of this file's schema, SemVer. | `"1.0.0"` |
 | `source_commit` | string | yes | no | none | Upstream commit. | `"ce139aac2d644ecca895e90fc1151f8f1729ae74"` |
 

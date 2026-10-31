@@ -207,3 +207,12 @@ for _region in REGIONS:
         CLAIMS[f"stagecheck-{_region}-{_field}"] = stage_number(_region, _field)
     CLAIMS[f"stagecheck-{_region}-lines"] = stage_lines_compared(_region)
     CLAIMS[f"stagecheck-{_region}-equal_lists"] = stage_equal_lists(_region)
+
+
+def unnamed(region: str, table: str) -> Callable[[], str]:
+    return lambda: _num(_summary(region)["rows_without_name"][table])
+
+
+for _region in REGIONS:
+    for _table in ("units", "enemies", "stages"):
+        CLAIMS[f"unnamed-{_region}-{_table}"] = unnamed(_region, _table)
