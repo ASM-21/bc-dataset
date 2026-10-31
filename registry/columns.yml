@@ -3094,7 +3094,10 @@ columns:
     showed: ID
   - source: battlecatsinfo_xcheck
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
-    showed: enemy_id agreement
+    showed: 'pairing rate: per region, stages_paired minus stages_with_different_enemy_lists
+      of stages_paired stages have the same enemy list, line by line, as battlecatsinfo (per family
+      in family_pairing). The per-line enemy_id agreement in that file is 100% by construction,
+      because lines are compared only in stages whose lists match (audit 2, A2-m3).'
   status: single-source
   verification: cross-checked
   independence_unproven: true
