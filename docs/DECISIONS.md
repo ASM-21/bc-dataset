@@ -98,7 +98,7 @@ Also accepted: bc-calc's request for a per-form attack animation length, only if
 
 **D-26. Dependencies.** Runtime: pyarrow (Parquet), PyYAML and jsonschema. pandas and DuckDB are in the dev group only, to run the README examples. bcds.py needs only the standard library.
 
-**D-27. Retrieval time of the committed build.** The mirror was cloned in this sandbox at 2026-10-22T00:33:32Z (the clone's .git/HEAD time); that value is in fetch_manifest.json and so in `_versions.retrieved_utc` and PROVENANCE.json.
+**D-27. Retrieval time of the committed build.** The mirror was cloned in this sandbox at 2026-10-22T00:33:32Z (the clone's .git/HEAD time); that value is in fetch_manifest.json and so in `_versions.retrieved_utc` and PROVENANCE.json. Update (Stage 3 audit 2, 2026-10-30): the outputs were rebuilt for fix A2-M1 from a new clone of the same commit, retrieved at 2026-10-30T21:02:13Z, which is now the value in `_versions` and LATEST.json's hashes.
 
 **D-28. Fixtures are synthetic.** No raw game rows are committed, not even small excerpts, because BCData has no licence and CLAUDE.md section 3 forbids raw files. `make verify` runs on fixtures/SYNTHETIC_bcdata. Real-data checks use the committed derived outputs (samples/, data/state/, LATEST.json, registry/checks/).
 

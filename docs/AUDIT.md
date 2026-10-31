@@ -1,3 +1,203 @@
+# Audit 2: increment
+
+Audit date: 2026-10-30 to 2026-10-31. Run by a fresh session that did not build this repo or its increment. Audited: the whole repo at `0826af2`, with weight on the Stage 2 increment `11d0a55..0826af2` (tables `stages` and `stage_spawns`, stage names in `names`, the recorded source rule D-29, and the fixes claimed for the first audit's findings). Every "done", "verified", "accurate" and "passes" claim was treated as unverified. docs/DECISIONS.md, docs/PROGRESS.md and the first audit below were read only after the checks in sections 1 to 5 were done.
+
+## Summary
+
+**Verdict: ship after the listed fixes.** Both fixes are committed (bd23848, 8b498f6). No blocker is open. Publishing stays off (D-3), so the dropped stages never reached users.
+
+| Severity | Found | Fixed in this audit | Left open |
+|---|---|---|---|
+| Blocker | 0 | 0 | 0 |
+| Major | 1 | 1 | 0 |
+| Minor | 5 | 1 | 4 |
+
+Top risks:
+1. **Stages were silently dropped (A2-M1, fixed).** 13 stage files per region (`stageL000_100.csv` to `stageL000_112.csv`, 103 spawn lines) did not match the file-name pattern, so they were left out with no error. The README row counts and the completeness statement in docs/ACCURACY.md were wrong. The build now fails on any stage file of a published family whose name it cannot read.
+2. **No gate catches a mislabelled stage column on real data (A2-m4).** A swapped pair of stage columns fails the fixture tests, but a real build with the same registry error passes every validation gate.
+3. **`cross-checked` still means "BCU and battlecatsinfo read the same raw files the same way" (A2-m5).** That is the rule Andrew set (D-29), and the README caveat says so. No column has been checked against the wiki or the game.
+
+The stage data itself held up. An independent re-reading of every stage file in all four regions, written from BCU's Stage.java and not importing this repo, matched the fixed build on every value of every row (0 differences on 5,025 EN, 5,102 JP and 5,025 KR and TW stages). All 20 randomly chosen records matched the raw files.
+
+## A2-1. Fresh clone: make verify and make ship-check
+
+Method: `git clone` of the local repo into a scratch folder, then `make verify` and `make ship-check` there (uv 0.11, uv.lock, node 22).
+
+| Commit | `make verify` | `make ship-check` |
+|---|---|---|
+| `0826af2` (as handed over) | exit 0. ruff clean; registry schemas current; pytest 274 passed, 3 skipped (no golden cases; two template-only tests); validate_schemas ok (16 schemas, 43 files; warning that `tests/golden/*.yml` matches nothing); dictionary current; claims ok (150 markers, 9 caveats); examples ok (4 commands); social preview ok. It prints 137 "producer is not used by any marker" warnings. | exit 0, "ready to ship" |
+| `8b498f6` (after the fixes) | exit 0, 276 passed, 3 skipped; otherwise the same | exit 0 |
+
+Real data, beyond `make verify`:
+- `bc-dataset fetch --source github-mirror --commit ce139aac` (and `--commit HEAD`, which resolves to the same commit) worked: one sparse, blobless clone.
+- At `0826af2`, `bc-dataset build` reproduced the README row counts exactly, and `validate --state data/state` passed every gate. That is how the dropped stages went unnoticed: the counts were consistent with the code, not with the files.
+- Two builds from one fetch were byte-identical (`diff -r`). `samples` and `save-state` from a fresh build changed only `_versions.retrieved_utc`, and 0 state files.
+- `bc-dataset crosscheck` against battlecatsinfo at `4baf8c1b` reproduced both committed check files exactly, apart from the retrieval time.
+
+## A2-2. Spec acceptance criteria
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | `make verify` passes from a fresh clone using fixtures only | Met | Section A2-1 |
+| 2 | Every clean column has a registry entry with sources and a status; the dictionary is generated from it | Met | `bc-dataset schemas --check`, `tools/data_dictionary.py --check`, the `registry` gate on the real build, tests/test_registry.py. All 29 columns of `stages` and `stage_spawns`, and `names.stage_id`, have entries with line-level citations |
+| 3 | No raw unmapped numeric columns are published | Met | `registry` gate on the real build; stage indices not read (castle line, index 10 of spawn lines and others) are under `not_published` |
+| 4 | Output is deterministic and hash-verified | Met for one fetch | Byte-identical builds; zip hashes include the retrieval time (known since the first audit, M2) |
+| 5 | The release workflow runs against fixtures in a dry-run mode and produces the assets locally | Met locally | `make fixtures-run` packages both fixture regions. build.yml now has a `fixtures-dry-run` job (read-only permissions). It has not run in Actions |
+| 6 | Every README number is produced by `make claims` | Partly met (unchanged) | `tools/claims.py --lint-numbers` still lists README numbers outside markers: exit codes, "30 seconds", "20-row samples", "`unit_id` 0", licence versions (first audit m4, left by D-39) |
+| 7 | The final report lists confirmed, single-source and unknown counts per column group | Met | docs/STAGE2_REPORT.md, Increment section 2, with the new `stages` and `stage_spawns` rows |
+
+Also checked against the spec:
+- Section 4: `stages` (map, stage, base data; restrictions left out with a reason) and `stage_spawns` (enemy, magnification, timing, count, boss flag) are now built. The main chapters and the DM family are left out and the README says so at the top.
+- Section 10, mislabel test, repeated on the new tables: swapping the raw indices of `stage_spawns.layer_front` and `layer_back` in a scratch clone fails `tests/test_stages.py::test_spawn_values`. On the real build the same registry passes `validate` (A2-m4).
+
+## A2-3. Twenty random records, re-derived by hand
+
+Method:
+- Seed `20261030` with Python `random.Random(seed)`. The script draws 6 `stages` rows, 5 `stage_spawns` rows, 2 stage names, then one row each of `units`, `unit_forms`, `unit_form_stats`, `unit_form_abilities`, `enemies`, `enemy_stats` and a unit or enemy name: 13 of 20 from the increment. Each draw first picks a region with `rng.choice` over the sorted region codes, then a row with `rng.choice` from that region's CSV in the build at `0826af2`.
+- Each value was read by hand from the raw BCData files at `ce139aac`, using index meanings from my own reading of BCU at `8920447e` (Stage.java lines 170 to 253, DataUnit.java, DataEnemy.java, PackData.java lines 220 to 270). For stage names, row m and field s of the region's StageName file.
+
+| # | Region | Table | Key | Raw source | Result |
+|---|---|---|---|---|---|
+| 1 | jp | stages | RS-364-03 | stageRS364_03.csv line 2: 4400, 1000000, max 10, base 0, time 0 | match |
+| 2 | kr | stages | RND-007-03 | stageRND007_03.csv line 2: 6000, 1350000, max 99 | match |
+| 3 | en | stages | RS-268-01 | line 2: 6000, 600000, max 8 | match |
+| 4 | kr | stages | RC-258-00 | line 2: 4500, 22000, max 20 | match |
+| 5 | en | stages | RN-007-02 | line 2: 4000, 280000, max 4 | match |
+| 6 | kr | stages | RND-008-03 | line 2: 3000, 1000000, max 20 | match |
+| 7 | jp | stage_spawns | RS-294-00 line 0 | `23,1,13500,1,1,100,0,9,0,100`: enemy 21, first 27000 frames, respawn 2 and 2 | match |
+| 8 | jp | stage_spawns | RA-065-06 line 12 | file line 15 `414,2,1250,50,100,99,7,9,0,136,0,0,1`: enemy 412, magnification 136 (index 11 is 0), first spawn after trigger | match |
+| 9 | en | stage_spawns | G-001-01 line 2 | `14,1,450,30,90,100,2,3,0,100`: enemy 12, 900, 60, 180, layers 2 and 3 | match |
+| 10 | kr | stage_spawns | RA-056-05 line 2 | `10,2,150,50,50,100,0,6,0,2310`: magnification 2310 | match |
+| 11 | kr | stage_spawns | RV-010-12 line 4 | `53,0,1,300,300,99,0,6,0,100`: enemy 51, unlimited count, trigger 99 | match |
+| 12 | tw | names | stage RV-003-05 | StageName_RV_tw.csv row 3, field 5: 6樓 | match |
+| 13 | tw | names | stage RN-038-04 | StageName_RN_tw.csv row 38, field 4 | match |
+| 14 | en | units | unit 56 | unitbuy line 57 (index 13 = 2, 50 = 50, 51 = 80, index 23 = 15057 so true form), unitlevel line 57; form_count 3 | match |
+| 15 | tw | unit_forms | unit 526, form 1 | unit527.csv; no true form fields and the third name repeats the second, so 2 forms | match |
+| 16 | tw | unit_form_stats | unit 809, form 1 | unit810.csv row 2: hp 800, tba 15 x2, recharge 195 x2, foreswing 18, metal target (index 18) | match |
+| 17 | jp | unit_form_abilities | unit 790, form 0, freeze | unit791.csv row 1, index 25 = 50, index 26 = 90 | match |
+| 18 | jp | enemies | enemy 310 | t_unit.csv row 310: index 19 = 1 (zombie); trait indices 10, 13 to 18, 48, 71, 72, 93, 94, 101, 104 are 0 | match |
+| 19 | tw | enemy_stats | enemy 568 | t_unit.csv row 568: 90, 3, 5, 8, tba 20 x2, 110, money 15, foreswing 8 | match |
+| 20 | jp | names | unit 834, form 1 | Unit_Explanation835_ja.csv line 2: グリーンにゃんこ (line 3 repeats it, so form 2 has no name) | match |
+
+Result: 20 of 20 match on every value. In addition, a separate script (BCU's reading of stage files, written for this audit, not importing the repo) re-read every stage file of the 18 published families in all four regions and compared every column of `stages` and `stage_spawns`. At `0826af2` it found 0 value differences but 13 missing stages and 103 missing spawn lines per region (A2-M1). After the fix: 0 differences and 0 missing rows.
+
+As in the first audit, these checks show that the tables match the raw files as BCU reads them, not that BCU's meanings are right in the game.
+
+## A2-4. Headline claims, with the analyst choices varied
+
+| README claim | Choice it depends on | Variation tried | Survives? |
+|---|---|---|---|
+| `stages` 5,012 EN / 5,089 JP, `stage_spawns` 48,940 / 49,718 | Which stage files are read | Read every file of the 18 families with BCU's file-name rule (`split("_")`, any number of digits) | **No.** 13 stages and 103 lines more per region. Fixed (A2-M1); the README now gives 5,025 / 5,102 and 49,043 / 49,821 |
+| Same | Which families count as "map-based" | Add DM (49 files in EN) | No, by design: DM is left out and the README and ID_SCHEME say why |
+| Same | Where a stage's spawn list ends (first line not starting with a digit, or starting with `0,`) | Compare with battlecatsinfo's enemy lists | Yes. In EN 5,011 of 5,017 paired stages have the same enemy list; none of the 6 (EN) or 32 (JP) differing stages is a shorter or longer prefix, so the stop rule is not what differs |
+| "5,097 stages were paired with battlecatsinfo" (JP, after the fix) | Family to category pairing by majority vote | Read the per-family vote shares | Yes. The weakest families are RR (35 of 40 JP stages vote for the category) and RC (766 of 783); every other family is above 97% |
+| "Agreement per spawn column is 100.0%" on 49,431 JP lines | Only stages whose enemy lists match are compared | Count the lines of the 32 non-matching JP stages as mismatches | **Only as scoped.** It becomes about 99.2% (49,431 of 49,821). The README states the scope. The `enemy_id` column agrees by construction (A2-m3) |
+| Same | Swap rule (index 5 above 100 with magnification 100, outside timed stages) | Never swap; or also swap in timed stages | Yes. The rule changes 11 lines in EN and in JP; swapping in timed stages too would change 589 EN and 669 JP lines, and battlecatsinfo's values agree with the published rule on every compared line |
+| Same | `max_enemies` compared after BCU's cap of 50 | Compare the raw value | Yes. 8 stages in EN and in JP hold more than 50; agreement stays above 99.8% |
+| cross-checked 53, single-source 144 | D-29: BCU and battlecatsinfo's value agreement count | Also treat battlecatsinfo as sharing BCU's origin (both read the same raw files) | **No, under the strict reading.** All 53 become single-source. The README caveat `xcheck-independence` says what the label means, and Andrew set the rule (A2-m5) |
+| Quickstart outputs (Cat 100 / 8 / 140; enemy 18 at 99999 hp) | Sample files | Read `unit001.csv` and `t_unit.csv` line 21 | Yes |
+| Unit and enemy counts and the unit stat agreement | Same as the first audit | Rebuilt; numbers unchanged by the increment | Same result as the first audit (section 4 below) |
+
+## A2-5. Legal and content sweep
+
+| Check | Result |
+|---|---|
+| Sprites, icons, audio, archives | None tracked. The only image is `.github/social-preview.png` |
+| Raw data dumps | None. Stage data is committed only as 20-row samples and two check files of agreement counts with a few example keys. No raw stage line is committed |
+| In-game text | Stage names are names only; the longest EN stage name is 39 characters. No description or story text |
+| Secrets, personal data | None found (`git grep` for token, key and password patterns; only example.invalid and noreply addresses). No employer affiliation |
+| Commit authors | All 28 commits, including this audit's: `Andrew Morrissey <77601626+ASM-21@users.noreply.github.com>` |
+| Non-affiliation text | Verbatim in README.md, NOTICE, docs/TAKEDOWN.md and the release notes in build.yml |
+| docs/TAKEDOWN.md | Present and plain |
+| NOTICE | Lists BCData (both hosts), BCU, nyanko (understanding only, D-29), battlecatsinfo (MIT, now including stage.tsv, map.tsv and the reading of template/js/stage.js), the wiki and PONOS |
+| Action SHAs | `actions/checkout` v7.0.1, `actions/setup-python` v7.0.0 and `astral-sh/setup-uv` v10.3.0 resolve to the pinned SHAs (`git ls-remote`) |
+| Copied code | None found. The three most complex new functions were compared with their upstreams: `build.stage_rows` with BCU Stage.java lines 198 to 253 (same rules, which the format forces, but a registry-driven loop over dicts instead of fixed array slots, and no reversal of the line order); `rawio.stage_lines` with the same BCU loop (same two stop conditions, different structure); `crosscheck._bci_line` with battlecatsinfo `template/js/stage.js` lines 1339 to 1416 (display code that builds table cells; the repo's function parses the same fields into a dict, nothing shared beyond the field order) |
+
+## A2-6. Statuses against their evidence, and the first audit's findings
+
+Read after sections A2-1 to A2-5: docs/DECISIONS.md (D-29 to D-40), docs/PROGRESS.md and the first audit.
+
+- **verified-in-game: 0.** tests/golden/ holds only README.md. Consistent.
+- **cross-checked: 53.** Recomputed from registry/columns.yml: every one of the 53 has a BCU citation and a battlecatsinfo value-agreement source in registry/checks/. None rests on nyanko. `registry.load()` refuses a label above the rule (`test_a_label_above_the_rule_is_refused`). Shared origin: both readings rest on the same raw game files, which the caveat states (A2-m5).
+- **Stage cross-checked columns.** `layer_front`, `layer_back`, `time_limit_min`, `first_spawn_after_trigger` and `names.stage_id` are single-source, which matches their sources (battlecatsinfo does not publish them).
+
+Fixes the increment claims for the first audit's findings:
+
+| First audit finding | Claimed fix | Re-check |
+|---|---|---|
+| M3 (nyanko counted as a source) | D-29, `verification_rule` in the registry | Holds. Counts recomputed as above |
+| m1 (unnamed rows) | caveat `unnamed-rows` | Holds for units and enemies. Stage rows without a name are not mentioned (A2-m1) |
+| m2 (nyanko wording) | D-31, docstring, ID_SCHEME | Holds |
+| m5 (raw error does not name the file) | `_naming` in build.py | Holds: a bad cell in `unit002.csv` and in `stageRS000_00.csv` each gives "cannot build: <file>: cell N is not an integer", exit 2, no traceback |
+| m6 (self-referential labels) | single-source under D-29 | Holds: the 8 generic ability columns and `names.name` are single-source |
+| m8 (golden cases and old data) | D-37, caveat `golden-old-data` | Holds as written; exercised only through tests/test_golden.py, since no real case exists |
+| m9 (silent golden command) | note and summary | Holds: "no golden cases in ...; nothing to compare", exit 0 |
+| m10 (no fixtures mode in build.yml) | `fixtures-dry-run` job | Present, read-only. Not run in Actions |
+| m3, m4, m7 | left, D-39 | Still open as recorded. The "producer not used" warnings grew from 119 to 137 |
+| M1, M2 (first audit fixes) | tests | Still hold: `pip install .` then `bc-dataset schemas --check` works from a clone and gives a plain message outside one; `test_published_entry_is_not_overwritten_by_a_rebuild` passes |
+
+Increment claims re-checked: D-32's statement that every stage whose base enemy raw value is 317 has the base enemy on its first line holds in all four regions (18 stages each, trigger 0). D-38's robots.txt capture is not in the repo and the host is blocked here, so it could not be re-checked (see "Needs a browser or a human").
+
+## A2-7. Docs
+
+- **Commands.** The 4 console examples run (`make examples`). The README install block (`git clone`, `pip install .`, `bc-dataset --help`) was run in a fresh virtual environment. The MAINTAINING.md "Rerun by hand" sequence (fetch, build, validate, release, samples, save-state, `make claims`) and the crosscheck command were run end to end; that is how the fix was rebuilt.
+- **Numbers outside claim markers.** All stage counts and agreement figures in README, ACCURACY and STAGE2_REPORT are in markers and were rewritten by `make claims` after the fix. The remaining README numbers outside markers are the ones the first audit listed (m4).
+- **Scope words.** "accurate", "complete" and "verified" appear only in headings, label definitions and scoped sentences. The one completeness statement about stages ("one `stages` row per stage file of the 18 published families") was false before the fix and is true after it.
+
+## A2-8. CLI
+
+- `bc-dataset --help` has 6 examples and the exit codes. Error paths tried: missing input folder (exit 2), missing build folder for validate (exit 2), unknown command (exit 2), Forgejo source (exit 3), a bad cell in a unit file and in a stage file (exit 2), running the installed CLI outside a clone (exit 2). All print "error / why / what to do" without a traceback.
+- The Forgejo message still gave the Stage 1 reason that D-38 corrected (A2-m2, fixed).
+- There is no site, so the phone-width, keyboard and network checks do not apply.
+
+## A2 findings
+
+### Blocker
+
+None.
+
+### Major
+
+**A2-M1. Stages with a three-digit stage number were silently dropped. Fixed in bd23848.**
+- Evidence: `rawio.STAGE_FILE_RE` required exactly 2 digits after the underscore. The L family has `stageL000_00.csv` to `stageL000_112.csv` in every region, so `L-000-100` to `L-000-112` (13 stages, 103 spawn lines) were missing from `stages` and `stage_spawns` with no warning. BCU reads the number with `Integer.parseInt`, and battlecatsinfo lists all 113 stages of its category 15. The README row counts and the ACCURACY completeness statement were wrong, and the `stage_id` schema pattern (`[0-9]{2}`) would have rejected the rows anyway.
+- Reproduce: in a BCData checkout at `ce139aac`, `ls 14.7.0en/DataLocal | grep -E '^stageL000_[0-9]{3}\.csv$' | wc -l` gives 13; at `0826af2`, `grep -c '^en,14.7.0,L-000-1' build/tables/en-14.7.0/csv/stages.csv` gives 0.
+- Fix: the stage number takes 2 or more digits; a stage file of a published family whose name does not fit the pattern now fails the build instead of being skipped; the schema pattern is `[0-9]{2,}`; registry meaning, ID_SCHEME and CHANGELOG updated. Outputs rebuilt from the same mirror commit: stages EN, KR and TW 5,012 to 5,025, JP 5,089 to 5,102; stage_spawns EN, KR and TW 48,940 to 49,043, JP 49,718 to 49,821. All 13 new stages pair with battlecatsinfo category 15 and agree on every compared value. The schema change only widens a pattern, so `schema_version` stays 1.1.0 (nothing has been released).
+- Tests: `test_three_digit_stage_numbers_are_read` and `test_unexpected_stage_file_name_fails` in tests/test_stages.py (both fail on the old code).
+
+### Minor
+
+- **A2-m1. Stage rows without a name are not mentioned. Open.** `StageName_L_<lang>.csv` row 0 has 100 names, so `L-000-100` to `L-000-112` have no `names` row (battlecatsinfo names them from elsewhere). Six more maps have fewer names than stage files in EN (for example RA-074 has 0 names for 10 files, RNA-038 has 1 for 6). This is the same pattern as the unnamed units and enemies, but the `unnamed-rows` caveat speaks only of those. A one-sentence doc addition would cover it; no source in reach says where the missing names live, so none were added.
+- **A2-m2. The Forgejo-disabled message gave the corrected reason. Fixed in 8b498f6.** The CLI error and the fetch.py docstring said robots.txt "appears to refuse automated fetches", which D-38 corrected. Test: `test_forgejo_is_disabled` now checks the wording.
+- **A2-m3. The stage `enemy_id` agreement of 100% is circular. Open.** Spawn lines are compared only for stages whose enemy lists already match, so `enemy_id` cannot disagree there. The real evidence is the pairing rate (EN 5,011 of 5,017 stages, JP 5,065 of 5,097). The registry cites "enemy_id agreement" as the source; it should cite the pairing rate instead. Wording only.
+- **A2-m4. No gate catches a registry error in a stage column on real data. Open (D-40).** Swapping `layer_front` and `layer_back` fails the fixture test but passes every gate on the real build: the changed-share gate does not cover stage tables (D-40), and the battlecatsinfo comparison is not a gate. For the cross-checked stage columns the comparison would show it if someone reran it; for the single-source ones nothing would. Adding a gate is new work.
+- **A2-m5. `cross-checked` rests on two readings of the same raw files. Open, decided by Andrew (D-29).** BCU's index meaning and battlecatsinfo's tables both come from the game's own files. The agreement shows two independent readings agree, not that either matches the game. The README caveat `xcheck-independence` says this.
+
+Carried from the first audit, still open: m4 (README numbers outside markers), m7 (range gates from observed distributions), and the `make verify` noise (now 137 "producer not used" warnings).
+
+## A2 fixes
+
+| Commit | Finding | Test |
+|---|---|---|
+| bd23848 | A2-M1: read three-digit stage numbers; fail on unreadable stage file names; widen the `stage_id` pattern; rebuild outputs, README and ACCURACY counts (via `make claims`), samples `_versions`, state, LATEST.json and the stage check file | tests/test_stages.py: `test_three_digit_stage_numbers_are_read`, `test_unexpected_stage_file_name_fails` |
+| 8b498f6 | A2-m2: Forgejo message and docstring match D-38 | tests/test_cli.py: `test_forgejo_is_disabled` |
+| this commit | This section; D-27 and PROGRESS note the new retrieval time (2026-10-30T21:02:13Z) of the rebuilt outputs | n/a |
+
+The headline row counts for `stages` and `stage_spawns` changed in bd23848; the README and its claim markers were updated in the same commit.
+
+## Needs a browser or a human
+
+1. **Wiki check of the new L stages.** On the Miraheze wiki, open the "Underground Labyrinth" page, take the revision URL from "View history" (it contains `oldid=`), and check how many floors or stages the labyrinth had in EN 14.7, and whether the stages after B100F (the 13 raw files `stageL000_100.csv` to `_112.csv`, which battlecatsinfo names "B40/50/60F" and "B100F") are real stages. This tells whether they belong in `stages`. I could not form an exact revision URL from here.
+2. **The robots.txt capture behind D-38.** The capture file is not in the repo and the host is blocked here; someone with the capture should confirm the SHA-256 recorded in RECON section 3b.
+3. **Wiki sample checks** (docs/HUMAN_VERIFICATION.md steps 1, 2 and 4). The stage sheet `registry/checks/wiki_sample_stages.csv` (125 rows, 5 EN stages) was checked against the fixed build and its dataset values are correct; the wiki side is empty.
+4. **Andrew:** A2-m4 (whether stage tables get a changed-share gate once update history exists, OQ-22) and A2-m1 (whether to document unnamed stage rows).
+
+## How to reproduce this audit's data checks
+
+1. `bc-dataset fetch --source github-mirror --dest <scratch>/fetch --commit ce139aac2d644ecca895e90fc1151f8f1729ae74`, then `build --input <scratch>/fetch --out <scratch>/tables --state <copy of data/state>` and `validate`.
+2. For the 20 records: `random.Random(20261030)`; draw 6 `stages`, 5 `stage_spawns`, 2 stage `names`, then one each of `units`, `unit_forms`, `unit_form_stats`, `unit_form_abilities`, `enemies`, `enemy_stats` and a unit or enemy name; for each draw, `rng.choice(sorted(["en", "jp", "kr", "tw"]))` then `rng.choice(rows)` from that region's CSV (filtered by `entity_type` for names).
+3. For the whole-table stage check: read each `stage<family><map>_<stage>.csv` of the 18 families with BCU Stage.java's rules (lines 170 to 253) and compare every column of `stages` and `stage_spawns`.
+4. For the cross-check: `bc-dataset crosscheck --out <scratch>/tables --battlecatsinfo <battlecatsinfo at 4baf8c1b>/data --write <a> --write-stages <b>` and diff with registry/checks/.
+
 # Stage 3 audit: bc-dataset
 
 Audit date: 2026-10-22 to 2026-10-23. Run by a fresh session that did not build this repo, following CLAUDE.md A12 and the Stage 3 prompt. Audited commit: `17e53266ed28a26d561f740e82436f2a8b1d763b` (Stage 2 complete). Every "done", "verified" and "passes" claim in the repo was treated as unverified and re-checked. docs/DECISIONS.md and docs/PROGRESS.md were read only after the checks in sections 2 to 6 below were done.

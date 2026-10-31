@@ -1,6 +1,15 @@
-Status: STAGE 2 COMPLETE
+Status: STAGE 3 COMPLETE
 
 # Progress
+
+## Stage 3 audit 2 (increment), complete on 2026-10-31
+
+- Verdict: ship after the listed fixes (both committed). Details: docs/AUDIT.md, section "Audit 2: increment".
+- Findings: 0 blockers, 1 major, 5 minor. Fixed: A2-M1 (13 stages with a three-digit stage number per region were silently dropped, bd23848; stage row counts in README changed), A2-m2 (Forgejo message, 8b498f6). Open: A2-m1, A2-m3, A2-m4, A2-m5.
+- 20 random records (seed 20261030, 13 from the increment) re-derived from raw BCData at ce139aac: 20 of 20 match. A whole-table re-reading of every stage file matches the fixed build with 0 differences.
+- `make verify` and `make ship-check` pass from a fresh clone after the fixes.
+- Next: the wiki and human checks listed under "Needs a browser or a human" in docs/AUDIT.md; Andrew's call on A2-m1 and A2-m4.
+- Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md and docs/AUDIT.md (Audit 2). Apply Andrew's decisions on the open audit items."
 
 ## Stage 2 increment (started 2026-10-23)
 
@@ -12,7 +21,7 @@ Prompt: the orchestrator's "Stage 2 increment" (M1 to M4 of CLAUDE.md section 9)
 - M4 done (5d5dd6e, c17be76 and the final commit): docs for stages, the source rule, golden version rule and robots.txt evidence; self-check of 5 new records; Increment section in docs/STAGE2_REPORT.md. `make verify` and `make ship-check` pass (2026-10-30).
 - Next: the Stage 3 audit of this increment; human tasks in docs/HUMAN_VERIFICATION.md (steps 1, 2 and 4 first).
 - Not published, with reasons recorded in M4 docs: `in_cat_guide` and rarity names (no second source).
-- The audit of this increment has not been run.
+- The audit of this increment was run afterwards (Stage 3 audit 2, above).
 - Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md and docs/STAGE2_REPORT.md (Increment). Run the Stage 3 audit of the increment."
 
 ## Stage 3 (audit), complete on 2026-10-23
@@ -44,7 +53,7 @@ Prompt: the orchestrator's "Stage 2 increment" (M1 to M4 of CLAUDE.md section 9)
 - Forgejo, Codeberg and the Miraheze wiki are blocked from this sandbox, so no wiki check and no live upstream data (see docs/RECON.md).
 
 ## How the committed real outputs were made
-The BCData GitHub copy was cloned (sparse, blobless) at ce139aac2d644ecca895e90fc1151f8f1729ae74 into a scratch folder on 2026-10-22 at 00:33:32Z, then: `bc-dataset build`, `validate`, `release --latest LATEST.json`, `samples`, `save-state`, and `crosscheck` against battlecatsinfo at 4baf8c1b (see docs/MAINTAINING.md).
+The BCData GitHub copy was cloned (sparse, blobless) at ce139aac2d644ecca895e90fc1151f8f1729ae74 into a scratch folder on 2026-10-22 at 00:33:32Z (rebuilt in the Stage 3 audit 2 from a clone retrieved at 2026-10-30T21:02:13Z, D-27), then: `bc-dataset build`, `validate`, `release --latest LATEST.json`, `samples`, `save-state`, and `crosscheck` against battlecatsinfo at 4baf8c1b (see docs/MAINTAINING.md).
 
 ## Resume prompt
 "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md, docs/STAGE2_REPORT.md and docs/DECISIONS.md. Run Stage 3, the independent audit, as your prompt defines it."
