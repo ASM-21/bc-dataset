@@ -82,7 +82,7 @@ Run on Andrew's instruction of 2026-10-22 to build everything in the v1 spec. **
 
 ### 2. Status counts (all columns and abilities)
 
-verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->76<!-- /claim -->, single-source <!-- claim:verification-single-source -->171<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->. Registry status confirmed <!-- claim:status-confirmed -->0<!-- /claim -->.
+verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->111<!-- /claim -->, single-source <!-- claim:verification-single-source -->171<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->. Registry status confirmed <!-- claim:status-confirmed -->0<!-- /claim -->.
 
 | Group | confirmed | single-source (status) | cross-checked | cross-checked\* | single-source (verification) |
 |---|---|---|---|---|---|
@@ -122,3 +122,59 @@ Unchanged from Stage 1: no collision found for bc-dataset (partial check).
 ### 7. Audit
 
 The audit of this increment has not been run. Remaining audit minor findings and their disposition: D-39.
+
+## Increment 2 (2026-11-02)
+
+Run on Andrew's decision of 2026-11-02 (bc-counters gate 1). **The audit of this increment has not been run.** The 5-record self-check of the new fields (docs/SELF_CHECK.md, "Increment 2") is not the audit.
+
+### 1. What was built and how to run it
+
+- Tables `stage_restrictions`, `unit_groups` and `unit_group_members` (Stage_option.csv and Charagroup.csv), `stage_maps` (star levels from Map_option.csv), `stage_families` (labels) and `enemy_abilities` (t_unit.csv), and the column `enemies.star_code`. Table schema 1.3.0, additive: existing columns, IDs and rows are unchanged. Decisions D-43 to D-51.
+- Rows (EN): stage_restrictions <!-- claim:rows-en-stage_restrictions -->1,410<!-- /claim -->, stage_maps <!-- claim:rows-en-stage_maps -->1,032<!-- /claim -->, unit_groups <!-- claim:rows-en-unit_groups -->9<!-- /claim -->, unit_group_members <!-- claim:rows-en-unit_group_members -->32<!-- /claim -->, enemy_abilities <!-- claim:rows-en-enemy_abilities -->945<!-- /claim -->, stage_families <!-- claim:rows-en-stage_families -->18<!-- /claim -->.
+- The link from a stage family to the game's map numbers holds for <!-- claim:links-jp-count -->9<!-- /claim --> families by a recorded rule over battlecatsinfo's map rows (D-44); restrictions and star levels cover those families, which hold every Stage_option.csv rule outside the main chapters (EN <!-- claim:optionrules-en-rules_linked -->304<!-- /claim --> of <!-- claim:optionrules-en-rules -->577<!-- /claim --> rules; the other <!-- claim:optionrules-en-not_linked -->273<!-- /claim --> are main-chapter rules).
+- Cross-check against battlecatsinfo extended to the new fields, gates for the new keys, and tests in tests/test_stage_options.py.
+- Run: `make verify` from a clone. Rebuild and cross-check: docs/MAINTAINING.md.
+
+### 2. Status counts (all columns, unit abilities and enemy abilities)
+
+verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->111<!-- /claim -->, single-source <!-- claim:verification-single-source -->171<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->. Registry status confirmed <!-- claim:status-confirmed -->0<!-- /claim -->.
+
+| Group | confirmed | single-source (status) | cross-checked | cross-checked\* | single-source (verification) |
+|---|---|---|---|---|---|
+| stage_families (columns) | <!-- claim:table-stage_families-status-confirmed -->0<!-- /claim --> | <!-- claim:table-stage_families-status-single-source -->5<!-- /claim --> | <!-- claim:table-stage_families-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-stage_families-verification-cross-checked-star -->1<!-- /claim --> | <!-- claim:table-stage_families-verification-single-source -->4<!-- /claim --> |
+| stage_maps (columns) | <!-- claim:table-stage_maps-status-confirmed -->0<!-- /claim --> | <!-- claim:table-stage_maps-status-single-source -->9<!-- /claim --> | <!-- claim:table-stage_maps-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-stage_maps-verification-cross-checked-star -->7<!-- /claim --> | <!-- claim:table-stage_maps-verification-single-source -->2<!-- /claim --> |
+| stage_restrictions (columns) | <!-- claim:table-stage_restrictions-status-confirmed -->0<!-- /claim --> | <!-- claim:table-stage_restrictions-status-single-source -->12<!-- /claim --> | <!-- claim:table-stage_restrictions-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-stage_restrictions-verification-cross-checked-star -->9<!-- /claim --> | <!-- claim:table-stage_restrictions-verification-single-source -->3<!-- /claim --> |
+| unit_groups (columns) | <!-- claim:table-unit_groups-status-confirmed -->0<!-- /claim --> | <!-- claim:table-unit_groups-status-single-source -->4<!-- /claim --> | <!-- claim:table-unit_groups-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-unit_groups-verification-cross-checked-star -->2<!-- /claim --> | <!-- claim:table-unit_groups-verification-single-source -->2<!-- /claim --> |
+| unit_group_members (columns) | <!-- claim:table-unit_group_members-status-confirmed -->0<!-- /claim --> | <!-- claim:table-unit_group_members-status-single-source -->4<!-- /claim --> | <!-- claim:table-unit_group_members-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-unit_group_members-verification-cross-checked-star -->2<!-- /claim --> | <!-- claim:table-unit_group_members-verification-single-source -->2<!-- /claim --> |
+| enemy_abilities (columns) | <!-- claim:table-enemy_abilities-status-confirmed -->0<!-- /claim --> | <!-- claim:table-enemy_abilities-status-single-source -->15<!-- /claim --> | <!-- claim:table-enemy_abilities-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-enemy_abilities-verification-cross-checked-star -->1<!-- /claim --> | <!-- claim:table-enemy_abilities-verification-single-source -->14<!-- /claim --> |
+| enemy abilities (list entries) | <!-- claim:table-enemy_ability_list-status-confirmed -->0<!-- /claim --> | <!-- claim:table-enemy_ability_list-status-single-source -->35<!-- /claim --> | <!-- claim:table-enemy_ability_list-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-enemy_ability_list-verification-cross-checked-star -->35<!-- /claim --> | <!-- claim:table-enemy_ability_list-verification-single-source -->0<!-- /claim --> |
+
+### 3. Not verified, and why
+
+- The family to map-number link is single-source (battlecatsinfo values only; BCU's collection table uses its own folder codes). Nine families have no link (OQ-27), so no star levels.
+- How star levels act on enemy-base lines and castle hit points: the two sources disagree (OQ-28); only spawn lines are described.
+- Charagroup.csv group type 3 (OQ-29), names for `star_code` 2 to 4 (OQ-30), and whether `deploy_limit` counts units on the field or deployed in total (OQ-31).
+- The delay ability and villain trait: no cells or no second reading in these files (D-47).
+- No wiki or in-game check of any new value: the wiki is blocked here (HUMAN_VERIFICATION steps 15 to 18).
+
+### 4. Top five human tasks
+
+1. Restriction text of two stages against `stage_restrictions` (HUMAN_VERIFICATION step 15); this also tests the map-number link.
+2. Star magnifications of one 4-star map, and whether the base and castle change (step 16, OQ-28).
+3. Five enemy abilities against the wiki (step 17).
+4. The wiki samples of steps 1, 2 and 4, still open.
+5. Names of star codes 2 to 4 (step 18).
+
+### 5. Decisions needed from Andrew
+
+- Whether a single-source link (D-44) is enough to key bc-counters' restriction logic, or bc-counters should show these rules as single-source until step 15 is recorded. Default taken here: publish, with the label and caveat `map-link-single-source`.
+- D-45: one citation of BCU at c84cc611 (not 8920447e) for the Map_option.csv star cells, because BCU's newer reading does not fit these files.
+- Unchanged: Forgejo access (D-2) and publishing releases (D-3, still off).
+
+### 6. Name collision
+
+Unchanged from Stage 1: no collision found for bc-dataset (partial check).
+
+### 7. Audit
+
+The audit of this increment has not been run.

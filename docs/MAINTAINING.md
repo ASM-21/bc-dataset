@@ -74,7 +74,7 @@ Settings live in tools/ship_check.toml; change them only with a line in docs/DEC
 - Template leftovers: `template_demo/`, any other path with template_demo in its name, TEMPLATE_README.md, project.json still naming the template, and CITATION.cff whose title or repository-code does not match project.json.
 - Em dashes and en dashes in docs: Markdown, text, CFF and HTML files, NOTICE and the issue forms.
 - Image, audio, video and archive files, except `.github/social-preview.png`.
-- Data files over 256 KB outside folders named fixtures, samples or data.
+- Data files over 256 KB outside folders named fixtures, samples or data, except the exact paths in `allowed_large_files` (only registry/columns.yml, D-52).
 - Loads from other origins in `site/`.
 - Secret patterns (GitHub, AWS, Slack and Google keys, private keys, long quoted values assigned to names like api_key or password).
 - Commit authors other than the noreply address in CLAUDE.md section 1 and the GitHub Actions bot.
@@ -132,7 +132,7 @@ bc-dataset save-state --out build/tables --state data/state
 make claims
 ```
 
-To check against battlecatsinfo after a build, with its `data/` folder at the pinned commit: `bc-dataset crosscheck --out build/tables --battlecatsinfo path/to/data --write registry/checks/battlecatsinfo_crosscheck.yml --write-stages registry/checks/battlecatsinfo_stage_crosscheck.yml`. To check golden cases against a full build: `bc-dataset golden --out build/tables` (it prints how many cases passed, failed or wait for a build of their own region and game version).
+To check against battlecatsinfo after a build, with its `data/` folder at the pinned commit: `bc-dataset crosscheck --out build/tables --battlecatsinfo path/to/data --input .cache/bcdata --write registry/checks/battlecatsinfo_crosscheck.yml --write-stages registry/checks/battlecatsinfo_stage_crosscheck.yml`. `--input` (the fetched folder the build came from) adds `map_links`, the evidence for the family to map-number links in registry/stage_families.yml; `make verify` fails if the recorded links and the committed evidence disagree, so after a new game version, rerun it and update registry/stage_families.yml to what `map_links` finds (a link that no longer holds becomes null, and its family's star levels drop out). To check golden cases against a full build: `bc-dataset golden --out build/tables` (it prints how many cases passed, failed or wait for a build of their own region and game version).
 
 To run the release path on the SYNTHETIC fixtures in Actions, start the build workflow by hand with the `fixtures` input set; it builds, validates and packages the fixtures and stops, with read-only permissions. Locally, `make fixtures-run` does the same.
 
@@ -147,6 +147,10 @@ Labels follow one recorded rule: `verification_rule.independent_sources` at the 
 1. Edit `registry/columns.yml` (every entry needs a source with the line it quotes).
 2. `make registry-schemas` regenerates `schemas/table_*.schema.json`; `make dictionary` regenerates docs/DATA_DICTIONARY.md. `make verify` fails while either is stale.
 3. Rebuild, then commit the registry, schemas, dictionary, samples, state and LATEST.json together. LATEST.json's hashes change whenever the zip contents change, including the registry and dictionary copies inside it.
+
+### Map_option.csv layout (D-45)
+
+The files at ce139aac use the older Map_option.csv layout, where the star list starts at cell 2. Game data from early 2026 on has one more cell before it (BCU commit b0eeed9 moved every index by one). When the source moves to newer data, check the file's header line, move the `stage_maps` raw indices in registry/columns.yml to the new cells, cite BCU at 8920447e or later for them, and rebuild; the star comparison with battlecatsinfo will drop sharply if the indices are wrong.
 
 ### When upstream changes format
 

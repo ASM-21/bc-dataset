@@ -13,14 +13,14 @@ Verification (suite label):
 
 Basis:
 - **source**: read directly from a raw file (transform raw or flag).
-- **derived**: computed by a fixed rule from sources (x2, div4, minus2, keys, form_count, first_seen_version, the stage swap and enemy-base rules).
+- **derived**: computed by a fixed rule from sources (x2, div4, minus2, zero_null, star_level, keys, form_count, first_seen_version, the stage swap and enemy-base rules, the map-number link).
 - **modeled**: forecast or heuristic. Nothing in this dataset is modeled.
 
 Registry status (spec label): **confirmed** needs two sources and a recorded wiki sample check; everything else is **single-source**. No column is confirmed yet.
 
 ## Status table
 
-Counts over all <!-- claim:column-count -->200<!-- /claim --> columns and <!-- claim:ability-count -->47<!-- /claim --> abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->76<!-- /claim -->, single-source <!-- claim:verification-single-source -->171<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
+Counts over all <!-- claim:column-count -->200<!-- /claim --> columns, <!-- claim:ability-count -->47<!-- /claim --> unit abilities and <!-- claim:enemy-ability-count -->35<!-- /claim --> enemy abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->111<!-- /claim -->, single-source <!-- claim:verification-single-source -->171<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
 
 | Column group | Table | Verification | Basis | Numeric check against battlecatsinfo |
 |---|---|---|---|---|
@@ -46,6 +46,14 @@ Counts over all <!-- claim:column-count -->200<!-- /claim --> columns and <!-- c
 | unit_id | all unit tables | cross-checked\* | derived | values line up with battlecatsinfo under these IDs |
 | form, enemy_id (keys), stage_id in names | unit, enemy and names tables | single-source | derived | BCU only among counted sources |
 | region, game_version, lang, entity_type, form_label, first_seen_version | all | single-source | derived | n/a |
+| all 35 enemy abilities and immunities (`ability` values) and their parameter columns | enemy_abilities | cross-checked\* (each ability) | source, distances derived (div4) | JP 15.0.0: presence <!-- claim:enemyab-jp-presence-range -->100.0%<!-- /claim --> per ability on <!-- claim:enemyab-jp-presence-compared -->760<!-- /claim --> enemies; parameters <!-- claim:enemyab-jp-parameters-range -->100.0%<!-- /claim --> per ability on <!-- claim:enemyab-jp-parameters-compared -->555<!-- /claim --> ability rows (EN presence <!-- claim:enemyab-en-presence-range -->100.0%<!-- /claim -->, parameters <!-- claim:enemyab-en-parameters-range -->100.0%<!-- /claim -->) |
+| star_code | enemies | cross-checked\* | source | JP: <!-- claim:starcode-jp -->760 of 760<!-- /claim --> enemies; EN <!-- claim:starcode-en -->750 of 750<!-- /claim --> |
+| star_count, star_1_magnification_pct to star_4_magnification_pct | stage_maps | cross-checked\* (value); the map link is single-source | source (empty above star_count) | JP: <!-- claim:mapstars-jp-range -->99.6% to 100.0%<!-- /claim --> per column on <!-- claim:mapstars-jp-compared -->1,044<!-- /claim --> maps |
+| star_level, applies_to_whole_map, rarity_mask, deploy_limit, first_row_only, cost_min, cost_max, unit_group_id | stage_restrictions | cross-checked\* (value); the stage_id link is single-source | derived (raw 0 becomes empty; star level counted from 1) | JP: <!-- claim:rules-jp-range -->100.0%<!-- /claim --> per column on <!-- claim:rules-jp-compared -->304<!-- /claim --> rules of <!-- claim:rules-jp-maps -->276<!-- /claim --> maps (EN <!-- claim:rules-en-range -->100.0%<!-- /claim -->) |
+| stage_id, rule_index | stage_restrictions | single-source | derived (map-number link, D-44) | link evidence: `map_links` in the stage check file |
+| unit_group_id, list_type; unit_group_id, unit_id | unit_groups, unit_group_members | cross-checked\* | source; list type derived (0 allow, 2 deny) | JP: type <!-- claim:groups-jp-type -->9 of 9<!-- /claim --> groups, members <!-- claim:groups-jp-members -->8 of 9<!-- /claim --> (the other group has one more unit in battlecatsinfo's newer data) |
+| stage_family, map_index | stage_maps | cross-checked\* (family), single-source (map link) | derived | as for stages |
+| label_en, label_ja | stage_families | single-source | derived (battlecatsinfo's category names, D-49) | the label is battlecatsinfo's own; not compared |
 
 Every column group with a numeric check agrees on almost every row. The largest gaps are plus-level caps, form counts and a few stages, where battlecatsinfo's newer game version is the likely cause (OQ-11, not verified). Stage spawn lines are compared only for stages whose enemy lists match; <!-- claim:stagecheck-jp-stages_with_different_enemy_lists -->32<!-- /claim --> JP stages have different enemy lists and are counted, not compared line by line.
 
@@ -65,11 +73,16 @@ Every column group with a numeric check agrees on almost every row. The largest 
 
 - **names**: every non-empty name for a listed form or an existing enemy, in the region's main language. Names for enemy rows that have no stats row are dropped.
 - **unit_form_abilities**: only the abilities in the registry's list. Abilities that only one source maps are not published (D-17).
+- **stage_families**: one row per published family that has stages in the region.
+- **stage_maps**: one row per map of the <!-- claim:links-jp-count -->9<!-- /claim --> linked families (<!-- claim:links-jp -->EX 4, RA 24, RB 14, RC 2, RN 0, RNA 13, RR 11, RS 1, RSR 36<!-- /claim -->, family and game collection number) that has stage files. The other families' maps are not listed, because their link is UNKNOWN (OQ-27).
+- **stage_restrictions**: every Stage_option.csv rule of a linked family's map, once per stage it applies to. In EN, <!-- claim:optionrules-en-rules_linked -->304<!-- /claim --> of <!-- claim:optionrules-en-rules -->577<!-- /claim --> rules are published this way; the other <!-- claim:optionrules-en-not_linked -->273<!-- /claim --> belong to main-chapter collections, which `stages` does not hold (per collection in `data/state/<region>/summary.json`, `stage_option_rules`).
+- **unit_groups, unit_group_members**: every Charagroup.csv group of type allow or deny. Groups of another type are left out (OQ-29); the build fails if a published rule names one.
+- **enemy_abilities**: only the abilities in the registry's `enemy_abilities` list.
 - **stages, stage_spawns**: one `stages` row per stage file of the 18 published families, and one `stage_spawns` row per spawn line up to the file's first empty slot. Main chapter stages and the DM family are not included (docs/ID_SCHEME.md, "Stages").
 
 ## Unverified items
 
-None is published. Items that could not be sourced are listed in docs/OPEN_QUESTIONS.md, among them attack frequency and animation length (OQ-15), rarity names (OQ-16), the Cat Guide flag (OQ-23) and the game's numeric map IDs (OQ-24).
+None is published. Items that could not be sourced are listed in docs/OPEN_QUESTIONS.md, among them attack frequency and animation length (OQ-15), rarity names (OQ-16), the Cat Guide flag (OQ-23) and the game's numeric map IDs (OQ-24), the map links of 9 families (OQ-27), how star levels act on enemy bases and castles (OQ-28), group type 3 (OQ-29) and names for `star_code` (OQ-30).
 
 ## Known limits
 
@@ -78,5 +91,9 @@ None is published. Items that could not be sourced are listed in docs/OPEN_QUEST
 <!-- caveat:no-attack-frequency -->Attack frequency and attack animation length are not published, because the source data has no animation files (OQ-15). `time_between_attacks_frames` is only one part of the attack cycle.
 
 <!-- caveat:first-seen-history -->`first_seen_version` starts at this dataset's first build, so every ID in that build shows the build's version. It is not the version that added the unit or enemy to the game.
+
+<!-- caveat:map-link-single-source -->**Stage restrictions and star levels hang on a single-source link.** Stage_option.csv and Map_option.csv name maps by the game's own map number. Which stage family a number belongs to is known only from battlecatsinfo's tables, whose rules and star lists for that family equal the file's rows for one collection number and no other (D-44). BCU does not tie its collection numbers to the file families in its code. So `stage_restrictions.stage_id` and the map keys of `stage_maps` are single-source, even though the restriction and star values themselves are cross-checked\*.
+
+<!-- caveat:star-application-disputed -->**Star levels: only spawn lines are described.** Both sources multiply a spawned enemy's hit point and attack magnification by the star level's percent. They disagree on whether the enemy base line and the castle's hit points are multiplied too (OQ-28), so this dataset says nothing about those.
 
 Other limits: values are base values (level 1, 100% magnification); the data is from the stale GitHub copy of BCData; no wiki sample check has been recorded; the 5-record self-check in docs/SELF_CHECK.md is not an audit.

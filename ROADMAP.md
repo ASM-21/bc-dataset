@@ -5,9 +5,9 @@ passes its audit.
 
 ## Now
 
-- Stage 3 independent audit of v1, including the stage tables added in the
-  increment (stages, stage_spawns, stage names), which have only had the
-  5-record self-check.
+- Stage 3 independent audit of the second increment (stage restrictions, star
+  levels, unit groups, family labels, enemy abilities and star codes), which
+  has only had the 5-record self-check.
 - Human checks in docs/HUMAN_VERIFICATION.md, starting with the wiki samples
   that turn columns from single-source into confirmed.
 - Andrew asks fieryhenry about fetching BCData from Forgejo (on hold by his
@@ -15,11 +15,10 @@ passes its audit.
 
 ## Next (v1.1)
 
-- Main chapter stages, star or crown multipliers and stage restrictions
-  (the restrictions need the game's numeric map IDs, OQ-24).
+- Main chapter stages, and star levels for the 9 stage families whose
+  map-number link is still UNKNOWN (OQ-27).
 - Talents, combos, treasure effects, drop tables and banner contents (spec
   section 4).
-- Enemy abilities (enemy raw indices that BCU and nyanko both map).
 - Names in the extra EN-build languages (de, es, fr, it, th).
 - A frictionless Table Schema descriptor per table (spec stretch item).
 

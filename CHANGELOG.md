@@ -9,6 +9,22 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- Second increment (table schema 1.3.0, additive; decisions D-43 to D-51):
+  tables `stage_families` (battlecatsinfo's labels per stage family),
+  `stage_maps` (star levels and the enemy magnification at each, per map),
+  `stage_restrictions` (Stage_option.csv rules per stage), `unit_groups` and
+  `unit_group_members` (Charagroup.csv allow and deny lists) and
+  `enemy_abilities` (26 abilities and 9 immunities), and the column
+  `enemies.star_code`. Existing columns, IDs and rows are unchanged.
+- registry/stage_families.yml (schema 1.0.0): the link from each stage family to
+  the game's map numbers, where it holds (9 of 18 families), and the labels.
+- `bc-dataset crosscheck --input <fetch>`: map-number link evidence
+  (`map_links`); the cross-check now also compares enemy abilities, star codes,
+  star levels, stage restrictions and unit groups with battlecatsinfo.
+- State summary schema 1.2.0: `stage_option_rules` counts the Stage_option.csv
+  rules that are published and those of unlinked collections.
+- Transforms `zero_null` and `star_level` in the registry.
+
 - `independence_unproven` (boolean) on every column and ability in
   registry/columns.yml, and two new `_columns` fields, `independence_unproven`
   and `verification_shown`. Every entry that BCU and battlecatsinfo agree on is

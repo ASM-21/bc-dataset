@@ -21,7 +21,7 @@ Every published column has an entry in `registry/columns.yml`. This page explain
 ## Current numbers
 
 - Columns in the registry: <!-- claim:column-count -->200<!-- /claim -->, plus <!-- claim:ability-count -->47<!-- /claim --> abilities.
-- Registry status confirmed: <!-- claim:status-confirmed -->0<!-- /claim -->; single-source: <!-- claim:status-single-source -->247<!-- /claim -->.
+- Registry status confirmed: <!-- claim:status-confirmed -->0<!-- /claim -->; single-source: <!-- claim:status-single-source -->282<!-- /claim -->.
 
 Agreement with battlecatsinfo for EN 14.7.0 (registry/checks/battlecatsinfo_crosscheck.yml):
 
@@ -52,10 +52,17 @@ Agreement with battlecatsinfo for EN 14.7.0 (registry/checks/battlecatsinfo_cros
 
 Names (JP names compared with battlecatsinfo's JP names): unit forms <!-- claim:xcheck-jp-names-unit_form_name -->1,878 of 1,881<!-- /claim -->, enemies <!-- claim:xcheck-jp-names-enemy_name -->581 of 582<!-- /claim -->.
 
-Abilities have no numeric cross-check: battlecatsinfo encodes abilities in a format whose meaning is not documented.
+Unit abilities have no numeric cross-check yet: battlecatsinfo's ability format was learned from its display code only in the second increment, for enemies.
+
+Second increment (schema 1.3.0), JP 15.0.0 against battlecatsinfo at 4baf8c1b:
+- Enemy abilities: battlecatsinfo's enemy.tsv lists each enemy's abilities as numbered entries with parameters, and immunities as a bit mask. The number and parameter order of each ability were learned from its display code (template/js/unit.mjs) and listed in src/bc_dataset/crosscheck.py. Presence agrees on <!-- claim:enemyab-jp-presence-range -->100.0%<!-- /claim --> of <!-- claim:enemyab-jp-presence-compared -->760<!-- /claim --> enemies for every ability and immunity, and parameters on <!-- claim:enemyab-jp-parameters-range -->100.0%<!-- /claim --> of <!-- claim:enemyab-jp-parameters-compared -->555<!-- /claim --> ability rows. `star_code`: <!-- claim:starcode-jp -->760 of 760<!-- /claim -->.
+- Stage restrictions: each linked map's rules, in file order, against battlecatsinfo's map.tsv `limit` list: <!-- claim:rules-jp-range -->100.0%<!-- /claim --> per column on <!-- claim:rules-jp-compared -->304<!-- /claim --> rules. Unit groups against its stage_scheme.json: type <!-- claim:groups-jp-type -->9 of 9<!-- /claim -->, members <!-- claim:groups-jp-members -->8 of 9<!-- /claim -->.
+- Star levels: against map.tsv `stars`: <!-- claim:mapstars-jp-range -->99.6% to 100.0%<!-- /claim --> per column on <!-- claim:mapstars-jp-compared -->1,044<!-- /claim --> maps. BCU's index for these is from its commit c84cc611, because BCU at 8920447e reads a newer Map_option.csv layout (D-45).
+- Family to map-number link: single-source, from the rule in docs/ID_SCHEME.md applied to battlecatsinfo's map rows (`map_links`); the same 9 links hold in all four regions.
 
 ## What a test checks
 
+- `tests/test_stage_options.py`: the second increment's tables on the fixtures, a swapped pair of restriction cost columns is caught, a rule for a missing stage or an unknown group type stops the build, the key gates catch broken links, registry/stage_families.yml agrees with the committed `map_links`, and every cross-checked\* enemy ability, restriction and star column has at least 99% agreement in the committed check files.
 - `tests/test_registry.py`: every column has a source, no raw index is read twice, published indices are not in `not_published`, column names carry their unit, schemas are current.
 - `tests/test_build_fixtures.py::test_mislabelled_registry_is_caught`: a copy of the registry with `hp` pointed at the wrong index produces a value the fixture expectations reject.
 - `tests/test_build_fixtures.py::test_unpublished_raw_values_never_leak`: a marker value placed in unpublished raw indices of the fixture never reaches any output.

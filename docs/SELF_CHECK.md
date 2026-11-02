@@ -31,3 +31,19 @@ Method, 2026-10-29: five rows were drawn with Python `random.Random(20261029).sa
 | 5 | jp `stage_spawns`, RNA-006-00, line_index 2 | `15.0.0jp/DataLocal/stageRNA006_00.csv`, line 5 | match: enemy 4 minus 2 = 2, count 0, first spawn 0, respawn 90 and 300 x2 = 180 and 600, layers 0 and 8, magnification 4000 |
 
 All five records match. Nothing was changed as a result. Not covered: the swap rule, the enemy-base line, timed stages and the cat-deaths trigger on real rows (the stage cross-check and tests/test_stages.py cover them), and whether the field meanings are right in the game (HUMAN_VERIFICATION step 4).
+
+## Increment 2 self-check (5 records of the new fields)
+
+**This is not the audit.** The audit of this increment has not been run.
+
+Method, 2026-11-02: one row each was drawn from `stage_restrictions`, `stage_maps`, `enemy_abilities`, `unit_group_members` and `enemies` (for `star_code`), in that order, with Python `random.Random(20261102)`: for each draw, `rng.choice` over the region codes, then `rng.choice` over that region's CSV rows, from a local build of the BCData GitHub copy at ce139aac. Each value was then read from the raw file with `grep`, `sed` and `awk`, without the builder's code, and compared by hand with the rules in docs/ID_SCHEME.md.
+
+| # | Record | Raw source read | Result |
+|---|---|---|---|
+| 1 | en `stage_restrictions`, RN-041-00, rule_index 0 | `14.7.0en/DataLocal/Stage_option.csv` line 86, `41,3,-1,6,0,0,0,0,0,` (the only line for map number 41; RN is collection 0, so map 41) | match: star 3 so `star_level` 4, stage -1 so `applies_to_whole_map` (the map has 6 stage files, each gets the rule), rarity mask 6, deploy limit, row, costs and group 0 so empty or false |
+| 2 | jp `stage_maps`, RC map 42 | `15.0.0jp/DataLocal/Map_option.csv` line 511, `2042,3,100,200,300,300,...` (RC is collection 2) | match: 3 star levels at 100, 200 and 300; the fourth cell (300) is beyond the count, so `star_4_magnification_pct` is empty |
+| 3 | tw `enemy_abilities`, enemy 170, slow | `14.7.0tw/DataLocal/t_unit.csv` line 173 (170 + 2 header lines + 1) | match: index 23 = 20 (chance), index 24 = 60 (frames) |
+| 4 | jp `unit_group_members`, group 7, unit 678 | `15.0.0jp/DataLocal/Charagroup.csv` line 8, `7,stage_restriction_charagroup_7,0,677,678,679` | match: type 0 so `unit_groups.list_type` allow; members 677, 678 and 679 |
+| 5 | tw `enemies`, enemy 197, `star_code` | `14.7.0tw/DataLocal/t_unit.csv` line 200, index 69 | match: 0 |
+
+All five records match. Nothing was changed as a result. Not covered: whether the map-number link of each family is right in the game (it rests on battlecatsinfo, D-44), parameters of the rarer enemy abilities (the battlecatsinfo comparison covers every enemy), and every gate.

@@ -166,6 +166,15 @@ def test_large_data_file_outside_allowed_folders(clean, capsys):
     assert len(lines) == 1 and "out/SYNTHETIC_big.json" in lines[0]
 
 
+def test_listed_large_file_is_allowed(clean, capsys):
+    big = json.dumps({"SYNTHETIC_rows": ["x" * 100] * 3000})
+    (clean / "registry").mkdir()
+    (clean / "registry" / "columns.yml").write_text(big, "utf-8")
+    (clean / "registry" / "SYNTHETIC_other.yml").write_text(big, "utf-8")
+    lines = failures_for(clean, capsys, "data-size")
+    assert len(lines) == 1 and "registry/SYNTHETIC_other.yml" in lines[0]
+
+
 def test_template_identity_and_citation_mismatch(clean, capsys):
     write_identity(clean, name="bc-template")
     assert failures_for(clean, capsys, "template")

@@ -11,3 +11,5 @@ xcheck-independence
 unnamed-rows
 golden-old-data
 unnamed-stage-rows
+map-link-single-source
+star-application-disputed

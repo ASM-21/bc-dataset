@@ -4324,7 +4324,7 @@ columns:
   verification: cross-checked
   independence_unproven: true
   notes: 'Raw type 0 is allow and 2 is deny in both sources. Groups of another type are not published:
-    BCU marks type 3 FIXME (PackData.java line 129) and battlecatsinfo would show it as an allow list,
+    BCU marks type 3 as not understood in a to-do comment (PackData.java line 129) and battlecatsinfo would show it as an allow list,
     so its meaning is UNKNOWN (OQ-29). The build fails if a published stage rule names such a group.'
 - table: unit_group_members
   name: region

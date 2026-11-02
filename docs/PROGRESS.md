@@ -8,8 +8,10 @@ Prompt: the orchestrator's "second Stage 2 increment", on Andrew's decision of 2
 
 - M1 and M2 (one commit): registry entries, schemas (table schema 1.3.0, state summary 1.2.0), registry/stage_families.yml, tests and SYNTHETIC fixtures, then the build of `stage_families`, `stage_maps`, `stage_restrictions`, `unit_groups`, `unit_group_members`, `enemy_abilities` and `enemies.star_code`, and the real outputs rebuilt from the fetch of ce139aac retrieved 2026-10-30T21:02:13Z. They landed together because the new `enemies` column makes the committed samples invalid until they are rebuilt, and the sample tests need non-empty new tables. `make verify` passes.
 - M3 done: `bc-dataset crosscheck` compares enemy abilities, star_code, star levels, stage restrictions and unit groups with battlecatsinfo at 4baf8c1b, and with `--input` writes the map-number link evidence (`map_links`); both check files in registry/checks/ regenerated (old sections unchanged). Key gates cover the new foreign keys and the stage_maps and stage_families families. Decisions D-43 to D-51, OQ-27 to OQ-31. `make verify` passes.
-- Next: M4 (docs, claims, 5-record self-check, ship-check).
-- Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md and docs/DECISIONS.md (D-43 on). Continue the second Stage 2 increment at the next open milestone."
+- M4 done: README, ACCURACY (status table rows and caveats `map-link-single-source`, `star-application-disputed`), ID_SCHEME (keys, map-number link rule, how rules combine, star levels), HOW_COLUMNS_WERE_CONFIRMED, HUMAN_VERIFICATION steps 15 to 18, OPEN_QUESTIONS OQ-27 to OQ-31, CHANGELOG, MAINTAINING, FIRST_RUN_CHECKLIST, NOTICE, ROADMAP, claims for every new number, the 5-record self-check of the new fields (docs/SELF_CHECK.md, "Increment 2"; 5 of 5 match) and docs/STAGE2_REPORT.md section "Increment 2". ship-check: `allowed_large_files` for registry/columns.yml (D-52).
+- The audit of this increment has not been run. The self-check is not the audit.
+- Next: the Stage 3 audit of increment 2; human tasks in docs/HUMAN_VERIFICATION.md steps 15 to 18; Andrew's decision on the single-source map link for bc-counters (STAGE2_REPORT, Increment 2, section 5).
+- Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md, docs/STAGE2_REPORT.md (Increment 2) and docs/DECISIONS.md (D-43 on). Run the Stage 3 audit of the second increment."
 
 ## After audit 2 (2026-10-31)
 

@@ -196,6 +196,8 @@ Also accepted: bc-calc's request for a per-form attack animation length, only if
 
 **D-51. Words and versions.** The sources say star (BCU `stars`, the file header 星, battlecatsinfo ★); Andrew's request says crown (star). Columns use `star_`; docs mention "crown" once as the request's word. Table schema 1.3.0, state summary schema 1.2.0 (new `stage_option_rules`), new registry/stage_families.yml (schema 1.0.0). The check files keep schema 1.0.0 and gain keys.
 
+**D-52. ship-check size limit for the registry.** registry/columns.yml grew to about 313 KB with the new columns and abilities, each with quoted source lines, over the 256 KB data-file limit meant to stop raw dumps. Instead of raising the limit for every file, tools/ship_check.toml gains `allowed_large_files`, a list of exact paths, holding only registry/columns.yml; tools/ship_check.py reads it as optional (default empty), and a test checks that only the listed path is let through.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

@@ -1,12 +1,12 @@
 # bc-dataset
 
-Clean, documented Battle Cats data tables (units, unit forms, abilities, enemies, stages, stage enemy spawns and names) as CSV, Parquet and JSON for the EN, JP, KR and TW versions of the game, for spreadsheet users, analysts and tool authors.
+Clean, documented Battle Cats data tables (units, unit forms, abilities, enemies and their abilities, stages, stage enemy spawns, stage restrictions, star levels and names) as CSV, Parquet and JSON for the EN, JP, KR and TW versions of the game, for spreadsheet users, analysts and tool authors.
 These are interpreted tables, not raw files: every column has a name, a unit, a meaning, its sources and a verification status. For the raw decrypted game files, see fieryhenry's BCData.
 Unofficial fan project for The Battle Cats (にゃんこ大戦争).
 
 > Warning: this tool never asks for, stores or sends transfer codes, confirmation codes or any account data. Never paste them anywhere.
 
-<!-- caveat:stale-mirror -->**Scope today.** The tables are built from the GitHub copy of BCData, which stopped updating in late 2025: EN, KR and TW are game version <!-- claim:version-en -->14.7.0<!-- /claim -->, JP is <!-- claim:version-jp -->15.0.0<!-- /claim -->. The live upstream (BCData on Forgejo) is not used until its maintainer has been asked (docs/DECISIONS.md D-2, D-13). Stages cover the map-based stage families only, not the main chapters (docs/ID_SCHEME.md). Releases are built but not yet published (D-3), so for now the data you can open is the 20-row samples in `samples/`.
+<!-- caveat:stale-mirror -->**Scope today.** The tables are built from the GitHub copy of BCData, which stopped updating in late 2025: EN, KR and TW are game version <!-- claim:version-en -->14.7.0<!-- /claim -->, JP is <!-- claim:version-jp -->15.0.0<!-- /claim -->. The live upstream (BCData on Forgejo) is not used until its maintainer has been asked (docs/DECISIONS.md D-2, D-13). Stages cover the map-based stage families only, not the main chapters; stage restrictions and star levels cover the 9 families whose link to the game's map numbers is known (docs/ID_SCHEME.md). Releases are built but not yet published (D-3), so for now the data you can open is the 20-row samples in `samples/`.
 
 ## Use it in 30 seconds
 
@@ -58,6 +58,12 @@ Rows per table in the current build (from `data/state/`, written by the pipeline
 | names | <!-- claim:rows-en-names -->6,932<!-- /claim --> | <!-- claim:rows-jp-names -->7,566<!-- /claim --> | <!-- claim:rows-kr-names -->6,942<!-- /claim --> | <!-- claim:rows-tw-names -->7,008<!-- /claim --> |
 | stages | <!-- claim:rows-en-stages -->5,025<!-- /claim --> | <!-- claim:rows-jp-stages -->5,102<!-- /claim --> | <!-- claim:rows-kr-stages -->5,025<!-- /claim --> | <!-- claim:rows-tw-stages -->5,025<!-- /claim --> |
 | stage_spawns | <!-- claim:rows-en-stage_spawns -->49,043<!-- /claim --> | <!-- claim:rows-jp-stage_spawns -->49,821<!-- /claim --> | <!-- claim:rows-kr-stage_spawns -->49,043<!-- /claim --> | <!-- claim:rows-tw-stage_spawns -->49,043<!-- /claim --> |
+| stage_families | <!-- claim:rows-en-stage_families -->18<!-- /claim --> | <!-- claim:rows-jp-stage_families -->18<!-- /claim --> | <!-- claim:rows-kr-stage_families -->18<!-- /claim --> | <!-- claim:rows-tw-stage_families -->18<!-- /claim --> |
+| stage_maps | <!-- claim:rows-en-stage_maps -->1,032<!-- /claim --> | <!-- claim:rows-jp-stage_maps -->1,044<!-- /claim --> | <!-- claim:rows-kr-stage_maps -->1,032<!-- /claim --> | <!-- claim:rows-tw-stage_maps -->1,032<!-- /claim --> |
+| stage_restrictions | <!-- claim:rows-en-stage_restrictions -->1,410<!-- /claim --> | <!-- claim:rows-jp-stage_restrictions -->1,410<!-- /claim --> | <!-- claim:rows-kr-stage_restrictions -->1,410<!-- /claim --> | <!-- claim:rows-tw-stage_restrictions -->1,410<!-- /claim --> |
+| unit_groups | <!-- claim:rows-en-unit_groups -->9<!-- /claim --> | <!-- claim:rows-jp-unit_groups -->9<!-- /claim --> | <!-- claim:rows-kr-unit_groups -->9<!-- /claim --> | <!-- claim:rows-tw-unit_groups -->9<!-- /claim --> |
+| unit_group_members | <!-- claim:rows-en-unit_group_members -->32<!-- /claim --> | <!-- claim:rows-jp-unit_group_members -->32<!-- /claim --> | <!-- claim:rows-kr-unit_group_members -->32<!-- /claim --> | <!-- claim:rows-tw-unit_group_members -->32<!-- /claim --> |
+| enemy_abilities | <!-- claim:rows-en-enemy_abilities -->945<!-- /claim --> | <!-- claim:rows-jp-enemy_abilities -->957<!-- /claim --> | <!-- claim:rows-kr-enemy_abilities -->945<!-- /claim --> | <!-- claim:rows-tw-enemy_abilities -->945<!-- /claim --> |
 
 Each release also has `_columns` (the registry slice: every column with its meaning, sources and status) and `_versions` (source commit, retrieval time, row counts and CSV hashes).
 
@@ -67,7 +73,7 @@ Each release also has `_columns` (the registry slice: every column with its mean
 - Not a wiki. For what an ability or stat does in battle, read the [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/).
 - Not a calculator. Stats are base values; level, treasure, talent and combo effects are left to tools such as bc-calc in this suite.
 - No images, sprites, animations, sounds or in-game descriptions. Names and numbers only.
-- No main-chapter stages yet, no stage restrictions or star multipliers, no talents, combos, drops or banners (see ROADMAP.md).
+- No main-chapter stages yet, no stage restrictions or star levels for 9 of the 18 stage families, no talents, combos, drops or banners (see ROADMAP.md).
 
 Sibling tools in this suite: bc-events, bc-calc, bc-changes, bc-checklist and bc-counters (repos under https://github.com/ASM-21). Other community projects: [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) (interpreted JP and TW tables and a site) and [Battle Cats Ultimate](https://github.com/battlecatsultimate).
 
@@ -79,11 +85,13 @@ Every column and ability has two labels. The suite label says how many independe
 |---|---|---|
 | verified-in-game | Matches a person's in-game observation stored in tests/golden/ | <!-- claim:verification-verified-in-game -->0<!-- /claim --> |
 | cross-checked | Two sources agree and have been shown to work independently | <!-- claim:verification-cross-checked -->0<!-- /claim --> |
-| cross-checked\* | Two sources agree (BCU reads the index that way and battlecatsinfo's own tables hold the same values), but their independence is not shown yet (decision D-41) | <!-- claim:verification-cross-checked-star -->76<!-- /claim --> |
+| cross-checked\* | Two sources agree (BCU reads the index that way and battlecatsinfo's own tables hold the same values), but their independence is not shown yet (decision D-41) | <!-- claim:verification-cross-checked-star -->111<!-- /claim --> |
 | single-source | One source only, or a derived rule | <!-- claim:verification-single-source -->171<!-- /claim --> |
 | unverified | No source; never published | <!-- claim:verification-unverified -->0<!-- /claim --> |
 
 Numeric check: on EN 14.7.0, the stat columns agree with battlecatsinfo's own tables on <!-- claim:xcheck-range-en-unit_form_stats -->99.9% to 100.0%<!-- /claim --> of unit forms and <!-- claim:xcheck-range-en-enemy_stats -->100.0%<!-- /claim --> of enemies (battlecatsinfo is built from newer game versions, so a few differences are expected). For stages, on JP 15.0.0, <!-- claim:stagecheck-jp-stages_paired -->5,097<!-- /claim --> stages were paired with battlecatsinfo's `stage.tsv`, and <!-- claim:stagecheck-jp-equal_lists -->5,065<!-- /claim --> of them have the same enemy list, line by line; that share is the evidence for the stage `enemy_id` column. On the <!-- claim:stagecheck-jp-lines -->49,431<!-- /claim --> spawn lines of the stages whose enemy lists match, agreement per spawn column, rounded to one decimal, is <!-- claim:stagecheck-range-jp-stage_spawns -->100.0%<!-- /claim --> (for `enemy_id` this is true by construction) (a handful of single-line differences are listed in registry/checks/battlecatsinfo_stage_crosscheck.yml).
+
+New in schema 1.3.0: enemy abilities and immunities agree with battlecatsinfo on <!-- claim:enemyab-jp-presence-range -->100.0%<!-- /claim --> of JP enemies (presence) and <!-- claim:enemyab-jp-parameters-range -->100.0%<!-- /claim --> of their parameters; stage restriction rules on <!-- claim:rules-jp-range -->100.0%<!-- /claim --> per column for <!-- claim:rules-jp-compared -->304<!-- /claim --> rules; star levels on <!-- claim:mapstars-jp-range -->99.6% to 100.0%<!-- /claim --> of maps. Which stage family a restriction or star list belongs to rests on battlecatsinfo alone (single-source; see the caveat `map-link-single-source` in docs/ACCURACY.md).
 
 <!-- caveat:xcheck-independence -->`cross-checked*` (with the asterisk) means that Battle Cats Ultimate (BCU) reads a raw index with that meaning and that battlecatsinfo's published tables hold the same values. battlecatsinfo's extractor is not public, so its agreement shows the same reading of the same raw files, not a check against the game, and it has not been shown that battlecatsinfo worked without reading BCU. Andrew decided on 2026-10-31 that such items carry the asterisk until battlecatsinfo confirms it worked independently or a wiki or in-game check of that column is recorded (D-41); the field `independence_unproven` in registry/columns.yml and `_columns` marks them. The nyanko crate is cited only to help understanding and never counts as a second source, because parts of it say they were derived from the game itself (decision D-29). Details: [docs/ACCURACY.md](docs/ACCURACY.md) and [docs/AUDIT.md](docs/AUDIT.md).
 

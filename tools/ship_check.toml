@@ -5,6 +5,10 @@
 # check unless a folder in their path is named in allowed_data_dirs.
 max_data_file_kb = 256
 allowed_data_dirs = ["fixtures", "samples", "data"]
+# Exact paths that may be larger: hand-curated metadata, not raw data. The column
+# registry holds a quoted source line for every column and ability (bc-dataset
+# docs/DECISIONS.md D-52).
+allowed_large_files = ["registry/columns.yml"]
 
 # Image, audio, video and archive files are refused except these exact paths.
 allowed_media = [".github/social-preview.png"]

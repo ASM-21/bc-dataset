@@ -16,7 +16,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 REGIONS = ("en", "jp", "kr", "tw")
 CLEAN = ("units", "unit_forms", "unit_form_stats", "unit_form_abilities", "enemies",
-         "enemy_stats", "names", "stages", "stage_spawns")
+         "enemy_stats", "names", "stages", "stage_spawns", "stage_families", "stage_maps",
+         "stage_restrictions", "unit_groups", "unit_group_members", "enemy_abilities")
 
 
 def _summary(region: str) -> dict:
@@ -79,6 +80,15 @@ def ability_count() -> str:
     return str(len(_registry()["abilities"]))
 
 
+def enemy_ability_count() -> str:
+    return str(len(_registry()["enemy_abilities"]))
+
+
+def _items(reg: dict) -> list[dict]:
+    """Every labelled registry item: columns, unit abilities and enemy abilities."""
+    return reg["columns"] + reg["abilities"] + reg.get("enemy_abilities", [])
+
+
 def _shown(entry: dict) -> str:
     """The label people read: cross-checked* while independence is unproven (D-41)."""
     return entry["verification"] + ("*" if entry.get("independence_unproven") else "")
@@ -87,16 +97,14 @@ def _shown(entry: dict) -> str:
 def verification_count(label: str) -> Callable[[], str]:
     def produce() -> str:
         reg = _registry()
-        items = [_shown(c) for c in reg["columns"]] + [_shown(a) for a in reg["abilities"]]
-        return str(Counter(items)[label])
+        return str(Counter(_shown(i) for i in _items(reg))[label])
     return produce
 
 
 def status_count(label: str) -> Callable[[], str]:
     def produce() -> str:
         reg = _registry()
-        items = [c["status"] for c in reg["columns"]] + [a["status"] for a in reg["abilities"]]
-        return str(Counter(items)[label])
+        return str(Counter(i["status"] for i in _items(reg))[label])
     return produce
 
 
@@ -109,6 +117,7 @@ CLAIMS: dict[str, Callable[[], str]] = {
     "formcount-agree-en": agree("en", "units", "form_count"),
     "column-count": column_count,
     "ability-count": ability_count,
+    "enemy-ability-count": enemy_ability_count,
     "regional-difference-count": regional_difference_count,
 }
 for _label in ("verified-in-game", "cross-checked", "single-source", "unverified"):
@@ -141,6 +150,8 @@ def table_count(table: str, field: str, label: str) -> Callable[[], str]:
             return _shown(e) if field == "verification" else e[field]
         if table == "abilities":
             return str(sum(1 for a in reg["abilities"] if value(a) == label))
+        if table == "enemy_ability_list":
+            return str(sum(1 for a in reg["enemy_abilities"] if value(a) == label))
         return str(sum(1 for c in reg["columns"] if c["table"] == table and value(c) == label))
     return produce
 
@@ -154,7 +165,7 @@ def not_published(raw_file: str) -> Callable[[], str]:
     return produce
 
 
-for _table in CLEAN + ("abilities",):
+for _table in CLEAN + ("abilities", "enemy_ability_list"):
     for _field, _labels in (("status", ("confirmed", "single-source")),
                             ("verification", ("cross-checked", "cross-checked*",
                                               "single-source"))):
@@ -216,3 +227,99 @@ def unnamed(region: str, table: str) -> Callable[[], str]:
 for _region in REGIONS:
     for _table in ("units", "enemies", "stages"):
         CLAIMS[f"unnamed-{_region}-{_table}"] = unnamed(_region, _table)
+
+
+# --- Second increment (D-43 to D-51) -------------------------------------------------------
+
+def _pct_range(values: list[float]) -> str:
+    lo, hi = min(values), max(values)
+    return f"{lo}%" if lo == hi else f"{lo}% to {hi}%"
+
+
+def enemy_ability_range(region: str, part: str) -> Callable[[], str]:
+    def produce() -> str:
+        res = _xresult(region)["enemy_abilities"][part]
+        return _pct_range([v["agreement_pct"] for v in res.values()])
+    return produce
+
+
+def enemy_ability_compared(region: str, part: str) -> Callable[[], str]:
+    """Enemies compared for presence, or ability rows compared for parameters."""
+    def produce() -> str:
+        res = _xresult(region)["enemy_abilities"][part]
+        if part == "presence":
+            return _num(next(iter(res.values()))["compared"])
+        return _num(sum(v["compared"] for v in res.values()))
+    return produce
+
+
+def star_code_agree(region: str) -> Callable[[], str]:
+    def produce() -> str:
+        r = _xresult(region)["enemy_abilities"]["enemies"]["star_code"]
+        return f"{_num(r['equal'])} of {_num(r['compared'])}"
+    return produce
+
+
+def stage_part_range(region: str, part: str, columns: tuple[str, ...] | None = None
+                     ) -> Callable[[], str]:
+    def produce() -> str:
+        res = _stage_result(region)[part]
+        cols = columns or tuple(res)
+        return _pct_range([res[c]["agreement_pct"] for c in cols])
+    return produce
+
+
+def stage_part_compared(region: str, part: str, column: str) -> Callable[[], str]:
+    return lambda: _num(_stage_result(region)[part][column]["compared"])
+
+
+def stage_part_agree(region: str, part: str, column: str) -> Callable[[], str]:
+    def produce() -> str:
+        r = _stage_result(region)[part][column]
+        return f"{_num(r['equal'])} of {_num(r['compared'])}"
+    return produce
+
+
+def linked_families(region: str) -> Callable[[], str]:
+    def produce() -> str:
+        links = _stage_result(region)["map_links"]
+        return ", ".join(f"{f} {v['link']}" for f, v in sorted(links.items())
+                         if v["link"] is not None)
+    return produce
+
+
+def linked_family_count(region: str) -> Callable[[], str]:
+    return lambda: str(sum(1 for v in _stage_result(region)["map_links"].values()
+                           if v["link"] is not None))
+
+
+def option_rules(region: str, field: str) -> Callable[[], str]:
+    def produce() -> str:
+        rules = _summary(region)["stage_option_rules"]
+        if field == "not_linked":
+            return _num(sum(rules["rules_not_linked_by_collection"].values()))
+        return _num(rules[field])
+    return produce
+
+
+RULE_COLUMNS = ("star_level", "applies_to_whole_map", "rarity_mask", "deploy_limit",
+                "first_row_only", "cost_min", "cost_max", "unit_group_id")
+for _region in REGIONS:
+    for _part in ("presence", "parameters"):
+        CLAIMS[f"enemyab-{_region}-{_part}-range"] = enemy_ability_range(_region, _part)
+        CLAIMS[f"enemyab-{_region}-{_part}-compared"] = enemy_ability_compared(_region, _part)
+    CLAIMS[f"starcode-{_region}"] = star_code_agree(_region)
+    CLAIMS[f"mapstars-{_region}-range"] = stage_part_range(_region, "map_stars")
+    CLAIMS[f"mapstars-{_region}-compared"] = stage_part_compared(_region, "map_stars",
+                                                                  "star_count")
+    CLAIMS[f"rules-{_region}-range"] = stage_part_range(_region, "stage_restrictions",
+                                                        RULE_COLUMNS)
+    CLAIMS[f"rules-{_region}-compared"] = stage_part_compared(_region, "stage_restrictions",
+                                                              "star_level")
+    CLAIMS[f"rules-{_region}-maps"] = stage_number(_region, "stage_restriction_maps_compared")
+    CLAIMS[f"groups-{_region}-type"] = stage_part_agree(_region, "unit_groups", "list_type")
+    CLAIMS[f"groups-{_region}-members"] = stage_part_agree(_region, "unit_groups", "members")
+    CLAIMS[f"links-{_region}"] = linked_families(_region)
+    CLAIMS[f"links-{_region}-count"] = linked_family_count(_region)
+    for _field in ("rules", "rules_linked", "not_linked"):
+        CLAIMS[f"optionrules-{_region}-{_field}"] = option_rules(_region, _field)
