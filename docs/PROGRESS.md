@@ -7,7 +7,8 @@ Status: STAGE 2 IN PROGRESS
 Prompt: the orchestrator's "second Stage 2 increment", on Andrew's decision of 2026-11-02 (bc-counters gate 1): stage restrictions with a sourced link to stage_id, enemy abilities and immunities, enemy star value, star (crown) multipliers per map, stage family labels. Decisions D-43 to D-50.
 
 - M1 and M2 (one commit): registry entries, schemas (table schema 1.3.0, state summary 1.2.0), registry/stage_families.yml, tests and SYNTHETIC fixtures, then the build of `stage_families`, `stage_maps`, `stage_restrictions`, `unit_groups`, `unit_group_members`, `enemy_abilities` and `enemies.star_code`, and the real outputs rebuilt from the fetch of ce139aac retrieved 2026-10-30T21:02:13Z. They landed together because the new `enemies` column makes the committed samples invalid until they are rebuilt, and the sample tests need non-empty new tables. `make verify` passes.
-- Next: M3 (crosscheck of the new fields against battlecatsinfo, link evidence, gates), then M4 (docs, claims, 5-record self-check, ship-check).
+- M3 done: `bc-dataset crosscheck` compares enemy abilities, star_code, star levels, stage restrictions and unit groups with battlecatsinfo at 4baf8c1b, and with `--input` writes the map-number link evidence (`map_links`); both check files in registry/checks/ regenerated (old sections unchanged). Key gates cover the new foreign keys and the stage_maps and stage_families families. Decisions D-43 to D-51, OQ-27 to OQ-31. `make verify` passes.
+- Next: M4 (docs, claims, 5-record self-check, ship-check).
 - Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md and docs/DECISIONS.md (D-43 on). Continue the second Stage 2 increment at the next open milestone."
 
 ## After audit 2 (2026-10-31)

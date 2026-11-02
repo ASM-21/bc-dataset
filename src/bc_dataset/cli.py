@@ -99,6 +99,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--write", type=Path, help="YAML file for the result")
     p.add_argument("--write-stages", type=Path,
                    help="YAML file for the stage comparison (stages, stage_spawns, names)")
+    p.add_argument("--input", type=Path,
+                   help="the fetched folder the build was made from; adds the map-number link "
+                        "evidence (map_links) to the stage comparison")
 
     p = sub.add_parser("schemas", help="write or check schemas generated from the registry")
     p.add_argument("--check", action="store_true")
@@ -125,6 +128,16 @@ def main(argv: list[str] | None = None) -> int:
     except FileNotFoundError as exc:
         return _err(f"missing file: {exc.filename}", "an input or output folder is incomplete",
                     "run the earlier pipeline step first (fetch, build, validate, release)", 2)
+
+
+def _raw_folder(input_dir: Path | None, region_dir: Path) -> Path | None:
+    """DataLocal of the fetched folder that a region build was made from, if given."""
+    if input_dir is None:
+        return None
+    manifest = fetch.load_manifest(input_dir)
+    root = input_dir / manifest.get("root", ".")
+    region, version = region_dir.name.split("-", 1)
+    return root / f"{version}{region}" / "DataLocal"
 
 
 def _commit(region_dir: Path) -> str:
@@ -255,7 +268,8 @@ def _dispatch(args: argparse.Namespace, registry) -> int:
             dirs = sorted(p for p in args.out.iterdir() if p.is_dir())
             sdoc = dict(doc, what=("Value-by-value comparison of the stage tables and stage names "
                                    "with battlecatsinfo's stage.tsv."),
-                        results=[crosscheck.compare_stages(d, args.battlecatsinfo, registry)
+                        results=[crosscheck.compare_stages(d, args.battlecatsinfo, registry,
+                                                           _raw_folder(args.input, d))
                                  for d in dirs])
             args.write_stages.write_text(
                 yaml.safe_dump(sdoc, sort_keys=False, allow_unicode=True, width=100),

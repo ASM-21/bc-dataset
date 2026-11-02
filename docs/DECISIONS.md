@@ -154,6 +154,48 @@ Also accepted: bc-calc's request for a per-form attack animation length, only if
 - A2-m3: the evidence cited for `stage_spawns.enemy_id` is the stage pairing rate (stages whose whole enemy list equals battlecatsinfo's, of all paired stages), not the per-line figure, which is 100% by construction.
 - A2-m4: plan recorded in OQ-22 and docs/MAINTAINING.md: add a changed-share gate for `stages` and `stage_spawns` once the state holds two game versions of history, with the threshold set from what that history shows. Until then the stage cross-check is rerun by hand after any change to a stage column.
 
+## Stage 2 increment 2 (2026-11-02)
+
+**D-43. Scope (Andrew, 2026-11-02, bc-counters gate 1).** A second Stage 2 increment publishes the fields bc-counters needs, each with BCU's and battlecatsinfo's readings where both exist. What shipped, as additive tables and one additive column (table schema 1.3.0):
+- (a) `stage_restrictions` (one row per Stage_option.csv rule and stage it applies to) with `unit_groups` and `unit_group_members`, for the 9 families whose map-number link holds (D-44). These 9 hold every Stage_option.csv rule outside the main chapters.
+- (b) `enemy_abilities`: 26 abilities and 9 immunities, normalized like `unit_form_abilities` (D-47).
+- (c) `enemies.star_code` (D-48).
+- (d) `stage_maps`: star levels and the magnification at each, for the same 9 families (D-45, D-50).
+- (e) `stage_families`: battlecatsinfo's English and Japanese labels for all 18 families (D-49).
+- Not shipped: a combined restriction per stage and star level (D-46), links and star levels for the other 9 families (OQ-27), the delay ability and the villain trait (D-47), group type 3 (OQ-29), and the other Map_option.csv fields.
+- M1 and M2 landed in one commit (6c6dfc2): the new `enemies` column makes the committed samples invalid until they are rebuilt, and the sample tests need non-empty new tables.
+
+**D-44. The link from a stage family to the game's map numbers.** Stage_option.csv and Map_option.csv key a map by a number, collection times 1,000 plus map (BCU `MapColc.getMap`, lines 39 and 42). D-33 left the collection number per family unresolved. Rule, applied by `bc-dataset crosscheck --input` and recorded as `map_links` in registry/checks/battlecatsinfo_stage_crosscheck.yml:
+- Candidates are the collection numbers with exactly as many Map_option.csv lines as the family has maps.
+- For each candidate, count the family's maps whose Stage_option.csv rules and star list equal battlecatsinfo's map row for the paired category (map.tsv, keyed by battlecatsinfo's own category numbers), and how many of those are informative (a rule, or a star list other than one level at 100%).
+- The link holds when one candidate is best alone, has at least one informative agreeing map, and agrees on at least 90% of the family's maps.
+- Result, the same in all four regions: EX 4, RA 24, RB 14, RC 2, RN 0, RNA 13, RR 11, RS 1, RSR 36. The other 9 families stay UNKNOWN (OQ-27).
+- Label: single-source. The value agreement comes from battlecatsinfo only. BCU's collection numbers (its `idmap`, MapColc.java lines 52 to 70) belong to its own asset folder codes; only one code is tied to a file family in its code (folder N holds stageRN files, line 93), and for RA and RNA the codes do not follow the file names. So BCU supports the formula, not the family link.
+- The links are recorded in registry/stage_families.yml; a test checks that file against the committed evidence. D-33 stands: the numeric map number is read, never published.
+
+**D-45. Map_option.csv layout and the BCU pin.** At 8920447e BCU reads the star list from cell 3 on (MapColc.java line 113). BCU commit b0eeed9 (2026-01-13, "fix stage data parsing") moved every Map_option.csv index by one for a newer file layout. The files at ce139aac (14.7.0 and 15.0.0) have the older layout: their own header names cell 2 "星1倍率", and battlecatsinfo's star lists equal cells 2 onward. So the star columns cite BCU at c84cc611 (b0eeed9's parent) for the index, and BCU at 8920447e for how the value is applied (EStage.java). This is the one place where the increment cites BCU at a commit other than 8920447e; when the source data moves to the newer layout, the indices must move with it (docs/MAINTAINING.md).
+
+**D-46. Shape of `stage_restrictions`.**
+- One row per rule and stage. A rule written for the whole map (raw stage -1) is listed for every stage file of that map, with `applies_to_whole_map` true. `rule_index` is the rule's position among the file's lines for the same map number.
+- Raw 0 means "no limit" in both sources for rarity, deploy limit, cost bounds and group, so those are empty instead of 0 (`zero_null`). Raw star -1 means every star level and is empty; otherwise the column is the star level from 1 (`star_level`; BCU prints star + 1, battlecatsinfo subtracts 1 from the chosen level).
+- No combined view per stage and star level is published. Both sources combine rules the same way (BCU Limit.combine, battlecatsinfo Limit.combine), but battlecatsinfo's code follows BCU's line by line, so the rule has no independent second reading; docs/ID_SCHEME.md describes it with citations.
+- Rules of collections that no published family links to (the main chapters, collections 3 and 22, and any unlinked family) are counted in data/state/<region>/summary.json, `stage_option_rules`, not published.
+- Fail closed: a rule that names a missing map or stage, or a group whose type is not allow or deny, stops the build.
+
+**D-47. Enemy abilities.**
+- 35 entries in the registry's `enemy_abilities` list: every ability and immunity BCU's DataEnemy.java reads that battlecatsinfo's enemy.tsv also shows. Ability keys reuse the `unit_form_abilities` keys where BCU uses the same effect; new keys are burrow, revive, kamikaze, barrier, warp, aku_shield and death_surge.
+- Parameter columns: the seven of `unit_form_abilities` plus `distance_max` (warp), `distance` (burrow), `count` (burrow, revive) and `hit_points` (barrier, aku shield). A warp's two distances are equal for every warp enemy in the files, and battlecatsinfo shows one, so it confirms both.
+- Not published: the delay ability (BCU reads cells 111 and 112 since 2026-04-06; the rows at ce139aac have 110 or 111 cells) and the villain trait (cell 110, JP only, no second reading checked).
+- Every entry is cross-checked*: presence agrees on every enemy and parameters on every compared enemy in all four regions (registry/checks/battlecatsinfo_crosscheck.yml, `enemy_abilities`).
+
+**D-48. `enemies.star_code`.** Cell 69 of t_unit.csv. BCU uses it to pick a treasure multiplier (DataEnemy.java lines 245 and 246; Treasure.getStarMulti) and battlecatsinfo the same way (template/js/unit.mjs lines 2309 to 2319). Code 1 is the starred-alien multiplier in both; codes 2 to 4 select three further multipliers that BCU names only gods[0] to gods[2], so no name is published for them (OQ-30). Added as the last column of `enemies`.
+
+**D-49. Stage family labels.** Only battlecatsinfo names the groups of stages (data/stage_scheme.json, categories.default, in English and Japanese). They are attached to families through the enemy-list pairing that already backs `stage_id`. Single-source, shown as community labels, not game text. BCU's group names come from its assets, not its code.
+
+**D-50. How star levels apply, only as far as the sources agree.** Both sources multiply a spawned enemy's hit point and attack magnification by the star level's percent / 100 (BCU EStage.java lines 34, 79 and 80; battlecatsinfo template/js/stage.js lines 935 and 1349). They differ on two points, so the docs do not describe them: the enemy-base line (BCU applies the multiplier, line 116; battlecatsinfo passes 100) and the castle's hit points (battlecatsinfo multiplies them, line 1214; BCU does so only for one main-chapter collection, ECastle.java line 30). OQ-28.
+
+**D-51. Words and versions.** The sources say star (BCU `stars`, the file header 星, battlecatsinfo ★); Andrew's request says crown (star). Columns use `star_`; docs mention "crown" once as the request's word. Table schema 1.3.0, state summary schema 1.2.0 (new `stage_option_rules`), new registry/stage_families.yml (schema 1.0.0). The check files keep schema 1.0.0 and gain keys.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

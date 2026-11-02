@@ -205,3 +205,108 @@ def test_a_mislabelled_restriction_column_is_caught(tmp_path, reg):
     rows, _ = build.stage_restriction_rows(FIXTURE_INPUT / "0.1.0en" / "DataLocal", bad, stages)
     one = next(r for r in rows if r["rule_index"] == 1)
     assert (one["cost_min"], one["cost_max"]) != (300, 4000)
+
+
+# --- Evidence from battlecatsinfo (registry/checks/, written by `bc-dataset crosscheck`) ------
+
+def _checks(name: str) -> list[dict]:
+    path = ROOT / "registry" / "checks" / name
+    return yaml.safe_load(path.read_text(encoding="utf-8"))["results"]
+
+
+def test_recorded_links_match_the_committed_evidence(reg):
+    """registry/stage_families.yml holds exactly the links the map_links rule found (D-44)."""
+    recorded = {f: e["map_option_collection"] for f, e in stage_families(reg).items()}
+    for result in _checks("battlecatsinfo_stage_crosscheck.yml"):
+        found = {f: v["link"] for f, v in result["map_links"].items()}
+        assert found == recorded, result["region"]
+
+
+def test_recorded_categories_match_the_pairing(reg):
+    fams = stage_families(reg)
+    for result in _checks("battlecatsinfo_stage_crosscheck.yml"):
+        for family, pairing in result["family_pairing"].items():
+            assert pairing["battlecatsinfo_category"] == fams[family]["battlecatsinfo_category"]
+
+
+def test_cross_checked_enemy_abilities_are_backed_by_values(reg):
+    """Each cross-checked* enemy ability agrees with battlecatsinfo on at least 99% of enemies."""
+    for result in _checks("battlecatsinfo_crosscheck.yml"):
+        ea = result["enemy_abilities"]
+        for ab in reg.enemy_abilities:
+            assert ea["presence"][ab.ability]["agreement_pct"] >= 99.0, ab.ability
+            if ab.ability in ea["parameters"]:
+                assert ea["parameters"][ab.ability]["agreement_pct"] >= 99.0, ab.ability
+        assert ea["enemies"]["star_code"]["agreement_pct"] >= 99.0
+
+
+def test_cross_checked_stage_option_columns_are_backed_by_values(reg):
+    for result in _checks("battlecatsinfo_stage_crosscheck.yml"):
+        for col in ("star_level", "applies_to_whole_map", "rarity_mask", "deploy_limit",
+                    "first_row_only", "cost_min", "cost_max", "unit_group_id"):
+            assert result["stage_restrictions"][col]["agreement_pct"] >= 99.0, col
+        for col, value in result["map_stars"].items():
+            assert value["agreement_pct"] >= 99.0, col
+        assert result["unit_groups"]["list_type"]["agreement_pct"] >= 99.0
+
+
+def test_battlecatsinfo_ability_parsing():
+    from bc_dataset import crosscheck
+    assert crosscheck._bci_abilities("3&|13@100!4|4&10") == {3: None, 13: [100, 4], 4: 10}
+    assert crosscheck._bci_abilities("") == {}
+    rule = crosscheck._bci_rule([2, -1, 6, 0, 1, 0, 4000, 3])
+    assert (rule["star_level"], rule["applies_to_whole_map"], rule["rarity_mask"],
+            rule["deploy_limit"], rule["first_row_only"], rule["cost_max"],
+            rule["unit_group_id"]) == (3, True, 6, None, True, 4000, 3)
+
+
+def test_every_enemy_ability_is_compared(reg):
+    from bc_dataset import crosscheck
+    keys = {a.ability for a in reg.enemy_abilities}
+    assert keys == set(crosscheck.BCI_ENEMY_ABILITIES) | set(crosscheck.BCI_ENEMY_IMMUNITY_BITS)
+
+
+def test_map_link_rule_on_synthetic_maps(tmp_path):
+    """The link rule finds RS -> 1 on the fixture files and a SYNTHETIC battlecatsinfo map row."""
+    from bc_dataset import crosscheck
+    from tests.conftest import FIXTURE_INPUT
+    bci = tmp_path / "SYNTHETIC_bci"
+    bci.mkdir()
+    rules = "-1,-1,6,0,0,0,0,0|2,1,0,10,1,300,4000,1|0,0,0,0,0,0,0,2"
+    (bci / "map.tsv").write_text("id\tstars\tlimit\nrs\t100,150,200\t" + rules + "\n",
+                                 encoding="utf-8")
+    links = crosscheck.map_links(FIXTURE_INPUT / "0.1.0en" / "DataLocal", bci,
+                                 {"RS": {"battlecatsinfo_category": 1}}, {"RS": {0}})
+    assert links["RS"]["link"] == 1
+    assert links["RS"]["candidates"][0] == {"collection": 1, "maps_equal": 1,
+                                            "maps_informative": 1}
+    (bci / "map.tsv").write_text("id\tstars\tlimit\nrs\t\t\n", encoding="utf-8")
+    links = crosscheck.map_links(FIXTURE_INPUT / "0.1.0en" / "DataLocal", bci,
+                                 {"RS": {"battlecatsinfo_category": 1}}, {"RS": {0}})
+    assert links["RS"]["link"] is None
+
+
+# --- Gates (src/bc_dataset/validate.py) ------------------------------------------------------
+
+def test_key_gate_catches_broken_links(fixture_build, reg):
+    import copy
+
+    from bc_dataset import validate
+    good = _en(fixture_build, reg)
+    assert validate.check_keys(good, "en") == []
+    for table, column, value in (("stage_restrictions", "stage_id", "RS-000-09"),
+                                 ("stage_restrictions", "unit_group_id", 99),
+                                 ("unit_group_members", "unit_id", 999),
+                                 ("enemy_abilities", "enemy_id", 999),
+                                 ("stage_maps", "map_index", 5),
+                                 ("stage_families", "stage_family", "RX")):
+        bad = copy.deepcopy(good)
+        bad[table][0][column] = value
+        assert validate.check_keys(bad, "en"), (table, column)
+
+
+def test_empty_group_is_not_a_broken_link(fixture_build, reg):
+    from bc_dataset import validate
+    tables = _en(fixture_build, reg)
+    assert any(r["unit_group_id"] is None for r in tables["stage_restrictions"])
+    assert validate.check_keys(tables, "en") == []

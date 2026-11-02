@@ -193,6 +193,300 @@ results:
       agreement_pct: 100.0
       mismatch_examples: []
   names: {}
+  enemy_abilities:
+    presence:
+      aku_shield:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      barrier:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      base_destroyer:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      burrow:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      counter_surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      critical:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      death_surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      dodge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      kamikaze:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_wave:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      revive:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      savage_blow:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      strengthen:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      survive:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      toxic:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave_block:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+    parameters:
+      aku_shield:
+        compared: 23
+        equal: 23
+        agreement_pct: 100.0
+        mismatch_examples: []
+      barrier:
+        compared: 9
+        equal: 9
+        agreement_pct: 100.0
+        mismatch_examples: []
+      burrow:
+        compared: 19
+        equal: 19
+        agreement_pct: 100.0
+        mismatch_examples: []
+      critical:
+        compared: 14
+        equal: 14
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse:
+        compared: 33
+        equal: 33
+        agreement_pct: 100.0
+        mismatch_examples: []
+      death_surge:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      dodge:
+        compared: 2
+        equal: 2
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion:
+        compared: 6
+        equal: 6
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze:
+        compared: 63
+        equal: 63
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback:
+        compared: 81
+        equal: 81
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_surge:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_wave:
+        compared: 13
+        equal: 13
+        agreement_pct: 100.0
+        mismatch_examples: []
+      revive:
+        compared: 31
+        equal: 31
+        agreement_pct: 100.0
+        mismatch_examples: []
+      savage_blow:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow:
+        compared: 68
+        equal: 68
+        agreement_pct: 100.0
+        mismatch_examples: []
+      strengthen:
+        compared: 30
+        equal: 30
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge:
+        compared: 20
+        equal: 20
+        agreement_pct: 100.0
+        mismatch_examples: []
+      survive:
+        compared: 6
+        equal: 6
+        agreement_pct: 100.0
+        mismatch_examples: []
+      toxic:
+        compared: 9
+        equal: 9
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp:
+        compared: 21
+        equal: 21
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave:
+        compared: 39
+        equal: 39
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken:
+        compared: 45
+        equal: 45
+        agreement_pct: 100.0
+        mismatch_examples: []
+    enemies:
+      star_code:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
 - region: jp
   game_version: 15.0.0
   unit_form_stats:
@@ -447,6 +741,300 @@ results:
       - 'unit 213 form 0: ours ''にゃんこバーガー'', battlecatsinfo ''Catburger'''
       - 'unit 213 form 1: ours ''にゃんこキングバーガー'', battlecatsinfo ''Cat Royale'''
       - 'unit 213 form 2: ours ''にゃんこバーガーセット'', battlecatsinfo ''Value Meal Cat'''
+  enemy_abilities:
+    presence:
+      aku_shield:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      barrier:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      base_destroyer:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      burrow:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      counter_surge:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      critical:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse_immune:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      death_surge:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      dodge:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion_immune:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze_immune:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      kamikaze:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback_immune:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_surge:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_wave:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      revive:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      savage_blow:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow_immune:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      strengthen:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge_immune:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      survive:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      toxic:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp_immune:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave_block:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave_immune:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken_immune:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
+    parameters:
+      aku_shield:
+        compared: 25
+        equal: 25
+        agreement_pct: 100.0
+        mismatch_examples: []
+      barrier:
+        compared: 9
+        equal: 9
+        agreement_pct: 100.0
+        mismatch_examples: []
+      burrow:
+        compared: 19
+        equal: 19
+        agreement_pct: 100.0
+        mismatch_examples: []
+      critical:
+        compared: 14
+        equal: 14
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse:
+        compared: 33
+        equal: 33
+        agreement_pct: 100.0
+        mismatch_examples: []
+      death_surge:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      dodge:
+        compared: 2
+        equal: 2
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion:
+        compared: 8
+        equal: 8
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze:
+        compared: 64
+        equal: 64
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback:
+        compared: 81
+        equal: 81
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_surge:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_wave:
+        compared: 14
+        equal: 14
+        agreement_pct: 100.0
+        mismatch_examples: []
+      revive:
+        compared: 31
+        equal: 31
+        agreement_pct: 100.0
+        mismatch_examples: []
+      savage_blow:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow:
+        compared: 68
+        equal: 68
+        agreement_pct: 100.0
+        mismatch_examples: []
+      strengthen:
+        compared: 30
+        equal: 30
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge:
+        compared: 20
+        equal: 20
+        agreement_pct: 100.0
+        mismatch_examples: []
+      survive:
+        compared: 6
+        equal: 6
+        agreement_pct: 100.0
+        mismatch_examples: []
+      toxic:
+        compared: 9
+        equal: 9
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp:
+        compared: 21
+        equal: 21
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave:
+        compared: 41
+        equal: 41
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken:
+        compared: 45
+        equal: 45
+        agreement_pct: 100.0
+        mismatch_examples: []
+    enemies:
+      star_code:
+        compared: 760
+        equal: 760
+        agreement_pct: 100.0
+        mismatch_examples: []
 - region: kr
   game_version: 14.7.0
   unit_form_stats:
@@ -614,6 +1202,300 @@ results:
       agreement_pct: 100.0
       mismatch_examples: []
   names: {}
+  enemy_abilities:
+    presence:
+      aku_shield:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      barrier:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      base_destroyer:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      burrow:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      counter_surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      critical:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      death_surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      dodge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      kamikaze:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_wave:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      revive:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      savage_blow:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      strengthen:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      survive:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      toxic:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave_block:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+    parameters:
+      aku_shield:
+        compared: 23
+        equal: 23
+        agreement_pct: 100.0
+        mismatch_examples: []
+      barrier:
+        compared: 9
+        equal: 9
+        agreement_pct: 100.0
+        mismatch_examples: []
+      burrow:
+        compared: 19
+        equal: 19
+        agreement_pct: 100.0
+        mismatch_examples: []
+      critical:
+        compared: 14
+        equal: 14
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse:
+        compared: 33
+        equal: 33
+        agreement_pct: 100.0
+        mismatch_examples: []
+      death_surge:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      dodge:
+        compared: 2
+        equal: 2
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion:
+        compared: 6
+        equal: 6
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze:
+        compared: 63
+        equal: 63
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback:
+        compared: 81
+        equal: 81
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_surge:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_wave:
+        compared: 13
+        equal: 13
+        agreement_pct: 100.0
+        mismatch_examples: []
+      revive:
+        compared: 31
+        equal: 31
+        agreement_pct: 100.0
+        mismatch_examples: []
+      savage_blow:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow:
+        compared: 68
+        equal: 68
+        agreement_pct: 100.0
+        mismatch_examples: []
+      strengthen:
+        compared: 30
+        equal: 30
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge:
+        compared: 20
+        equal: 20
+        agreement_pct: 100.0
+        mismatch_examples: []
+      survive:
+        compared: 6
+        equal: 6
+        agreement_pct: 100.0
+        mismatch_examples: []
+      toxic:
+        compared: 9
+        equal: 9
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp:
+        compared: 21
+        equal: 21
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave:
+        compared: 39
+        equal: 39
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken:
+        compared: 45
+        equal: 45
+        agreement_pct: 100.0
+        mismatch_examples: []
+    enemies:
+      star_code:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
 - region: tw
   game_version: 14.7.0
   unit_form_stats:
@@ -816,3 +1698,297 @@ results:
       - 'unit 213 form 2: ours ''漢堡套餐貓'', battlecatsinfo ''にゃんこバーガーセット'''
       - 'unit 504 form 0: ours ''貓大叔【店主】'', battlecatsinfo ''貓大叔（店主）'''
       - 'unit 504 form 1: ours ''貓大叔【現役】'', battlecatsinfo ''貓大叔（現役）'''
+  enemy_abilities:
+    presence:
+      aku_shield:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      barrier:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      base_destroyer:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      burrow:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      counter_surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      critical:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      death_surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      dodge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      kamikaze:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_wave:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      revive:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      savage_blow:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      strengthen:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      survive:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      toxic:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave_block:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken_immune:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []
+    parameters:
+      aku_shield:
+        compared: 23
+        equal: 23
+        agreement_pct: 100.0
+        mismatch_examples: []
+      barrier:
+        compared: 9
+        equal: 9
+        agreement_pct: 100.0
+        mismatch_examples: []
+      burrow:
+        compared: 19
+        equal: 19
+        agreement_pct: 100.0
+        mismatch_examples: []
+      critical:
+        compared: 14
+        equal: 14
+        agreement_pct: 100.0
+        mismatch_examples: []
+      curse:
+        compared: 33
+        equal: 33
+        agreement_pct: 100.0
+        mismatch_examples: []
+      death_surge:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      dodge:
+        compared: 2
+        equal: 2
+        agreement_pct: 100.0
+        mismatch_examples: []
+      explosion:
+        compared: 6
+        equal: 6
+        agreement_pct: 100.0
+        mismatch_examples: []
+      freeze:
+        compared: 63
+        equal: 63
+        agreement_pct: 100.0
+        mismatch_examples: []
+      knockback:
+        compared: 81
+        equal: 81
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_surge:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      mini_wave:
+        compared: 13
+        equal: 13
+        agreement_pct: 100.0
+        mismatch_examples: []
+      revive:
+        compared: 31
+        equal: 31
+        agreement_pct: 100.0
+        mismatch_examples: []
+      savage_blow:
+        compared: 5
+        equal: 5
+        agreement_pct: 100.0
+        mismatch_examples: []
+      slow:
+        compared: 68
+        equal: 68
+        agreement_pct: 100.0
+        mismatch_examples: []
+      strengthen:
+        compared: 30
+        equal: 30
+        agreement_pct: 100.0
+        mismatch_examples: []
+      surge:
+        compared: 20
+        equal: 20
+        agreement_pct: 100.0
+        mismatch_examples: []
+      survive:
+        compared: 6
+        equal: 6
+        agreement_pct: 100.0
+        mismatch_examples: []
+      toxic:
+        compared: 9
+        equal: 9
+        agreement_pct: 100.0
+        mismatch_examples: []
+      warp:
+        compared: 21
+        equal: 21
+        agreement_pct: 100.0
+        mismatch_examples: []
+      wave:
+        compared: 39
+        equal: 39
+        agreement_pct: 100.0
+        mismatch_examples: []
+      weaken:
+        compared: 45
+        equal: 45
+        agreement_pct: 100.0
+        mismatch_examples: []
+    enemies:
+      star_code:
+        compared: 750
+        equal: 750
+        agreement_pct: 100.0
+        mismatch_examples: []

@@ -175,6 +175,258 @@ results:
       agreement_pct: 100.0
       mismatch_examples: []
   stage_names: {}
+  map_stars:
+    star_1_magnification_pct:
+      compared: 1032
+      equal: 1032
+      agreement_pct: 100.0
+      mismatch_examples: []
+    star_2_magnification_pct:
+      compared: 1032
+      equal: 1028
+      agreement_pct: 99.6
+      mismatch_examples:
+      - 'RC map 87: ours None, battlecatsinfo 150'
+      - 'RC map 198: ours 200, battlecatsinfo 150'
+      - 'RS map 343: ours None, battlecatsinfo 150'
+      - 'RS map 380: ours None, battlecatsinfo 150'
+    star_3_magnification_pct:
+      compared: 1032
+      equal: 1031
+      agreement_pct: 99.9
+      mismatch_examples:
+      - 'RC map 198: ours 250, battlecatsinfo 200'
+    star_4_magnification_pct:
+      compared: 1032
+      equal: 1031
+      agreement_pct: 99.9
+      mismatch_examples:
+      - 'RC map 198: ours 250, battlecatsinfo 200'
+    star_count:
+      compared: 1032
+      equal: 1029
+      agreement_pct: 99.7
+      mismatch_examples:
+      - 'RC map 87: ours 1, battlecatsinfo 2'
+      - 'RS map 343: ours 1, battlecatsinfo 2'
+      - 'RS map 380: ours 1, battlecatsinfo 2'
+  stage_restrictions:
+    applies_to_whole_map:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    cost_max:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    cost_min:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    deploy_limit:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_row_only:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    rarity_mask:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    stage_index:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    star_level:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    unit_group_id:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+  stage_restriction_maps_compared: 276
+  stage_restriction_maps_with_other_rule_count: 0
+  unit_groups:
+    list_type:
+      compared: 9
+      equal: 9
+      agreement_pct: 100.0
+      mismatch_examples: []
+    members:
+      compared: 9
+      equal: 8
+      agreement_pct: 88.9
+      mismatch_examples:
+      - 'group 5: ours [650, 651, 652, 696, 735], battlecatsinfo [650, 651, 652, 696, 735, 853]'
+  map_links:
+    EX:
+      maps_in_family: 77
+      candidates:
+      - collection: 4
+        maps_equal: 77
+        maps_informative: 2
+      link: 4
+    G:
+      maps_in_family: 12
+      candidates:
+      - collection: 37
+        maps_equal: 12
+        maps_informative: 0
+      link: null
+    L:
+      maps_in_family: 1
+      candidates:
+      - collection: 12
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 16
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 23
+        maps_equal: 1
+        maps_informative: 0
+      link: null
+    RA:
+      maps_in_family: 75
+      candidates:
+      - collection: 24
+        maps_equal: 75
+        maps_informative: 26
+      link: 24
+    RB:
+      maps_in_family: 52
+      candidates:
+      - collection: 14
+        maps_equal: 52
+        maps_informative: 1
+      link: 14
+    RC:
+      maps_in_family: 263
+      candidates:
+      - collection: 2
+        maps_equal: 261
+        maps_informative: 120
+      link: 2
+    RCA:
+      maps_in_family: 25
+      candidates:
+      - collection: 27
+        maps_equal: 25
+        maps_informative: 0
+      - collection: 34
+        maps_equal: 25
+        maps_informative: 0
+      link: null
+    RH:
+      maps_in_family: 73
+      candidates:
+      - collection: 25
+        maps_equal: 73
+        maps_informative: 0
+      link: null
+    RM:
+      maps_in_family: 1
+      candidates:
+      - collection: 12
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 16
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 23
+        maps_equal: 1
+        maps_informative: 0
+      link: null
+    RN:
+      maps_in_family: 49
+      candidates:
+      - collection: 0
+        maps_equal: 49
+        maps_informative: 49
+      - collection: 13
+        maps_equal: 0
+        maps_informative: 0
+      link: 0
+    RNA:
+      maps_in_family: 49
+      candidates:
+      - collection: 13
+        maps_equal: 49
+        maps_informative: 49
+      - collection: 0
+        maps_equal: 0
+        maps_informative: 0
+      link: 13
+    RND:
+      maps_in_family: 25
+      candidates:
+      - collection: 27
+        maps_equal: 10
+        maps_informative: 0
+      - collection: 34
+        maps_equal: 10
+        maps_informative: 0
+      link: null
+    RQ:
+      maps_in_family: 3
+      candidates:
+      - collection: 20
+        maps_equal: 3
+        maps_informative: 0
+      - collection: 21
+        maps_equal: 3
+        maps_informative: 0
+      - collection: 31
+        maps_equal: 3
+        maps_informative: 0
+      link: null
+    RR:
+      maps_in_family: 38
+      candidates:
+      - collection: 11
+        maps_equal: 38
+        maps_informative: 5
+      link: 11
+    RS:
+      maps_in_family: 412
+      candidates:
+      - collection: 1
+        maps_equal: 410
+        maps_informative: 130
+      link: 1
+    RSR:
+      maps_in_family: 17
+      candidates:
+      - collection: 36
+        maps_equal: 17
+        maps_informative: 17
+      link: 36
+    RT:
+      maps_in_family: 2
+      candidates:
+      - collection: 6
+        maps_equal: 2
+        maps_informative: 0
+      link: null
+    RV:
+      maps_in_family: 11
+      candidates:
+      - collection: 7
+        maps_equal: 11
+        maps_informative: 0
+      link: null
 - region: jp
   game_version: 15.0.0
   family_pairing:
@@ -370,6 +622,252 @@ results:
       - 'RR-005-00: ours ''6周年記念大会'', battlecatsinfo '' 6周年記念大会'''
       - 'RR-006-00: ours ''乱闘！サーヴァント大襲来！'', battlecatsinfo '' 乱闘！サーヴァント大襲来！'''
       - 'RR-007-00: ours ''おさかな天国'', battlecatsinfo '' おさかな天国'''
+  map_stars:
+    star_1_magnification_pct:
+      compared: 1044
+      equal: 1044
+      agreement_pct: 100.0
+      mismatch_examples: []
+    star_2_magnification_pct:
+      compared: 1044
+      equal: 1040
+      agreement_pct: 99.6
+      mismatch_examples:
+      - 'RC map 87: ours None, battlecatsinfo 150'
+      - 'RC map 198: ours 200, battlecatsinfo 150'
+      - 'RS map 343: ours None, battlecatsinfo 150'
+      - 'RS map 380: ours None, battlecatsinfo 150'
+    star_3_magnification_pct:
+      compared: 1044
+      equal: 1043
+      agreement_pct: 99.9
+      mismatch_examples:
+      - 'RC map 198: ours 250, battlecatsinfo 200'
+    star_4_magnification_pct:
+      compared: 1044
+      equal: 1043
+      agreement_pct: 99.9
+      mismatch_examples:
+      - 'RC map 198: ours 250, battlecatsinfo 200'
+    star_count:
+      compared: 1044
+      equal: 1041
+      agreement_pct: 99.7
+      mismatch_examples:
+      - 'RC map 87: ours 1, battlecatsinfo 2'
+      - 'RS map 343: ours 1, battlecatsinfo 2'
+      - 'RS map 380: ours 1, battlecatsinfo 2'
+  stage_restrictions:
+    applies_to_whole_map:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    cost_max:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    cost_min:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    deploy_limit:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_row_only:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    rarity_mask:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    stage_index:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    star_level:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    unit_group_id:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+  stage_restriction_maps_compared: 276
+  stage_restriction_maps_with_other_rule_count: 0
+  unit_groups:
+    list_type:
+      compared: 9
+      equal: 9
+      agreement_pct: 100.0
+      mismatch_examples: []
+    members:
+      compared: 9
+      equal: 8
+      agreement_pct: 88.9
+      mismatch_examples:
+      - 'group 5: ours [650, 651, 652, 696, 735], battlecatsinfo [650, 651, 652, 696, 735, 853]'
+  map_links:
+    EX:
+      maps_in_family: 78
+      candidates:
+      - collection: 4
+        maps_equal: 78
+        maps_informative: 2
+      link: 4
+    G:
+      maps_in_family: 12
+      candidates:
+      - collection: 37
+        maps_equal: 12
+        maps_informative: 0
+      link: null
+    L:
+      maps_in_family: 1
+      candidates:
+      - collection: 12
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 16
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 23
+        maps_equal: 1
+        maps_informative: 0
+      link: null
+    RA:
+      maps_in_family: 77
+      candidates:
+      - collection: 24
+        maps_equal: 77
+        maps_informative: 26
+      link: 24
+    RB:
+      maps_in_family: 52
+      candidates:
+      - collection: 14
+        maps_equal: 52
+        maps_informative: 1
+      link: 14
+    RC:
+      maps_in_family: 263
+      candidates:
+      - collection: 2
+        maps_equal: 261
+        maps_informative: 120
+      link: 2
+    RCA:
+      maps_in_family: 25
+      candidates:
+      - collection: 27
+        maps_equal: 25
+        maps_informative: 0
+      link: null
+    RH:
+      maps_in_family: 73
+      candidates:
+      - collection: 25
+        maps_equal: 73
+        maps_informative: 0
+      link: null
+    RM:
+      maps_in_family: 1
+      candidates:
+      - collection: 12
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 16
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 23
+        maps_equal: 1
+        maps_informative: 0
+      link: null
+    RN:
+      maps_in_family: 49
+      candidates:
+      - collection: 0
+        maps_equal: 49
+        maps_informative: 49
+      - collection: 13
+        maps_equal: 0
+        maps_informative: 0
+      link: 0
+    RNA:
+      maps_in_family: 49
+      candidates:
+      - collection: 13
+        maps_equal: 49
+        maps_informative: 49
+      - collection: 0
+        maps_equal: 0
+        maps_informative: 0
+      link: 13
+    RND:
+      maps_in_family: 26
+      candidates:
+      - collection: 34
+        maps_equal: 12
+        maps_informative: 1
+      link: null
+    RQ:
+      maps_in_family: 3
+      candidates:
+      - collection: 20
+        maps_equal: 3
+        maps_informative: 0
+      - collection: 21
+        maps_equal: 3
+        maps_informative: 0
+      - collection: 31
+        maps_equal: 3
+        maps_informative: 0
+      link: null
+    RR:
+      maps_in_family: 40
+      candidates:
+      - collection: 11
+        maps_equal: 40
+        maps_informative: 5
+      link: 11
+    RS:
+      maps_in_family: 418
+      candidates:
+      - collection: 1
+        maps_equal: 416
+        maps_informative: 131
+      link: 1
+    RSR:
+      maps_in_family: 18
+      candidates:
+      - collection: 36
+        maps_equal: 18
+        maps_informative: 18
+      link: 36
+    RT:
+      maps_in_family: 2
+      candidates:
+      - collection: 6
+        maps_equal: 2
+        maps_informative: 0
+      link: null
+    RV:
+      maps_in_family: 11
+      candidates:
+      - collection: 7
+        maps_equal: 11
+        maps_informative: 0
+      link: null
 - region: kr
   game_version: 14.7.0
   family_pairing:
@@ -537,6 +1035,258 @@ results:
       agreement_pct: 100.0
       mismatch_examples: []
   stage_names: {}
+  map_stars:
+    star_1_magnification_pct:
+      compared: 1032
+      equal: 1032
+      agreement_pct: 100.0
+      mismatch_examples: []
+    star_2_magnification_pct:
+      compared: 1032
+      equal: 1028
+      agreement_pct: 99.6
+      mismatch_examples:
+      - 'RC map 87: ours None, battlecatsinfo 150'
+      - 'RC map 198: ours 200, battlecatsinfo 150'
+      - 'RS map 343: ours None, battlecatsinfo 150'
+      - 'RS map 380: ours None, battlecatsinfo 150'
+    star_3_magnification_pct:
+      compared: 1032
+      equal: 1031
+      agreement_pct: 99.9
+      mismatch_examples:
+      - 'RC map 198: ours 250, battlecatsinfo 200'
+    star_4_magnification_pct:
+      compared: 1032
+      equal: 1031
+      agreement_pct: 99.9
+      mismatch_examples:
+      - 'RC map 198: ours 250, battlecatsinfo 200'
+    star_count:
+      compared: 1032
+      equal: 1029
+      agreement_pct: 99.7
+      mismatch_examples:
+      - 'RC map 87: ours 1, battlecatsinfo 2'
+      - 'RS map 343: ours 1, battlecatsinfo 2'
+      - 'RS map 380: ours 1, battlecatsinfo 2'
+  stage_restrictions:
+    applies_to_whole_map:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    cost_max:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    cost_min:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    deploy_limit:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_row_only:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    rarity_mask:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    stage_index:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    star_level:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    unit_group_id:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+  stage_restriction_maps_compared: 276
+  stage_restriction_maps_with_other_rule_count: 0
+  unit_groups:
+    list_type:
+      compared: 9
+      equal: 9
+      agreement_pct: 100.0
+      mismatch_examples: []
+    members:
+      compared: 9
+      equal: 8
+      agreement_pct: 88.9
+      mismatch_examples:
+      - 'group 5: ours [650, 651, 652, 696, 735], battlecatsinfo [650, 651, 652, 696, 735, 853]'
+  map_links:
+    EX:
+      maps_in_family: 77
+      candidates:
+      - collection: 4
+        maps_equal: 77
+        maps_informative: 2
+      link: 4
+    G:
+      maps_in_family: 12
+      candidates:
+      - collection: 37
+        maps_equal: 12
+        maps_informative: 0
+      link: null
+    L:
+      maps_in_family: 1
+      candidates:
+      - collection: 12
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 16
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 23
+        maps_equal: 1
+        maps_informative: 0
+      link: null
+    RA:
+      maps_in_family: 75
+      candidates:
+      - collection: 24
+        maps_equal: 75
+        maps_informative: 26
+      link: 24
+    RB:
+      maps_in_family: 52
+      candidates:
+      - collection: 14
+        maps_equal: 52
+        maps_informative: 1
+      link: 14
+    RC:
+      maps_in_family: 263
+      candidates:
+      - collection: 2
+        maps_equal: 261
+        maps_informative: 120
+      link: 2
+    RCA:
+      maps_in_family: 25
+      candidates:
+      - collection: 27
+        maps_equal: 25
+        maps_informative: 0
+      - collection: 34
+        maps_equal: 25
+        maps_informative: 0
+      link: null
+    RH:
+      maps_in_family: 73
+      candidates:
+      - collection: 25
+        maps_equal: 73
+        maps_informative: 0
+      link: null
+    RM:
+      maps_in_family: 1
+      candidates:
+      - collection: 12
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 16
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 23
+        maps_equal: 1
+        maps_informative: 0
+      link: null
+    RN:
+      maps_in_family: 49
+      candidates:
+      - collection: 0
+        maps_equal: 49
+        maps_informative: 49
+      - collection: 13
+        maps_equal: 0
+        maps_informative: 0
+      link: 0
+    RNA:
+      maps_in_family: 49
+      candidates:
+      - collection: 13
+        maps_equal: 49
+        maps_informative: 49
+      - collection: 0
+        maps_equal: 0
+        maps_informative: 0
+      link: 13
+    RND:
+      maps_in_family: 25
+      candidates:
+      - collection: 27
+        maps_equal: 10
+        maps_informative: 0
+      - collection: 34
+        maps_equal: 10
+        maps_informative: 0
+      link: null
+    RQ:
+      maps_in_family: 3
+      candidates:
+      - collection: 20
+        maps_equal: 3
+        maps_informative: 0
+      - collection: 21
+        maps_equal: 3
+        maps_informative: 0
+      - collection: 31
+        maps_equal: 3
+        maps_informative: 0
+      link: null
+    RR:
+      maps_in_family: 38
+      candidates:
+      - collection: 11
+        maps_equal: 38
+        maps_informative: 5
+      link: 11
+    RS:
+      maps_in_family: 412
+      candidates:
+      - collection: 1
+        maps_equal: 410
+        maps_informative: 130
+      link: 1
+    RSR:
+      maps_in_family: 17
+      candidates:
+      - collection: 36
+        maps_equal: 17
+        maps_informative: 17
+      link: 36
+    RT:
+      maps_in_family: 2
+      candidates:
+      - collection: 6
+        maps_equal: 2
+        maps_informative: 0
+      link: null
+    RV:
+      maps_in_family: 11
+      candidates:
+      - collection: 7
+        maps_equal: 11
+        maps_informative: 0
+      link: null
 - region: tw
   game_version: 14.7.0
   family_pairing:
@@ -715,3 +1465,255 @@ results:
       - 'RS-166-04: ours ''殺灘'', battlecatsinfo ''殺灘 '''
       - 'RS-189-00: ours ''原始的古漩渦  超極難'', battlecatsinfo ''原始的古漩渦  超極難 '''
       - 'RS-192-02: ours ''酸民的無情吐槽'', battlecatsinfo ''酸民的無情吐槽 '''
+  map_stars:
+    star_1_magnification_pct:
+      compared: 1032
+      equal: 1032
+      agreement_pct: 100.0
+      mismatch_examples: []
+    star_2_magnification_pct:
+      compared: 1032
+      equal: 1028
+      agreement_pct: 99.6
+      mismatch_examples:
+      - 'RC map 87: ours None, battlecatsinfo 150'
+      - 'RC map 198: ours 200, battlecatsinfo 150'
+      - 'RS map 343: ours None, battlecatsinfo 150'
+      - 'RS map 380: ours None, battlecatsinfo 150'
+    star_3_magnification_pct:
+      compared: 1032
+      equal: 1031
+      agreement_pct: 99.9
+      mismatch_examples:
+      - 'RC map 198: ours 250, battlecatsinfo 200'
+    star_4_magnification_pct:
+      compared: 1032
+      equal: 1031
+      agreement_pct: 99.9
+      mismatch_examples:
+      - 'RC map 198: ours 250, battlecatsinfo 200'
+    star_count:
+      compared: 1032
+      equal: 1029
+      agreement_pct: 99.7
+      mismatch_examples:
+      - 'RC map 87: ours 1, battlecatsinfo 2'
+      - 'RS map 343: ours 1, battlecatsinfo 2'
+      - 'RS map 380: ours 1, battlecatsinfo 2'
+  stage_restrictions:
+    applies_to_whole_map:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    cost_max:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    cost_min:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    deploy_limit:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    first_row_only:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    rarity_mask:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    stage_index:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    star_level:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+    unit_group_id:
+      compared: 304
+      equal: 304
+      agreement_pct: 100.0
+      mismatch_examples: []
+  stage_restriction_maps_compared: 276
+  stage_restriction_maps_with_other_rule_count: 0
+  unit_groups:
+    list_type:
+      compared: 9
+      equal: 9
+      agreement_pct: 100.0
+      mismatch_examples: []
+    members:
+      compared: 9
+      equal: 8
+      agreement_pct: 88.9
+      mismatch_examples:
+      - 'group 5: ours [650, 651, 652, 696, 735], battlecatsinfo [650, 651, 652, 696, 735, 853]'
+  map_links:
+    EX:
+      maps_in_family: 77
+      candidates:
+      - collection: 4
+        maps_equal: 77
+        maps_informative: 2
+      link: 4
+    G:
+      maps_in_family: 12
+      candidates:
+      - collection: 37
+        maps_equal: 12
+        maps_informative: 0
+      link: null
+    L:
+      maps_in_family: 1
+      candidates:
+      - collection: 12
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 16
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 23
+        maps_equal: 1
+        maps_informative: 0
+      link: null
+    RA:
+      maps_in_family: 75
+      candidates:
+      - collection: 24
+        maps_equal: 75
+        maps_informative: 26
+      link: 24
+    RB:
+      maps_in_family: 52
+      candidates:
+      - collection: 14
+        maps_equal: 52
+        maps_informative: 1
+      link: 14
+    RC:
+      maps_in_family: 263
+      candidates:
+      - collection: 2
+        maps_equal: 261
+        maps_informative: 120
+      link: 2
+    RCA:
+      maps_in_family: 25
+      candidates:
+      - collection: 27
+        maps_equal: 25
+        maps_informative: 0
+      - collection: 34
+        maps_equal: 25
+        maps_informative: 0
+      link: null
+    RH:
+      maps_in_family: 73
+      candidates:
+      - collection: 25
+        maps_equal: 73
+        maps_informative: 0
+      link: null
+    RM:
+      maps_in_family: 1
+      candidates:
+      - collection: 12
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 16
+        maps_equal: 1
+        maps_informative: 0
+      - collection: 23
+        maps_equal: 1
+        maps_informative: 0
+      link: null
+    RN:
+      maps_in_family: 49
+      candidates:
+      - collection: 0
+        maps_equal: 49
+        maps_informative: 49
+      - collection: 13
+        maps_equal: 0
+        maps_informative: 0
+      link: 0
+    RNA:
+      maps_in_family: 49
+      candidates:
+      - collection: 13
+        maps_equal: 49
+        maps_informative: 49
+      - collection: 0
+        maps_equal: 0
+        maps_informative: 0
+      link: 13
+    RND:
+      maps_in_family: 25
+      candidates:
+      - collection: 27
+        maps_equal: 10
+        maps_informative: 0
+      - collection: 34
+        maps_equal: 10
+        maps_informative: 0
+      link: null
+    RQ:
+      maps_in_family: 3
+      candidates:
+      - collection: 20
+        maps_equal: 3
+        maps_informative: 0
+      - collection: 21
+        maps_equal: 3
+        maps_informative: 0
+      - collection: 31
+        maps_equal: 3
+        maps_informative: 0
+      link: null
+    RR:
+      maps_in_family: 38
+      candidates:
+      - collection: 11
+        maps_equal: 38
+        maps_informative: 5
+      link: 11
+    RS:
+      maps_in_family: 412
+      candidates:
+      - collection: 1
+        maps_equal: 410
+        maps_informative: 130
+      link: 1
+    RSR:
+      maps_in_family: 17
+      candidates:
+      - collection: 36
+        maps_equal: 17
+        maps_informative: 17
+      link: 36
+    RT:
+      maps_in_family: 2
+      candidates:
+      - collection: 6
+        maps_equal: 2
+        maps_informative: 0
+      link: null
+    RV:
+      maps_in_family: 11
+      candidates:
+      - collection: 7
+        maps_equal: 11
+        maps_informative: 0
+      link: null
