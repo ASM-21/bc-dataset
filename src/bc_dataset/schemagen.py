@@ -20,16 +20,27 @@ JSON_TYPES = {"integer": "integer", "boolean": "boolean", "string": "string"}
 STRING_EXAMPLES = {"region": "en", "game_version": "14.7.0", "lang": "en",
                    "entity_type": "unit_form", "form_label": "normal", "ability": "freeze",
                    "first_seen_version": "14.7.0", "name": "(a display name)",
-                   "stage_id": "RS-000-00", "stage_family": "RS"}
+                   "stage_id": "RS-000-00", "stage_family": "RS",
+                   "label_en": "Special Stages", "label_ja": "イベントステージ",
+                   "list_type": "allow"}
 ENUMS = {"region": ["en", "jp", "kr", "tw"], "lang": ["en", "ja", "ko", "tw"],
          "entity_type": ["unit_form", "enemy", "stage"],
-         "form_label": ["normal", "evolved", "true", "ultra"]}
+         "form_label": ["normal", "evolved", "true", "ultra"],
+         "list_type": ["allow", "deny"]}
 VERSION_PATTERN = r"^[0-9]+(\.[0-9]+)+$"
 STAGE_ID_PATTERN = r"^[A-Z]+-[0-9]{3}-[0-9]{2,}$"
 STAGE_MINIMUM_0 = {"map_index", "stage_index", "line_index", "stage_width", "enemy_base_hp",
                    "max_enemies", "time_limit_min", "enemy_base_enemy_id", "spawn_count",
                    "layer_front", "layer_back", "boss_code", "magnification_hp_pct",
                    "magnification_atk_pct", "cat_deaths_trigger", "base_hp_trigger"}
+
+# Lower bounds for the columns added in schema 1.3.0, from the sources' readings: star levels
+# count from 1, a map has at least one star level, and a zero_null column is empty instead of 0.
+INCREMENT2_MINIMUM = {"rule_index": 0, "star_count": 1, "star_1_magnification_pct": 0,
+                      "star_2_magnification_pct": 0, "star_3_magnification_pct": 0,
+                      "star_4_magnification_pct": 0, "star_level": 1, "rarity_mask": 1,
+                      "deploy_limit": 1, "cost_min": 1, "cost_max": 1, "unit_group_id": 1,
+                      "star_code": 0, "hit_points": 1}
 
 
 def _prop(name: str, dtype: str, unit: str | None, description: str, nullable: bool,
@@ -68,6 +79,8 @@ def _prop(name: str, dtype: str, unit: str | None, description: str, nullable: b
         prop["pattern"] = STAGE_ID_PATTERN
     if name == "stage_family":
         prop["pattern"] = r"^[A-Z]+$"
+    if name in INCREMENT2_MINIMUM and dtype == "integer":
+        prop["minimum"] = INCREMENT2_MINIMUM[name]
     return prop
 
 

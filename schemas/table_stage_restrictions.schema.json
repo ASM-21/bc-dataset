@@ -1,0 +1,215 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/stage_restrictions.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One row per deployment rule in Stage_option.csv and stage it applies to: star level, rarity, deploy limit, lineup row, cost range and unit group. Several rules can apply to one stage; docs/ID_SCHEME.md says how they combine. Columns: region, game_version, stage_id, rule_index, star_level, applies_to_whole_map, rarity_mask, deploy_limit, first_row_only, cost_min, cost_max, unit_group_id.",
+  "properties": {
+    "game_version": {
+      "description": "Game version of the source data.",
+      "examples": [
+        "14.7.0"
+      ],
+      "pattern": "^[0-9]+(\\.[0-9]+)+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "region": {
+      "description": "Region code.",
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "rows": {
+      "description": "The table rows, sorted by primary key.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "applies_to_whole_map": {
+            "description": "[single-source; cross-checked*; derived] True when the rule is written for every stage of the map (raw stage number -1), false when it is written for this one stage.",
+            "examples": [
+              false
+            ],
+            "type": "boolean",
+            "x-unit": null
+          },
+          "cost_max": {
+            "description": "[single-source; cross-checked*; derived] Highest deploy cost a unit may have to be deployed, compared with its cost in this stage. Empty when the rule sets no upper limit.",
+            "examples": [
+              0
+            ],
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": "cost"
+          },
+          "cost_min": {
+            "description": "[single-source; cross-checked*; derived] Lowest deploy cost a unit may have to be deployed, compared with its cost in this stage. Empty when the rule sets no lower limit.",
+            "examples": [
+              0
+            ],
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": "cost"
+          },
+          "deploy_limit": {
+            "description": "[single-source; cross-checked*; derived] Most of the player's units allowed on the battlefield at the same time. Empty when the rule sets no limit.",
+            "examples": [
+              0
+            ],
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "first_row_only": {
+            "description": "[single-source; cross-checked*; source] True when only units in the first row of the lineup may be deployed.",
+            "examples": [
+              false
+            ],
+            "type": "boolean",
+            "x-unit": null
+          },
+          "game_version": {
+            "description": "[single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name.",
+            "examples": [
+              "14.7.0"
+            ],
+            "pattern": "^[0-9]+(\\.[0-9]+)+$",
+            "type": "string",
+            "x-unit": null
+          },
+          "rarity_mask": {
+            "description": "[single-source; cross-checked*; derived] Which rarities may be deployed: bit k (value 2 to the power k) set means units with units.rarity_code k are allowed. Empty when the rule sets no rarity limit.",
+            "examples": [
+              0
+            ],
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "region": {
+            "description": "[single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name.",
+            "enum": [
+              "en",
+              "jp",
+              "kr",
+              "tw"
+            ],
+            "examples": [
+              "en"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "rule_index": {
+            "description": "[single-source; single-source; derived] Position of the rule among the Stage_option.csv lines of the same game map, from 0, in file order.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "stage_id": {
+            "description": "[single-source; cross-checked*; derived] The stage this rule applies to. A rule in Stage_option.csv names a game map number and a stage number (or -1 for every stage of the map); it is listed once for each stage of the family's map it applies to.",
+            "examples": [
+              "RS-000-00"
+            ],
+            "pattern": "^[A-Z]+-[0-9]{3}-[0-9]{2,}$",
+            "type": "string",
+            "x-unit": null
+          },
+          "star_level": {
+            "description": "[single-source; cross-checked*; derived] The star level the rule applies to, from 1; empty when it applies at every star level.",
+            "examples": [
+              0
+            ],
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "unit_group_id": {
+            "description": "[single-source; cross-checked*; derived] The unit group (unit_groups) that decides which units may or may not be deployed. Empty when the rule names no group.",
+            "examples": [
+              0
+            ],
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          }
+        },
+        "required": [
+          "region",
+          "game_version",
+          "stage_id",
+          "rule_index",
+          "star_level",
+          "applies_to_whole_map",
+          "rarity_mask",
+          "deploy_limit",
+          "first_row_only",
+          "cost_min",
+          "cost_max",
+          "unit_group_id"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of the table schemas, SemVer.",
+      "examples": [
+        "1.3.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "table": {
+      "const": "stage_restrictions",
+      "description": "Table name.",
+      "examples": [
+        "stage_restrictions"
+      ],
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "table",
+    "region",
+    "game_version",
+    "rows"
+  ],
+  "title": "Table: Stage restrictions (stage_restrictions)",
+  "type": "object"
+}

@@ -5,7 +5,9 @@ Gates (each failure carries a stable key for tools/gh_issue.py):
   formats       CSV, Parquet and JSON hold the same rows
   registry      every column of a clean table has a registry entry with a source,
                 and no other column is present (no unmapped raw columns)
-  keys          primary keys unique, foreign keys resolve
+  keys          primary keys unique, foreign keys resolve (stage_restrictions to stages and
+                unit_groups, unit_group_members to unit_groups and units, enemy_abilities
+                to enemies), stage_maps and stage_families match the families in stages
   text          string columns hold only short single-line values (names, codes)
   rowcount      no table shrinks below 90% or grows past 150% of the previous build
   changed       at most 25% of the previous build's rows in units, unit_form_stats
@@ -34,7 +36,8 @@ ROWCOUNT_MIN = 0.90
 ROWCOUNT_MAX = 1.50
 CHANGED_MAX = 0.25
 TEXT_COLUMNS = {"region", "game_version", "lang", "entity_type", "form_label", "ability",
-                "first_seen_version", "name", "stage_id", "stage_family"}
+                "first_seen_version", "name", "stage_id", "stage_family", "label_en", "label_ja",
+                "list_type"}
 NAME_MAX_LEN = 120
 
 
@@ -114,8 +117,10 @@ def check_keys(tables: dict[str, list[dict]], tag: str) -> list[Failure]:
             target_pk = next(x.primary_key for x in CLEAN_TABLES if x.name == target)
             if tuple(target_cols) != target_pk:
                 raise ValueError(f"{t.name}: foreign key must use the {target} primary key")
+            # A foreign key with an empty column (for example no unit group) points nowhere.
             missing = [r for r in tables[t.name]
-                       if tuple(r[c] for c in cols) not in index[target]]
+                       if all(r[c] is not None for c in cols)
+                       and tuple(r[c] for c in cols) not in index[target]]
             if missing:
                 fails.append(Failure(f"gate-keys-{tag}",
                                      f"{t.name}: {len(missing)} rows point to no {target} row"))
@@ -132,6 +137,16 @@ def check_keys(tables: dict[str, list[dict]], tag: str) -> list[Failure]:
         if not ok:
             fails.append(Failure(f"gate-keys-{tag}", f"names: {r} points to no row"))
             break
+    stage_maps = {(r["region"], r["stage_family"], r["map_index"]) for r in tables["stages"]}
+    stage_fams = {(r["region"], r["stage_family"]) for r in tables["stages"]}
+    if any((r["region"], r["stage_family"], r["map_index"]) not in stage_maps
+           for r in tables.get("stage_maps", [])):
+        fails.append(Failure(f"gate-keys-{tag}", "stage_maps: a map with no stages row"))
+    fams = {(r["region"], r["stage_family"]) for r in tables.get("stage_families", [])}
+    if fams != stage_fams:
+        fails.append(Failure(f"gate-keys-{tag}",
+                             f"stage_families: families {sorted(fams ^ stage_fams)} are in only "
+                             "one of stage_families and stages"))
     counts: dict[int, int] = {}
     for r in tables["unit_forms"]:
         counts[r["unit_id"]] = counts.get(r["unit_id"], 0) + 1
@@ -199,7 +214,12 @@ def regional_differences(path: Path) -> set[tuple[str, str, str, str]]:
 REGION_TABLES = {"units": ("unit_id",), "unit_forms": ("unit_id", "form"),
                  "unit_form_stats": ("unit_id", "form"), "enemies": ("enemy_id",),
                  "enemy_stats": ("enemy_id",), "stages": ("stage_id",),
-                 "stage_spawns": ("stage_id", "line_index")}
+                 "stage_spawns": ("stage_id", "line_index"),
+                 "stage_families": ("stage_family",), "stage_maps": ("stage_family", "map_index"),
+                 "stage_restrictions": ("stage_id", "rule_index"),
+                 "unit_groups": ("unit_group_id",),
+                 "unit_group_members": ("unit_group_id", "unit_id"),
+                 "enemy_abilities": ("enemy_id", "ability")}
 
 
 def region_diffs(a: dict[str, list[dict]], b: dict[str, list[dict]]

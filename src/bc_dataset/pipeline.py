@@ -13,6 +13,8 @@ from .registry import Registry
 from .tables import ALL_TABLE_NAMES, SCHEMA_VERSION, column_order
 
 SAMPLE_ROWS = 20
+# Per region build: how the Stage_option.csv rules were used (not part of the release zip).
+COVERAGE_FILE = "coverage.json"
 
 
 def build_all(input_dir: Path, out_root: Path, registry: Registry, state_dir: Path | None
@@ -35,6 +37,9 @@ def build_all(input_dir: Path, out_root: Path, registry: Registry, state_dir: Pa
             retrieved_utc=manifest["retrieved_utc"])
         region_dir = output.write_region(out_root, registry, folder.region, folder.game_version,
                                          tables, source)
+        _rows, coverage = build.stage_restriction_rows(folder.path / "DataLocal", registry,
+                                                       tables["stages"])
+        writers.write_text_if_changed(region_dir / COVERAGE_FILE, writers.json_text(coverage))
         results[folder.region] = (folder.game_version, region_dir, tables)
     return results
 
@@ -101,7 +106,9 @@ def save_state(out_root: Path, state_dir: Path, registry: Registry) -> list[Path
     for region_dir in sorted(p for p in out_root.iterdir() if p.is_dir()):
         region, version = region_dir.name.split("-", 1)
         tables = validate.load_build(region_dir, registry)
-        changed += state.save(state_dir, region, version, _commit(region_dir), tables)
+        cov_path = region_dir / COVERAGE_FILE
+        coverage = json.loads(cov_path.read_text(encoding="utf-8")) if cov_path.is_file() else None
+        changed += state.save(state_dir, region, version, _commit(region_dir), tables, coverage)
     return changed
 
 

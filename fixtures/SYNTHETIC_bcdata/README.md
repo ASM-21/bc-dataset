@@ -24,3 +24,15 @@ What it exercises:
 - stageDM000_00.csv: a family that is not published
 - StageName_RS_en.csv: two stage names, then the end marker ＠
 - the jp folder holds the same stage files, and a "," separated StageName_RS_ja.csv
+- t_unit.csv abilities: enemy 0 knockback and freeze; enemy 1 weaken, mini-wave (index 86 =
+  1), wave immunity, burrow without limit (count -1), revive and star code 1; enemy 2 barrier,
+  warp, surge, explosion, kamikaze (index 52 = 2), aku shield, counter-surge, explosion
+  immunity and star code 3
+- Map_option.csv: map number 1000 (family RS, collection 1, map 0) with 3 star levels, and
+  map number 3000 (a collection no published family links to); 7777777 in index 9 is not
+  published
+- Stage_option.csv: three rules for map number 1000 (a map-wide rarity rule, a rule for
+  stage 1 at star level 3 with deploy limit, first row only, cost range and group 1, and a
+  rule for stage 0 at star level 1 with group 2), and one rule for map number 3000 with
+  7777777 that must not be published
+- Charagroup.csv: a deny group, an allow group, and a group of type 3 (UNKNOWN, not published)

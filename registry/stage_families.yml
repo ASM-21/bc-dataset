@@ -1,0 +1,121 @@
+# Stage families: labels and the link to the game's map numbers (docs/ID_SCHEME.md).
+#
+# battlecatsinfo_category: the battlecatsinfo stage category whose stages hold the same enemy
+#   lists as this family (registry/checks/battlecatsinfo_stage_crosscheck.yml, family_pairing).
+# label_en, label_ja: that category's names in battlecatsinfo's data/stage_scheme.json
+#   (categories.default, at the line in label_source). Single-source (D-49).
+# map_option_collection: the number N such that the game's map number of map m of this family
+#   in Map_option.csv and Stage_option.csv is N * 1000 + m. Set only where the link rule in
+#   docs/ID_SCHEME.md holds (map_links in the stage check file); null means UNKNOWN (D-44).
+#   bc-dataset crosscheck --write-stages recomputes the evidence; tests/test_stage_options.py
+#   checks that this file agrees with the committed evidence.
+schema_version: 1.0.0
+families:
+- stage_family: EX
+  battlecatsinfo_category: 4
+  label_en: Continuation Stages
+  label_ja: EXステージ
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L31
+  map_option_collection: 4
+- stage_family: G
+  battlecatsinfo_category: 18
+  label_en: Catclaw Championships
+  label_ja: にゃんこ道検定
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L119
+  map_option_collection: null
+- stage_family: L
+  battlecatsinfo_category: 15
+  label_en: Underground Labyrinth
+  label_ja: 地底迷宮
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L100
+  map_option_collection: null
+- stage_family: RA
+  battlecatsinfo_category: 11
+  label_en: Gauntlets
+  label_ja: 強襲ステージ
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L76
+  map_option_collection: 24
+- stage_family: RB
+  battlecatsinfo_category: 10
+  label_en: Catamin Stages
+  label_ja: ネコビタンステージ
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L70
+  map_option_collection: 14
+- stage_family: RC
+  battlecatsinfo_category: 2
+  label_en: Collaboration Stages
+  label_ja: コラボステージ
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L19
+  map_option_collection: 2
+- stage_family: RCA
+  battlecatsinfo_category: 13
+  label_en: Collaboration Gauntlets
+  label_ja: コラボ強襲ステージ
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L88
+  map_option_collection: null
+- stage_family: RH
+  battlecatsinfo_category: 12
+  label_en: Enigma Stages
+  label_ja: 発掘ステージ
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L82
+  map_option_collection: null
+- stage_family: RM
+  battlecatsinfo_category: 8
+  label_en: Challenge Battle
+  label_ja: チャレンジバトル
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L57
+  map_option_collection: null
+- stage_family: RN
+  battlecatsinfo_category: 0
+  label_en: Stories of Legend
+  label_ja: レジェンドストーリー
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L7
+  map_option_collection: 0
+- stage_family: RNA
+  battlecatsinfo_category: 9
+  label_en: Uncanny Legends
+  label_ja: 真レジェンドステージ
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L64
+  map_option_collection: 13
+- stage_family: RND
+  battlecatsinfo_category: 16
+  label_en: Zero Legends
+  label_ja: レジェンドストーリー0
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L107
+  map_option_collection: null
+- stage_family: RQ
+  battlecatsinfo_category: 14
+  label_en: Behemoth Culling Stages
+  label_ja: 超獣研究ステージ
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L94
+  map_option_collection: null
+- stage_family: RR
+  battlecatsinfo_category: 7
+  label_en: Ranking Dojo
+  label_ja: ネコ道場ランキングイベント
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L50
+  map_option_collection: 11
+- stage_family: RS
+  battlecatsinfo_category: 1
+  label_en: Special Stages
+  label_ja: イベントステージ
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L13
+  map_option_collection: 1
+- stage_family: RSR
+  battlecatsinfo_category: 17
+  label_en: Otherworld Colosseum
+  label_ja: 異次元コロシアム
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L113
+  map_option_collection: 36
+- stage_family: RT
+  battlecatsinfo_category: 5
+  label_en: Catclaw Dojo
+  label_ja: ネコ道場
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L37
+  map_option_collection: null
+- stage_family: RV
+  battlecatsinfo_category: 6
+  label_en: Towers
+  label_ja: にゃんこ塔
+  label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L44
+  map_option_collection: null

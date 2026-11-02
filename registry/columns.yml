@@ -3475,6 +3475,1258 @@ columns:
   independence_unproven: false
   notes: BCU does not read these files in the code that was read, so only one counted source supports
     the layout.
+- table: stage_families
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: stage_families
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: stage_families
+  name: stage_family
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: The family code from the raw stage file names, as in stages.stage_family.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L1388
+    showed: String[] segments = str.replaceAll("stage[A-Z]+", "").replace(".csv", "").split("_");
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'family_pairing: each family matches one battlecatsinfo stage category'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: ''
+- table: stage_families
+  name: label_en
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: English name of the stage group, as battlecatsinfo names the category this family pairs with.
+    A community label, not text from the game files.
+  higher_is_better: neutral
+  sources:
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L7
+    showed: '"name_en": "Stories of Legend",'
+  - source: registry
+    path: registry/stage_families.yml
+    showed: label_en per family, copied from battlecatsinfo's categories.default list for the paired category
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'family_pairing: the paired battlecatsinfo category per family'
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: Only battlecatsinfo names the families; BCU's group names come from its own assets and are not
+    in its code. Decision D-49.
+- table: stage_families
+  name: label_ja
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Japanese name of the stage group, as battlecatsinfo names the paired category.
+  higher_is_better: neutral
+  sources:
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L6
+    showed: '"name_jp": "レジェンドストーリー",'
+  - source: registry
+    path: registry/stage_families.yml
+    showed: label_ja per family, copied from battlecatsinfo's categories.default list
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'family_pairing: the paired battlecatsinfo category per family'
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: Decision D-49.
+- table: stage_maps
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: stage_maps
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: stage_maps
+  name: stage_family
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: The family code, as in stages.stage_family.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L1388
+    showed: String[] segments = str.replaceAll("stage[A-Z]+", "").replace(".csv", "").split("_");
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'map_links: for each linked family, the Stage_option.csv and Map_option.csv rows of one game
+      map number per map equal battlecatsinfo''s map rows for the paired category, and no other number
+      does as well (rule in docs/ID_SCHEME.md)'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: ''
+- table: stage_maps
+  name: map_index
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Map number inside the family, as in stages.map_index. The game's own map number in Map_option.csv
+    is the family's collection number times 1,000 plus this number.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L39
+    showed: MapColc mc = map.get(Data.hex(mid / 1000));
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L42
+    showed: return mc.maps.get(mid % 1000);
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'map_links: for each linked family, the Stage_option.csv and Map_option.csv rows of one game
+      map number per map equal battlecatsinfo''s map rows for the paired category, and no other number
+      does as well (rule in docs/ID_SCHEME.md)'
+  - source: registry
+    path: registry/stage_families.yml
+    showed: map_option_collection per linked family
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: The link from a family to its collection number is single-source (D-44).
+- table: stage_maps
+  name: star_count
+  raw_file: DataLocal/Map_option.csv
+  raw_index: 1
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: How many star levels (difficulty levels of the map) the map has.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/c84cc611f623643dd58351291a0b856ef28a3ac7/util/stage/MapColc.java#L110
+    showed: int len = Integer.parseInt(strs[1]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/c84cc611f623643dd58351291a0b856ef28a3ac7/util/stage/MapColc.java#L111
+    showed: sm.stars = new int[len];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/stage.js#L41
+    showed: 'stars: entry.stars ? entry.stars.split('','').map(x => parseInt(x, 10)) : undefined,'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'map_stars: star lists per map'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Map_option.csv#L1
+    showed: stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: battlecatsinfo leaves its stars field empty for a map with one star level at 100% and reads an
+    empty field as [1] (js/stage.js line 139). D-45.
+- table: stage_maps
+  name: star_1_magnification_pct
+  raw_file: DataLocal/Map_option.csv
+  raw_index: 2
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: 'Enemy magnification at star level 1, in percent: each enemy''s magnification in a stage of
+    this map is multiplied by this value / 100 at that star level. Empty when the map has fewer than 1
+    star levels.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/c84cc611f623643dd58351291a0b856ef28a3ac7/util/stage/MapColc.java#L113
+    showed: sm.stars[i] = Integer.parseInt(strs[2 + i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L34
+    showed: mul = st.getCont().stars[star] * 0.01f;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L79
+    showed: 'float multi = (data.multiple == 0 ? 100 : data.multiple) * mul * 0.01f;'
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L80
+    showed: 'float mulatk = (data.multiple == 0 ? 100 : data.mult_atk) * mul * 0.01f;'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L935
+    showed: stageCrownMult = mults[star - 1];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1349
+    showed: const m = stageCrownMult / 100;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'map_stars: star lists per map'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Map_option.csv#L1
+    showed: stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
+    2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
+    sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
+    here.
+- table: stage_maps
+  name: star_2_magnification_pct
+  raw_file: DataLocal/Map_option.csv
+  raw_index: 3
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: 'Enemy magnification at star level 2, in percent: each enemy''s magnification in a stage of
+    this map is multiplied by this value / 100 at that star level. Empty when the map has fewer than 2
+    star levels.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/c84cc611f623643dd58351291a0b856ef28a3ac7/util/stage/MapColc.java#L113
+    showed: sm.stars[i] = Integer.parseInt(strs[2 + i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L34
+    showed: mul = st.getCont().stars[star] * 0.01f;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L79
+    showed: 'float multi = (data.multiple == 0 ? 100 : data.multiple) * mul * 0.01f;'
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L80
+    showed: 'float mulatk = (data.multiple == 0 ? 100 : data.mult_atk) * mul * 0.01f;'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L935
+    showed: stageCrownMult = mults[star - 1];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1349
+    showed: const m = stageCrownMult / 100;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'map_stars: star lists per map'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Map_option.csv#L1
+    showed: stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
+    2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
+    sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
+    here.
+- table: stage_maps
+  name: star_3_magnification_pct
+  raw_file: DataLocal/Map_option.csv
+  raw_index: 4
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: 'Enemy magnification at star level 3, in percent: each enemy''s magnification in a stage of
+    this map is multiplied by this value / 100 at that star level. Empty when the map has fewer than 3
+    star levels.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/c84cc611f623643dd58351291a0b856ef28a3ac7/util/stage/MapColc.java#L113
+    showed: sm.stars[i] = Integer.parseInt(strs[2 + i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L34
+    showed: mul = st.getCont().stars[star] * 0.01f;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L79
+    showed: 'float multi = (data.multiple == 0 ? 100 : data.multiple) * mul * 0.01f;'
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L80
+    showed: 'float mulatk = (data.multiple == 0 ? 100 : data.mult_atk) * mul * 0.01f;'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L935
+    showed: stageCrownMult = mults[star - 1];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1349
+    showed: const m = stageCrownMult / 100;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'map_stars: star lists per map'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Map_option.csv#L1
+    showed: stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
+    2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
+    sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
+    here.
+- table: stage_maps
+  name: star_4_magnification_pct
+  raw_file: DataLocal/Map_option.csv
+  raw_index: 5
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: 'Enemy magnification at star level 4, in percent: each enemy''s magnification in a stage of
+    this map is multiplied by this value / 100 at that star level. Empty when the map has fewer than 4
+    star levels.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/c84cc611f623643dd58351291a0b856ef28a3ac7/util/stage/MapColc.java#L113
+    showed: sm.stars[i] = Integer.parseInt(strs[2 + i]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L34
+    showed: mul = st.getCont().stars[star] * 0.01f;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L79
+    showed: 'float multi = (data.multiple == 0 ? 100 : data.multiple) * mul * 0.01f;'
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L80
+    showed: 'float mulatk = (data.multiple == 0 ? 100 : data.mult_atk) * mul * 0.01f;'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L935
+    showed: stageCrownMult = mults[star - 1];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1349
+    showed: const m = stageCrownMult / 100;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'map_stars: star lists per map'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Map_option.csv#L1
+    showed: stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
+    2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
+    sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
+    here.
+- table: stage_restrictions
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: stage_restrictions
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: stage_restrictions
+  name: stage_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: The stage this rule applies to. A rule in Stage_option.csv names a game map number and a stage
+    number (or -1 for every stage of the map); it is listed once for each stage of the family's map it
+    applies to.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L19
+    showed: int mid = Integer.parseInt(strs[0]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L29
+    showed: StageMap map = DefMapColc.getMap(mid);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L39
+    showed: MapColc mc = map.get(Data.hex(mid / 1000));
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L42
+    showed: return mc.maps.get(mid % 1000);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L316
+    showed: if (l.sid == -1 || l.sid == id())
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1246
+    showed: if (limit.sid == -1 || limit.sid == M3.selectedIndex)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'map_links: for each linked family, the Stage_option.csv and Map_option.csv rows of one game
+      map number per map equal battlecatsinfo''s map rows for the paired category, and no other number
+      does as well (rule in docs/ID_SCHEME.md)'
+  - source: registry
+    path: registry/stage_families.yml
+    showed: map_option_collection per linked family
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
+    showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: The family to collection-number link is single-source (battlecatsinfo values only; D-44), so
+    this key is single-source.
+- table: stage_restrictions
+  name: rule_index
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Position of the rule among the Stage_option.csv lines of the same game map, from 0, in file
+    order.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L32
+    showed: map.lim.add(this);
+  - source: registry
+    path: docs/ID_SCHEME.md
+    showed: rule_index rule
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: stage_restrictions
+  name: star_level
+  raw_file: DataLocal/Stage_option.csv
+  raw_index: 1
+  transform: star_level
+  dtype: integer
+  unit: none
+  meaning: The star level the rule applies to, from 1; empty when it applies at every star level.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L35
+    showed: star = Integer.parseInt(strs[1]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L143
+    showed: 'return (sid == -1 ? "all stages" : ("" + sid)) + " - " + (star == -1 ? "all stars" : (star
+      + 1) + " star");'
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L315
+    showed: if (l.star == -1 || l.star == star)
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L636
+    showed: this.star = x[0];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1245
+    showed: if (limit.star == -1 || limit.star == theStar)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'stage_restrictions: per-column agreement'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
+    showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Raw value -1 means every star level; otherwise the raw value is the star level minus 1.
+- table: stage_restrictions
+  name: applies_to_whole_map
+  raw_file: DataLocal/Stage_option.csv
+  raw_index: 2
+  transform: derived
+  dtype: boolean
+  unit: none
+  meaning: True when the rule is written for every stage of the map (raw stage number -1), false when
+    it is written for this one stage.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L36
+    showed: sid = Integer.parseInt(strs[2]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Stage.java#L316
+    showed: if (l.sid == -1 || l.sid == id())
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L637
+    showed: this.sid = x[1];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1246
+    showed: if (limit.sid == -1 || limit.sid == M3.selectedIndex)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'stage_restrictions: per-column agreement'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
+    showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- table: stage_restrictions
+  name: rarity_mask
+  raw_file: DataLocal/Stage_option.csv
+  raw_index: 3
+  transform: zero_null
+  dtype: integer
+  unit: none
+  meaning: 'Which rarities may be deployed: bit k (value 2 to the power k) set means units with units.rarity_code
+    k are allowed. Empty when the rule sets no rarity limit.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L37
+    showed: rare = Integer.parseInt(strs[3]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L136
+    showed: if (rare != 0 && ((rare >> u.rarity) & 1) == 0)
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L638
+    showed: this.rare = x[2];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L627
+    showed: if (rare & i)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'stage_restrictions: per-column agreement'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
+    showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Raw 0 means no rarity limit (BCU checks rare != 0; battlecatsinfo shows nothing for 0).
+- table: stage_restrictions
+  name: deploy_limit
+  raw_file: DataLocal/Stage_option.csv
+  raw_index: 4
+  transform: zero_null
+  dtype: integer
+  unit: none
+  meaning: Most of the player's units allowed on the battlefield at the same time. Empty when the rule
+    sets no limit.
+  higher_is_better: 'false'
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L38
+    showed: num = Integer.parseInt(strs[4]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/StageBasis.java#L149
+    showed: max = est.lim.num;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/StageBasis.java#L157
+    showed: 'maxNum = max <= 0 ? 50 : max;'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L639
+    showed: this.num = x[3];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1253
+    showed: limits_str.push("最多可出戰角色數量：" + lim.num);
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'stage_restrictions: per-column agreement'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
+    showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Raw 0 means no limit (BCU uses 50 when the value is 0 or less).
+- table: stage_restrictions
+  name: first_row_only
+  raw_file: DataLocal/Stage_option.csv
+  raw_index: 5
+  transform: flag
+  dtype: boolean
+  unit: none
+  meaning: True when only units in the first row of the lineup may be deployed.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L39
+    showed: line = Integer.parseInt(strs[5]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/ELineUp.java#L32
+    showed: if (lim != null && ((lim.line == 1 && i == 1) || lim.unusable(lu.efs[i][j].du, sb.st.getCont().price)))
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L640
+    showed: this.line = x[4];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1261
+    showed: limits_str.push("出陣列表：僅限第1頁");
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'stage_restrictions: per-column agreement'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
+    showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- table: stage_restrictions
+  name: cost_min
+  raw_file: DataLocal/Stage_option.csv
+  raw_index: 6
+  transform: zero_null
+  dtype: integer
+  unit: cost
+  meaning: Lowest deploy cost a unit may have to be deployed, compared with its cost in this stage. Empty
+    when the rule sets no lower limit.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L40
+    showed: min = Integer.parseInt(strs[6]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L133
+    showed: if ((min > 0 && cost < min) || (max > 0 && cost > max))
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L641
+    showed: this.min = x[5];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1259
+    showed: limits_str.push(`生產成本${lim.min}元以上`);
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'stage_restrictions: per-column agreement'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
+    showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: BCU compares the unit's cost after the stage's chapter cost multiplier (Limit.java line 132);
+    see OQ-3 for how that cost relates to cost_eoc1_raw.
+- table: stage_restrictions
+  name: cost_max
+  raw_file: DataLocal/Stage_option.csv
+  raw_index: 7
+  transform: zero_null
+  dtype: integer
+  unit: cost
+  meaning: Highest deploy cost a unit may have to be deployed, compared with its cost in this stage. Empty
+    when the rule sets no upper limit.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L41
+    showed: max = Integer.parseInt(strs[7]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L133
+    showed: if ((min > 0 && cost < min) || (max > 0 && cost > max))
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L642
+    showed: this.max = x[6];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1257
+    showed: limits_str.push(`生產成本${lim.max}元以下`);
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'stage_restrictions: per-column agreement'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
+    showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Same comparison as cost_min.
+- table: stage_restrictions
+  name: unit_group_id
+  raw_file: DataLocal/Stage_option.csv
+  raw_index: 8
+  transform: zero_null
+  dtype: integer
+  unit: none
+  meaning: The unit group (unit_groups) that decides which units may or may not be deployed. Empty when
+    the rule names no group.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L42
+    showed: group = UserProfile.getBCData().groups.getRaw(Integer.parseInt(strs[8]));
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/Limit.java#L138
+    showed: return group != null && !group.allow(u);
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L643
+    showed: this.group = stage_extra.lmGrp[x[7]];
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'stage_restrictions: per-column agreement'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
+    showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Raw 0 names no group; Charagroup.csv has no group 0.
+- table: unit_groups
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: unit_groups
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: unit_groups
+  name: unit_group_id
+  raw_file: DataLocal/Charagroup.csv
+  raw_index: 0
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Group number, as named by stage_restrictions.unit_group_id.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L122
+    showed: int id = CommonStatic.parseIntN(strs[0]);
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L967
+    showed: '"limit_groups": {'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'unit_groups: group ids, types and members'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Charagroup.csv#L1
+    showed: //group_id,text_id,group_type,chara_id
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- table: unit_groups
+  name: list_type
+  raw_file: DataLocal/Charagroup.csv
+  raw_index: 2
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'allow: only the listed units may be deployed; deny: the listed units may not be deployed.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L124
+    showed: int type = CommonStatic.parseIntN(strs[2]);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/CharaGroup.java#L81
+    showed: return (type != 0 || set.contains(u)) && (type != 2 || !set.contains(u));
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1263
+    showed: if (lim.group[0] === 2) {
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/stage.js#L1266
+    showed: limits_str.push("指定角色：" + await formatGroup(lim.group[1]));
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'unit_groups: group ids, types and members'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Charagroup.csv#L1
+    showed: //group_id,text_id,group_type,chara_id
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: 'Raw type 0 is allow and 2 is deny in both sources. Groups of another type are not published:
+    BCU marks type 3 FIXME (PackData.java line 129) and battlecatsinfo would show it as an allow list,
+    so its meaning is UNKNOWN (OQ-29). The build fails if a published stage rule names such a group.'
+- table: unit_group_members
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: unit_group_members
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: unit_group_members
+  name: unit_group_id
+  raw_file: DataLocal/Charagroup.csv
+  raw_index: 0
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: Group number.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L122
+    showed: int id = CommonStatic.parseIntN(strs[0]);
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L967
+    showed: '"limit_groups": {'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'unit_groups: group ids, types and members'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Charagroup.csv#L1
+    showed: //group_id,text_id,group_type,chara_id
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- table: unit_group_members
+  name: unit_id
+  raw_file: DataLocal/Charagroup.csv
+  raw_index: 3
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: A unit in the group, as units.unit_id. Read from the fourth cell of the group's line onward,
+    one unit per cell.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L128
+    showed: units[i - 3] = Identifier.parseInt(CommonStatic.parseIntN(strs[i]), Unit.class);
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L967
+    showed: '"limit_groups": {'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_stage_crosscheck.yml
+    showed: 'unit_groups: group ids, types and members'
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Charagroup.csv#L1
+    showed: //group_id,text_id,group_type,chara_id
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Both sources read these cells as unit IDs on the same 0-based scheme as unit_id (D-6).
+- table: enemies
+  name: star_code
+  raw_file: DataLocal/t_unit.csv
+  raw_index: 69
+  transform: raw
+  dtype: integer
+  unit: none
+  meaning: 'Which treasure-based strength multiplier the game applies to this enemy: 0 none of the starred
+    ones, 1 the starred-alien multiplier, 2 to 4 one of three further multipliers that BCU calls gods[0]
+    to gods[2]. Names for 2 to 4 are UNKNOWN.'
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L131
+    showed: star = ints[69];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L245
+    showed: if (star > 0)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L246
+    showed: return b.t().getStarMulti(star);
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/Treasure.java#L458
+    showed: if (st == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/Treasure.java#L461
+    showed: return 11 - 0.1f * gods[st - 2];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L283
+    showed: 'star: enemy.star ? Number(enemy.star) : undefined,'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L2310
+    showed: 'return (this.star === 1) ? this.env.alien_star_t : this.env.alien_t;'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L2312
+    showed: if (this.star === 2)
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemies.star_code: agreement per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: battlecatsinfo leaves the field empty for 0. Decision D-48.
+- table: enemy_abilities
+  name: region
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: 'Region code: en, jp, kr or tw. Taken from the source folder name.'
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: game_version
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Game version of the source data for this region, as written in the source folder name.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/latest.txt
+    showed: one folder per <version><region>, for example 14.7.0en
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: enemy_id
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Enemy ID, as in enemies.enemy_id.
+  higher_is_better: neutral
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L159
+    showed: ((DataEnemy) e.de).fillData(qs.poll().split("//")[0].trim().split(","));
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities: per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: ''
+- table: enemy_abilities
+  name: ability
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: Ability key, from the registry's enemy_abilities list.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities list
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: chance_pct
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: Chance that the ability triggers, in percent; empty when it does not apply. The raw index per
+    ability is in the registry's enemy_abilities list.
+  higher_is_better: 'true'
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities params
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: duration_frames
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: frames
+  meaning: How long the effect lasts, in frames (for revive, frames until the enemy revives); empty when
+    it does not apply. The raw index per ability is in the registry's enemy_abilities list.
+  higher_is_better: 'true'
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities params
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: level
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Level of a wave or surge; empty when it does not apply. The raw index per ability is in the
+    registry's enemy_abilities list.
+  higher_is_better: 'true'
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities params
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: value_pct
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: 'Percent value of the ability (weaken: attack the target keeps; strengthen and savage blow:
+    extra attack; toxic: share of the target''s hit points; revive: hit points on revival; aku shield:
+    regeneration); empty when it does not apply. The raw index per ability is in the registry''s enemy_abilities
+    list.'
+  higher_is_better: unknown
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities params
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: threshold_pct
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: percent
+  meaning: Hit point threshold in percent (strengthen); empty when it does not apply. The raw index per
+    ability is in the registry's enemy_abilities list.
+  higher_is_better: unknown
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities params
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: distance_min
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Nearest distance of a surge, explosion or warp, in range units; empty when it does not apply.
+    The raw index per ability is in the registry's enemy_abilities list.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities params
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: distance_width
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Width of the area of a surge or explosion, from distance_min, in range units; empty when it
+    does not apply. The raw index per ability is in the registry's enemy_abilities list.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities params
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: distance_max
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Second warp distance, in range units; empty when it does not apply. The raw index per ability
+    is in the registry's enemy_abilities list.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities params
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: distance
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: How far a burrowing enemy moves underground, in range units; empty when it does not apply.
+    The raw index per ability is in the registry's enemy_abilities list.
+  higher_is_better: neutral
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities params
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: count
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: How many times the ability can happen (burrow, revive); -1 means without limit; empty when
+    it does not apply. The raw index per ability is in the registry's enemy_abilities list.
+  higher_is_better: unknown
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities params
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
+- table: enemy_abilities
+  name: hit_points
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: integer
+  unit: none
+  meaning: Hit points of a barrier or aku shield at 100% magnification; empty when it does not apply.
+    The raw index per ability is in the registry's enemy_abilities list.
+  higher_is_better: 'true'
+  sources:
+  - source: registry
+    path: registry/columns.yml
+    showed: enemy_abilities params
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: ''
 abilities:
 - ability: strong_against
   kind: flag
@@ -4661,6 +5913,1212 @@ abilities:
   independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
+enemy_abilities:
+- ability: knockback
+  kind: chance
+  meaning: Chance to knock the target back.
+  present:
+    raw_index: 20
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 20
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L64
+    showed: proc.KB.prob = ints[20];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L85
+    showed: const AB_KB = 30;          // Knockback 打飛
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.knockback: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: freeze
+  kind: chance
+  meaning: Chance to freeze the target for a time.
+  present:
+    raw_index: 21
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 21
+      transform: raw
+    duration_frames:
+      raw_index: 22
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L65
+    showed: proc.STOP.prob = ints[21];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L66
+    showed: proc.STOP.time = ints[22];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L77
+    showed: const AB_STOP = 22;        // Freeze 使動作停止
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L1052
+    showed: return this.ab[AB_STOP]?.[1] ?? 0;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.freeze: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: slow
+  kind: chance
+  meaning: Chance to slow the target for a time.
+  present:
+    raw_index: 23
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 23
+      transform: raw
+    duration_frames:
+      raw_index: 24
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L67
+    showed: proc.SLOW.prob = ints[23];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L68
+    showed: proc.SLOW.time = ints[24];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L78
+    showed: const AB_SLOW = 23;        // Slow 使動作變慢
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L1046
+    showed: return this.ab[AB_SLOW]?.[1] ?? 0;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.slow: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: critical
+  kind: chance
+  meaning: Chance of a critical hit.
+  present:
+    raw_index: 25
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 25
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L69
+    showed: proc.CRIT.prob = ints[25];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L59
+    showed: const AB_CRIT = 4;         // Critical 會心一擊
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.critical: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: base_destroyer
+  kind: flag
+  meaning: Deals more damage to the cat base.
+  present:
+    raw_index: 26
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L71
+    showed: if (ints[26] == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L72
+    showed: proc.ATKBASE.mult = 300;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L58
+    showed: const AB_ATKBASE = 3;      // Base Destroyer 善於攻城
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.base_destroyer: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: wave
+  kind: chance
+  meaning: Chance to make a wave of the given level. Listed when raw index 86 is not 1.
+  present:
+    raw_index: 27
+    rule: gt0
+  when:
+    raw_index: 86
+    rule: ne1
+  params:
+    chance_pct:
+      raw_index: 27
+      transform: raw
+    level:
+      raw_index: 28
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L73
+    showed: if(ints.length < 87 || ints[86] != 1) {
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L74
+    showed: proc.WAVE.prob = ints[27];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L75
+    showed: proc.WAVE.lv = ints[28];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L68
+    showed: const AB_WAVE = 13;        // Wave 波動
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L1013
+    showed: return this.ab[AB_WAVE]?.[1] ?? 0;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.wave: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: mini_wave
+  kind: chance
+  meaning: Chance to make a mini-wave of the given level. Listed when raw index 86 is 1.
+  present:
+    raw_index: 27
+    rule: gt0
+  when:
+    raw_index: 86
+    rule: eq1
+  params:
+    chance_pct:
+      raw_index: 27
+      transform: raw
+    level:
+      raw_index: 28
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L73
+    showed: if(ints.length < 87 || ints[86] != 1) {
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L77
+    showed: proc.MINIWAVE.prob = ints[27];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L78
+    showed: proc.MINIWAVE.lv = ints[28];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L67
+    showed: const AB_MINIWAVE = 12;    // Mini-Wave 小波動
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.mini_wave: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: weaken
+  kind: chance
+  meaning: Chance to weaken the target for a time; the target keeps value_pct percent of its attack.
+  present:
+    raw_index: 29
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 29
+      transform: raw
+    duration_frames:
+      raw_index: 30
+      transform: raw
+    value_pct:
+      raw_index: 31
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L81
+    showed: proc.WEAK.prob = ints[29];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L82
+    showed: proc.WEAK.time = ints[30];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L83
+    showed: proc.WEAK.mult = ints[31];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L76
+    showed: const AB_WEAK = 21;        // Weaken 使攻擊力下降
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L1061
+    showed: return this.ab[AB_WEAK]?.[2] ?? 0;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L1067
+    showed: return this.ab[AB_WEAK]?.[1] ?? 0;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.weaken: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: strengthen
+  kind: threshold
+  meaning: Attack rises by value_pct percent once hit points fall to threshold_pct percent.
+  present:
+    raw_index: 32
+    rule: gt0
+  when: null
+  params:
+    threshold_pct:
+      raw_index: 32
+      transform: raw
+    value_pct:
+      raw_index: 33
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L84
+    showed: proc.STRONG.health = ints[32];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L85
+    showed: proc.STRONG.mult = ints[33];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L56
+    showed: const AB_STRENGTHEN = 1;   // Strengthen 攻擊力上升
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.strengthen: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: survive
+  kind: chance
+  meaning: Chance to survive a lethal hit.
+  present:
+    raw_index: 34
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 34
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L86
+    showed: proc.LETHAL.prob = ints[34];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L57
+    showed: const AB_SURVIVE = 2;       // Survive 死血存活
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.survive: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: wave_immune
+  kind: flag
+  meaning: Immune to waves.
+  present:
+    raw_index: 37
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L90
+    showed: if (ints[37] == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L91
+    showed: proc.IMUWAVE.mult = 100;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L42
+    showed: const IMU_WAVE = 1;        // Immune to Wave 波動傷害無效
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L280
+    showed: 'imu: Number(enemy.immunity),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.wave_immune: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: wave_block
+  kind: flag
+  meaning: Blocks waves.
+  present:
+    raw_index: 38
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L92
+    showed: if (ints[38] == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L93
+    showed: a |= AB_WAVES;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L71
+    showed: const AB_WAVES = 16;       // Wave Shield 波動滅止
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.wave_block: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: knockback_immune
+  kind: flag
+  meaning: Immune to knockback.
+  present:
+    raw_index: 39
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L94
+    showed: if (ints[39] == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L95
+    showed: proc.IMUKB.mult = 100;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L45
+    showed: const IMU_KB = 8;          // Immune to Knockback 打飛敵人無效
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L280
+    showed: 'imu: Number(enemy.immunity),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.knockback_immune: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: freeze_immune
+  kind: flag
+  meaning: Immune to freeze.
+  present:
+    raw_index: 40
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L96
+    showed: if (ints[40] == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L97
+    showed: proc.IMUSTOP.mult = 100;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L43
+    showed: const IMU_STOP = 2;        // Immune to Stop 動作停止無效
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L280
+    showed: 'imu: Number(enemy.immunity),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.freeze_immune: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: slow_immune
+  kind: flag
+  meaning: Immune to slow.
+  present:
+    raw_index: 41
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L98
+    showed: if (ints[41] == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L99
+    showed: proc.IMUSLOW.mult = 100;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L44
+    showed: const IMU_SLOW = 4;        // Immune to Slow 動作變慢無效
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L280
+    showed: 'imu: Number(enemy.immunity),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.slow_immune: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: weaken_immune
+  kind: flag
+  meaning: Immune to weaken.
+  present:
+    raw_index: 42
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L100
+    showed: if (ints[42] == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L101
+    showed: proc.IMUWEAK.mult = 100;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L47
+    showed: const IMU_WEAK = 32;       // Immune to Weaken 攻擊力下降無效
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L280
+    showed: 'imu: Number(enemy.immunity),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.weaken_immune: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: burrow
+  kind: count
+  meaning: Burrows underground and moves forward; count -1 means without limit.
+  present:
+    raw_index: 43
+    rule: ne0
+  when: null
+  params:
+    count:
+      raw_index: 43
+      transform: raw
+    distance:
+      raw_index: 44
+      transform: div4
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L102
+    showed: proc.BURROW.count = ints[43];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L103
+    showed: proc.BURROW.dis = ints[44] / 4;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L89
+    showed: const AB_BURROW = 34;      // Burrow 鑽地 [UNOFFICIAL]
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.burrow: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: revive
+  kind: count
+  meaning: Revives after a time with value_pct percent of its hit points; count -1 means without limit.
+  present:
+    raw_index: 45
+    rule: ne0
+  when: null
+  params:
+    count:
+      raw_index: 45
+      transform: raw
+    duration_frames:
+      raw_index: 46
+      transform: raw
+    value_pct:
+      raw_index: 47
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L104
+    showed: proc.REVIVE.count = ints[45];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L105
+    showed: proc.REVIVE.time = ints[46];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L106
+    showed: proc.REVIVE.health = ints[47];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L90
+    showed: const AB_REVIVE = 35;      // Revive 復活 [UNOFFICIAL]
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.revive: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: kamikaze
+  kind: flag
+  meaning: Attacks once and then disappears (BCU's AB_GLASS; battlecatsinfo's unofficial label Kamikaze).
+  present:
+    raw_index: 52
+    rule: eq2
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L114
+    showed: if (ints[52] == 2)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L115
+    showed: a |= AB_GLASS;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L92
+    showed: const AB_SUICIDE = 37;     // Kamikaze(Suicide) 一次攻擊 [UNOFFICIAL]
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.kamikaze: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: barrier
+  kind: value
+  meaning: Has a barrier with the given hit points.
+  present:
+    raw_index: 64
+    rule: gt0
+  when: null
+  params:
+    hit_points:
+      raw_index: 64
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L126
+    showed: proc.BARRIER.health = ints[64];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L93
+    showed: const AB_BARRIER = 38;     // Barrier 護盾
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.barrier: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: warp
+  kind: chance
+  meaning: Chance to warp the target by a distance for a time.
+  present:
+    raw_index: 65
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 65
+      transform: raw
+    duration_frames:
+      raw_index: 66
+      transform: raw
+    distance_min:
+      raw_index: 67
+      transform: div4
+    distance_max:
+      raw_index: 68
+      transform: div4
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L127
+    showed: proc.WARP.prob = ints[65];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L128
+    showed: proc.WARP.time = ints[66];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L129
+    showed: proc.WARP.dis_0 = ints[67] / 4;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L130
+    showed: proc.WARP.dis_1 = ints[68] / 4;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L86
+    showed: const AB_WARP = 31;        // Warp 傳送
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.warp: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: warp_immune
+  kind: flag
+  meaning: Immune to warp.
+  present:
+    raw_index: 70
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L132
+    showed: if (ints[70] == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L133
+    showed: proc.IMUWARP.mult = 100;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L48
+    showed: const IMU_WARP = 64;       // Immune to Warp 傳送無效
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L280
+    showed: 'imu: Number(enemy.immunity),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.warp_immune: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: curse
+  kind: chance
+  meaning: Chance to curse the target for a time.
+  present:
+    raw_index: 73
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 73
+      transform: raw
+    duration_frames:
+      raw_index: 74
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L140
+    showed: proc.CURSE.prob = ints[73];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L141
+    showed: proc.CURSE.time = ints[74];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L88
+    showed: const AB_CURSE = 33;       // Curse 詛咒
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L1070
+    showed: return this.ab[AB_CURSE]?.[1] ?? 0;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.curse: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: savage_blow
+  kind: chance
+  meaning: Chance of a savage blow that adds value_pct percent attack.
+  present:
+    raw_index: 75
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 75
+      transform: raw
+    value_pct:
+      raw_index: 76
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L142
+    showed: proc.SATK.prob = ints[75];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L143
+    showed: proc.SATK.mult = ints[76];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L64
+    showed: const AB_SAVAGE = 9;            // Savage Blow 渾身一擊
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L1094
+    showed: return this.ab[AB_SAVAGE]?.[1] ?? 0;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.savage_blow: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: dodge
+  kind: chance
+  meaning: Chance to dodge attacks for a time.
+  present:
+    raw_index: 77
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 77
+      transform: raw
+    duration_frames:
+      raw_index: 78
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L144
+    showed: proc.IMUATK.prob = ints[77];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L145
+    showed: proc.IMUATK.time = ints[78];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L87
+    showed: const AB_IMUATK = 32;      // Dodge Attack 攻擊無效
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L1037
+    showed: return this.ab[AB_IMUATK]?.[1] ?? 0;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.dodge: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: toxic
+  kind: chance
+  meaning: Chance of a toxic attack that removes value_pct percent of the target's hit points.
+  present:
+    raw_index: 79
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 79
+      transform: raw
+    value_pct:
+      raw_index: 80
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L146
+    showed: proc.POIATK.prob = ints[79];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L147
+    showed: proc.POIATK.mult = ints[80];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L91
+    showed: const AB_POIATK = 36;      // Toxic 毒擊
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.toxic: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: surge
+  kind: chance
+  meaning: Chance to make a surge of the given level between distance_min and distance_min plus distance_width.
+    Listed when raw index 102 is not 1.
+  present:
+    raw_index: 81
+    rule: gt0
+  when:
+    raw_index: 102
+    rule: ne1
+  params:
+    chance_pct:
+      raw_index: 81
+      transform: raw
+    distance_min:
+      raw_index: 82
+      transform: div4
+    distance_width:
+      raw_index: 83
+      transform: div4
+    level:
+      raw_index: 84
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L148
+    showed: if (ints.length >= 103 && ints[102] == 1) {
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L155
+    showed: proc.VOLC.prob = ints[81];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L156
+    showed: proc.VOLC.dis_0 = ints[82] / 4;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L157
+    showed: proc.VOLC.dis_1 = ints[83] / 4 + proc.VOLC.dis_0;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L158
+    showed: proc.VOLC.time = ints[84] * VOLC_ITV;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L70
+    showed: const AB_SURGE = 15;       // Surge 烈波攻擊
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L1019
+    showed: return this.ab[AB_SURGE]?.[3] ?? 0;
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.surge: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: mini_surge
+  kind: chance
+  meaning: Chance to make a mini-surge of the given level. Listed when raw index 102 is 1.
+  present:
+    raw_index: 81
+    rule: gt0
+  when:
+    raw_index: 102
+    rule: eq1
+  params:
+    chance_pct:
+      raw_index: 81
+      transform: raw
+    distance_min:
+      raw_index: 82
+      transform: div4
+    distance_width:
+      raw_index: 83
+      transform: div4
+    level:
+      raw_index: 84
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L148
+    showed: if (ints.length >= 103 && ints[102] == 1) {
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L149
+    showed: proc.MINIVOLC.prob = ints[81];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L150
+    showed: proc.MINIVOLC.dis_0 = ints[82] / 4;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L151
+    showed: proc.MINIVOLC.dis_1 = ints[83] / 4 + proc.VOLC.dis_0;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L152
+    showed: proc.MINIVOLC.time = ints[84] * VOLC_ITV;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L69
+    showed: const AB_MINISURGE = 14;   // Mini-Surge 小烈波
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.mini_surge: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: surge_immune
+  kind: flag
+  meaning: Immune to surges.
+  present:
+    raw_index: 85
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L160
+    showed: if (ints[85] == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L161
+    showed: proc.IMUVOLC.mult = 100;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L46
+    showed: const IMU_SURGE = 16;      // Immune to Surge 烈波傷害無效
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L280
+    showed: 'imu: Number(enemy.immunity),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.surge_immune: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: aku_shield
+  kind: value
+  meaning: Has an aku shield with the given hit points; value_pct is its regeneration percent.
+  present:
+    raw_index: 87
+    rule: gt0
+  when: null
+  params:
+    hit_points:
+      raw_index: 87
+      transform: raw
+    value_pct:
+      raw_index: 88
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L162
+    showed: proc.DEMONSHIELD.hp = ints[87];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L163
+    showed: proc.DEMONSHIELD.regen = ints[88];
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L94
+    showed: const AB_DSHIELD = 39;     // Aku Shield 惡魔盾
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.aku_shield: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: death_surge
+  kind: chance
+  meaning: Chance to leave a surge of the given level when it dies.
+  present:
+    raw_index: 89
+    rule: gt0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 89
+      transform: raw
+    distance_min:
+      raw_index: 90
+      transform: div4
+    distance_width:
+      raw_index: 91
+      transform: div4
+    level:
+      raw_index: 92
+      transform: raw
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L164
+    showed: proc.DEATHSURGE.prob = ints[89];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L165
+    showed: proc.DEATHSURGE.dis_0 = ints[90] / 4;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L166
+    showed: proc.DEATHSURGE.dis_1 = ints[91] / 4 + proc.DEATHSURGE.dis_0;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L167
+    showed: proc.DEATHSURGE.time = ints[92] * VOLC_ITV;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L96
+    showed: const AB_DEATHSURGE = 41;  // Death Surge 遺留烈波
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.death_surge: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: counter_surge
+  kind: flag
+  meaning: Answers a surge with its own surge.
+  present:
+    raw_index: 103
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L196
+    showed: if (ints[103] == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L197
+    showed: a |= AB_CSUR;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L95
+    showed: const AB_COUNTER = 40;     // Counter-Surge 烈波反擊
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.counter_surge: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: curse_immune
+  kind: flag
+  meaning: Immune to curse.
+  present:
+    raw_index: 105
+    rule: eq1
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L200
+    showed: if (ints[105] == 1)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L201
+    showed: proc.IMUCURSE.mult = 100;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L49
+    showed: const IMU_CURSE = 128;     // Immune to Curse 古代詛咒無效
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L280
+    showed: 'imu: Number(enemy.immunity),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.curse_immune: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: explosion
+  kind: chance
+  meaning: Chance of an explosion between distance_min and distance_min plus distance_width.
+  present:
+    raw_index: 106
+    rule: ne0
+  when: null
+  params:
+    chance_pct:
+      raw_index: 106
+      transform: raw
+    distance_min:
+      raw_index: 107
+      transform: div4
+    distance_width:
+      raw_index: 108
+      transform: div4
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L202
+    showed: if (ints[106] != 0) {
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L203
+    showed: proc.BLAST.prob = ints[106];
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L204
+    showed: proc.BLAST.dis_0 = ints[107] / 4;
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L205
+    showed: proc.BLAST.dis_1 = ints[108] / 4 + proc.BLAST.dis_0;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L100
+    showed: const AB_EXPLOSION = 45;   // Explosion 爆波
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L281
+    showed: 'ab: this.parseAbilities(enemy.ability),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.explosion: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
+- ability: explosion_immune
+  kind: flag
+  meaning: Immune to explosions.
+  present:
+    raw_index: 109
+    rule: ne0
+  when: null
+  params: {}
+  sources:
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L207
+    showed: if (ints[109] != 0)
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L208
+    showed: proc.IMUBLAST.mult = 100;
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L52
+    showed: const IMU_EXPLOSION = 1024;// Immune to Explosion 爆波傷害無效
+  - source: battlecatsinfo_xcheck
+    path: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/js/unit.js#L280
+    showed: 'imu: Number(enemy.immunity),'
+  - source: battlecatsinfo_xcheck
+    path: registry/checks/battlecatsinfo_crosscheck.yml
+    showed: 'enemy_abilities.explosion_immune: presence and parameters per enemy'
+  status: single-source
+  verification: cross-checked
+  independence_unproven: true
+  notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 not_published:
 - raw_file: DataLocal/unitNNN.csv
   raw_indices:
@@ -4701,36 +7159,9 @@ not_published:
   - 7
   - 8
   - 9
-  - 20
-  - 21
-  - 22
-  - 23
-  - 24
-  - 25
-  - 26
-  - 27
-  - 28
-  - 29
-  - 30
-  - 31
-  - 32
-  - 33
-  - 34
-  - 37
-  - 38
-  - 39
-  - 40
-  - 41
-  - 42
-  - 43
-  - 44
-  - 45
-  - 46
-  - 47
   - 49
   - 50
   - 51
-  - 52
   - 53
   - 54
   - 59
@@ -4738,46 +7169,12 @@ not_published:
   - 61
   - 62
   - 63
-  - 64
-  - 65
-  - 66
-  - 67
-  - 68
-  - 69
-  - 70
-  - 73
-  - 74
-  - 75
-  - 76
-  - 77
-  - 78
-  - 79
-  - 80
-  - 81
-  - 82
-  - 83
-  - 84
-  - 85
-  - 86
-  - 87
-  - 88
-  - 89
-  - 90
-  - 91
-  - 92
   - 95
   - 96
   - 97
   - 98
   - 99
   - 100
-  - 102
-  - 103
-  - 105
-  - 106
-  - 107
-  - 108
-  - 109
   - 110
   - 111
   - 112
@@ -4877,3 +7274,36 @@ not_published:
   - 14
   reason: BCU reads index 10 as a score value for score-type stages, with no second source; index 14
     and later are not read by BCU. Not published in v1.
+- raw_file: DataLocal/t_unit.csv (abilities)
+  raw_indices: []
+  reason: 'Indices 110 to 112 above (villain trait; BCU reads 111 and 112 as a delay ability since
+    its commit of 2026-04-06) are not published: the files at ce139aac have 110 (EN, KR, TW) or 111
+    (JP) cells per row, and no enemy has a value there that a second source shows. Decision D-47.'
+- raw_file: DataLocal/Stage_option.csv
+  raw_indices:
+  - 0
+  reason: The game's map number of the rule. It is read to find the stages a rule applies to
+    (stage_restrictions.stage_id) and is not published itself, because the family to map-number link
+    is single-source (D-33, D-44).
+- raw_file: DataLocal/Map_option.csv
+  raw_indices:
+  - 0
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  reason: Index 0 is the game's map number, read only to link a row to its map (D-44). Indices 6 to
+    16 (reset type, display order, wait time, difficulty mask, map name and others in the file's
+    header) are not published in this increment; BCU at 8920447e reads them one cell later for a
+    newer layout (D-45), so their index meaning for these files rests on BCU's older reading only.
+- raw_file: DataLocal/Charagroup.csv
+  raw_indices:
+  - 1
+  reason: A text key (stage_restriction_charagroup_N), not a game fact. Not published.

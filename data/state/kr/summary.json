@@ -2,16 +2,22 @@
   "game_version": "14.7.0", 
   "region": "kr", 
   "rows": {
-    "_columns": 150, 
-    "_versions": 10, 
+    "_columns": 200, 
+    "_versions": 16, 
     "enemies": 750, 
+    "enemy_abilities": 945, 
     "enemy_stats": 750, 
     "names": 6942, 
+    "stage_families": 18, 
+    "stage_maps": 1032, 
+    "stage_restrictions": 1410, 
     "stage_spawns": 49043, 
     "stages": 5025, 
     "unit_form_abilities": 3902, 
     "unit_form_stats": 2063, 
     "unit_forms": 2063, 
+    "unit_group_members": 32, 
+    "unit_groups": 9, 
     "units": 830
   }, 
   "rows_without_name": {
@@ -19,6 +25,14 @@
     "stages": 495, 
     "units": 99
   }, 
-  "schema_version": "1.1.0", 
-  "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74"
+  "schema_version": "1.2.0", 
+  "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74", 
+  "stage_option_rules": {
+    "rules": 577, 
+    "rules_linked": 304, 
+    "rules_not_linked_by_collection": {
+      "22": 144, 
+      "3": 129
+    }
+  }
 }

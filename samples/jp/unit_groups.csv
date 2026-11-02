@@ -1,0 +1,10 @@
+region,game_version,unit_group_id,list_type
+jp,15.0.0,1,allow
+jp,15.0.0,2,deny
+jp,15.0.0,3,deny
+jp,15.0.0,4,allow
+jp,15.0.0,5,allow
+jp,15.0.0,6,allow
+jp,15.0.0,7,allow
+jp,15.0.0,8,allow
+jp,15.0.0,9,allow

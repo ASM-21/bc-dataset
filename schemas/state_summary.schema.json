@@ -103,6 +103,61 @@
       ],
       "type": "string",
       "x-unit": null
+    },
+    "stage_option_rules": {
+      "additionalProperties": false,
+      "description": "How the Stage_option.csv rules of this build were used: all rules, rules of a linked family's map (published in stage_restrictions), and rules of other game collections by collection number (not published: main chapters, or a family whose map number link is UNKNOWN). Added in state schema 1.2.0.",
+      "examples": [
+        {
+          "rules": 577,
+          "rules_linked": 304,
+          "rules_not_linked_by_collection": {
+            "22": 144,
+            "3": 129
+          }
+        }
+      ],
+      "properties": {
+        "rules": {
+          "description": "Rules in Stage_option.csv.",
+          "examples": [
+            577
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "rules_linked": {
+          "description": "Rules of a linked family's map.",
+          "examples": [
+            304
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "rules_not_linked_by_collection": {
+          "additionalProperties": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "description": "Rules of other collections, by collection number.",
+          "examples": [
+            {
+              "3": 129
+            }
+          ],
+          "type": "object",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "rules",
+        "rules_linked",
+        "rules_not_linked_by_collection"
+      ],
+      "type": "object",
+      "x-unit": null
     }
   },
   "required": [

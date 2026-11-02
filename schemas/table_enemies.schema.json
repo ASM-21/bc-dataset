@@ -2,7 +2,7 @@
   "$id": "https://github.com/ASM-21/bc-dataset/schemas/enemies.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "One row per enemy in a region's data, with its trait flags. Columns: region, game_version, enemy_id, trait_red, trait_floating, trait_black, trait_metal, trait_traitless, trait_angel, trait_alien, trait_zombie, trait_witch, trait_eva, trait_relic, trait_aku, trait_colossus, trait_behemoth, trait_sage, first_seen_version.",
+  "description": "One row per enemy in a region's data, with its trait flags. Columns: region, game_version, enemy_id, trait_red, trait_floating, trait_black, trait_metal, trait_traitless, trait_angel, trait_alien, trait_zombie, trait_witch, trait_eva, trait_relic, trait_aku, trait_colossus, trait_behemoth, trait_sage, first_seen_version, star_code.",
   "properties": {
     "game_version": {
       "description": "Game version of the source data.",
@@ -74,6 +74,15 @@
               "en"
             ],
             "type": "string",
+            "x-unit": null
+          },
+          "star_code": {
+            "description": "[single-source; cross-checked*; source] Which treasure-based strength multiplier the game applies to this enemy: 0 none of the starred ones, 1 the starred-alien multiplier, 2 to 4 one of three further multipliers that BCU calls gods[0] to gods[2]. Names for 2 to 4 are UNKNOWN.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
             "x-unit": null
           },
           "trait_aku": {
@@ -216,7 +225,8 @@
           "trait_colossus",
           "trait_behemoth",
           "trait_sage",
-          "first_seen_version"
+          "first_seen_version",
+          "star_code"
         ],
         "type": "object"
       },
@@ -226,7 +236,7 @@
     "schema_version": {
       "description": "Version of the table schemas, SemVer.",
       "examples": [
-        "1.2.0"
+        "1.3.0"
       ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",

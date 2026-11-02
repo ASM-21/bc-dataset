@@ -70,14 +70,17 @@ def rows_without_name(tables: dict[str, list[dict[str, Any]]]) -> dict[str, int]
 
 
 def save(state_dir: Path, region: str, game_version: str, source_commit: str,
-         tables: dict[str, list[dict[str, Any]]]) -> list[Path]:
+         tables: dict[str, list[dict[str, Any]]],
+         stage_option_rules: dict[str, Any] | None = None) -> list[Path]:
     """Write the state for this build. Returns the files that changed."""
     base = state_dir / region
     changed = []
-    summary = {"schema_version": "1.1.0", "region": region, "game_version": game_version,
+    summary = {"schema_version": "1.2.0", "region": region, "game_version": game_version,
                "source_commit": source_commit,
                "rows": {name: len(rows) for name, rows in sorted(tables.items())},
                "rows_without_name": rows_without_name(tables)}
+    if stage_option_rules is not None:
+        summary["stage_option_rules"] = stage_option_rules
     if writers.write_text_if_changed(base / "summary.json", writers.json_text(summary)):
         changed.append(base / "summary.json")
     seen = []

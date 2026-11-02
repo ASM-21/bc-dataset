@@ -172,6 +172,26 @@ def stage_lines(path: Path) -> tuple[list[str], list[str], list[list[str]]]:
     return cells(lines[0]), cells(lines[1]), spawns
 
 
+def option_rows(path: Path) -> list[list[str]]:
+    """Rows of Stage_option.csv, Map_option.csv or Charagroup.csv after their one header line.
+
+    The header names the columns in Japanese (Stage_option.csv and Charagroup.csv start it with
+    "//"). A missing file is an error: the stage restriction and star tables need all three.
+    """
+    if not path.is_file():
+        raise RawFormatError(f"{path.name}: missing (needed for stage restrictions and stars)")
+    return data_rows(path, header_lines=1)
+
+
+def group_members(row: list[str], first: int) -> list[int]:
+    """Unit IDs from cell `first` onward; empty cells (a trailing comma) are skipped."""
+    out = []
+    for index in range(first, len(row)):
+        if row[index] != "":
+            out.append(cell(row, index))
+    return out
+
+
 def stage_names(path: Path) -> dict[tuple[int, int], str]:
     """(map, stage) -> name from StageName_<family>_<lang>.csv; missing file gives {}."""
     if not path.is_file():

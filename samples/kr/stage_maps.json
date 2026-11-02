@@ -1,0 +1,228 @@
+{
+  "game_version": "14.7.0", 
+  "region": "kr", 
+  "rows": [
+    {
+      "game_version": "14.7.0", 
+      "map_index": 0, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 1, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 2, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 3, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 4, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 5, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 6, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 7, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 8, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 9, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 10, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 11, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 12, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 13, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 14, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 15, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 16, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 17, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 18, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }, 
+    {
+      "game_version": "14.7.0", 
+      "map_index": 19, 
+      "region": "kr", 
+      "stage_family": "EX", 
+      "star_1_magnification_pct": 100, 
+      "star_2_magnification_pct": null, 
+      "star_3_magnification_pct": null, 
+      "star_4_magnification_pct": null, 
+      "star_count": 1
+    }
+  ], 
+  "schema_version": "1.3.0", 
+  "table": "stage_maps"
+}

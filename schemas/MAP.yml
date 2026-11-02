@@ -2,6 +2,7 @@
 # Used by tools/validate_schemas.py.
 "registry/columns.yml": schemas/registry.schema.json
 "registry/regional_differences.yml": schemas/regional_differences.schema.json
+"registry/stage_families.yml": schemas/stage_families.schema.json
 "LATEST.json": schemas/latest.schema.json
 "tests/golden/*.yml": schemas/golden_case.schema.json
 "data/state/*/summary.json": schemas/state_summary.schema.json
@@ -12,5 +13,13 @@
 "samples/*/enemies.json": schemas/table_enemies.schema.json
 "samples/*/enemy_stats.json": schemas/table_enemy_stats.schema.json
 "samples/*/names.json": schemas/table_names.schema.json
+"samples/*/stages.json": schemas/table_stages.schema.json
+"samples/*/stage_spawns.json": schemas/table_stage_spawns.schema.json
+"samples/*/stage_families.json": schemas/table_stage_families.schema.json
+"samples/*/stage_maps.json": schemas/table_stage_maps.schema.json
+"samples/*/stage_restrictions.json": schemas/table_stage_restrictions.schema.json
+"samples/*/unit_groups.json": schemas/table_unit_groups.schema.json
+"samples/*/unit_group_members.json": schemas/table_unit_group_members.schema.json
+"samples/*/enemy_abilities.json": schemas/table_enemy_abilities.schema.json
 "samples/*/_columns.json": schemas/table_columns_meta.schema.json
 "samples/*/_versions.json": schemas/table_versions_meta.schema.json

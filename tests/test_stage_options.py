@@ -1,0 +1,207 @@
+"""Second Stage 2 increment: stage families, star levels, stage restrictions, unit groups and
+enemy abilities (decisions D-43 to D-50).
+
+Registry and file-level checks. Values are checked on the SYNTHETIC fixtures in
+tests/test_build_fixtures.py and against battlecatsinfo by `bc-dataset crosscheck`.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+
+from bc_dataset import rawio
+from bc_dataset.registry import stage_families
+from bc_dataset.tables import ENEMY_ABILITY_PARAMS, TABLE_BY_NAME, column_order, nullable_columns
+
+ROOT = Path(__file__).resolve().parent.parent
+NEW_TABLES = ("stage_families", "stage_maps", "stage_restrictions", "unit_groups",
+              "unit_group_members", "enemy_abilities")
+
+
+def test_every_published_family_has_one_entry(reg):
+    fams = stage_families(reg)
+    assert set(fams) == set(rawio.STAGE_FAMILIES)
+    categories = [e["battlecatsinfo_category"] for e in fams.values()]
+    assert len(categories) == len(set(categories))
+    assert all(e["label_en"] and e["label_ja"] for e in fams.values())
+
+
+def test_only_linked_families_have_a_collection(reg):
+    """D-44: the link holds for these nine families; the rest stay UNKNOWN."""
+    linked = {f for f, e in stage_families(reg).items() if e["map_option_collection"] is not None}
+    assert linked == {"EX", "RA", "RB", "RC", "RN", "RNA", "RR", "RS", "RSR"}
+
+
+def test_new_tables_take_every_column_from_the_registry(reg):
+    for name in NEW_TABLES:
+        cols = column_order(reg, name)
+        assert set(TABLE_BY_NAME[name].primary_key) <= set(cols)
+        assert nullable_columns(name) <= set(cols)
+
+
+def test_enemy_ability_params_are_table_columns(reg):
+    cols = set(column_order(reg, "enemy_abilities"))
+    assert set(ENEMY_ABILITY_PARAMS) <= cols
+    for ab in reg.enemy_abilities:
+        assert set(ab.params) <= set(ENEMY_ABILITY_PARAMS), ab.ability
+
+
+def test_enemy_abilities_follow_bcu_and_battlecatsinfo(reg):
+    """Every enemy ability cites a BCU line and battlecatsinfo's value comparison (D-47)."""
+    for ab in reg.enemy_abilities:
+        sources = {s["source"] for s in ab.sources}
+        assert {"bcu", "battlecatsinfo_xcheck"} <= sources, ab.ability
+        assert ab.label == "cross-checked*", ab.ability
+
+
+def test_star_level_columns_cite_the_older_bcu_layout(reg):
+    """D-45: the files at ce139aac use the Map_option layout BCU read before b0eeed9."""
+    for name in ("star_count", "star_1_magnification_pct", "star_4_magnification_pct"):
+        paths = [s["path"] for s in reg.column("stage_maps", name).sources]
+        assert any("c84cc611f623643dd58351291a0b856ef28a3ac7" in p for p in paths), name
+
+
+def test_map_numbers_are_not_published(reg):
+    """D-33 stands: the game's numeric map number is read, never published."""
+    data = yaml.safe_load((ROOT / "registry" / "columns.yml").read_text(encoding="utf-8"))
+    blocked = {(n["raw_file"], i) for n in data["not_published"] for i in n["raw_indices"]}
+    assert ("DataLocal/Stage_option.csv", 0) in blocked
+    assert ("DataLocal/Map_option.csv", 0) in blocked
+    for name in NEW_TABLES:
+        assert not any("map_option" in c or c == "map_id" for c in column_order(reg, name))
+
+
+# --- Values on the SYNTHETIC fixtures (fixtures/SYNTHETIC_bcdata/README.md) ---------------
+
+def _en(fixture_build, reg):
+    from bc_dataset import validate
+    return validate.load_build(fixture_build / "en-0.1.0", reg)
+
+
+def test_stage_families_rows(fixture_build, reg):
+    rows = _en(fixture_build, reg)["stage_families"]
+    assert [(r["stage_family"], r["label_en"]) for r in rows] == [("RS", "Special Stages")]
+
+
+def test_stage_maps_rows(fixture_build, reg):
+    rows = _en(fixture_build, reg)["stage_maps"]
+    assert len(rows) == 1
+    r = rows[0]
+    assert (r["stage_family"], r["map_index"], r["star_count"]) == ("RS", 0, 3)
+    assert [r[f"star_{k}_magnification_pct"] for k in (1, 2, 3, 4)] == [100, 150, 200, None]
+
+
+def test_stage_restrictions_rows(fixture_build, reg):
+    rows = _en(fixture_build, reg)["stage_restrictions"]
+    got = {(r["stage_id"], r["rule_index"]): r for r in rows}
+    assert sorted(got) == [("RS-000-00", 0), ("RS-000-00", 2), ("RS-000-01", 0),
+                           ("RS-000-01", 1)]
+    wide = got[("RS-000-01", 0)]
+    assert (wide["applies_to_whole_map"], wide["star_level"], wide["rarity_mask"],
+            wide["deploy_limit"], wide["unit_group_id"]) == (True, None, 6, None, None)
+    one = got[("RS-000-01", 1)]
+    assert (one["applies_to_whole_map"], one["star_level"], one["deploy_limit"],
+            one["first_row_only"], one["cost_min"], one["cost_max"], one["unit_group_id"],
+            one["rarity_mask"]) == (False, 3, 10, True, 300, 4000, 1, None)
+    assert got[("RS-000-00", 2)]["star_level"] == 1
+    assert got[("RS-000-00", 2)]["unit_group_id"] == 2
+
+
+def test_unit_groups_rows(fixture_build, reg):
+    t = _en(fixture_build, reg)
+    assert [(r["unit_group_id"], r["list_type"]) for r in t["unit_groups"]] == [
+        (1, "deny"), (2, "allow")]
+    assert [(r["unit_group_id"], r["unit_id"]) for r in t["unit_group_members"]] == [
+        (1, 0), (1, 2), (2, 1)]
+
+
+def test_enemy_abilities_rows(fixture_build, reg):
+    t = _en(fixture_build, reg)
+    got = {(r["enemy_id"], r["ability"]): r for r in t["enemy_abilities"]}
+    assert sorted(got) == sorted([
+        (0, "knockback"), (0, "freeze"),
+        (1, "weaken"), (1, "mini_wave"), (1, "wave_immune"), (1, "burrow"), (1, "revive"),
+        (2, "barrier"), (2, "warp"), (2, "surge"), (2, "explosion"), (2, "kamikaze"),
+        (2, "aku_shield"), (2, "counter_surge"), (2, "explosion_immune")])
+    assert got[(0, "freeze")]["duration_frames"] == 60
+    weaken = got[(1, "weaken")]
+    assert (weaken["chance_pct"], weaken["duration_frames"], weaken["value_pct"]) == (100, 90, 50)
+    assert got[(1, "mini_wave")]["level"] == 2
+    assert (got[(1, "burrow")]["count"], got[(1, "burrow")]["distance"]) == (-1, 250)
+    assert (got[(1, "revive")]["count"], got[(1, "revive")]["duration_frames"],
+            got[(1, "revive")]["value_pct"]) == (1, 300, 50)
+    assert got[(2, "barrier")]["hit_points"] == 5000
+    warp = got[(2, "warp")]
+    assert (warp["distance_min"], warp["distance_max"], warp["duration_frames"]) == (250, 250, 30)
+    surge = got[(2, "surge")]
+    assert (surge["chance_pct"], surge["distance_min"], surge["distance_width"],
+            surge["level"]) == (50, 100, 200, 2)
+    assert (got[(2, "aku_shield")]["hit_points"], got[(2, "aku_shield")]["value_pct"]) == (
+        10000, 50)
+    assert got[(2, "explosion")]["distance_width"] == 100
+    assert got[(0, "knockback")]["level"] is None
+    stars = {r["enemy_id"]: r["star_code"] for r in t["enemies"]}
+    assert stars == {0: 0, 1: 1, 2: 3}
+
+
+def test_rules_of_other_collections_are_counted_not_published(reg):
+    from bc_dataset import build
+    from tests.conftest import FIXTURE_INPUT
+    folder = FIXTURE_INPUT / "0.1.0en" / "DataLocal"
+    stages = [{"stage_family": "RS", "map_index": 0, "stage_index": 0},
+              {"stage_family": "RS", "map_index": 0, "stage_index": 1}]
+    rows, coverage = build.stage_restriction_rows(folder, reg, stages)
+    assert coverage == {"rules": 4, "rules_linked": 3, "rules_not_linked_by_collection": {"3": 1}}
+    assert len(rows) == 4
+
+
+def test_a_rule_for_a_missing_stage_fails_the_build(tmp_path, reg):
+    import shutil
+
+    import pytest
+
+    from bc_dataset import build
+    from tests.conftest import FIXTURE_INPUT
+    data = tmp_path / "DataLocal"
+    shutil.copytree(FIXTURE_INPUT / "0.1.0en" / "DataLocal", data)
+    with (data / "Stage_option.csv").open("a", encoding="utf-8") as handle:
+        handle.write("1000,-1,7,0,0,0,0,0,0,\n")
+    stages = [{"stage_family": "RS", "map_index": 0, "stage_index": s} for s in (0, 1)]
+    with pytest.raises(build.BuildError, match="stage 7"):
+        build.stage_restriction_rows(data, reg, stages)
+
+
+def test_a_rule_naming_an_unknown_group_type_fails(tmp_path, reg):
+    import shutil
+
+    import pytest
+
+    from bc_dataset import build
+    from tests.conftest import FIXTURE_INPUT
+    src = tmp_path / "0.1.0en"
+    shutil.copytree(FIXTURE_INPUT / "0.1.0en", src)
+    with (src / "DataLocal" / "Stage_option.csv").open("a", encoding="utf-8") as handle:
+        handle.write("1000,-1,-1,0,0,0,0,0,3,\n")
+    with pytest.raises(build.BuildError, match="OQ-29"):
+        build.build_region(build.SourceFolder.from_path(src), reg)
+
+
+def test_a_mislabelled_restriction_column_is_caught(tmp_path, reg):
+    """Spec section 10: swapping two registry indices must fail a value test."""
+    import dataclasses
+
+    from bc_dataset import build
+    from tests.conftest import FIXTURE_INPUT
+    cols = list(reg.columns)
+    for i, c in enumerate(cols):
+        if c.table == "stage_restrictions" and c.name == "cost_min":
+            cols[i] = dataclasses.replace(c, raw_index=7)
+        if c.table == "stage_restrictions" and c.name == "cost_max":
+            cols[i] = dataclasses.replace(c, raw_index=6)
+    bad = dataclasses.replace(reg, columns=tuple(cols))
+    stages = [{"stage_family": "RS", "map_index": 0, "stage_index": s} for s in (0, 1)]
+    rows, _ = build.stage_restriction_rows(FIXTURE_INPUT / "0.1.0en" / "DataLocal", bad, stages)
+    one = next(r for r in rows if r["rule_index"] == 1)
+    assert (one["cost_min"], one["cost_max"]) != (300, 4000)

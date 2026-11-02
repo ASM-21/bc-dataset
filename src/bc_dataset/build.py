@@ -18,8 +18,8 @@ from pathlib import Path
 from typing import Any
 
 from . import rawio
-from .registry import Ability, Column, Registry
-from .tables import CLEAN_TABLES, column_order
+from .registry import Ability, Column, Registry, stage_families
+from .tables import CLEAN_TABLES, ENEMY_ABILITY_PARAMS, column_order
 
 UNIT_FILE = "DataLocal/unitNNN.csv"
 ENEMY_FILE = "DataLocal/t_unit.csv"
@@ -29,6 +29,12 @@ STAGE_LINE_FILE = "DataLocal/stage<family><map>_<stage>.csv, line 2"
 SPAWN_LINE_FILE = "DataLocal/stage<family><map>_<stage>.csv, spawn lines"
 # Stage columns that need more than one raw cell; their raw indices still come from the
 # registry, and the rules are in docs/ID_SCHEME.md.
+STAGE_OPTION_FILE = "DataLocal/Stage_option.csv"
+MAP_OPTION_FILE = "DataLocal/Map_option.csv"
+CHARAGROUP_FILE = "DataLocal/Charagroup.csv"
+MAP_NUMBER_FACTOR = 1000  # game map number = collection * 1000 + map (BCU MapColc.getMap)
+MAX_STAR_LEVELS = 4
+GROUP_LIST_TYPES = {0: "allow", 2: "deny"}  # Charagroup.csv type; others are UNKNOWN (OQ-29)
 STAGE_DERIVED = {"enemy_base_enemy_id"}
 SPAWN_DERIVED = {"base_hp_trigger", "magnification_hp_pct", "magnification_atk_pct"}
 DEFAULT_MAGNIFICATION = 100
@@ -85,6 +91,12 @@ def _apply(column: Column, row: list[str]) -> Any:
         return value - 2
     if column.transform == "div4":
         return rawio.trunc_div4(value)
+    if column.transform == "zero_null":
+        return None if value == 0 else value
+    if column.transform == "star_level":
+        if value < -1:
+            raise BuildError(f"{column.table}.{column.name}: star value {value} is below -1")
+        return None if value == -1 else value + 1
     if column.transform == "flag":
         if value not in (0, 1):
             raise BuildError(f"{column.table}.{column.name}: flag value {value} is not 0 or 1")
@@ -95,6 +107,8 @@ def _apply(column: Column, row: list[str]) -> Any:
 def _rule(rule: str, value: int) -> bool:
     if rule == "eq1":
         return value == 1
+    if rule == "eq2":
+        return value == 2
     if rule == "ne1":
         return value != 1
     if rule == "ne0":
@@ -104,7 +118,12 @@ def _rule(rule: str, value: int) -> bool:
     raise BuildError(f"unknown rule {rule}")
 
 
-def ability_rows(abilities: tuple[Ability, ...], row: list[str]) -> list[dict[str, Any]]:
+UNIT_ABILITY_PARAMS = ("chance_pct", "duration_frames", "level", "value_pct", "threshold_pct",
+                       "distance_min", "distance_width")
+
+
+def ability_rows(abilities: tuple[Ability, ...], row: list[str],
+                 param_names: tuple[str, ...] = UNIT_ABILITY_PARAMS) -> list[dict[str, Any]]:
     out = []
     for ab in abilities:
         present_value = rawio.cell(row, ab.present["raw_index"])
@@ -114,10 +133,11 @@ def ability_rows(abilities: tuple[Ability, ...], row: list[str]) -> list[dict[st
             continue
         if ab.when and not _rule(ab.when["rule"], rawio.cell(row, ab.when["raw_index"])):
             continue
-        rec: dict[str, Any] = {"ability": ab.ability, "chance_pct": None, "duration_frames": None,
-                               "level": None, "value_pct": None, "threshold_pct": None,
-                               "distance_min": None, "distance_width": None}
+        rec: dict[str, Any] = {"ability": ab.ability}
+        rec.update(dict.fromkeys(param_names))
         for pname, spec in ab.params.items():
+            if pname not in rec:
+                raise BuildError(f"ability {ab.ability}: parameter {pname} is not a table column")
             value = rawio.cell(row, spec["raw_index"])
             if spec.get("transform", "raw") == "div4":
                 value = rawio.trunc_div4(value)
@@ -199,6 +219,121 @@ def stage_rows(key: tuple[str, int, int], path: Path, registry: Registry
     return srow, out
 
 
+def linked_collections(registry: Registry) -> dict[int, str]:
+    """Game collection number -> stage family, for the families whose link is known (D-44)."""
+    return {e["map_option_collection"]: family for family, e in stage_families(registry).items()
+            if e["map_option_collection"] is not None}
+
+
+def stage_map_rows(data_local: Path, registry: Registry, stages: list[dict[str, Any]]
+                   ) -> list[dict[str, Any]]:
+    """One stage_maps row per map of a linked family that has stage files (D-44, D-45)."""
+    path = data_local / "Map_option.csv"
+    with _naming(path):
+        by_number = {rawio.cell(r, 0): r for r in rawio.option_rows(path)}
+    count_col = registry.column("stage_maps", "star_count")
+    star_cols = [registry.column("stage_maps", f"star_{k}_magnification_pct")
+                 for k in range(1, MAX_STAR_LEVELS + 1)]
+    family_to_collection = {f: c for c, f in linked_collections(registry).items()}
+    maps = sorted({(s["stage_family"], s["map_index"]) for s in stages
+                   if s["stage_family"] in family_to_collection})
+    out = []
+    for family, map_index in maps:
+        number = family_to_collection[family] * MAP_NUMBER_FACTOR + map_index
+        row = by_number.get(number)
+        if row is None:
+            raise BuildError(f"Map_option.csv has no line for map number {number} "
+                             f"({family} map {map_index})")
+        with _naming(path):
+            count = _apply(count_col, row)
+            if not 1 <= count <= MAX_STAR_LEVELS:
+                raise BuildError(f"Map_option.csv map {number}: star count {count} is not 1 to "
+                                 f"{MAX_STAR_LEVELS}")
+            rec: dict[str, Any] = {"stage_family": family, "map_index": map_index,
+                                   "star_count": count}
+            for k, col in enumerate(star_cols, start=1):
+                rec[col.name] = rawio.cell(row, col.raw_index) if k <= count else None
+        out.append(rec)
+    return out
+
+
+def stage_restriction_rows(data_local: Path, registry: Registry, stages: list[dict[str, Any]]
+                           ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """stage_restrictions rows and a count of the Stage_option.csv rules by outcome.
+
+    A rule of a linked family's map is listed once for each stage it applies to. Rules of
+    other collections (the main chapters, which `stages` does not hold, and families whose
+    link is UNKNOWN) are counted, not published.
+    """
+    path = data_local / "Stage_option.csv"
+    with _naming(path):
+        rules = rawio.option_rows(path)
+    collections = linked_collections(registry)
+    stage_numbers: dict[tuple[str, int], list[int]] = {}
+    for s in stages:
+        stage_numbers.setdefault((s["stage_family"], s["map_index"]), []).append(s["stage_index"])
+    sid_col = registry.column("stage_restrictions", "applies_to_whole_map")
+    cols = [c for c in registry.raw_columns("stage_restrictions", STAGE_OPTION_FILE)
+            if c.name != "applies_to_whole_map"]
+    position: dict[int, int] = {}
+    out = []
+    not_linked: dict[str, int] = {}
+    for rule in rules:
+        with _naming(path):
+            number = rawio.cell(rule, 0)
+            stage_number = rawio.cell(rule, sid_col.raw_index)
+            values = {c.name: _apply(c, rule) for c in cols}
+        rule_index = position.get(number, 0)
+        position[number] = rule_index + 1
+        collection, map_index = divmod(number, MAP_NUMBER_FACTOR)
+        family = collections.get(collection)
+        if family is None:
+            key = str(collection)
+            not_linked[key] = not_linked.get(key, 0) + 1
+            continue
+        numbers = sorted(stage_numbers.get((family, map_index), []))
+        if not numbers:
+            raise BuildError(f"Stage_option.csv names map number {number}, but {family} map "
+                             f"{map_index} has no stage files")
+        if stage_number == -1:
+            targets = numbers
+        elif stage_number in numbers:
+            targets = [stage_number]
+        else:
+            raise BuildError(f"Stage_option.csv names stage {stage_number} of map number "
+                             f"{number}, which has no stage file")
+        for target in targets:
+            out.append(dict(values, stage_id=stage_id(family, map_index, target),
+                            rule_index=rule_index, applies_to_whole_map=stage_number == -1))
+    linked = len(rules) - sum(not_linked.values())
+    coverage = {"rules": len(rules), "rules_linked": linked,
+                "rules_not_linked_by_collection": dict(sorted(not_linked.items(),
+                                                              key=lambda kv: int(kv[0])))}
+    return out, coverage
+
+
+def unit_group_rows(data_local: Path, registry: Registry
+                    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], set[int]]:
+    """unit_groups and unit_group_members rows, and the group IDs left out (unknown type)."""
+    path = data_local / "Charagroup.csv"
+    id_col = registry.column("unit_groups", "unit_group_id")
+    type_col = registry.column("unit_groups", "list_type")
+    first_member = registry.column("unit_group_members", "unit_id").raw_index
+    groups, members, unknown = [], [], set()
+    for row in rawio.option_rows(path):
+        with _naming(path):
+            group_id = rawio.cell(row, id_col.raw_index)
+            group_type = rawio.cell(row, type_col.raw_index)
+            units = rawio.group_members(row, first_member)
+        if group_type not in GROUP_LIST_TYPES:
+            unknown.add(group_id)
+            continue
+        groups.append({"unit_group_id": group_id, "list_type": GROUP_LIST_TYPES[group_type]})
+        for unit_id in sorted(set(units)):
+            members.append({"unit_group_id": group_id, "unit_id": unit_id})
+    return groups, members, unknown
+
+
 def build_region(folder: SourceFolder, registry: Registry,
                  first_seen: dict[tuple[str, int], str] | None = None) -> dict[str, list[dict]]:
     """Build every clean table for one region folder."""
@@ -259,7 +394,7 @@ def build_region(folder: SourceFolder, registry: Registry,
     enemy_rows = rawio.data_rows(data_local / "t_unit.csv", header_lines=2)
     enemy_stat_cols = registry.raw_columns("enemy_stats", ENEMY_FILE)
     enemy_trait_cols = registry.raw_columns("enemies", ENEMY_FILE)
-    enemies, enemy_stats = [], []
+    enemies, enemy_stats, enemy_abilities = [], [], []
     for enemy_id, row in enumerate(enemy_rows):
         with _naming(data_local / "t_unit.csv"):
             erow = dict(base, enemy_id=enemy_id,
@@ -270,6 +405,8 @@ def build_region(folder: SourceFolder, registry: Registry,
             srow = dict(base, enemy_id=enemy_id)
             for col in enemy_stat_cols:
                 srow[col.name] = _apply(col, row)
+            for rec in ability_rows(registry.enemy_abilities, row, ENEMY_ABILITY_PARAMS):
+                enemy_abilities.append(dict(base, enemy_id=enemy_id, **rec))
         enemy_stats.append(srow)
     for enemy_id, name in enumerate(rawio.enemy_names(res_local / "Enemyname.tsv")):
         if enemy_id < len(enemy_rows) and name is not None:
@@ -292,9 +429,32 @@ def build_region(folder: SourceFolder, registry: Registry,
             names.append(dict(base, lang=lang, entity_type="stage", unit_id=None, form=None,
                               enemy_id=None, stage_id=srow["stage_id"], name=name))
 
+    families = stage_families(registry)
+    stage_family_rows = []
+    for family in sorted({s["stage_family"] for s in stages}):
+        if family not in families:
+            raise BuildError(f"stage family {family} has no entry in registry/stage_families.yml")
+        entry = families[family]
+        stage_family_rows.append(dict(base, stage_family=family, label_en=entry["label_en"],
+                                      label_ja=entry["label_ja"]))
+
+    maps = [dict(base, **r) for r in stage_map_rows(data_local, registry, stages)]
+    restrictions, _coverage = stage_restriction_rows(data_local, registry, stages)
+    restrictions = [dict(base, **r) for r in restrictions]
+    groups, members, unknown_groups = unit_group_rows(data_local, registry)
+    named = {r["unit_group_id"] for r in restrictions if r["unit_group_id"] is not None}
+    if named & unknown_groups:
+        raise BuildError(f"a stage rule names unit group(s) {sorted(named & unknown_groups)} "
+                         "whose type is not allow or deny (OQ-29)")
+    groups = [dict(base, **r) for r in groups]
+    members = [dict(base, **r) for r in members]
+
     tables = {"units": units, "unit_forms": forms, "unit_form_stats": stats,
               "unit_form_abilities": abilities, "enemies": enemies, "enemy_stats": enemy_stats,
-              "names": names, "stages": stages, "stage_spawns": spawns}
+              "names": names, "stages": stages, "stage_spawns": spawns,
+              "stage_families": stage_family_rows, "stage_maps": maps,
+              "stage_restrictions": restrictions, "unit_groups": groups,
+              "unit_group_members": members, "enemy_abilities": enemy_abilities}
     return {name: order_rows(registry, name, rows) for name, rows in tables.items()}
 
 

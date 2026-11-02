@@ -42,18 +42,22 @@ def test_published_indices_are_not_listed_as_not_published(reg):
     for c in reg.columns:
         if c.raw_index is not None and c.table != "names":
             assert (c.raw_file, c.raw_index) not in blocked, (c.table, c.name)
-    unit_file = "DataLocal/unitNNN.csv"
-    for ab in reg.abilities:
-        indices = [p["raw_index"] for p in ab.params.values()] + [ab.present["raw_index"]]
-        for i in indices:
-            assert (unit_file, i) not in blocked, (ab.ability, i)
+    for raw_file, group in (("DataLocal/unitNNN.csv", reg.abilities),
+                            ("DataLocal/t_unit.csv", reg.enemy_abilities)):
+        for ab in group:
+            indices = [p["raw_index"] for p in ab.params.values()] + [ab.present["raw_index"]]
+            if ab.when:
+                indices.append(ab.when["raw_index"])
+            for i in indices:
+                assert (raw_file, i) not in blocked, (ab.ability, i)
 
 
 def test_ability_variants_are_exclusive(reg):
-    by_key = {a.ability: a for a in reg.abilities}
-    for a, b in (("wave", "mini_wave"), ("surge", "mini_surge")):
-        assert by_key[a].when["raw_index"] == by_key[b].when["raw_index"]
-        assert {by_key[a].when["rule"], by_key[b].when["rule"]} == {"eq1", "ne1"}
+    for group in (reg.abilities, reg.enemy_abilities):
+        by_key = {a.ability: a for a in group}
+        for a, b in (("wave", "mini_wave"), ("surge", "mini_surge")):
+            assert by_key[a].when["raw_index"] == by_key[b].when["raw_index"]
+            assert {by_key[a].when["rule"], by_key[b].when["rule"]} == {"eq1", "ne1"}
 
 
 def test_column_names_carry_units(reg):
@@ -79,7 +83,7 @@ def test_verification_labels_follow_the_recorded_rule(reg):
     counted, needed = independent_sources(reg.raw)
     assert "nyanko" not in counted
     assert needed == 2
-    for item in list(reg.columns) + list(reg.abilities):
+    for item in list(reg.columns) + list(reg.abilities) + list(reg.enemy_abilities):
         assert item.verification == highest_label(reg.raw, item.sources) or (
             item.verification == "single-source"), item
 
@@ -100,7 +104,7 @@ def test_a_label_above_the_rule_is_refused(tmp_path):
 
 def test_cross_checked_entries_carry_the_asterisk(reg):
     """D-41: cross-checked with unproven independence is shown as cross-checked*."""
-    for item in list(reg.columns) + list(reg.abilities):
+    for item in list(reg.columns) + list(reg.abilities) + list(reg.enemy_abilities):
         assert item.independence_unproven is (item.verification == "cross-checked"), item
         if item.independence_unproven:
             assert item.label == "cross-checked*"
@@ -134,7 +138,7 @@ def test_confirmed_independence_lifts_the_asterisk(tmp_path):
     """Listing a source under independence_confirmed is the one place that lifts it."""
     def confirm(data):
         data["verification_rule"]["independence_confirmed"] = ["battlecatsinfo_xcheck"]
-        for item in data["columns"] + data["abilities"]:
+        for item in data["columns"] + data["abilities"] + data["enemy_abilities"]:
             item["independence_unproven"] = False
     load, path = _registry_copy(tmp_path, confirm)
     reg2 = load(path)

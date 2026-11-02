@@ -1,0 +1,103 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/stage_families.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "registry/stage_families.yml: per stage family, the battlecatsinfo category it pairs with, that category's labels, and the link to the game's map numbers (docs/ID_SCHEME.md).",
+  "properties": {
+    "families": {
+      "description": "One entry per published stage family.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "battlecatsinfo_category": {
+            "description": "battlecatsinfo stage category paired with the family by enemy lists.",
+            "examples": [
+              1
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "label_en": {
+            "description": "English name of the paired battlecatsinfo category.",
+            "examples": [
+              "Special Stages"
+            ],
+            "minLength": 1,
+            "type": "string",
+            "x-unit": null
+          },
+          "label_ja": {
+            "description": "Japanese name of the paired battlecatsinfo category.",
+            "examples": [
+              "イベントステージ"
+            ],
+            "minLength": 1,
+            "type": "string",
+            "x-unit": null
+          },
+          "label_source": {
+            "description": "URL of the line in battlecatsinfo's data/stage_scheme.json that names the category.",
+            "examples": [
+              "https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L13"
+            ],
+            "pattern": "^https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/[0-9a-f]{40}/data/stage_scheme.json#L[0-9]+$",
+            "type": "string",
+            "x-unit": null
+          },
+          "map_option_collection": {
+            "description": "N such that the game's map number of map m is N * 1000 + m; null when the link is UNKNOWN.",
+            "examples": [
+              1
+            ],
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "stage_family": {
+            "description": "Family code from the raw stage file names.",
+            "examples": [
+              "RS"
+            ],
+            "pattern": "^[A-Z]+$",
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "stage_family",
+          "battlecatsinfo_category",
+          "label_en",
+          "label_ja",
+          "label_source",
+          "map_option_collection"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this file's layout, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "families"
+  ],
+  "title": "Stage families",
+  "type": "object"
+}

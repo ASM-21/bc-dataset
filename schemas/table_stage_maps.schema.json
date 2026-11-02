@@ -1,0 +1,178 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/stage_maps.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One row per map of a stage family whose link to the game's map numbers is known, with its star levels and the enemy magnification at each (Map_option.csv). Columns: region, game_version, stage_family, map_index, star_count, star_1_magnification_pct, star_2_magnification_pct, star_3_magnification_pct, star_4_magnification_pct.",
+  "properties": {
+    "game_version": {
+      "description": "Game version of the source data.",
+      "examples": [
+        "14.7.0"
+      ],
+      "pattern": "^[0-9]+(\\.[0-9]+)+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "region": {
+      "description": "Region code.",
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "rows": {
+      "description": "The table rows, sorted by primary key.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "game_version": {
+            "description": "[single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name.",
+            "examples": [
+              "14.7.0"
+            ],
+            "pattern": "^[0-9]+(\\.[0-9]+)+$",
+            "type": "string",
+            "x-unit": null
+          },
+          "map_index": {
+            "description": "[single-source; cross-checked*; derived] Map number inside the family, as in stages.map_index. The game's own map number in Map_option.csv is the family's collection number times 1,000 plus this number.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "region": {
+            "description": "[single-source; single-source; derived] Region code: en, jp, kr or tw. Taken from the source folder name.",
+            "enum": [
+              "en",
+              "jp",
+              "kr",
+              "tw"
+            ],
+            "examples": [
+              "en"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "stage_family": {
+            "description": "[single-source; cross-checked*; derived] The family code, as in stages.stage_family.",
+            "examples": [
+              "RS"
+            ],
+            "pattern": "^[A-Z]+$",
+            "type": "string",
+            "x-unit": null
+          },
+          "star_1_magnification_pct": {
+            "description": "[single-source; cross-checked*; derived] Enemy magnification at star level 1, in percent: each enemy's magnification in a stage of this map is multiplied by this value / 100 at that star level. Empty when the map has fewer than 1 star levels.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": "pct"
+          },
+          "star_2_magnification_pct": {
+            "description": "[single-source; cross-checked*; derived] Enemy magnification at star level 2, in percent: each enemy's magnification in a stage of this map is multiplied by this value / 100 at that star level. Empty when the map has fewer than 2 star levels.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": "pct"
+          },
+          "star_3_magnification_pct": {
+            "description": "[single-source; cross-checked*; derived] Enemy magnification at star level 3, in percent: each enemy's magnification in a stage of this map is multiplied by this value / 100 at that star level. Empty when the map has fewer than 3 star levels.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": "pct"
+          },
+          "star_4_magnification_pct": {
+            "description": "[single-source; cross-checked*; derived] Enemy magnification at star level 4, in percent: each enemy's magnification in a stage of this map is multiplied by this value / 100 at that star level. Empty when the map has fewer than 4 star levels.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": "pct"
+          },
+          "star_count": {
+            "description": "[single-source; cross-checked*; source] How many star levels (difficulty levels of the map) the map has.",
+            "examples": [
+              0
+            ],
+            "minimum": 1,
+            "type": "integer",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "region",
+          "game_version",
+          "stage_family",
+          "map_index",
+          "star_count",
+          "star_1_magnification_pct",
+          "star_2_magnification_pct",
+          "star_3_magnification_pct",
+          "star_4_magnification_pct"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of the table schemas, SemVer.",
+      "examples": [
+        "1.3.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "table": {
+      "const": "stage_maps",
+      "description": "Table name.",
+      "examples": [
+        "stage_maps"
+      ],
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "table",
+    "region",
+    "game_version",
+    "rows"
+  ],
+  "title": "Table: Stage maps (stage_maps)",
+  "type": "object"
+}

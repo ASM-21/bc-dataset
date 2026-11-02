@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from .registry import Registry
 
-SCHEMA_VERSION = "1.2.0"
+SCHEMA_VERSION = "1.3.0"
 
 
 @dataclass(frozen=True)
@@ -62,12 +62,42 @@ CLEAN_TABLES: tuple[Table, ...] = (
           ("region", "stage_id", "line_index"),
           ((("region", "stage_id"), "stages", ("region", "stage_id")),
            (("region", "enemy_id"), "enemies", ("region", "enemy_id")))),
+    Table("stage_families", "Stage families",
+          "One row per published stage family, with battlecatsinfo's names for the stage group "
+          "it pairs with (single-source; see docs/ID_SCHEME.md).",
+          ("region", "stage_family")),
+    Table("stage_maps", "Stage maps",
+          "One row per map of a stage family whose link to the game's map numbers is known, with "
+          "its star levels and the enemy magnification at each (Map_option.csv).",
+          ("region", "stage_family", "map_index")),
+    Table("stage_restrictions", "Stage restrictions",
+          "One row per deployment rule in Stage_option.csv and stage it applies to: star level, "
+          "rarity, deploy limit, lineup row, cost range and unit group. Several rules can apply "
+          "to one stage; docs/ID_SCHEME.md says how they combine.",
+          ("region", "stage_id", "rule_index"),
+          ((("region", "stage_id"), "stages", ("region", "stage_id")),
+           (("region", "unit_group_id"), "unit_groups", ("region", "unit_group_id")))),
+    Table("unit_groups", "Unit groups",
+          "One row per unit group of Charagroup.csv that a stage rule can name: an allow list or "
+          "a deny list.",
+          ("region", "unit_group_id")),
+    Table("unit_group_members", "Unit group members",
+          "One row per unit group and unit in it.",
+          ("region", "unit_group_id", "unit_id"),
+          ((("region", "unit_group_id"), "unit_groups", ("region", "unit_group_id")),
+           (("region", "unit_id"), "units", ("region", "unit_id")))),
+    Table("enemy_abilities", "Enemy abilities",
+          "One row per enemy and ability or immunity, with the ability's parameters. Only "
+          "abilities in the registry's enemy_abilities list appear.",
+          ("region", "enemy_id", "ability"),
+          ((("region", "enemy_id"), "enemies", ("region", "enemy_id")),)),
 )
 
 TABLE_BY_NAME = {t.name: t for t in CLEAN_TABLES}
 
-KEY_ORDER = ("region", "game_version", "lang", "entity_type", "unit_id", "form", "enemy_id",
-             "stage_id", "line_index", "ability")
+KEY_ORDER = ("region", "game_version", "lang", "entity_type", "unit_group_id", "unit_id", "form",
+             "enemy_id", "stage_family", "map_index", "stage_id", "line_index", "rule_index",
+             "ability")
 
 # Metadata tables: (name, dtype, unit, description, example)
 COLUMNS_TABLE = (
@@ -77,7 +107,8 @@ COLUMNS_TABLE = (
      "DataLocal/unitNNN.csv"),
     ("raw_index", "integer", None, "0-based index in a raw row; empty for derived columns.", 0),
     ("transform", "string", None,
-     "How the raw value becomes the clean value: raw, x2, div4, flag or derived.", "raw"),
+     "How the raw value becomes the clean value: raw, x2, minus2, div4, flag, zero_null, "
+     "star_level or derived.", "raw"),
     ("dtype", "string", None, "integer, boolean or string.", "integer"),
     ("unit", "string", None, "frames, seconds, cost, percent or none.", "none"),
     ("meaning", "string", None, "One sentence on what the column means.",
@@ -155,6 +186,20 @@ def nullable_columns(table: str) -> set[str]:
     if table == "unit_form_abilities":
         return {"chance_pct", "duration_frames", "level", "value_pct", "threshold_pct",
                 "distance_min", "distance_width"}
+    if table == "stage_maps":
+        return {"star_2_magnification_pct", "star_3_magnification_pct",
+                "star_4_magnification_pct"}
+    if table == "stage_restrictions":
+        return {"star_level", "rarity_mask", "deploy_limit", "cost_min", "cost_max",
+                "unit_group_id"}
+    if table == "enemy_abilities":
+        return set(ENEMY_ABILITY_PARAMS)
     if table == "_columns":
         return {"raw_file", "raw_index"}
     return set()
+
+
+# Parameter columns of enemy_abilities, in table order (see registry enemy_abilities).
+ENEMY_ABILITY_PARAMS = ("chance_pct", "duration_frames", "level", "value_pct", "threshold_pct",
+                        "distance_min", "distance_width", "distance_max", "distance", "count",
+                        "hit_points")

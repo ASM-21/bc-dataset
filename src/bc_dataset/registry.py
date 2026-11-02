@@ -133,6 +133,7 @@ class Registry:
     raw: dict[str, Any]
     columns: tuple[Column, ...]
     abilities: tuple[Ability, ...]
+    enemy_abilities: tuple[Ability, ...] = ()
 
     def table_columns(self, table: str) -> list[Column]:
         return [c for c in self.columns if c.table == table]
@@ -148,6 +149,25 @@ class Registry:
                 if c.table == table and c.raw_file == raw_file and c.raw_index is not None]
 
 
+STAGE_FAMILIES_FILE = "stage_families.yml"
+
+
+def stage_families(registry: Registry) -> dict[str, dict[str, Any]]:
+    """stage_family -> entry of registry/stage_families.yml (labels and map number link, D-44)."""
+    path = registry.path.parent / STAGE_FAMILIES_FILE
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    out: dict[str, dict[str, Any]] = {}
+    for entry in data["families"]:
+        if entry["stage_family"] in out:
+            raise RegistryError(f"{path.name}: family {entry['stage_family']} is listed twice")
+        out[entry["stage_family"]] = entry
+    links = [e["map_option_collection"] for e in out.values()
+             if e["map_option_collection"] is not None]
+    if len(links) != len(set(links)):
+        raise RegistryError(f"{path.name}: two families share one map_option_collection")
+    return out
+
+
 def load(path: Path = DEFAULT_PATH) -> Registry:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     columns = tuple(
@@ -161,15 +181,19 @@ def load(path: Path = DEFAULT_PATH) -> Registry:
         )
         for e in data["columns"]
     )
-    abilities = tuple(
-        Ability(
-            ability=a["ability"], kind=a["kind"], meaning=a["meaning"], present=a["present"],
-            when=a.get("when"), params=a["params"], status=a["status"],
-            verification=a["verification"], sources=tuple(a["sources"]),
-            independence_unproven=a["independence_unproven"],
+    def _abilities(key: str) -> tuple[Ability, ...]:
+        return tuple(
+            Ability(
+                ability=a["ability"], kind=a["kind"], meaning=a["meaning"],
+                present=a["present"], when=a.get("when"), params=a["params"],
+                status=a["status"], verification=a["verification"],
+                sources=tuple(a["sources"]), independence_unproven=a["independence_unproven"],
+            )
+            for a in data.get(key) or []
         )
-        for a in data["abilities"]
-    )
+
+    abilities = _abilities("abilities")
+    enemy_abilities = _abilities("enemy_abilities")
     seen: set[tuple[str, str]] = set()
     for c in columns:
         key = (c.table, c.name)
@@ -182,7 +206,7 @@ def load(path: Path = DEFAULT_PATH) -> Registry:
                 "columns may be listed as table columns (unknown ones go under not_published)")
         if not c.sources:
             raise RegistryError(f"{c.table}.{c.name} has no sources")
-    for item in list(columns) + list(abilities):
+    for item in list(columns) + list(abilities) + list(enemy_abilities):
         allowed = highest_label(data, item.sources)
         if LABEL_RANK[item.verification] > LABEL_RANK[allowed]:
             label = getattr(item, "name", None) or getattr(item, "ability", "")
@@ -195,7 +219,9 @@ def load(path: Path = DEFAULT_PATH) -> Registry:
             raise RegistryError(
                 f"{label} has independence_unproven {item.independence_unproven}, but the "
                 f"recorded rule gives {want} (verification_rule in registry/columns.yml, D-41)")
-    names = [a.ability for a in abilities]
-    if len(names) != len(set(names)):
-        raise RegistryError("duplicate ability key in registry")
-    return Registry(path=path, raw=data, columns=columns, abilities=abilities)
+    for group in (abilities, enemy_abilities):
+        names = [a.ability for a in group]
+        if len(names) != len(set(names)):
+            raise RegistryError("duplicate ability key in registry")
+    return Registry(path=path, raw=data, columns=columns, abilities=abilities,
+                    enemy_abilities=enemy_abilities)
