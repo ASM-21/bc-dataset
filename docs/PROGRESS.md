@@ -1,6 +1,15 @@
-Status: STAGE 2 COMPLETE
+Status: STAGE 3 COMPLETE
 
 # Progress
+
+## Stage 3 audit 3 (increment 2), complete on 2026-11-03
+
+- Verdict: ship after the listed fixes (all committed). Details: docs/AUDIT.md, section "Audit 3: increment 2".
+- Findings: 0 blockers, 2 major, 5 minor. Fixed: A3-M2 (a newer Map_option.csv layout passed every gate with wrong star values; da0528e), A3-M1 (the keys carrying the single-source map link were labelled cross-checked*; README counts now 108 and 174; e8db5f2), A3-m1 and A3-m2 (README wording and claim markers; 0818d9e). Open: A3-m3 (no range or changed-share gate on the new tables), A3-m4 (RB and EX links rest on 1 and 2 informative maps), A3-m5 (unused claim producer warnings).
+- 20 random records (seed 20261102, 14 from the new tables or star_code) re-derived from raw BCData at ce139aac: 20 of 20 match. Both battlecatsinfo check files reproduced exactly.
+- `make verify` and `make ship-check` pass from a fresh clone of 0818d9e.
+- Next: the checks under "Needs a browser or a human" in docs/AUDIT.md (Audit 3); Andrew's decision on whether bc-counters may key restriction logic on the single-source map link.
+- Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md and docs/AUDIT.md (Audit 3). Apply Andrew's decisions on the open audit items."
 
 ## Stage 2 increment 2 (started 2026-11-02)
 

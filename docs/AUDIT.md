@@ -1,3 +1,193 @@
+# Audit 3: increment 2
+
+Audit dates: 2026-11-02 to 2026-11-03, with one pause for a usage limit. Run by a fresh session that did not build this repo or its increments. Audited: the whole repo at `eb96afa`, with weight on the post-audit relabel `96f3120..04eb5bc` (D-41: `independence_unproven` per column, shown as `cross-checked*`) and the second Stage 2 increment `04eb5bc..eb96afa` (`stage_restrictions`, `stage_maps`, `stage_families`, `unit_groups`, `unit_group_members`, `enemy_abilities`, `enemies.star_code`; table schema 1.3.0). Every "done", "verified", "accurate" and "passes" claim was treated as unverified. docs/DECISIONS.md, docs/PROGRESS.md and the earlier audits were read only after the checks in sections A3-1 to A3-5 were done.
+
+## Summary
+
+**Verdict: ship after the listed fixes.** All four fixes are committed (da0528e, e8db5f2, 0818d9e). No blocker is open. Publishing stays off (D-3), so nothing wrong reached users.
+
+| Severity | Found | Fixed in this audit | Left open |
+|---|---|---|---|
+| Blocker | 0 | 0 | 0 |
+| Major | 2 | 2 | 0 |
+| Minor | 5 | 2 | 3 |
+
+Top risks:
+1. **The keys that carry the single-source map link were labelled `cross-checked*` (A3-M1, fixed).** D-44, the ACCURACY caveat `map-link-single-source` and the README all say that which family a restriction or star list belongs to rests on battlecatsinfo alone. The registry still labelled `stage_restrictions.stage_id`, `stage_maps.stage_family` and `stage_maps.map_index` `cross-checked*`, and `_columns` and the schemas carried that label to users and to bc-counters. They are now single-source; the README counts moved from 111 to 108 (`cross-checked*`) and 171 to 174 (single-source).
+2. **A newer Map_option.csv layout would have been published silently (A3-M2, fixed).** With one extra cell inserted at index 2, the layout BCU has read since b0eeed9, the build and every validation gate passed and published `star_1_magnification_pct` as 0 for every map. The build now stops on any Map_option.csv line that does not have 17 cells.
+3. **The family-to-map-number link stays single-source and thin for two families (A3-m4, open).** RB rests on one informative map and EX on two. bc-counters will build on it. BCU's own collection table agrees with all nine links, but D-44 is right that BCU does not tie its folder codes to the file families in code, so it does not count.
+
+The data held up. 20 of 20 randomly drawn records (14 from the new tables or `star_code`) match the raw files. An independent count of `stage_restrictions` rows from the raw files gives 1,410 in every region, as published. The two committed battlecatsinfo check files were reproduced exactly.
+
+## A3-1. Fresh clone: make verify and make ship-check
+
+Method: `git clone` of the local repo into /home/claude/scratch/audit3-bc-dataset/, then `make verify` and `make ship-check` there.
+
+| Commit | `make verify` | `make ship-check` |
+|---|---|---|
+| `eb96afa` (as handed over) | exit 0. ruff clean; registry schemas current; pytest 331 passed, 3 skipped (no golden cases; two template-only tests); validate_schemas ok (23 schemas, 76 files); dictionary current; claims ok (295 markers, 12 caveats); examples ok (4 commands); social preview ok. It prints 185 "producer is not used by any marker" warnings (A3-m5). | exit 0, "ready to ship" |
+| `0818d9e` (after the fixes) | exit 0, 333 passed, 3 skipped; claims ok (297 markers, 12 caveats) | exit 0, "ready to ship" |
+
+Real data, beyond `make verify`:
+- My own blobless, sparse clone of https://github.com/fieryhenry/BCData at `ce139aac` (folders `14.7.0en`, `14.7.0kr`, `14.7.0tw`, `15.0.0jp`), with a hand-written fetch_manifest.json, built with `bc-dataset build`. Row counts equal the README in every region and table. `validate --state data/state` passed every gate.
+- Two builds from that input were byte-identical (`diff -r`, no differences at all).
+- `bc-dataset crosscheck --input` against my clone of battlecatsinfo at `4baf8c1b` reproduced registry/checks/battlecatsinfo_crosscheck.yml and battlecatsinfo_stage_crosscheck.yml exactly, including `map_links`.
+
+## A3-2. Spec acceptance criteria
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | `make verify` passes from a fresh clone using fixtures only | Met | Section A3-1 |
+| 2 | Every clean column has a registry entry with sources and a status; the dictionary is generated from it | Met | A scratch script read the header of every CSV in my real build and the `ability` values of both ability tables: 0 columns or abilities without a registry entry. `bc-dataset schemas --check` and `tools/data_dictionary.py --check` pass |
+| 3 | No raw unmapped numeric columns are published | Met | Same script; the `registry` gate passes on the real build |
+| 4 | Output is deterministic and hash-verified | Met for one fetch | Byte-identical builds; `release` writes SHA-256 per zip into LATEST.json |
+| 5 | The release workflow runs against fixtures in a dry-run mode and produces the assets locally | Met locally | `make fixtures-run` packages `en-0.1.0` and `jp-0.1.1` |
+| 6 | Every README number is produced by `make claims` | Partly met | `tools/claims.py --lint-numbers`: two new loose output numbers ("9 families", "9 of the 18 stage families") were fixed (A3-m2). The older loose numbers (exit codes, "30 seconds", "20-row samples", "`unit_id` 0", licence versions) remain, as left by D-39 |
+| 7 | The final report lists confirmed, single-source and unknown counts per column group | Met | docs/STAGE2_REPORT.md, "Increment 2", with claim markers per table; the markers moved with A3-M1 |
+
+Spec section 8 also asks for per-column value-range checks. The new tables have schema minimums (0) but no range or changed-share gate (A3-m3).
+
+## A3-3. Twenty random records, re-derived by hand
+
+Method:
+- Seed `20261102`, Python `random.Random(seed)`, script /home/claude/scratch/audit3-bc-dataset/scripts/sample.py. Plan: 4 `stage_restrictions`, 3 `stage_maps`, 1 `unit_groups`, 1 `unit_group_members`, 3 `enemy_abilities`, 1 `enemies` row with a non-zero `star_code`, 1 `enemies` row drawn from all, then one row each of `unit_form_stats`, `unit_form_abilities`, `enemy_stats`, `stages`, `stage_spawns` and `names`: 14 of 20 from the new tables or `star_code`. Each draw picks a region with `rng.choice` over the sorted codes, then a row with `rng.randrange` over that region's CSV in my build from `ce139aac`.
+- Each value was read from the raw files with index meanings from my own reading of BCU at `8920447e` (Limit.java lines 17 to 42, PackData.java lines 118 to 130, DataEnemy.java lines 25 to 200, DataUnit.java lines 25 to 75, Stage.java lines 196 to 253) and, for Map_option.csv, BCU at `c84cc611` (MapColc.java lines 103 to 115). The family to map-number link is the one in registry/stage_families.yml (D-44); BCU's collection table (MapColc.java lines 52 to 70) gives the same numbers for all nine families.
+
+| # | Region | Table | Key | Raw source | Result |
+|---|---|---|---|---|---|
+| 1 | en | stage_restrictions | RN-041-00, rule 0 | Stage_option.csv `41,3,-1,6,0,0,0,0,0,`; 6 files stageRN041_* | star_level 4, whole map, rarity_mask 6, other limits empty: match |
+| 2 | jp | stage_restrictions | RA-053-07, rule 0 | `24053,0,-1,0,1,0,0,0,0,`; stageRA053_07.csv exists | star_level 1, deploy_limit 1: match |
+| 3 | tw | stage_restrictions | RA-025-09, rule 0 | `24025,0,-1,0,10,0,0,0,0,` | star_level 1, deploy_limit 10: match |
+| 4 | jp | stage_restrictions | RNA-002-05, rule 0 | `13002,3,-1,6,0,0,0,0,0,` | star_level 4, rarity_mask 6: match |
+| 5 | tw | stage_maps | RC 190 | Map_option.csv `2190,1,100,150,200,300,...` | star_count 1, star 1 100, stars 2 to 4 empty: match |
+| 6 | jp | stage_maps | RS 226 | `1226,1,100,150,200,300,...` | star_count 1, 100: match |
+| 7 | tw | stage_maps | RS 60 | `1060,3,100,150,200,300,...` | star_count 3, 100/150/200, star 4 empty: match |
+| 8 | jp | unit_groups | 9 | Charagroup.csv `9,stage_restriction_charagroup_9,0,0` | allow: match |
+| 9 | en | unit_group_members | group 1, unit 254 | `1,...,0,249,250,...,254,...` | member: match |
+| 10 | en | enemy_abilities | 730 knockback | t_unit.csv row 730, cell 20 = 100 | chance 100: match |
+| 11 | en | enemy_abilities | 582 surge_immune | cell 85 = 1 | present: match |
+| 12 | en | enemy_abilities | 83 wave | cells 27, 28 = 15, 7; cell 86 = 0 (not mini-wave) | chance 15, level 7: match |
+| 13 | tw | enemies | 417 | cell 69 = 1, cell 18 = 1 | star_code 1, trait_alien: match |
+| 14 | en | enemies | 440 | cell 69 = 0; cells 10, 13, 14, 17, 18, 19 = 1 | star_code 0 and all 15 traits: match |
+| 15 | en | unit_form_stats | 336 form 0 | unit337.csv row 1 | all 26 values (tba 110 x2, recharge 2000 x2, attack 2 = cell 59, alien and zombie targets): match |
+| 16 | en | unit_form_abilities | 363 form 0 knockback | unit364.csv row 1, cell 24 = 50 | match |
+| 17 | tw | enemy_stats | 127 | t_unit.csv row 127 | all 15 values: match |
+| 18 | kr | stages | RS-396-00 | stageRS396_00.csv line 2 `4200,2000,1,1,1015,4,0,...` | width, base hp, max enemies, no base enemy, no time limit: match |
+| 19 | jp | stage_spawns | RSR-013-03 line 1 | `49,1,80,1,1,100,3,3,0,300` | enemy 47, count 1, times x2, trigger 100, layers 3/3, magnification 300 both: match |
+| 20 | kr | names | RCA-012-05 | StageName_RCA_ko.csv line 13, field 6 | "대결! PART.6": match |
+
+20 of 20 match. One side observation backs the 0-based unit IDs in Charagroup.csv (D-6): group 9's only member is 0, which would not be a unit under a 1-based reading.
+
+Whole-table check: /home/claude/scratch/audit3-bc-dataset/scripts/rules.py counts, from the raw files alone, one row per Stage_option.csv rule of the nine linked collections and per stage file it applies to: 1,410 in each region, equal to the published tables.
+
+## A3-4. Headline claims, with the analyst choices varied
+
+| Claim (README) | Choices it depends on | Varied how | Survives? |
+|---|---|---|---|
+| Row counts per table and region | The fetch, the file-name pattern, the link | Rebuilt from my own clone; recounted restrictions independently | Yes |
+| Label counts (`cross-checked*` 111, single-source 171) | Which columns rest on the map link | Applied D-44's own statement to the key columns | **No.** 108 and 174 after A3-M1 |
+| Stage restrictions and star levels for the 9 linked families, which hold every rule outside the main chapters (D-43) | Collections 3 and 22 are main chapters | Counted Stage_option.csv by collection: only 3 (129 rules) and 22 (144) are unlinked in EN. BCU Limit.java lines 20 to 26 maps 22000 to 22002 to main-chapter maps 3015 to 3017 | Yes |
+| The nine links themselves (D-44) | Candidate rule, at least 1 informative map, at least 90% of maps agreeing | Informative at least 3: EX (2) and RB (1) drop out. Share 100%: RC (261 of 263) and RS (410 of 412) drop out. Compared with BCU's collection table: all nine agree, and the nine unlinked families map to collections with no Stage_option.csv rules | Holds under the recorded rule; sensitive to it (A3-m4) |
+| Rules agree 100.0% per column on 304 rules; star levels 99.6% to 100.0% | That agreement is evidence | The link is chosen as the map numbers where these same rows agree with battlecatsinfo, and battlecatsinfo stores the raw rule cells as they are | Evidence for the cell reading only, not for the link (A3-m1, fixed in the README) |
+| Star columns read from cell 2 on (D-45) | The file layout | BCU b0eeed9 moved every index by one; the 14.7.0 and 15.0.0 files have 17 cells per line and a header naming cell 2 `星1倍率` | Yes for these files. A newer layout passed every gate (A3-M2, fixed) |
+| Enemy abilities 100.0% presence and parameters | Presence rules, the wave and surge selector cells (86, 102) | Read BCU DataEnemy.java for every index; checked that warp's two distances are equal for all 21 warp enemies (EN and JP), as D-47 says | Yes, with the D-41 asterisk |
+| Unit and enemy stat agreement, stage pairing 5,097 and 5,065 | battlecatsinfo commit, ID scheme | Reproduced from scratch; varied in audits 1 and 2 | Yes |
+
+## A3-5. Legal and content sweep
+
+- Assets: none. Tracked file types are csv, json, py, md, yml, a few txt and tsv (SYNTHETIC fixtures), one png (the social preview). No raw game file is committed; every `samples/` CSV has at most 20 rows. The largest file is registry/columns.yml (316 KB, allowed by exact path under D-52; quoted source lines, no data dump).
+- New text from upstream: Japanese header lines of Stage_option.csv, Map_option.csv and Charagroup.csv quoted in the registry, and battlecatsinfo's family labels (MIT). Names and column headers only, no descriptions.
+- Secrets and personal data: none found (`git grep` for tokens, keys, private keys, password assignments, the maintainer's personal email address and employer).
+- Commit author: all 39 commits at `eb96afa`, and the three audit commits, use `Andrew Morrissey <77601626+ASM-21@users.noreply.github.com>` as author and committer.
+- Non-affiliation text: verbatim in README.md and NOTICE. docs/TAKEDOWN.md: present and plain.
+- NOTICE: BCData (both), BCU (with the extra `c84cc611` citation, D-45), nyanko, battlecatsinfo, the wiki, PONOS game data, the font, Python packages, each with a licence status.
+- Copying check against the upstreams named in docs/RECON.md:
+  - `build.stage_rows` against BCU Stage.java lines 196 to 253: the same rules (minus 2, x2, the swap, the default magnification, the base line), as they must be, but a different structure: registry-driven cell reading, named variables, no `SCDef` arrays, no reverse ordering. Not copied.
+  - `build.stage_restriction_rows` against BCU Limit.java and Stage.getLim: BCU stores rules on map objects and filters at use time; this repo expands rules to stage rows with a position index. Not copied.
+  - `crosscheck.map_links`: no upstream counterpart. Original.
+
+## A3-6. Statuses against their evidence, and the decisions D-41 to D-52
+
+- verified-in-game: 0 claimed, tests/golden/ holds only README.md. Consistent.
+- cross-checked (no asterisk): 0. Consistent.
+- `cross-checked*`: every entry cites both counted sources (`bcu`, `battlecatsinfo_xcheck`), and the loader recomputes the label and the asterisk (tests/test_registry.py). The shared origin is exactly what the asterisk declares (D-41): battlecatsinfo reads the same raw files and its independence from BCU is not shown. That is not a new finding.
+- Against the rule's intent: three keys whose value is the single-source link were `cross-checked*` (A3-M1). Their own registry notes said "single-source". Fixed.
+- **D-44 (link on battlecatsinfo alone):** the conclusion, single-source, is sound. The evidence reproduces exactly. BCU's `idmap` (MapColc.java lines 52 to 70) gives the same nine numbers, but its keys are BCU's asset folder codes, and only folder N is tied to stageRN files in code (line 93); for RNA (BCU "A", 13) and RA (BCU "RA", 24) the codes do not follow the file names. So BCU agrees but does not count. The defect was that the labels did not follow D-44.
+- **D-45 (BCU at c84cc611):** sound. `git log` of BCU shows c84cc611 ("support 15.1", 2026-01-13) is the parent of b0eeed9 ("fix stage data parsing"), whose diff moves the star list from `strs[2 + i]` to `strs[3 + i]` and adds an abyss flag at cell 2. The files at `ce139aac` have 17 cells per line and the header `stageID,星解放,星1倍率,...`. NOTICE and the registry record the second pin. Missing piece: nothing enforced the layout (A3-M2).
+- D-46 to D-52: checked where they make factual claims (collections 3 and 22, group types 0 and 2 with type 3 left out, star_code 0 to 4, warp distances equal, row counts). No contradiction found.
+- Post-audit relabel `96f3120..04eb5bc`: `_columns` carries `independence_unproven` and `verification_shown`; every `cross-checked` entry has the asterisk; schema descriptions and the dictionary show it.
+
+## A3-7. Docs
+
+- `make examples` runs all 4 console examples. `make claims` writes 297 markers; `--lint-numbers` passes as warnings only.
+- Absolute words: "accurate" appears only in the heading "How accurate it is"; "verified" only in label names and "not verified"; "complete" only as a section heading in ACCURACY. Scoped.
+- ID_SCHEME's "none of them has a Stage_option.csv rule" was confirmed (A3-4). The README's "no stage restrictions or star levels for 9 of the 18 families" implied missing restrictions; reworded (A3-m2).
+
+## A3-8. CLI
+
+No site. `bc-dataset --help` and each subcommand's help show examples and exit codes. Error paths: missing input (exit 2, what, why, what to do), missing build folder for `validate` and `release` (exit 2), Forgejo source (exit 3, D-2, D-38), unknown subcommand (argparse, exit 2), `golden` with no cases (exit 0, says how to record one). The new layout error (A3-M2) prints the same three-part message with exit 2. No stack traces.
+
+## A3 findings
+
+### Blocker
+
+None.
+
+### Major
+
+**A3-M1. Keys that carry the single-source map link were labelled cross-checked\*. Fixed in e8db5f2.**
+- Evidence: registry/columns.yml at `eb96afa` had `verification: cross-checked`, `independence_unproven: true` for `stage_restrictions.stage_id` (its note: "so this key is single-source"), `stage_maps.stage_family` and `stage_maps.map_index` (its note: "The link from a family to its collection number is single-source"). D-44 says "Label: single-source"; ACCURACY's caveat says these keys "are single-source"; the README says the family "rests on battlecatsinfo alone". `_columns`, the schemas and the data dictionary showed `cross-checked*`, which is what bc-counters reads.
+- Why it passed: the loader only checks that a label is not higher than the cited source ids allow; the entries cite BCU for the arithmetic (collection x 1,000 + map) and battlecatsinfo for the link.
+- Reproduce: `grep -n -A3 "name: stage_id" registry/columns.yml` at `eb96afa`, then read D-44.
+- Fix: the three entries are single-source, with notes; ACCURACY row corrected; schemas, dictionary, samples' `_versions`, LATEST.json and claims regenerated (README: 108 and 174). Test `test_keys_that_rest_on_the_map_link_are_single_source`.
+
+**A3-M2. A newer Map_option.csv layout passed every gate with wrong star values. Fixed in da0528e.**
+- Evidence: a copy of `14.7.0en` with one cell inserted at index 2 of every Map_option.csv line (BCU b0eeed9's layout) built with exit 0 and passed `validate --state data/state`; `stage_maps.csv` showed `star_1_magnification_pct` 0 for every map. The live upstream (Forgejo, D-2) is past 15.1, so this would bite the first build from newer data.
+- Reproduce: /home/claude/scratch/audit3-bc-dataset/layouttest (made by a 10-line script in this audit), `bc-dataset build --input layouttest --out x --state data/state`.
+- Fix: `MAP_OPTION_CELLS = 17` in src/bc_dataset/build.py; the build stops with exit 2 and names D-45 when a line has another count. MAINTAINING notes it. Test `test_a_newer_map_option_layout_fails_the_build`, which fails on the old code.
+
+### Minor
+
+**A3-m1. The README offered the rule and star agreement as evidence without saying it cannot back the link. Fixed in 0818d9e.** The link rule picks the map number where Stage_option.csv rules and star lists equal battlecatsinfo's map rows, so the published agreement (100.0% on 304 rules, 99.6% to 100.0% on stars) is high partly by construction, like the per-line spawn figure in audit 2 (A2-m3). The README now says these figures show the cells were read right, not the link.
+
+**A3-m2. Loose numbers and a misleading line in the README. Fixed in 0818d9e.** "9 families" and "9 of the 18 stage families" were not claim markers, and "no stage restrictions or star levels for 9 of the 18 stage families" suggested restrictions were missing; those families have no Stage_option.csv rules in these files. Both counts are claim markers now (new producer `links-<region>-unknown-count`), and the line says what is missing. Covered by `make verify` (claims check).
+
+**A3-m3. No value-range or changed-share gate on the new tables. Open.** Spec section 8 asks for per-column range checks. `stage_maps` star values have a schema minimum of 0, and the fingerprint gate covers only units, unit_form_stats and enemy_stats. A3-M2's guard closes the known layout case, not a mislabelled index in general. Left open because setting thresholds is a design choice that belongs with A2-m4 and OQ-22 (D-42); recommended: add `stage_maps`, `stage_restrictions` and `enemy_abilities` to that plan.
+
+**A3-m4. Two of the nine links rest on very few informative maps. Open.** RB on 1 map, EX on 2 (`map_links`). Under a stricter but reasonable rule (at least 3 informative maps) both drop out; under a 100% share rule RC and RS drop out. Everything else in the link evidence is consistent, and BCU's collection table agrees with all nine. Left open: the rule is a recorded analyst choice (D-44) and the label is now single-source. A human check (below) would settle it.
+
+**A3-m5. 185 unused claim producers print a warning on every `make verify`. Open.** The per-region cross-check producers for columns no doc quotes. Harmless, but the noise hides real warnings. Left open as cosmetic; prune or silence in a later session.
+
+## A3 fixes
+
+| Finding | Commit | Test |
+|---|---|---|
+| A3-M2 Map_option.csv layout guard | da0528e | tests/test_stage_options.py::test_a_newer_map_option_layout_fails_the_build |
+| A3-M1 link keys single-source; counts 108 and 174 | e8db5f2 | tests/test_stage_options.py::test_keys_that_rest_on_the_map_link_are_single_source |
+| A3-m1, A3-m2 README wording and claim markers | 0818d9e | claims check in `make verify` |
+
+After the fixes, `make verify` (333 passed, 3 skipped) and `make ship-check` pass from a fresh clone of `0818d9e`.
+
+## Needs a browser or a human
+
+The wiki and the game were out of reach. Each check below compares this dataset with the Miraheze wiki (or the game) and settles part of the link (A3-m4) or a new column.
+1. **RN map 41, Legendary Stories (EN 14.7.0).** Stages "Cubist Crimes" to "Atrocious Deco" (`RN-041-00` to `-05`). This dataset says: at 4 stars (crowns) only, a rarity restriction with mask 6, whole map. Compare with the restriction the wiki or game shows for those stages at 4 crowns, and at 1 to 3 crowns (none expected).
+2. **RA map 53, Gauntlets (JP map name 決闘チャレンジ; EN "Duel on the Prarie" stages).** This dataset says: deploy limit 1 at 1 star, every stage. Compare.
+3. **RB (Catamin Stages), the family whose link rests on one informative map.** Its only rule: `RB-016-00`, at 1 star, rarity mask 49 (EN `stage_restrictions`). Compare with the wiki's restriction for that Catamin stage.
+4. **RS map 60 (EN), Valentine vs White Day (old).** This dataset says 3 star levels at 100%, 150%, 200%. Compare with the wiki's crown magnifications.
+5. **Unit group 9 (allow list with only `unit_id` 0, the Cat) and group 1 (allow, 10 units from 249).** Group 9 is used by `RC-209-00`, group 1 by `RC-078-00` and following (EN). Compare the wiki's restriction text for those stages.
+6. **Enemy 417 (`star_code` 1, alien).** Check on the wiki that this enemy is a starred alien.
+7. **Andrew's decision:** whether bc-counters may key restriction logic on a single-source link (STAGE2_REPORT, Increment 2, section 5), now that the labels say so.
+
+## How to reproduce this audit's data checks
+
+All in /home/claude/scratch/audit3-bc-dataset/ (scratch, not committed):
+- `up/bcdata` (BCData at `ce139aac`, sparse), `up/bcu` (BCU, blobless, checked out at `8920447e`), `up/bci` (battlecatsinfo at `4baf8c1b`).
+- `input/fetch_manifest.json` points `bc-dataset build` at `up/bcdata`; `tables/` is the build.
+- `scripts/sample.py` (seed 20261102) wrote `sample.jsonl`; `scripts/trow.py` prints t_unit.csv cells; `scripts/rules.py` recounts `stage_restrictions` rows from raw.
+- `layouttest/` is the shifted Map_option.csv case for A3-M2.
+- `xc.yml` and `xcs.yml` are the reproduced check files (equal to the committed ones).
+
 # Audit 2: increment
 
 Audit date: 2026-10-30 to 2026-10-31. Run by a fresh session that did not build this repo or its increment. Audited: the whole repo at `0826af2`, with weight on the Stage 2 increment `11d0a55..0826af2` (tables `stages` and `stage_spawns`, stage names in `names`, the recorded source rule D-29, and the fixes claimed for the first audit's findings). Every "done", "verified", "accurate" and "passes" claim was treated as unverified. docs/DECISIONS.md, docs/PROGRESS.md and the first audit below were read only after the checks in sections 1 to 5 were done.
