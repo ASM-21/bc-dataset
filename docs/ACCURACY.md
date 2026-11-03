@@ -20,7 +20,7 @@ Registry status (spec label): **confirmed** needs two sources and a recorded wik
 
 ## Status table
 
-Counts over all <!-- claim:column-count -->200<!-- /claim --> columns, <!-- claim:ability-count -->47<!-- /claim --> unit abilities and <!-- claim:enemy-ability-count -->35<!-- /claim --> enemy abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->111<!-- /claim -->, single-source <!-- claim:verification-single-source -->171<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
+Counts over all <!-- claim:column-count -->200<!-- /claim --> columns, <!-- claim:ability-count -->47<!-- /claim --> unit abilities and <!-- claim:enemy-ability-count -->35<!-- /claim --> enemy abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->108<!-- /claim -->, single-source <!-- claim:verification-single-source -->174<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
 
 | Column group | Table | Verification | Basis | Numeric check against battlecatsinfo |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ Counts over all <!-- claim:column-count -->200<!-- /claim --> columns, <!-- clai
 | star_level, applies_to_whole_map, rarity_mask, deploy_limit, first_row_only, cost_min, cost_max, unit_group_id | stage_restrictions | cross-checked\* (value); the stage_id link is single-source | derived (raw 0 becomes empty; star level counted from 1) | JP: <!-- claim:rules-jp-range -->100.0%<!-- /claim --> per column on <!-- claim:rules-jp-compared -->304<!-- /claim --> rules of <!-- claim:rules-jp-maps -->276<!-- /claim --> maps (EN <!-- claim:rules-en-range -->100.0%<!-- /claim -->) |
 | stage_id, rule_index | stage_restrictions | single-source | derived (map-number link, D-44) | link evidence: `map_links` in the stage check file |
 | unit_group_id, list_type; unit_group_id, unit_id | unit_groups, unit_group_members | cross-checked\* | source; list type derived (0 allow, 2 deny) | JP: type <!-- claim:groups-jp-type -->9 of 9<!-- /claim --> groups, members <!-- claim:groups-jp-members -->8 of 9<!-- /claim --> (the other group has one more unit in battlecatsinfo's newer data) |
-| stage_family, map_index | stage_maps | cross-checked\* (family), single-source (map link) | derived | as for stages |
+| stage_family, map_index | stage_maps | single-source (they place a star list on a family's map through the map-number link, D-44; audit 3, A3-M1) | derived | link evidence: `map_links` in the stage check file |
 | label_en, label_ja | stage_families | single-source | derived (battlecatsinfo's category names, D-49) | the label is battlecatsinfo's own; not compared |
 
 Every column group with a numeric check agrees on almost every row. The largest gaps are plus-level caps, form counts and a few stages, where battlecatsinfo's newer game version is the likely cause (OQ-11, not verified). Stage spawn lines are compared only for stages whose enemy lists match; <!-- claim:stagecheck-jp-stages_with_different_enemy_lists -->32<!-- /claim --> JP stages have different enemy lists and are counted, not compared line by line.

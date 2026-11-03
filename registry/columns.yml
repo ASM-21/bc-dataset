@@ -3630,9 +3630,10 @@ columns:
       map number per map equal battlecatsinfo''s map rows for the paired category, and no other number
       does as well (rule in docs/ID_SCHEME.md)'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
-  notes: ''
+  verification: single-source
+  independence_unproven: false
+  notes: Which family a star list belongs to rests on the map-number link, which is single-source
+    (battlecatsinfo values only; D-44), so this key is single-source (audit 3, A3-M1).
 - table: stage_maps
   name: map_index
   raw_file: null
@@ -3659,8 +3660,8 @@ columns:
     path: registry/stage_families.yml
     showed: map_option_collection per linked family
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: The link from a family to its collection number is single-source (D-44).
 - table: stage_maps
   name: star_count
@@ -3940,8 +3941,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
     showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: The family to collection-number link is single-source (battlecatsinfo values only; D-44), so
     this key is single-source.
 - table: stage_restrictions

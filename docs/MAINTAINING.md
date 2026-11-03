@@ -150,7 +150,7 @@ Labels follow one recorded rule: `verification_rule.independent_sources` at the 
 
 ### Map_option.csv layout (D-45)
 
-The files at ce139aac use the older Map_option.csv layout, where the star list starts at cell 2. Game data from early 2026 on has one more cell before it (BCU commit b0eeed9 moved every index by one). When the source moves to newer data, check the file's header line, move the `stage_maps` raw indices in registry/columns.yml to the new cells, cite BCU at 8920447e or later for them, and rebuild; the star comparison with battlecatsinfo will drop sharply if the indices are wrong.
+The files at ce139aac use the older Map_option.csv layout, where the star list starts at cell 2. Game data from early 2026 on has one more cell before it (BCU commit b0eeed9 moved every index by one). When the source moves to newer data, check the file's header line, move the `stage_maps` raw indices in registry/columns.yml to the new cells, cite BCU at 8920447e or later for them, and rebuild; the star comparison with battlecatsinfo will drop sharply if the indices are wrong. The build stops if a Map_option.csv line does not have the 17 cells of the older layout (`MAP_OPTION_CELLS` in src/bc_dataset/build.py, audit 3 A3-M2); change that number together with the indices.
 
 ### When upstream changes format
 

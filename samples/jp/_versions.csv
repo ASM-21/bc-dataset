@@ -1,5 +1,5 @@
 region,game_version,table,rows,csv_sha256,source_name,source_repo,source_commit,source_folder,retrieved_utc,builder_version,schema_version
-jp,15.0.0,_columns,200,b4a339b31fe2d81bc5fab95337e37b8d49bc121604869248d987457f4c4a5433,"BCData (fieryhenry), GitHub copy",https://github.com/fieryhenry/BCData,ce139aac2d644ecca895e90fc1151f8f1729ae74,15.0.0jp,2026-10-30T21:02:13Z,0.1.0,1.3.0
+jp,15.0.0,_columns,200,0511ea3aaaf6a6f02059f738c9811284f8296b9fcab2be8bde5d771aebd5e7ac,"BCData (fieryhenry), GitHub copy",https://github.com/fieryhenry/BCData,ce139aac2d644ecca895e90fc1151f8f1729ae74,15.0.0jp,2026-10-30T21:02:13Z,0.1.0,1.3.0
 jp,15.0.0,enemies,760,877b1d45f3d13f4239664bd0f2a973f5857d27c19d47ec19b102f9df1bceb174,"BCData (fieryhenry), GitHub copy",https://github.com/fieryhenry/BCData,ce139aac2d644ecca895e90fc1151f8f1729ae74,15.0.0jp,2026-10-30T21:02:13Z,0.1.0,1.3.0
 jp,15.0.0,enemy_abilities,957,788389bdc655d8dfadd1e46ea6ba59f13d447a96b5c4e4318d8d0da7ce1e3748,"BCData (fieryhenry), GitHub copy",https://github.com/fieryhenry/BCData,ce139aac2d644ecca895e90fc1151f8f1729ae74,15.0.0jp,2026-10-30T21:02:13Z,0.1.0,1.3.0
 jp,15.0.0,enemy_stats,760,e614faaaafe86bb50877acd3f39c437ceed7be393a9cc72bef5094c97aa59b0d,"BCData (fieryhenry), GitHub copy",https://github.com/fieryhenry/BCData,ce139aac2d644ecca895e90fc1151f8f1729ae74,15.0.0jp,2026-10-30T21:02:13Z,0.1.0,1.3.0

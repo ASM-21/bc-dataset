@@ -132,7 +132,7 @@
             "x-unit": null
           },
           "stage_id": {
-            "description": "[single-source; cross-checked*; derived] The stage this rule applies to. A rule in Stage_option.csv names a game map number and a stage number (or -1 for every stage of the map); it is listed once for each stage of the family's map it applies to.",
+            "description": "[single-source; single-source; derived] The stage this rule applies to. A rule in Stage_option.csv names a game map number and a stage number (or -1 for every stage of the map); it is listed once for each stage of the family's map it applies to.",
             "examples": [
               "RS-000-00"
             ],

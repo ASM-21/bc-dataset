@@ -245,6 +245,16 @@ def test_recorded_links_match_the_committed_evidence(reg):
         assert found == recorded, result["region"]
 
 
+def test_keys_that_rest_on_the_map_link_are_single_source(reg):
+    """Audit 3 A3-M1: the family-to-map-number link is single-source (D-44), so the columns
+    that place a rule or a star list on a family's map cannot be labelled higher."""
+    for table, name in (("stage_restrictions", "stage_id"), ("stage_maps", "stage_family"),
+                        ("stage_maps", "map_index")):
+        col = reg.column(table, name)
+        assert col.verification == "single-source", (table, name)
+        assert col.label == "single-source", (table, name)
+
+
 def test_recorded_categories_match_the_pairing(reg):
     fams = stage_families(reg)
     for result in _checks("battlecatsinfo_stage_crosscheck.yml"):

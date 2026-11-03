@@ -45,7 +45,7 @@
             "x-unit": null
           },
           "map_index": {
-            "description": "[single-source; cross-checked*; derived] Map number inside the family, as in stages.map_index. The game's own map number in Map_option.csv is the family's collection number times 1,000 plus this number.",
+            "description": "[single-source; single-source; derived] Map number inside the family, as in stages.map_index. The game's own map number in Map_option.csv is the family's collection number times 1,000 plus this number.",
             "examples": [
               0
             ],
@@ -68,7 +68,7 @@
             "x-unit": null
           },
           "stage_family": {
-            "description": "[single-source; cross-checked*; derived] The family code, as in stages.stage_family.",
+            "description": "[single-source; single-source; derived] The family code, as in stages.stage_family.",
             "examples": [
               "RS"
             ],
