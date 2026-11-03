@@ -293,6 +293,11 @@ def linked_family_count(region: str) -> Callable[[], str]:
                            if v["link"] is not None))
 
 
+def unlinked_family_count(region: str) -> Callable[[], str]:
+    return lambda: str(sum(1 for v in _stage_result(region)["map_links"].values()
+                           if v["link"] is None))
+
+
 def option_rules(region: str, field: str) -> Callable[[], str]:
     def produce() -> str:
         rules = _summary(region)["stage_option_rules"]
@@ -321,5 +326,6 @@ for _region in REGIONS:
     CLAIMS[f"groups-{_region}-members"] = stage_part_agree(_region, "unit_groups", "members")
     CLAIMS[f"links-{_region}"] = linked_families(_region)
     CLAIMS[f"links-{_region}-count"] = linked_family_count(_region)
+    CLAIMS[f"links-{_region}-unknown-count"] = unlinked_family_count(_region)
     for _field in ("rules", "rules_linked", "not_linked"):
         CLAIMS[f"optionrules-{_region}-{_field}"] = option_rules(_region, _field)
