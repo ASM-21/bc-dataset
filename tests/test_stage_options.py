@@ -188,6 +188,29 @@ def test_a_rule_naming_an_unknown_group_type_fails(tmp_path, reg):
         build.build_region(build.SourceFolder.from_path(src), reg)
 
 
+def test_a_newer_map_option_layout_fails_the_build(tmp_path, reg):
+    """Audit 3 A3-M2: a Map_option.csv with one more cell (BCU b0eeed9's layout) used to build
+    and validate with every star_1_magnification_pct read from the wrong cell."""
+    import shutil
+
+    import pytest
+
+    from bc_dataset import build
+    from tests.conftest import FIXTURE_INPUT
+    data = tmp_path / "DataLocal"
+    shutil.copytree(FIXTURE_INPUT / "0.1.0en" / "DataLocal", data)
+    path = data / "Map_option.csv"
+    lines = path.read_text(encoding="utf-8").split("\n")
+    shifted = [lines[0]]
+    for line in lines[1:]:
+        cells = line.split(",")
+        shifted.append(",".join(cells[:2] + ["0"] + cells[2:]) if line.strip() else line)
+    path.write_text("\n".join(shifted), encoding="utf-8")
+    stages = [{"stage_family": "RS", "map_index": 0, "stage_index": 0}]
+    with pytest.raises(build.BuildError, match="D-45"):
+        build.stage_map_rows(data, reg, stages)
+
+
 def test_a_mislabelled_restriction_column_is_caught(tmp_path, reg):
     """Spec section 10: swapping two registry indices must fail a value test."""
     import dataclasses

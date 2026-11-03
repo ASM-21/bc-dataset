@@ -34,6 +34,11 @@ MAP_OPTION_FILE = "DataLocal/Map_option.csv"
 CHARAGROUP_FILE = "DataLocal/Charagroup.csv"
 MAP_NUMBER_FACTOR = 1000  # game map number = collection * 1000 + map (BCU MapColc.getMap)
 MAX_STAR_LEVELS = 4
+# Cells per Map_option.csv line in the layout the star indices are cited for (D-45): BCU at
+# c84cc611 reads the star list from cell 2 and the map name from cell 16, and every line at
+# ce139aac has 17 cells. BCU b0eeed9 reads a newer layout with one more cell (cell 2 became a
+# flag, so the star list starts at cell 3). Any other count stops the build (audit 3, A3-M2).
+MAP_OPTION_CELLS = 17
 GROUP_LIST_TYPES = {0: "allow", 2: "deny"}  # Charagroup.csv type; others are UNKNOWN (OQ-29)
 STAGE_DERIVED = {"enemy_base_enemy_id"}
 SPAWN_DERIVED = {"base_hp_trigger", "magnification_hp_pct", "magnification_atk_pct"}
@@ -230,7 +235,15 @@ def stage_map_rows(data_local: Path, registry: Registry, stages: list[dict[str, 
     """One stage_maps row per map of a linked family that has stage files (D-44, D-45)."""
     path = data_local / "Map_option.csv"
     with _naming(path):
-        by_number = {rawio.cell(r, 0): r for r in rawio.option_rows(path)}
+        option_rows = rawio.option_rows(path)
+    for r in option_rows:
+        if len(r) != MAP_OPTION_CELLS:
+            raise BuildError(
+                f"Map_option.csv line for map number {r[0]} has {len(r)} cells, not "
+                f"{MAP_OPTION_CELLS}: the file layout is not the one the star columns are read "
+                "with (D-45; BCU b0eeed9 reads a newer layout one cell later). Move the indices "
+                "in registry/columns.yml to the new layout first (docs/MAINTAINING.md)")
+    by_number = {rawio.cell(r, 0): r for r in option_rows}
     count_col = registry.column("stage_maps", "star_count")
     star_cols = [registry.column("stage_maps", f"star_{k}_magnification_pct")
                  for k in range(1, MAX_STAR_LEVELS + 1)]
