@@ -37,7 +37,7 @@
     {
       "dtype": "integer", 
       "higher_is_better": "neutral", 
-      "independence_unproven": true, 
+      "independence_unproven": false, 
       "meaning": "Unit ID: the number in the raw file name unitNNN.csv minus 1, so the Cat (unit001.csv) is 0.", 
       "name": "unit_id", 
       "raw_file": null, 
@@ -47,13 +47,13 @@
       "table": "units", 
       "transform": "derived", 
       "unit": "none", 
-      "verification": "cross-checked", 
-      "verification_shown": "cross-checked*"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "neutral", 
-      "independence_unproven": true, 
+      "independence_unproven": false, 
       "meaning": "Rarity tier as a code (row = unit_id). The code-to-name list is in docs/ID_SCHEME.md.", 
       "name": "rarity_code", 
       "raw_file": "DataLocal/unitbuy.csv", 
@@ -63,13 +63,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "none", 
-      "verification": "cross-checked", 
-      "verification_shown": "cross-checked*"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
-      "independence_unproven": true, 
+      "independence_unproven": false, 
       "meaning": "Highest ordinary level the unit can reach (before plus levels), as stored.", 
       "name": "max_level", 
       "raw_file": "DataLocal/unitbuy.csv", 
@@ -79,13 +79,13 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "none", 
-      "verification": "cross-checked", 
-      "verification_shown": "cross-checked*"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
       "higher_is_better": "true", 
-      "independence_unproven": true, 
+      "independence_unproven": false, 
       "meaning": "Highest plus level the unit can reach, as stored.", 
       "name": "max_plus_level", 
       "raw_file": "DataLocal/unitbuy.csv", 
@@ -95,8 +95,8 @@
       "table": "units", 
       "transform": "raw", 
       "unit": "none", 
-      "verification": "cross-checked", 
-      "verification_shown": "cross-checked*"
+      "verification": "single-source", 
+      "verification_shown": "single-source"
     }, 
     {
       "dtype": "integer", 
@@ -323,6 +323,6 @@
       "verification_shown": "single-source"
     }
   ], 
-  "schema_version": "1.3.0", 
+  "schema_version": "1.3.1", 
   "table": "_columns"
 }

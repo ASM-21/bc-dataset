@@ -897,7 +897,7 @@
     "schema_version": {
       "description": "Version of this file's schema, SemVer.",
       "examples": [
-        "1.0.0"
+        "1.1.0"
       ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",
@@ -969,17 +969,33 @@
     },
     "verification_rule": {
       "additionalProperties": false,
-      "description": "The one recorded rule for the cross-checked label: which source ids count as independent and how many must agree (docs/DECISIONS.md D-29).",
+      "description": "The one recorded rule for the cross-checked label: which source ids count as independent and how many must agree, and which are consistency checks only (docs/DECISIONS.md D-29, D-53).",
       "examples": [
         {
-          "independent_sources": [
-            "bcu",
+          "consistency_checks": [
             "battlecatsinfo_xcheck"
+          ],
+          "independence_confirmed": [],
+          "independent_sources": [
+            "bcu"
           ],
           "min_independent_sources": 2
         }
       ],
       "properties": {
+        "consistency_checks": {
+          "description": "Source ids compared value by value as a consistency check; they catch reading errors but do not count toward cross-checked (D-53). Optional; added in registry schema 1.1.0.",
+          "examples": [
+            [
+              "battlecatsinfo_xcheck"
+            ]
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-unit": null
+        },
         "independence_confirmed": {
           "description": "Source ids that have confirmed they worked independently; a cross-checked entry citing one of them loses the asterisk (D-41).",
           "examples": [

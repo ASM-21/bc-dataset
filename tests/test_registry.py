@@ -121,15 +121,15 @@ def _registry_copy(tmp_path, change):
     return registry.load, path
 
 
-def test_a_missing_asterisk_is_refused(tmp_path):
+def test_a_wrong_asterisk_is_refused(tmp_path):
     import pytest
 
     from bc_dataset.registry import RegistryError
 
-    def drop(data):
-        entry = next(c for c in data["columns"] if c["independence_unproven"])
-        entry["independence_unproven"] = False
-    load, path = _registry_copy(tmp_path, drop)
+    def add(data):
+        entry = next(c for c in data["columns"] if not c["independence_unproven"])
+        entry["independence_unproven"] = True
+    load, path = _registry_copy(tmp_path, add)
     with pytest.raises(RegistryError, match="independence_unproven"):
         load(path)
 
@@ -146,15 +146,34 @@ def test_confirmed_independence_lifts_the_asterisk(tmp_path):
     assert {c.label for c in reg2.columns} <= {"cross-checked", "single-source"}
 
 
-def test_columns_table_and_schemas_show_the_asterisk(reg):
+def test_columns_table_and_schemas_show_the_labels(reg):
+    """D-53: with battlecatsinfo not counted, no column is cross-checked or starred."""
     import csv
     import json
     with (ROOT / "samples" / "en" / "_columns.csv").open(encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    starred = [r for r in rows if r["independence_unproven"] == "true"]
-    assert starred and all(r["verification_shown"] == "cross-checked*" for r in starred)
-    assert all(r["verification"] in {"verified-in-game", "cross-checked", "single-source",
-                                     "unverified"} for r in rows)
+    assert all(r["independence_unproven"] == "false" for r in rows)
+    assert all(r["verification_shown"] == r["verification"] for r in rows)
+    assert {r["verification"] for r in rows} == {"single-source"}
     schema = json.loads((ROOT / "schemas" / "table_unit_form_stats.schema.json").read_text())
     hp = schema["properties"]["rows"]["items"]["properties"]["hp"]["description"]
-    assert "cross-checked*" in hp
+    assert hp.startswith("[single-source; single-source;")
+
+
+def test_battlecatsinfo_is_a_consistency_check_only(tmp_path, reg):
+    """D-53: battlecatsinfo's formulas mostly follow BCU (its issue 50), so it raises no label."""
+    import pytest
+
+    from bc_dataset.registry import RegistryError
+    rule = reg.raw["verification_rule"]
+    assert "battlecatsinfo_xcheck" not in rule["independent_sources"]
+    assert "battlecatsinfo_xcheck" in rule["consistency_checks"]
+
+    def promote(data):
+        entry = next(c for c in data["columns"] if {s["source"] for s in c["sources"]}
+                     >= {"bcu", "battlecatsinfo_xcheck"})
+        entry["verification"] = "cross-checked"
+        entry["independence_unproven"] = True
+    load, path = _registry_copy(tmp_path, promote)
+    with pytest.raises(RegistryError, match="allow only single-source"):
+        load(path)

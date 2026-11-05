@@ -2,8 +2,10 @@
 
 battlecatsinfo (MIT, https://github.com/battlecatsinfo/battlecatsinfo.github.io)
 publishes TSV tables made by its own extractor, which is not public. Agreement
-shows that we read the same raw index with the same scale; it is independent
-of BCU and nyanko as a numeric check, but not of BCData, which all of them read.
+shows that we read the same raw index with the same scale. It is a consistency
+check, not a second source: its main developer wrote on its issue 50 that most of
+its formulas were referenced from Battle Cats Ultimate (decision D-53), so it
+does not raise any label in registry/columns.yml.
 
 Its tables are built from JP 15.7.1 and TW 15.5 (data/config.json at the pinned
 commit), while the BCData GitHub copy holds JP 15.0.0 and EN/KR/TW 14.7.0, so

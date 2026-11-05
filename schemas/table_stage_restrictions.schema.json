@@ -36,7 +36,7 @@
         "additionalProperties": false,
         "properties": {
           "applies_to_whole_map": {
-            "description": "[single-source; cross-checked*; derived] True when the rule is written for every stage of the map (raw stage number -1), false when it is written for this one stage.",
+            "description": "[single-source; single-source; derived] True when the rule is written for every stage of the map (raw stage number -1), false when it is written for this one stage.",
             "examples": [
               false
             ],
@@ -44,7 +44,7 @@
             "x-unit": null
           },
           "cost_max": {
-            "description": "[single-source; cross-checked*; derived] Highest deploy cost a unit may have to be deployed, compared with its cost in this stage. Empty when the rule sets no upper limit.",
+            "description": "[single-source; single-source; derived] Highest deploy cost a unit may have to be deployed, compared with its cost in this stage. Empty when the rule sets no upper limit.",
             "examples": [
               0
             ],
@@ -56,7 +56,7 @@
             "x-unit": "cost"
           },
           "cost_min": {
-            "description": "[single-source; cross-checked*; derived] Lowest deploy cost a unit may have to be deployed, compared with its cost in this stage. Empty when the rule sets no lower limit.",
+            "description": "[single-source; single-source; derived] Lowest deploy cost a unit may have to be deployed, compared with its cost in this stage. Empty when the rule sets no lower limit.",
             "examples": [
               0
             ],
@@ -68,7 +68,7 @@
             "x-unit": "cost"
           },
           "deploy_limit": {
-            "description": "[single-source; cross-checked*; derived] Most of the player's units allowed on the battlefield at the same time. Empty when the rule sets no limit.",
+            "description": "[single-source; single-source; derived] Most of the player's units allowed on the battlefield at the same time. Empty when the rule sets no limit.",
             "examples": [
               0
             ],
@@ -80,7 +80,7 @@
             "x-unit": null
           },
           "first_row_only": {
-            "description": "[single-source; cross-checked*; source] True when only units in the first row of the lineup may be deployed.",
+            "description": "[single-source; single-source; source] True when only units in the first row of the lineup may be deployed.",
             "examples": [
               false
             ],
@@ -97,7 +97,7 @@
             "x-unit": null
           },
           "rarity_mask": {
-            "description": "[single-source; cross-checked*; derived] Which rarities may be deployed: bit k (value 2 to the power k) set means units with units.rarity_code k are allowed. Empty when the rule sets no rarity limit.",
+            "description": "[single-source; single-source; derived] Which rarities may be deployed: bit k (value 2 to the power k) set means units with units.rarity_code k are allowed. Empty when the rule sets no rarity limit.",
             "examples": [
               0
             ],
@@ -141,7 +141,7 @@
             "x-unit": null
           },
           "star_level": {
-            "description": "[single-source; cross-checked*; derived] The star level the rule applies to, from 1; empty when it applies at every star level.",
+            "description": "[single-source; single-source; derived] The star level the rule applies to, from 1; empty when it applies at every star level.",
             "examples": [
               0
             ],
@@ -153,7 +153,7 @@
             "x-unit": null
           },
           "unit_group_id": {
-            "description": "[single-source; cross-checked*; derived] The unit group (unit_groups) that decides which units may or may not be deployed. Empty when the rule names no group.",
+            "description": "[single-source; single-source; derived] The unit group (unit_groups) that decides which units may or may not be deployed. Empty when the rule names no group.",
             "examples": [
               0
             ],
@@ -187,7 +187,7 @@
     "schema_version": {
       "description": "Version of the table schemas, SemVer.",
       "examples": [
-        "1.3.0"
+        "1.3.1"
       ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",

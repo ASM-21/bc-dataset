@@ -49,11 +49,14 @@ def test_enemy_ability_params_are_table_columns(reg):
 
 
 def test_enemy_abilities_follow_bcu_and_battlecatsinfo(reg):
-    """Every enemy ability cites a BCU line and battlecatsinfo's value comparison (D-47)."""
+    """Every enemy ability cites a BCU line and battlecatsinfo's value comparison (D-47).
+
+    The comparison is a consistency check only, so the label is single-source (D-53).
+    """
     for ab in reg.enemy_abilities:
         sources = {s["source"] for s in ab.sources}
         assert {"bcu", "battlecatsinfo_xcheck"} <= sources, ab.ability
-        assert ab.label == "cross-checked*", ab.ability
+        assert ab.label == "single-source", ab.ability
 
 
 def test_star_level_columns_cite_the_older_bcu_layout(reg):
@@ -263,7 +266,7 @@ def test_recorded_categories_match_the_pairing(reg):
 
 
 def test_cross_checked_enemy_abilities_are_backed_by_values(reg):
-    """Each cross-checked* enemy ability agrees with battlecatsinfo on at least 99% of enemies."""
+    """Consistency check (D-53): each enemy ability agrees with battlecatsinfo on 99% or more."""
     for result in _checks("battlecatsinfo_crosscheck.yml"):
         ea = result["enemy_abilities"]
         for ab in reg.enemy_abilities:

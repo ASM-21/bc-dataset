@@ -142,7 +142,7 @@ When a change adds rows on purpose (a new table, or a new entity type in `names`
 
 ### Changing the registry
 
-Labels follow one recorded rule: `verification_rule.independent_sources` at the top of registry/columns.yml lists the sources that count toward `cross-checked` (now `bcu` and `battlecatsinfo_xcheck`; nyanko does not count, D-29). `registry.load()` refuses an entry labelled higher than its sources allow. Editing that list changes what every label may be; then fix the labels the loader names and rerun `make claims`. The same rule sets `independence_unproven` (D-41): it is true for a cross-checked entry until a source listed under `verification_rule.independence_confirmed` backs it or the column becomes `confirmed`; the loader names any entry whose value disagrees.
+Labels follow one recorded rule: `verification_rule.independent_sources` at the top of registry/columns.yml lists the sources that count toward `cross-checked` (now `bcu` only; nyanko does not count, D-29, and battlecatsinfo is listed under `consistency_checks`, compared but not counted, D-53). `registry.load()` refuses an entry labelled higher than its sources allow. Editing that list changes what every label may be; then fix the labels the loader names and rerun `make claims`. The same rule sets `independence_unproven` (D-41): it is true for a cross-checked entry until a source listed under `verification_rule.independence_confirmed` backs it or the column becomes `confirmed`; the loader names any entry whose value disagrees.
 
 1. Edit `registry/columns.yml` (every entry needs a source with the line it quotes).
 2. `make registry-schemas` regenerates `schemas/table_*.schema.json`; `make dictionary` regenerates docs/DATA_DICTIONARY.md. `make verify` fails while either is stale.

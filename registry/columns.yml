@@ -1,4 +1,4 @@
-schema_version: 1.0.0
+schema_version: 1.1.0
 sources:
   bcu:
     name: Battle Cats Ultimate, BCU_java_util_common
@@ -17,7 +17,8 @@ sources:
     repo: https://github.com/battlecatsinfo/battlecatsinfo.github.io
     commit: 4baf8c1b468230a14f9350d646f60d888e3fe75d
     licence: MIT
-    kind: independent output
+    kind: consistency check (its formulas mostly follow BCU, per its main developer on issue 50,
+      D-53), not counted toward cross-checked
   bcdata:
     name: BCData (fieryhenry), GitHub copy
     repo: https://github.com/fieryhenry/BCData
@@ -32,20 +33,26 @@ sources:
     kind: derived
 verification_rule:
   # One recorded rule (Andrew, 2026-10-23; audit finding M3). An entry may be labelled
-  # cross-checked only when its sources include at least two of the ids listed here.
-  # nyanko is cited for understanding but does not count: its own docs say parts of it
-  # were derived from the game, and a code comment mentions the decompilation
-  # (CLAUDE.md section 3). To change the rule, edit this list; tests/test_registry.py
-  # recomputes every label from it.
+  # cross-checked only when its sources include at least two of the ids listed under
+  # independent_sources. nyanko is cited for understanding but does not count: its own docs
+  # say parts of it were derived from the game, and a code comment mentions the decompilation
+  # (CLAUDE.md section 3). battlecatsinfo does not count either (D-53, 2026-11-05): its main
+  # developer wrote on battlecatsinfo issue 50 that "most of the formulas were indeed
+  # referenced from the Battle Cats Ulimate project", so its agreement with BCU is two
+  # readings of one origin (CLAUDE.md A3), and under Andrew's rule of 2026-10-31 (D-41) such
+  # entries drop to single-source. Its value-by-value comparison stays, listed under
+  # consistency_checks: it still catches reading errors, but it raises no label. To change
+  # the rule, edit these lists; tests/test_registry.py recomputes every label from them.
   independent_sources:
   - bcu
-  - battlecatsinfo_xcheck
   min_independent_sources: 2
-  # Andrew, 2026-10-31 (D-41): when two sources agree but their independence is not shown,
-  # an entry keeps verification cross-checked and gets independence_unproven: true, shown
-  # to people as "cross-checked*". List here a source id once that source has confirmed
-  # it worked independently of the others (none has yet). A wiki or in-game check of a
-  # column (status confirmed, or verification verified-in-game) also lifts the asterisk.
+  consistency_checks:
+  - battlecatsinfo_xcheck
+  # Andrew, 2026-10-31 (D-41): when two counted sources agree but their independence is not
+  # shown, an entry keeps verification cross-checked and is marked independence_unproven,
+  # shown to people as "cross-checked*". List here a source id once that source has
+  # confirmed it worked independently of the others. A wiki or in-game check of a column
+  # (status confirmed, or verification verified-in-game) also lifts the asterisk.
   independence_confirmed: []
 columns:
 - table: unit_form_stats
@@ -68,8 +75,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -92,8 +99,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -116,8 +123,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: nyanko describes it as engine distance units per frame. Registry status stays single-source until
     the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
 - table: unit_form_stats
@@ -140,8 +147,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -165,8 +172,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: BCU doubles it in DefaultData.getTBA(); nyanko declares the column Double. Registry status stays
     single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
 - table: unit_form_stats
@@ -189,8 +196,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -214,8 +221,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: BCU multiplies it by (1 + chapter * 0.5) in Form.getDefaultPrice. Registry status stays single-source
     until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
 - table: unit_form_stats
@@ -238,8 +245,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -284,8 +291,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -353,8 +360,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -377,8 +384,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -402,8 +409,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -427,8 +434,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: unit_form_stats
@@ -691,8 +698,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -715,8 +722,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -739,8 +746,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -763,8 +770,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -788,8 +795,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -812,8 +819,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -837,8 +844,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -882,8 +889,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -950,8 +957,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -974,8 +981,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -999,8 +1006,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemy_stats
@@ -1024,8 +1031,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: see the per-column agreement in that file (enemy_stats)
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: enemies
@@ -1393,8 +1400,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: cat.tsv column rarity
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: units
@@ -1417,8 +1424,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: cat.tsv column max_base_level
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: nyanko names it the cap once Catseyes are applied. Registry status stays single-source until
     the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded in registry/checks/.
 - table: units
@@ -1441,8 +1448,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: cat.tsv column max_plus_level
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: battlecatsinfo keeps a separate max_plus_level_tw column, so this value may differ by region.
     Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md is recorded
     in registry/checks/.
@@ -2396,8 +2403,8 @@ columns:
     showed: catstat.tsv id 0 is the Cat, whose raw file is unit001.csv; values line up on 2,063 of 2,071
       forms with id = file number - 1
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: See docs/ID_SCHEME.md.
 - table: unit_forms
   name: unit_id
@@ -2421,8 +2428,8 @@ columns:
     showed: catstat.tsv id 0 is the Cat, whose raw file is unit001.csv; values line up on 2,063 of 2,071
       forms with id = file number - 1
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: See docs/ID_SCHEME.md.
 - table: unit_form_stats
   name: unit_id
@@ -2446,8 +2453,8 @@ columns:
     showed: catstat.tsv id 0 is the Cat, whose raw file is unit001.csv; values line up on 2,063 of 2,071
       forms with id = file number - 1
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: See docs/ID_SCHEME.md.
 - table: unit_form_abilities
   name: unit_id
@@ -2471,8 +2478,8 @@ columns:
     showed: catstat.tsv id 0 is the Cat, whose raw file is unit001.csv; values line up on 2,063 of 2,071
       forms with id = file number - 1
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: See docs/ID_SCHEME.md.
 - table: unit_forms
   name: form
@@ -2818,8 +2825,8 @@ columns:
     showed: family_pairing per region (jp, 15.0.0) - in every family most stages have the same enemy
       list as battlecatsinfo's stage with the same map and stage number
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: The family code is kept as written in the file name.
 - table: stages
   name: stage_family
@@ -2837,8 +2844,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: each family matches exactly one battlecatsinfo stage category
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: ''
 - table: stages
   name: map_index
@@ -2855,8 +2862,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: map numbers line up with battlecatsinfo's map numbers
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: ''
 - table: stages
   name: stage_index
@@ -2874,8 +2881,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: stage numbers line up with battlecatsinfo's stage numbers
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: ''
 - table: stages
   name: stage_width
@@ -2900,8 +2907,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: stage_width agreement
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stages
@@ -2928,8 +2935,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: enemy_base_hp agreement
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stages
@@ -2956,8 +2963,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: max_enemies agreement (after the cap)
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stages
@@ -2981,8 +2988,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: spawn lines whose enemy equals this id are exactly battlecatsinfo's enemy-base lines
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: The raw file's own comment on this line says the fields from here on are unused, but both sources
     read it; the comment is out of date for this field.
 - table: stages
@@ -3050,8 +3057,8 @@ columns:
     showed: family_pairing per region (jp, 15.0.0) - in every family most stages have the same enemy
       list as battlecatsinfo's stage with the same map and stage number
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: The family code is kept as written in the file name.
 - table: stage_spawns
   name: line_index
@@ -3070,8 +3077,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: battlecatsinfo lists the lines in the same order
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: BCU stores the lines in reverse order internally; this table keeps the file order.
 - table: stage_spawns
   name: enemy_id
@@ -3099,8 +3106,8 @@ columns:
       in family_pairing). The per-line enemy_id agreement in that file is 100% by construction,
       because lines are compared only in stages whose lists match (audit 2, A2-m3).'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3126,8 +3133,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: spawn_count agreement
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3154,8 +3161,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: first_spawn_frames agreement (sign aside)
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3181,8 +3188,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: respawn_min_frames agreement
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3208,8 +3215,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: respawn_max_frames agreement
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3246,8 +3253,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: base_hp_trigger agreement
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3319,8 +3326,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: boss_code agreement
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3350,8 +3357,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: magnification_hp_pct agreement
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3375,8 +3382,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: magnification_atk_pct agreement
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3425,8 +3432,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: cat_deaths_trigger agreement
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: stage_spawns
@@ -3450,8 +3457,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: is_enemy_base agreement (battlecatsinfo marks these lines as the enemy base)
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: ''
 - table: names
   name: stage_id
@@ -3526,8 +3533,8 @@ columns:
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: 'family_pairing: each family matches one battlecatsinfo stage category'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: ''
 - table: stage_families
   name: label_en
@@ -3689,8 +3696,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Map_option.csv#L1
     showed: stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: battlecatsinfo leaves its stars field empty for a map with one star level at 100% and reads an
     empty field as [1] (js/stage.js line 139). D-45.
 - table: stage_maps
@@ -3730,8 +3737,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Map_option.csv#L1
     showed: stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
@@ -3773,8 +3780,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Map_option.csv#L1
     showed: stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
@@ -3816,8 +3823,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Map_option.csv#L1
     showed: stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
@@ -3859,8 +3866,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Map_option.csv#L1
     showed: stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
@@ -3999,8 +4006,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
     showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Raw value -1 means every star level; otherwise the raw value is the star level minus 1.
 - table: stage_restrictions
   name: applies_to_whole_map
@@ -4032,8 +4039,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
     showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - table: stage_restrictions
   name: rarity_mask
@@ -4065,8 +4072,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
     showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Raw 0 means no rarity limit (BCU checks rare != 0; battlecatsinfo shows nothing for 0).
 - table: stage_restrictions
   name: deploy_limit
@@ -4101,8 +4108,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
     showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Raw 0 means no limit (BCU uses 50 when the value is 0 or less).
 - table: stage_restrictions
   name: first_row_only
@@ -4133,8 +4140,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
     showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - table: stage_restrictions
   name: cost_min
@@ -4166,8 +4173,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
     showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: BCU compares the unit's cost after the stage's chapter cost multiplier (Limit.java line 132);
     see OQ-3 for how that cost relates to cost_eoc1_raw.
 - table: stage_restrictions
@@ -4200,8 +4207,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
     showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Same comparison as cost_min.
 - table: stage_restrictions
   name: unit_group_id
@@ -4230,8 +4237,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Stage_option.csv#L1
     showed: //mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Raw 0 names no group; Charagroup.csv has no group 0.
 - table: unit_groups
   name: region
@@ -4290,8 +4297,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Charagroup.csv#L1
     showed: //group_id,text_id,group_type,chara_id
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - table: unit_groups
   name: list_type
@@ -4322,8 +4329,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Charagroup.csv#L1
     showed: //group_id,text_id,group_type,chara_id
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: 'Raw type 0 is allow and 2 is deny in both sources. Groups of another type are not published:
     BCU marks type 3 as not understood in a to-do comment (PackData.java line 129) and battlecatsinfo would show it as an allow list,
     so its meaning is UNKNOWN (OQ-29). The build fails if a published stage rule names such a group.'
@@ -4384,8 +4391,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Charagroup.csv#L1
     showed: //group_id,text_id,group_type,chara_id
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - table: unit_group_members
   name: unit_id
@@ -4411,8 +4418,8 @@ columns:
     path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/DataLocal/Charagroup.csv#L1
     showed: //group_id,text_id,group_type,chara_id
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Both sources read these cells as unit IDs on the same 0-based scheme as unit_id (D-6).
 - table: enemies
   name: star_code
@@ -4454,8 +4461,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemies.star_code: agreement per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: battlecatsinfo leaves the field empty for 0. Decision D-48.
 - table: enemy_abilities
   name: region
@@ -4508,8 +4515,8 @@ columns:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities: per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: ''
 - table: enemy_abilities
   name: ability
@@ -5940,8 +5947,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.knockback: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: freeze
   kind: chance
@@ -5977,8 +5984,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.freeze: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: slow
   kind: chance
@@ -6014,8 +6021,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.slow: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: critical
   kind: chance
@@ -6042,8 +6049,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.critical: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: base_destroyer
   kind: flag
@@ -6070,8 +6077,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.base_destroyer: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: wave
   kind: chance
@@ -6112,8 +6119,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.wave: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: mini_wave
   kind: chance
@@ -6151,8 +6158,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.mini_wave: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: weaken
   kind: chance
@@ -6197,8 +6204,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.weaken: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: strengthen
   kind: threshold
@@ -6231,8 +6238,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.strengthen: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: survive
   kind: chance
@@ -6259,8 +6266,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.survive: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: wave_immune
   kind: flag
@@ -6287,8 +6294,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.wave_immune: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: wave_block
   kind: flag
@@ -6315,8 +6322,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.wave_block: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: knockback_immune
   kind: flag
@@ -6343,8 +6350,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.knockback_immune: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: freeze_immune
   kind: flag
@@ -6371,8 +6378,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.freeze_immune: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: slow_immune
   kind: flag
@@ -6399,8 +6406,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.slow_immune: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: weaken_immune
   kind: flag
@@ -6427,8 +6434,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.weaken_immune: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: burrow
   kind: count
@@ -6461,8 +6468,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.burrow: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: revive
   kind: count
@@ -6501,8 +6508,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.revive: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: kamikaze
   kind: flag
@@ -6529,8 +6536,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.kamikaze: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: barrier
   kind: value
@@ -6557,8 +6564,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.barrier: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: warp
   kind: chance
@@ -6603,8 +6610,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.warp: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: warp_immune
   kind: flag
@@ -6631,8 +6638,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.warp_immune: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: curse
   kind: chance
@@ -6668,8 +6675,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.curse: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: savage_blow
   kind: chance
@@ -6705,8 +6712,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.savage_blow: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: dodge
   kind: chance
@@ -6742,8 +6749,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.dodge: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: toxic
   kind: chance
@@ -6776,8 +6783,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.toxic: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: surge
   kind: chance
@@ -6831,8 +6838,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.surge: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: mini_surge
   kind: chance
@@ -6882,8 +6889,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.mini_surge: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: surge_immune
   kind: flag
@@ -6910,8 +6917,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.surge_immune: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: aku_shield
   kind: value
@@ -6944,8 +6951,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.aku_shield: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: death_surge
   kind: chance
@@ -6990,8 +6997,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.death_surge: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: counter_surge
   kind: flag
@@ -7018,8 +7025,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.counter_surge: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: curse_immune
   kind: flag
@@ -7046,8 +7053,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.curse_immune: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: explosion
   kind: chance
@@ -7089,8 +7096,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.explosion: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 - ability: explosion_immune
   kind: flag
@@ -7117,8 +7124,8 @@ enemy_abilities:
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: 'enemy_abilities.explosion_immune: presence and parameters per enemy'
   status: single-source
-  verification: cross-checked
-  independence_unproven: true
+  verification: single-source
+  independence_unproven: false
   notes: Registry status stays single-source until a wiki or in-game sample check is recorded (docs/HUMAN_VERIFICATION.md).
 not_published:
 - raw_file: DataLocal/unitNNN.csv

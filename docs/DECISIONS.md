@@ -198,6 +198,16 @@ Also accepted: bc-calc's request for a per-form attack animation length, only if
 
 **D-52. ship-check size limit for the registry.** registry/columns.yml grew to about 313 KB with the new columns and abilities, each with quoted source lines, over the 256 KB data-file limit meant to stop raw dumps. Instead of raising the limit for every file, tools/ship_check.toml gains `allowed_large_files`, a list of exact paths, holding only registry/columns.yml; tools/ship_check.py reads it as optional (default empty), and a test checks that only the listed path is let through.
 
+## After audit 3 (2026-11-05)
+
+**D-53. battlecatsinfo is a consistency check, not a second source (Andrew's rule of 2026-10-31, D-41).** Andrew asked battlecatsinfo on its issue https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50 (opened 2026-11-04) whether its tables were made independently of Battle Cats Ultimate. Its main developer, ianfun, answered (text pasted by Andrew from GitHub's notification email on 2026-11-05; the comment could not be read through the API from this sandbox): "In the early stages of this project, most of the formulas were indeed referenced from the Battle Cats Ulimate project, but we also ensured the reliability of our data through in-game verification. We also referenced some online sources, including one by 7 / Shichi, etc. However, not all of our data are 100% verified." They also asked to be credited as battlecatsinfo ("We usually call it \"中文網\" in Chinese for short").
+- Andrew's rule decides it: an entry stays cross-checked\* only until the second source confirms independence, and if that source ported from BCU, the entry drops to single-source. Two readings that share BCU's formulas are not independent (CLAUDE.md A3).
+- `verification_rule.independent_sources` now lists `bcu` only; `battlecatsinfo_xcheck` moves to the new `consistency_checks` list (registry schema 1.1.0, additive). All 108 entries that were cross-checked\* are single-source, with `independence_unproven` false; the field stays, so readers of `_columns` keep working. Count today: cross-checked 0, cross-checked\* 0, single-source 282.
+- Their in-game checks are real but are neither stored here nor named per value, so nothing becomes verified-in-game (A3 needs an observation stored in tests/golden/).
+- The comparison with battlecatsinfo, its check files and the tests that require at least 99% agreement stay, as a consistency check: a wrong raw index, scale or file layout still shows up as disagreement. The family to map-number link (D-44) was already single-source and is unchanged.
+- Credit stays "battlecatsinfo", as asked; NOTICE adds its Chinese short name 中文網.
+- Table schema 1.3.1 (patch: only the label text inside column descriptions changed). Outputs rebuilt from the same fetch of ce139aac; the check files are byte-identical.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

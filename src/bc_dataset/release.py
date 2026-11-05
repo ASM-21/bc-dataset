@@ -41,7 +41,8 @@ DATA_DICTIONARY.md. Where the data came from: PROVENANCE.json and _versions.
 
 Home: {repo}
 Raw data: BCData by fieryhenry. Column meanings learned from Battle Cats
-Ultimate and the nyanko crate. Values cross-checked against battlecatsinfo.
+Ultimate and the nyanko crate. Values compared with battlecatsinfo as a
+consistency check (not a second source).
 
 {notice}
 """

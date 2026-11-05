@@ -53,6 +53,15 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- Every column and ability that rested on BCU plus battlecatsinfo (108 entries) is
+  now `single-source`, with `independence_unproven` false (decision D-53).
+  battlecatsinfo's main developer said most of its formulas were referenced
+  from Battle Cats Ultimate (https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50), so its
+  agreement is no longer counted as a second source. The value comparison stays
+  as a consistency check: `verification_rule.consistency_checks` in
+  registry/columns.yml (registry schema 1.1.0, additive). Table schema 1.3.1:
+  only the label text in column descriptions changed.
+
 - nyanko no longer counts as an independent source (decision D-29). Items whose
   only second reading was nyanko are now `single-source`.
 - `bc-dataset golden` prints a note when there are no cases and a summary of
