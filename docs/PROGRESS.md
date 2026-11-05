@@ -2,6 +2,10 @@ Status: STAGE 3 COMPLETE
 
 # Progress
 
+## After audit 3 (2026-11-05)
+
+- D-53: battlecatsinfo counts as a consistency check, not a second source (its issue 50; Andrew's rule of 2026-10-31). Every former cross-checked\* entry (108) is single-source. Commit 674a086, listed under "Post-audit changes" in the Audit 3 section of docs/AUDIT.md; not audited. `make verify` and `make ship-check` pass from a fresh clone.
+
 ## Stage 3 audit 3 (increment 2), complete on 2026-11-03
 
 - Verdict: ship after the listed fixes (all committed). Details: docs/AUDIT.md, section "Audit 3: increment 2".

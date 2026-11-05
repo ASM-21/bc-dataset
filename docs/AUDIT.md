@@ -188,6 +188,14 @@ All in /home/claude/scratch/audit3-bc-dataset/ (scratch, not committed):
 - `layouttest/` is the shifted Map_option.csv case for A3-M2.
 - `xc.yml` and `xcs.yml` are the reproduced check files (equal to the committed ones).
 
+## Post-audit changes (2026-11-05)
+
+Made after this audit, on battlecatsinfo's answer and Andrew's rule of 2026-10-31. Not audited.
+
+| Commit | Change |
+|---|---|
+| 674a086 | D-53: battlecatsinfo's main developer wrote on https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50 that "most of the formulas were indeed referenced from the Battle Cats Ulimate project", so its agreement is a consistency check, not a second source. `verification_rule.independent_sources` lists `bcu` only and `battlecatsinfo_xcheck` moves to `consistency_checks` (registry schema 1.1.0). All 108 cross-checked\* entries are single-source with `independence_unproven` false; counts now cross-checked\* 0, single-source 282. Nothing became verified-in-game. Table schema 1.3.1 (description text only); samples, `_columns`, LATEST.json, README, ACCURACY, HOW_COLUMNS, ID_SCHEME, NOTICE (中文網), CHANGELOG updated; check files unchanged |
+
 # Audit 2: increment
 
 Audit date: 2026-10-30 to 2026-10-31. Run by a fresh session that did not build this repo or its increment. Audited: the whole repo at `0826af2`, with weight on the Stage 2 increment `11d0a55..0826af2` (tables `stages` and `stage_spawns`, stage names in `names`, the recorded source rule D-29, and the fixes claimed for the first audit's findings). Every "done", "verified", "accurate" and "passes" claim was treated as unverified. docs/DECISIONS.md, docs/PROGRESS.md and the first audit below were read only after the checks in sections 1 to 5 were done.
