@@ -195,7 +195,7 @@ Made after this audit, on battlecatsinfo's answer and Andrew's rule of 2026-10-3
 | Commit | Change |
 |---|---|
 | 674a086 | D-53: battlecatsinfo's main developer wrote on https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50 that "most of the formulas were indeed referenced from the Battle Cats Ulimate project", so its agreement is a consistency check, not a second source. `verification_rule.independent_sources` lists `bcu` only and `battlecatsinfo_xcheck` moves to `consistency_checks` (registry schema 1.1.0). All 108 cross-checked\* entries are single-source with `independence_unproven` false; counts now cross-checked\* 0, single-source 282. Nothing became verified-in-game. Table schema 1.3.1 (description text only); samples, `_columns`, LATEST.json, README, ACCURACY, HOW_COLUMNS, ID_SCHEME, NOTICE (中文網), CHANGELOG updated; check files unchanged |
-| (wiki sample commit) | D-54 to D-56: wiki sample of 2026-11-06 recorded (registry/checks/wiki_sample_*.csv; 0 values differ); `wiki_sample` counts as a second source with the asterisk; 20 columns cross-checked\*, 262 single-source; stage spawn rule D-55 is a decision for Andrew; attack cooldown convention and wiki enemy numbering documented. Not audited |
+| f4ff6ec | D-54 to D-56: wiki sample of 2026-11-06 recorded (registry/checks/wiki_sample_*.csv; 0 values differ); `wiki_sample` counts as a second source with the asterisk; 20 columns cross-checked\*, 262 single-source; stage spawn rule D-55 is a decision for Andrew; attack cooldown convention and wiki enemy numbering documented. Not audited |
 
 # Audit 2: increment
 
