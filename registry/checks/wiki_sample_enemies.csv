@@ -1,81 +1,81 @@
 region,game_version,enemy_id,en_name,column,dataset_value,wiki_value,wiki_magnification_shown,wiki_revision_url,checked_by,checked_on,result
-en,14.7.0,75,Crazed Cat,hp,2400000,,,,,,
-en,14.7.0,75,Crazed Cat,knockbacks,3,,,,,,
-en,14.7.0,75,Crazed Cat,speed,4,,,,,,
-en,14.7.0,75,Crazed Cat,attack_1_damage,7880,,,,,,
-en,14.7.0,75,Crazed Cat,range,240,,,,,,
-en,14.7.0,75,Crazed Cat,time_between_attacks_frames,0,,,,,,
-en,14.7.0,75,Crazed Cat,foreswing_frames,8,,,,,,
-en,14.7.0,75,Crazed Cat,money_drop_raw,1980,,,,,,
-en,14.7.0,127,Beefcake Cat,hp,1200000,,,,,,
-en,14.7.0,127,Beefcake Cat,knockbacks,8,,,,,,
-en,14.7.0,127,Beefcake Cat,speed,24,,,,,,
-en,14.7.0,127,Beefcake Cat,attack_1_damage,5500,,,,,,
-en,14.7.0,127,Beefcake Cat,range,275,,,,,,
-en,14.7.0,127,Beefcake Cat,time_between_attacks_frames,0,,,,,,
-en,14.7.0,127,Beefcake Cat,foreswing_frames,7,,,,,,
-en,14.7.0,127,Beefcake Cat,money_drop_raw,8888,,,,,,
-en,14.7.0,136,Skelecat,hp,25000,,,,,,
-en,14.7.0,136,Skelecat,knockbacks,1,,,,,,
-en,14.7.0,136,Skelecat,speed,4,,,,,,
-en,14.7.0,136,Skelecat,attack_1_damage,18000,,,,,,
-en,14.7.0,136,Skelecat,range,150,,,,,,
-en,14.7.0,136,Skelecat,time_between_attacks_frames,0,,,,,,
-en,14.7.0,136,Skelecat,foreswing_frames,16,,,,,,
-en,14.7.0,136,Skelecat,money_drop_raw,250,,,,,,
-en,14.7.0,158,Takuya,hp,20000,,,,,,
-en,14.7.0,158,Takuya,knockbacks,2,,,,,,
-en,14.7.0,158,Takuya,speed,22,,,,,,
-en,14.7.0,158,Takuya,attack_1_damage,1200,,,,,,
-en,14.7.0,158,Takuya,range,310,,,,,,
-en,14.7.0,158,Takuya,time_between_attacks_frames,80,,,,,,
-en,14.7.0,158,Takuya,foreswing_frames,22,,,,,,
-en,14.7.0,158,Takuya,money_drop_raw,660,,,,,,
-en,14.7.0,179,Cosmic Cyclone,hp,1499999,,,,,,
-en,14.7.0,179,Cosmic Cyclone,knockbacks,3,,,,,,
-en,14.7.0,179,Cosmic Cyclone,speed,4,,,,,,
-en,14.7.0,179,Cosmic Cyclone,attack_1_damage,9999,,,,,,
-en,14.7.0,179,Cosmic Cyclone,range,240,,,,,,
-en,14.7.0,179,Cosmic Cyclone,time_between_attacks_frames,0,,,,,,
-en,14.7.0,179,Cosmic Cyclone,foreswing_frames,1,,,,,,
-en,14.7.0,179,Cosmic Cyclone,money_drop_raw,999,,,,,,
-en,14.7.0,232,Cruel Angel Clionel,hp,2400000,,,,,,
-en,14.7.0,232,Cruel Angel Clionel,knockbacks,4,,,,,,
-en,14.7.0,232,Cruel Angel Clionel,speed,4,,,,,,
-en,14.7.0,232,Cruel Angel Clionel,attack_1_damage,32000,,,,,,
-en,14.7.0,232,Cruel Angel Clionel,range,600,,,,,,
-en,14.7.0,232,Cruel Angel Clionel,time_between_attacks_frames,0,,,,,,
-en,14.7.0,232,Cruel Angel Clionel,foreswing_frames,71,,,,,,
-en,14.7.0,232,Cruel Angel Clionel,money_drop_raw,5000,,,,,,
-en,14.7.0,242,Manic Mohawk Cat,hp,4800000,,,,,,
-en,14.7.0,242,Manic Mohawk Cat,knockbacks,3,,,,,,
-en,14.7.0,242,Manic Mohawk Cat,speed,8,,,,,,
-en,14.7.0,242,Manic Mohawk Cat,attack_1_damage,13880,,,,,,
-en,14.7.0,242,Manic Mohawk Cat,range,240,,,,,,
-en,14.7.0,242,Manic Mohawk Cat,time_between_attacks_frames,0,,,,,,
-en,14.7.0,242,Manic Mohawk Cat,foreswing_frames,8,,,,,,
-en,14.7.0,242,Manic Mohawk Cat,money_drop_raw,1980,,,,,,
-en,14.7.0,260,Kite Cat,hp,500000,,,,,,
-en,14.7.0,260,Kite Cat,knockbacks,3,,,,,,
-en,14.7.0,260,Kite Cat,speed,6,,,,,,
-en,14.7.0,260,Kite Cat,attack_1_damage,7500,,,,,,
-en,14.7.0,260,Kite Cat,range,450,,,,,,
-en,14.7.0,260,Kite Cat,time_between_attacks_frames,0,,,,,,
-en,14.7.0,260,Kite Cat,foreswing_frames,54,,,,,,
-en,14.7.0,260,Kite Cat,money_drop_raw,1200,,,,,,
-en,14.7.0,394,The 9th Angel,hp,500000,,,,,,
-en,14.7.0,394,The 9th Angel,knockbacks,4,,,,,,
-en,14.7.0,394,The 9th Angel,speed,4,,,,,,
-en,14.7.0,394,The 9th Angel,attack_1_damage,15000,,,,,,
-en,14.7.0,394,The 9th Angel,range,475,,,,,,
-en,14.7.0,394,The 9th Angel,time_between_attacks_frames,0,,,,,,
-en,14.7.0,394,The 9th Angel,foreswing_frames,92,,,,,,
-en,14.7.0,394,The 9th Angel,money_drop_raw,7000,,,,,,
-en,14.7.0,717,Awakened Bahamut Cat,hp,2000000,,,,,,
-en,14.7.0,717,Awakened Bahamut Cat,knockbacks,12,,,,,,
-en,14.7.0,717,Awakened Bahamut Cat,speed,60,,,,,,
-en,14.7.0,717,Awakened Bahamut Cat,attack_1_damage,60000,,,,,,
-en,14.7.0,717,Awakened Bahamut Cat,range,300,,,,,,
-en,14.7.0,717,Awakened Bahamut Cat,time_between_attacks_frames,0,,,,,,
-en,14.7.0,717,Awakened Bahamut Cat,foreswing_frames,5,,,,,,
-en,14.7.0,717,Awakened Bahamut Cat,money_drop_raw,4444,,,,,,
+en,14.7.0,75,Crazed Cat,hp,2400000,"2,400,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Crazed_Cat_(Enemy)&oldid=284899,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,75,Crazed Cat,knockbacks,3,3,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Crazed_Cat_(Enemy)&oldid=284899,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,75,Crazed Cat,speed,4,4,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Crazed_Cat_(Enemy)&oldid=284899,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,75,Crazed Cat,attack_1_damage,7880,"7,880","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Crazed_Cat_(Enemy)&oldid=284899,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,75,Crazed Cat,range,240,240,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Crazed_Cat_(Enemy)&oldid=284899,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,75,Crazed Cat,time_between_attacks_frames,0,"not shown; Attack Frequency 18f = foreswing 8f + backswing 10f, consistent with cooldown 0 but not proof of it","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Crazed_Cat_(Enemy)&oldid=284899,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,75,Crazed Cat,foreswing_frames,8,8f,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Crazed_Cat_(Enemy)&oldid=284899,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,75,Crazed Cat,money_drop_raw,1980,"1,980 (shown as the low end of the 'Money Drop' range)","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Crazed_Cat_(Enemy)&oldid=284899,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,127,Beefcake Cat,hp,1200000,"1,200,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Beefcake_Cat_(Enemy)&oldid=502671,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,127,Beefcake Cat,knockbacks,8,8,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Beefcake_Cat_(Enemy)&oldid=502671,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,127,Beefcake Cat,speed,24,24,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Beefcake_Cat_(Enemy)&oldid=502671,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,127,Beefcake Cat,attack_1_damage,5500,"5,500","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Beefcake_Cat_(Enemy)&oldid=502671,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,127,Beefcake Cat,range,275,275,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Beefcake_Cat_(Enemy)&oldid=502671,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,127,Beefcake Cat,time_between_attacks_frames,0,"not shown; Attack Frequency 16f = foreswing 7f + backswing 9f, consistent with cooldown 0 but not proof of it","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Beefcake_Cat_(Enemy)&oldid=502671,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,127,Beefcake Cat,foreswing_frames,7,7f,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Beefcake_Cat_(Enemy)&oldid=502671,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,127,Beefcake Cat,money_drop_raw,8888,"8,888 (shown as the low end of the 'Money Drop' range)","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Beefcake_Cat_(Enemy)&oldid=502671,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,136,Skelecat,hp,25000,"25,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Skelecat_(Enemy)&oldid=468540,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,136,Skelecat,knockbacks,1,1,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Skelecat_(Enemy)&oldid=468540,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,136,Skelecat,speed,4,4,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Skelecat_(Enemy)&oldid=468540,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,136,Skelecat,attack_1_damage,18000,"18,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Skelecat_(Enemy)&oldid=468540,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,136,Skelecat,range,150,150,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Skelecat_(Enemy)&oldid=468540,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,136,Skelecat,time_between_attacks_frames,0,"not shown; Attack Frequency 31f = foreswing 16f + backswing 15f, consistent with cooldown 0 but not proof of it","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Skelecat_(Enemy)&oldid=468540,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,136,Skelecat,foreswing_frames,16,16f,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Skelecat_(Enemy)&oldid=468540,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,136,Skelecat,money_drop_raw,250,250 (shown as the low end of the 'Money Drop' range),"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Skelecat_(Enemy)&oldid=468540,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,158,Takuya,hp,20000,"20,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Takuya_(Enemy)&oldid=464902,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,158,Takuya,knockbacks,2,2,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Takuya_(Enemy)&oldid=464902,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,158,Takuya,speed,22,22,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Takuya_(Enemy)&oldid=464902,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,158,Takuya,attack_1_damage,1200,"1,200","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Takuya_(Enemy)&oldid=464902,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,158,Takuya,range,310,310,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Takuya_(Enemy)&oldid=464902,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,158,Takuya,time_between_attacks_frames,80,"not shown directly; Attack Frequency 101f = foreswing 22f + cooldown 79f (2x-1 per the wiki's Attack Timings page, x=40); backswing 39f","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Takuya_(Enemy)&oldid=464902,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,158,Takuya,foreswing_frames,22,22f,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Takuya_(Enemy)&oldid=464902,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,158,Takuya,money_drop_raw,660,660 (shown as the low end of the 'Money Drop' range),"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Takuya_(Enemy)&oldid=464902,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,179,Cosmic Cyclone,hp,1499999,"1,499,999","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cosmic_Cyclone&oldid=511256,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,179,Cosmic Cyclone,knockbacks,3,3,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cosmic_Cyclone&oldid=511256,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,179,Cosmic Cyclone,speed,4,4,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cosmic_Cyclone&oldid=511256,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,179,Cosmic Cyclone,attack_1_damage,9999,"9,999","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cosmic_Cyclone&oldid=511256,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,179,Cosmic Cyclone,range,240,240,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cosmic_Cyclone&oldid=511256,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,179,Cosmic Cyclone,time_between_attacks_frames,0,"not shown; Attack Frequency 5f = foreswing 1f + backswing 4f, consistent with cooldown 0 but not proof of it","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cosmic_Cyclone&oldid=511256,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,179,Cosmic Cyclone,foreswing_frames,1,1f,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cosmic_Cyclone&oldid=511256,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,179,Cosmic Cyclone,money_drop_raw,999,999 (shown as the low end of the 'Money Drop' range),"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cosmic_Cyclone&oldid=511256,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,232,Cruel Angel Clionel,hp,2400000,"2,400,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cruel_Angel_Clionel&oldid=514429,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,232,Cruel Angel Clionel,knockbacks,4,4,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cruel_Angel_Clionel&oldid=514429,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,232,Cruel Angel Clionel,speed,4,4,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cruel_Angel_Clionel&oldid=514429,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,232,Cruel Angel Clionel,attack_1_damage,32000,"32,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cruel_Angel_Clionel&oldid=514429,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,232,Cruel Angel Clionel,range,600,600,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cruel_Angel_Clionel&oldid=514429,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,232,Cruel Angel Clionel,time_between_attacks_frames,0,"not shown; Attack Frequency 145f = foreswing 71f + backswing 74f, consistent with cooldown 0 but not proof of it","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cruel_Angel_Clionel&oldid=514429,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,232,Cruel Angel Clionel,foreswing_frames,71,71f,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cruel_Angel_Clionel&oldid=514429,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,232,Cruel Angel Clionel,money_drop_raw,5000,"5,000 (shown as the low end of the 'Money Drop' range)","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Cruel_Angel_Clionel&oldid=514429,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,242,Manic Mohawk Cat,hp,4800000,"4,800,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Manic_Mohawk_Cat_(Enemy)&oldid=503371,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,242,Manic Mohawk Cat,knockbacks,3,3,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Manic_Mohawk_Cat_(Enemy)&oldid=503371,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,242,Manic Mohawk Cat,speed,8,8,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Manic_Mohawk_Cat_(Enemy)&oldid=503371,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,242,Manic Mohawk Cat,attack_1_damage,13880,"13,880","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Manic_Mohawk_Cat_(Enemy)&oldid=503371,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,242,Manic Mohawk Cat,range,240,240,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Manic_Mohawk_Cat_(Enemy)&oldid=503371,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,242,Manic Mohawk Cat,time_between_attacks_frames,0,"not shown; Attack Frequency 18f = foreswing 8f + backswing 10f, consistent with cooldown 0 but not proof of it","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Manic_Mohawk_Cat_(Enemy)&oldid=503371,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,242,Manic Mohawk Cat,foreswing_frames,8,8f,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Manic_Mohawk_Cat_(Enemy)&oldid=503371,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,242,Manic Mohawk Cat,money_drop_raw,1980,"1,980 (shown as the low end of the 'Money Drop' range)","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Manic_Mohawk_Cat_(Enemy)&oldid=503371,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,260,Kite Cat,hp,500000,"500,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Kite_Cat_(Enemy)&oldid=506296,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,260,Kite Cat,knockbacks,3,3,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Kite_Cat_(Enemy)&oldid=506296,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,260,Kite Cat,speed,6,6,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Kite_Cat_(Enemy)&oldid=506296,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,260,Kite Cat,attack_1_damage,7500,"7,500","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Kite_Cat_(Enemy)&oldid=506296,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,260,Kite Cat,range,450,450,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Kite_Cat_(Enemy)&oldid=506296,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,260,Kite Cat,time_between_attacks_frames,0,"not shown; Attack Frequency 121f = foreswing 54f + backswing 67f, consistent with cooldown 0 but not proof of it","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Kite_Cat_(Enemy)&oldid=506296,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,260,Kite Cat,foreswing_frames,54,54f,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Kite_Cat_(Enemy)&oldid=506296,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,260,Kite Cat,money_drop_raw,1200,"1,200 (shown as the low end of the 'Money Drop' range)","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Kite_Cat_(Enemy)&oldid=506296,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,394,The 9th Angel,hp,500000,"500,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=The_9th_Angel_(Enemy)&oldid=506356,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,394,The 9th Angel,knockbacks,4,4,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=The_9th_Angel_(Enemy)&oldid=506356,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,394,The 9th Angel,speed,4,4,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=The_9th_Angel_(Enemy)&oldid=506356,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,394,The 9th Angel,attack_1_damage,15000,"15,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=The_9th_Angel_(Enemy)&oldid=506356,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,394,The 9th Angel,range,475,475,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=The_9th_Angel_(Enemy)&oldid=506356,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,394,The 9th Angel,time_between_attacks_frames,0,"not shown; Attack Frequency 154f = foreswing 92f + backswing 62f, consistent with cooldown 0 but not proof of it","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=The_9th_Angel_(Enemy)&oldid=506356,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,394,The 9th Angel,foreswing_frames,92,92f,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=The_9th_Angel_(Enemy)&oldid=506356,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,394,The 9th Angel,money_drop_raw,7000,"7,000 (shown as the low end of the 'Money Drop' range)","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=The_9th_Angel_(Enemy)&oldid=506356,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,717,Awakened Bahamut Cat,hp,2000000,"2,000,000","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Awakened_Bahamut_Cat_(Enemy)&oldid=506824,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,717,Awakened Bahamut Cat,knockbacks,12,12,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Awakened_Bahamut_Cat_(Enemy)&oldid=506824,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,717,Awakened Bahamut Cat,speed,60,60,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Awakened_Bahamut_Cat_(Enemy)&oldid=506824,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,717,Awakened Bahamut Cat,attack_1_damage,60000,"Multi-Hit: 60,000 at 5f, 222 at 10f, 222 at 20f (total 60,444)","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Awakened_Bahamut_Cat_(Enemy)&oldid=506824,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,717,Awakened Bahamut Cat,range,300,300,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Awakened_Bahamut_Cat_(Enemy)&oldid=506824,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,717,Awakened Bahamut Cat,time_between_attacks_frames,0,"not shown; Attack Frequency 93f = foreswing 5f + backswing 73f, consistent with cooldown 0 but not proof of it","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Awakened_Bahamut_Cat_(Enemy)&oldid=506824,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,717,Awakened Bahamut Cat,foreswing_frames,5,5f,"100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Awakened_Bahamut_Cat_(Enemy)&oldid=506824,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,717,Awakened Bahamut Cat,money_drop_raw,4444,"4,444 (shown as the low end of the 'Money Drop' range)","100% (page default, Stats Modifier off)",https://battlecats.miraheze.org/w/index.php?title=Awakened_Bahamut_Cat_(Enemy)&oldid=506824,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match

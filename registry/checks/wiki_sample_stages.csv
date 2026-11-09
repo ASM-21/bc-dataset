@@ -1,126 +1,126 @@
 region,game_version,stage_id,stage_en_name,line_index,enemy_id,enemy_en_name,column,dataset_value,wiki_value,wiki_revision_url,checked_by,checked_on,result
-en,14.7.0,RN-037-02,Deep Sea Dying,0,11,One Horn,spawn_count,1,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,0,11,One Horn,magnification_hp_pct,2000,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,0,11,One Horn,first_spawn_frames,0,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,0,11,One Horn,base_hp_trigger,100,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,0,11,One Horn,boss_code,0,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,1,14,B.B.Bunny,spawn_count,0,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,1,14,B.B.Bunny,magnification_hp_pct,2000,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,1,14,B.B.Bunny,first_spawn_frames,300,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,1,14,B.B.Bunny,base_hp_trigger,100,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,1,14,B.B.Bunny,boss_code,0,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,2,49,J.K Bun Bun,spawn_count,1,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,2,49,J.K Bun Bun,magnification_hp_pct,300,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,2,49,J.K Bun Bun,first_spawn_frames,1200,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,2,49,J.K Bun Bun,base_hp_trigger,100,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,2,49,J.K Bun Bun,boss_code,1,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,3,304,Big Sal,spawn_count,3,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,3,304,Big Sal,magnification_hp_pct,100,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,3,304,Big Sal,first_spawn_frames,1200,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,3,304,Big Sal,base_hp_trigger,100,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,3,304,Big Sal,boss_code,0,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,4,304,Big Sal,spawn_count,5,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,4,304,Big Sal,magnification_hp_pct,100,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,4,304,Big Sal,first_spawn_frames,1800,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,4,304,Big Sal,base_hp_trigger,100,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,4,304,Big Sal,boss_code,0,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,5,21,Ms. Sign,spawn_count,1,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,5,21,Ms. Sign,magnification_hp_pct,100,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,5,21,Ms. Sign,first_spawn_frames,27000,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,5,21,Ms. Sign,base_hp_trigger,100,,,,,
-en,14.7.0,RN-037-02,Deep Sea Dying,5,21,Ms. Sign,boss_code,0,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),0,39,THE SLOTH,spawn_count,1,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),0,39,THE SLOTH,magnification_hp_pct,100,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),0,39,THE SLOTH,first_spawn_frames,100,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),0,39,THE SLOTH,base_hp_trigger,100,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),0,39,THE SLOTH,boss_code,1,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),1,292,Zroco,spawn_count,5,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),1,292,Zroco,magnification_hp_pct,50,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),1,292,Zroco,first_spawn_frames,400,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),1,292,Zroco,base_hp_trigger,100,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),1,292,Zroco,boss_code,0,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),2,16,Assassin Bear,spawn_count,1,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),2,16,Assassin Bear,magnification_hp_pct,1000,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),2,16,Assassin Bear,first_spawn_frames,27000,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),2,16,Assassin Bear,base_hp_trigger,100,,,,,
-en,14.7.0,RS-240-00,Quarterfinals (Veteran),2,16,Assassin Bear,boss_code,0,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,0,4,Pigge,spawn_count,1,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,0,4,Pigge,magnification_hp_pct,400,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,0,4,Pigge,first_spawn_frames,50,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,0,4,Pigge,base_hp_trigger,100,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,0,4,Pigge,boss_code,0,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,1,2,Those Guys,spawn_count,5,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,1,2,Those Guys,magnification_hp_pct,400,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,1,2,Those Guys,first_spawn_frames,200,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,1,2,Those Guys,base_hp_trigger,100,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,1,2,Those Guys,boss_code,0,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,2,46,Doge Dark,spawn_count,6,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,2,46,Doge Dark,magnification_hp_pct,100,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,2,46,Doge Dark,first_spawn_frames,200,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,2,46,Doge Dark,base_hp_trigger,99,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,2,46,Doge Dark,boss_code,0,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,3,9,Le'boin,spawn_count,1,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,3,9,Le'boin,magnification_hp_pct,400,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,3,9,Le'boin,first_spawn_frames,0,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,3,9,Le'boin,base_hp_trigger,99,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,3,9,Le'boin,boss_code,0,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,4,461,Kano ＆ Souma,spawn_count,1,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,4,461,Kano ＆ Souma,magnification_hp_pct,100,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,4,461,Kano ＆ Souma,first_spawn_frames,0,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,4,461,Kano ＆ Souma,base_hp_trigger,99,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,4,461,Kano ＆ Souma,boss_code,1,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,5,21,Ms. Sign,spawn_count,0,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,5,21,Ms. Sign,magnification_hp_pct,100,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,5,21,Ms. Sign,first_spawn_frames,27000,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,5,21,Ms. Sign,base_hp_trigger,100,,,,,
-en,14.7.0,RC-099-00,An Encounter With Sin,5,21,Ms. Sign,boss_code,1,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,0,595,,spawn_count,10,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,0,595,,magnification_hp_pct,210,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,0,595,,first_spawn_frames,500,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,0,595,,base_hp_trigger,100,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,0,595,,boss_code,0,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,1,595,,spawn_count,12,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,1,595,,magnification_hp_pct,210,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,1,595,,first_spawn_frames,1000,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,1,595,,base_hp_trigger,100,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,1,595,,boss_code,0,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,2,595,,spawn_count,14,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,2,595,,magnification_hp_pct,210,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,2,595,,first_spawn_frames,1400,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,2,595,,base_hp_trigger,100,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,2,595,,boss_code,0,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,3,595,,spawn_count,16,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,3,595,,magnification_hp_pct,210,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,3,595,,first_spawn_frames,1700,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,3,595,,base_hp_trigger,100,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,3,595,,boss_code,0,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,4,126,Sunrise Doge,spawn_count,1,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,4,126,Sunrise Doge,magnification_hp_pct,100,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,4,126,Sunrise Doge,first_spawn_frames,2,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,4,126,Sunrise Doge,base_hp_trigger,100,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,4,126,Sunrise Doge,boss_code,1,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,5,21,Ms. Sign,spawn_count,0,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,5,21,Ms. Sign,magnification_hp_pct,100,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,5,21,Ms. Sign,first_spawn_frames,27000,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,5,21,Ms. Sign,base_hp_trigger,100,,,,,
-en,14.7.0,RA-036-03,Year of the Tiger Lv.4,5,21,Ms. Sign,boss_code,0,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,0,601,,spawn_count,1,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,0,601,,magnification_hp_pct,100,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,0,601,,first_spawn_frames,0,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,0,601,,base_hp_trigger,0,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,0,601,,boss_code,0,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,1,106,Fireworks Guys (High-Yield),spawn_count,0,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,1,106,Fireworks Guys (High-Yield),magnification_hp_pct,100,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,1,106,Fireworks Guys (High-Yield),first_spawn_frames,0,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,1,106,Fireworks Guys (High-Yield),base_hp_trigger,100,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,1,106,Fireworks Guys (High-Yield),boss_code,0,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,2,107,Fireworks Guys (Low-Yield),spawn_count,0,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,2,107,Fireworks Guys (Low-Yield),magnification_hp_pct,100,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,2,107,Fireworks Guys (Low-Yield),first_spawn_frames,100,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,2,107,Fireworks Guys (Low-Yield),base_hp_trigger,100,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,2,107,Fireworks Guys (Low-Yield),boss_code,0,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,3,21,Ms. Sign,spawn_count,0,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,3,21,Ms. Sign,magnification_hp_pct,100,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,3,21,Ms. Sign,first_spawn_frames,27000,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,3,21,Ms. Sign,base_hp_trigger,100,,,,,
-en,14.7.0,EX-051-02,Sudden Call From Your Crush,3,21,Ms. Sign,boss_code,0,,,,,
+en,14.7.0,RN-037-02,Deep Sea Dying,0,11,One Horn,spawn_count,1,1,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,0,11,One Horn,magnification_hp_pct,2000,"2,000% (1 crown)",https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,0,11,One Horn,first_spawn_frames,0,no time given (spawns at start),https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,0,11,One Horn,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,0,11,One Horn,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,1,14,B.B.Bunny,spawn_count,0,Infinite,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,1,14,B.B.Bunny,magnification_hp_pct,2000,"2,000% (1 crown)",https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,1,14,B.B.Bunny,first_spawn_frames,300,10 seconds (300f),https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,1,14,B.B.Bunny,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,1,14,B.B.Bunny,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,2,49,J.K Bun Bun,spawn_count,1,1,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,2,49,J.K Bun Bun,magnification_hp_pct,300,300% (1 crown),https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,2,49,J.K Bun Bun,first_spawn_frames,1200,"40 seconds (1,200f)",https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,2,49,J.K Bun Bun,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,2,49,J.K Bun Bun,boss_code,1,boss,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,3,304,Big Sal,spawn_count,3,3,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,3,304,Big Sal,magnification_hp_pct,100,100% (1 crown),https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,3,304,Big Sal,first_spawn_frames,1200,"40 seconds (1,200f)",https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,3,304,Big Sal,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,3,304,Big Sal,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,4,304,Big Sal,spawn_count,5,5,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,4,304,Big Sal,magnification_hp_pct,100,100% (1 crown),https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,4,304,Big Sal,first_spawn_frames,1800,"60 seconds (1,800f)",https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,4,304,Big Sal,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,4,304,Big Sal,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RN-037-02,Deep Sea Dying,5,21,Ms. Sign,spawn_count,1,not on the page,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,RN-037-02,Deep Sea Dying,5,21,Ms. Sign,magnification_hp_pct,100,not on the page,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,RN-037-02,Deep Sea Dying,5,21,Ms. Sign,first_spawn_frames,27000,not on the page,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,RN-037-02,Deep Sea Dying,5,21,Ms. Sign,base_hp_trigger,100,not on the page,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,RN-037-02,Deep Sea Dying,5,21,Ms. Sign,boss_code,0,not on the page,https://battlecats.miraheze.org/w/index.php?title=Deep_Sea_Dying&oldid=467889,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),0,39,THE SLOTH,spawn_count,1,1,https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),0,39,THE SLOTH,magnification_hp_pct,100,100%,https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),0,39,THE SLOTH,first_spawn_frames,100,3.33 seconds (100f),https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),0,39,THE SLOTH,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),0,39,THE SLOTH,boss_code,1,boss,https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),1,292,Zroco,spawn_count,5,5,https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),1,292,Zroco,magnification_hp_pct,50,50%,https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),1,292,Zroco,first_spawn_frames,400,13.33 seconds (400f),https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),1,292,Zroco,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),1,292,Zroco,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),2,16,Assassin Bear,spawn_count,1,1,https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),2,16,Assassin Bear,magnification_hp_pct,1000,"1,000%",https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),2,16,Assassin Bear,first_spawn_frames,27000,"900 seconds (27,000f)",https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),2,16,Assassin Bear,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RS-240-00,Quarterfinals (Veteran),2,16,Assassin Bear,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=Quarterfinals_(Veteran)&oldid=509657,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,0,4,Pigge,spawn_count,1,1,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,0,4,Pigge,magnification_hp_pct,400,400%,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,0,4,Pigge,first_spawn_frames,50,1.67 seconds (50f),https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,0,4,Pigge,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,0,4,Pigge,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,1,2,Those Guys,spawn_count,5,5,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,1,2,Those Guys,magnification_hp_pct,400,400%,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,1,2,Those Guys,first_spawn_frames,200,6.67 seconds (200f),https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,1,2,Those Guys,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,1,2,Those Guys,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,2,46,Doge Dark,spawn_count,6,6,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,2,46,Doge Dark,magnification_hp_pct,100,100%,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,2,46,Doge Dark,first_spawn_frames,200,not on the page,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,RC-099-00,An Encounter With Sin,2,46,Doge Dark,base_hp_trigger,99,when the base reaches 99% HP,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,2,46,Doge Dark,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,3,9,Le'boin,spawn_count,1,1,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,3,9,Le'boin,magnification_hp_pct,400,400%,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,3,9,Le'boin,first_spawn_frames,0,no time given,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,3,9,Le'boin,base_hp_trigger,99,when the base reaches 99% HP,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,3,9,Le'boin,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,4,461,Kano ＆ Souma,spawn_count,1,1,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,4,461,Kano ＆ Souma,magnification_hp_pct,100,100%,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,4,461,Kano ＆ Souma,first_spawn_frames,0,no time given,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,4,461,Kano ＆ Souma,base_hp_trigger,99,when the base reaches 99% HP,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,4,461,Kano ＆ Souma,boss_code,1,boss,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,5,21,Ms. Sign,spawn_count,0,Infinite,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,5,21,Ms. Sign,magnification_hp_pct,100,not on the page,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,RC-099-00,An Encounter With Sin,5,21,Ms. Sign,first_spawn_frames,27000,"900 seconds (27,000f)",https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,5,21,Ms. Sign,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RC-099-00,An Encounter With Sin,5,21,Ms. Sign,boss_code,1,boss ('spawn as bosses'),https://battlecats.miraheze.org/w/index.php?title=An_Encounter_With_Sin&oldid=267946,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,0,595,,spawn_count,10,10,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,0,595,,magnification_hp_pct,210,210% (Lv.4 row),https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,0,595,,first_spawn_frames,500,16.67 seconds (500f),https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,0,595,,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,0,595,,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,1,595,,spawn_count,12,12,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,1,595,,magnification_hp_pct,210,210% (Lv.4 row),https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,1,595,,first_spawn_frames,1000,"33.33 seconds (1,000f)",https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,1,595,,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,1,595,,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,2,595,,spawn_count,14,14,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,2,595,,magnification_hp_pct,210,210% (Lv.4 row),https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,2,595,,first_spawn_frames,1400,"46.67 seconds (1,400f)",https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,2,595,,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,2,595,,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,3,595,,spawn_count,16,16,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,3,595,,magnification_hp_pct,210,210% (Lv.4 row),https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,3,595,,first_spawn_frames,1700,"56.67 seconds (1,700f)",https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,3,595,,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,3,595,,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,4,126,Sunrise Doge,spawn_count,1,1,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,4,126,Sunrise Doge,magnification_hp_pct,100,100% (Lv.4 row),https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,4,126,Sunrise Doge,first_spawn_frames,2,0.07 seconds (2f),https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,4,126,Sunrise Doge,base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,4,126,Sunrise Doge,boss_code,1,boss,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,5,21,Ms. Sign,spawn_count,0,not on the page,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,5,21,Ms. Sign,magnification_hp_pct,100,not on the page,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,5,21,Ms. Sign,first_spawn_frames,27000,not on the page,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,5,21,Ms. Sign,base_hp_trigger,100,not on the page,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,RA-036-03,Year of the Tiger Lv.4,5,21,Ms. Sign,boss_code,0,not on the page,https://battlecats.miraheze.org/w/index.php?title=A_Colossal_New_Year!_(2021)/Year_of_the_Tiger_Lv.1~10&oldid=508350,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,0,601,,spawn_count,1,the enemy base is a Secret Crush Base,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,0,601,,magnification_hp_pct,100,100% (listed as Enemy Base),https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,0,601,,first_spawn_frames,0,not on the page,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,0,601,,base_hp_trigger,0,it is the enemy base,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,0,601,,boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,1,106,Fireworks Guys (High-Yield),spawn_count,0,Infinite,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,1,106,Fireworks Guys (High-Yield),magnification_hp_pct,100,100%,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,1,106,Fireworks Guys (High-Yield),first_spawn_frames,0,no time given,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,1,106,Fireworks Guys (High-Yield),base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,1,106,Fireworks Guys (High-Yield),boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,2,107,Fireworks Guys (Low-Yield),spawn_count,0,Infinite,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,2,107,Fireworks Guys (Low-Yield),magnification_hp_pct,100,100%,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,2,107,Fireworks Guys (Low-Yield),first_spawn_frames,100,3.33 seconds (100f),https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,2,107,Fireworks Guys (Low-Yield),base_hp_trigger,100,none stated,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,2,107,Fireworks Guys (Low-Yield),boss_code,0,not boss,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,3,21,Ms. Sign,spawn_count,0,not on the page,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,3,21,Ms. Sign,magnification_hp_pct,100,not on the page,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,3,21,Ms. Sign,first_spawn_frames,27000,not on the page,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,3,21,Ms. Sign,base_hp_trigger,100,not on the page,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown
+en,14.7.0,EX-051-02,Sudden Call From Your Crush,3,21,Ms. Sign,boss_code,0,not on the page,https://battlecats.miraheze.org/w/index.php?title=Sudden_Call_From_Your_Crush&oldid=439132,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,not shown

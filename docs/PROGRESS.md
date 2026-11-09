@@ -2,6 +2,11 @@ Status: STAGE 3 COMPLETE
 
 # Progress
 
+## Wiki sample recorded (2026-11-09)
+
+- HUMAN_VERIFICATION steps 1, 2, 4, 5, 16 and the Axe Cat part of step 8, done on 2026-11-06 by the orchestrator through Andrew's Chrome, are recorded: sheets in registry/checks/, decisions D-54 to D-56. Labels: cross-checked\* 20, single-source 262; registry status stays single-source. D-55 (stage spawn rule) waits for Andrew, with the default applied. Listed under "Post-audit changes" in the Audit 3 section of docs/AUDIT.md; not audited.
+- Next: more wiki results (steps 3, 9, 15, 17, 18 and audit 2's Labyrinth item) as the orchestrator sends them.
+
 ## After audit 3 (2026-11-05)
 
 - D-53: battlecatsinfo counts as a consistency check, not a second source (its issue 50; Andrew's rule of 2026-10-31). Every former cross-checked\* entry (108) is single-source. Commit 674a086, listed under "Post-audit changes" in the Audit 3 section of docs/AUDIT.md; not audited. `make verify` and `make ship-check` pass from a fresh clone.

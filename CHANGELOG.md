@@ -53,6 +53,15 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- The wiki sample (HUMAN_VERIFICATION steps 1, 2 and 4, done 2026-11-06) is
+  recorded in registry/checks/wiki_sample_*.csv and counts as a second source
+  (`wiki_sample`, registry schema 1.2.0): 9 `unit_form_stats`, 7 `enemy_stats`
+  and 4 `stage_spawns` columns are now `cross-checked*` (decisions D-54, D-55).
+  Registry status stays `single-source`.
+- `time_between_attacks_frames` (cats and enemies): the meaning now says it is
+  raw x2 as BCU counts it, and that the wiki's attack cooldown is this value
+  minus 1 (D-56). Values unchanged. Table schema 1.3.2 (descriptions only).
+
 - Every column and ability that rested on BCU plus battlecatsinfo (108 entries) is
   now `single-source`, with `independence_unproven` false (decision D-53).
   battlecatsinfo's main developer said most of its formulas were referenced

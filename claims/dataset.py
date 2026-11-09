@@ -329,3 +329,47 @@ for _region in REGIONS:
     CLAIMS[f"links-{_region}-unknown-count"] = unlinked_family_count(_region)
     for _field in ("rules", "rules_linked", "not_linked"):
         CLAIMS[f"optionrules-{_region}-{_field}"] = option_rules(_region, _field)
+
+
+# --- Wiki sample (registry/checks/wiki_sample_*.csv, D-54, D-55) ----------------------------
+
+def _wiki_rows(sheet: str) -> list[dict]:
+    import csv
+    path = ROOT / "registry" / "checks" / f"wiki_sample_{sheet}.csv"
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def wiki_count(sheet: str, result: str | None) -> Callable[[], str]:
+    def produce() -> str:
+        rows = _wiki_rows(sheet)
+        return _num(len(rows) if result is None else sum(r["result"] == result for r in rows))
+    return produce
+
+
+def wiki_column_count(sheet: str, column: str, result: str) -> Callable[[], str]:
+    return lambda: _num(sum(r["column"] == column and r["result"] == result
+                            for r in _wiki_rows(sheet)))
+
+
+def wiki_labelled(table: str) -> Callable[[], str]:
+    def produce() -> str:
+        reg = _registry()
+        return str(sum(1 for c in reg["columns"] if c["table"] == table
+                       and "wiki_sample" in {s["source"] for s in c["sources"]}))
+    return produce
+
+
+for _sheet in ("units", "enemies", "stages"):
+    CLAIMS[f"wiki-{_sheet}-rows"] = wiki_count(_sheet, None)
+    for _result in ("match", "not shown", "differs"):
+        CLAIMS[f"wiki-{_sheet}-{_result.replace(' ', '-')}"] = wiki_count(_sheet, _result)
+for _col in ("spawn_count", "magnification_hp_pct", "base_hp_trigger", "boss_code",
+             "first_spawn_frames"):
+    for _result in ("match", "not shown"):
+        CLAIMS[f"wiki-stages-{_col}-{_result.replace(' ', '-')}"] = wiki_column_count(
+            "stages", _col, _result)
+CLAIMS["wiki-enemies-tba-not-shown"] = wiki_column_count("enemies", "time_between_attacks_frames",
+                                                         "not shown")
+for _table in ("unit_form_stats", "enemy_stats", "stage_spawns"):
+    CLAIMS[f"wiki-labelled-{_table}"] = wiki_labelled(_table)

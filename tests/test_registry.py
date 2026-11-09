@@ -137,7 +137,7 @@ def test_a_wrong_asterisk_is_refused(tmp_path):
 def test_confirmed_independence_lifts_the_asterisk(tmp_path):
     """Listing a source under independence_confirmed is the one place that lifts it."""
     def confirm(data):
-        data["verification_rule"]["independence_confirmed"] = ["battlecatsinfo_xcheck"]
+        data["verification_rule"]["independence_confirmed"] = ["wiki_sample"]
         for item in data["columns"] + data["abilities"] + data["enemy_abilities"]:
             item["independence_unproven"] = False
     load, path = _registry_copy(tmp_path, confirm)
@@ -147,17 +147,22 @@ def test_confirmed_independence_lifts_the_asterisk(tmp_path):
 
 
 def test_columns_table_and_schemas_show_the_labels(reg):
-    """D-53: with battlecatsinfo not counted, no column is cross-checked or starred."""
-    import csv
+    """D-53, D-54: only columns with a recorded wiki sample are cross-checked*."""
     import json
-    with (ROOT / "samples" / "en" / "_columns.csv").open(encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
-    assert all(r["independence_unproven"] == "false" for r in rows)
-    assert all(r["verification_shown"] == r["verification"] for r in rows)
-    assert {r["verification"] for r in rows} == {"single-source"}
+
+    from bc_dataset import output
+    rows = output.columns_rows(reg)
+    starred = {(r["table"], r["name"]) for r in rows if r["independence_unproven"]}
+    sampled = {(c.table, c.name) for c in reg.columns
+               if "wiki_sample" in {s["source"] for s in c.sources}}
+    assert starred == sampled and starred
+    for r in rows:
+        want = "cross-checked*" if (r["table"], r["name"]) in starred else r["verification"]
+        assert r["verification_shown"] == want
+    assert {r["verification"] for r in rows} == {"single-source", "cross-checked"}
     schema = json.loads((ROOT / "schemas" / "table_unit_form_stats.schema.json").read_text())
     hp = schema["properties"]["rows"]["items"]["properties"]["hp"]["description"]
-    assert hp.startswith("[single-source; single-source;")
+    assert hp.startswith("[single-source; cross-checked*;")
 
 
 def test_battlecatsinfo_is_a_consistency_check_only(tmp_path, reg):
@@ -171,7 +176,8 @@ def test_battlecatsinfo_is_a_consistency_check_only(tmp_path, reg):
 
     def promote(data):
         entry = next(c for c in data["columns"] if {s["source"] for s in c["sources"]}
-                     >= {"bcu", "battlecatsinfo_xcheck"})
+                     >= {"bcu", "battlecatsinfo_xcheck"}
+                     and "wiki_sample" not in {s["source"] for s in c["sources"]})
         entry["verification"] = "cross-checked"
         entry["independence_unproven"] = True
     load, path = _registry_copy(tmp_path, promote)

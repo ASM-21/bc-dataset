@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from .registry import Registry
 
-SCHEMA_VERSION = "1.3.1"
+SCHEMA_VERSION = "1.3.2"
 
 
 @dataclass(frozen=True)

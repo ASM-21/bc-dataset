@@ -208,6 +208,29 @@ Also accepted: bc-calc's request for a per-form attack animation length, only if
 - Credit stays "battlecatsinfo", as asked; NOTICE adds its Chinese short name 中文網.
 - Table schema 1.3.1 (patch: only the label text inside column descriptions changed). Outputs rebuilt from the same fetch of ce139aac; the check files are byte-identical.
 
+## Wiki sample (2026-11-06, recorded 2026-11-09)
+
+**D-54. The recorded wiki sample is a second source, with the asterisk (Andrew's rule of 2026-10-31, D-41).** HUMAN_VERIFICATION steps 1, 2 and 4 were done on 2026-11-06 by the orchestrator through Andrew's Chrome: read-only /wiki/ pages, no sign-in, no edits, each row's revision link built from the page's own revision number (`wgRevisionId`), never fetched. The filled sheets replaced registry/checks/wiki_sample_units.csv, wiki_sample_enemies.csv and wiki_sample_stages.csv after a check that only the empty columns changed (same rows, order, keys and dataset values). Results: units 180 of 180 match; enemies 71 match and 9 not shown; stage spawn lines 107 match and 18 not shown; 0 differ.
+- Rule applied: Andrew decided on 2026-10-31 that agreement without shown independence is cross-checked\*, and applied it the same day to bc-calc's Battle Cats Ultimate plus wiki formulas. So the sample is a source: `wiki_sample` joins `verification_rule.independent_sources` (registry schema 1.2.0), and a column whose sheet passes its rule cites it and is cross-checked with `independence_unproven` true. The wiki is not listed under `independence_confirmed`: its values may come from the same reading of the game files.
+- Columns where every sampled row matches: 9 in `unit_form_stats` (hp, knockbacks, speed, attack_1_damage, time_between_attacks_frames, range, cost_eoc1_raw, recharge_frames, foreswing_frames) and 7 in `enemy_stats` (hp, knockbacks, speed, attack_1_damage, range, money_drop_raw, foreswing_frames). `enemy_stats.time_between_attacks_frames` has 9 not-shown rows and stays single-source.
+- Registry status stays single-source for all of them. The spec's `confirmed` needs two independent sources plus the sample; independence is not shown, so the status does not move. ACCURACY says so.
+- The sample is EN 14.7.0 against today's page revisions; every value matched, so no sampled value changed between them. Wiki licence: CC BY-SA 4.0 (siteinfo, read 2026-10-23; OQ-10 settled). Only values and revision links are recorded, with credit in README and NOTICE.
+- `tests/test_wiki_sample.py` checks that `wiki_sample` is cited exactly where a sheet passes, that every row has a revision link, and that no row differs.
+
+**D-55 (for Andrew). When a stage spawn column counts as sampled.** The stage sheet has rows the wiki does not show: the three 27,000-frame Ms. Sign filler lines (the wiki leaves them out), a Ms. Sign line missing from one infobox, an enemy-base line with no spawn time, and one line under a base hit point trigger with no time (OQ-8). None differs. Options:
+1. Default, applied: a column counts when no row differs, at least 20 rows are shown and match, and no not-shown row is itself an open question about that column. Result: spawn_count (22 shown), magnification_hp_pct (21), base_hp_trigger (22) and boss_code (22) are cross-checked\*; first_spawn_frames (20 shown, 5 not) stays single-source, because one of its not-shown rows is OQ-8.
+2. Looser: drop the last condition; first_spawn_frames is cross-checked\* too.
+3. Stricter: every row must match, as for units; no stage column counts until the wiki shows the filler lines, which it never does.
+Recommended: option 1. It counts what was compared and holds back the one column with an open question. The rule is coded in tests/test_wiki_sample.py (`STAGE_MIN_SHOWN`, `STAGE_HELD_BACK`); change those and the registry together.
+
+**D-56. What the wiki sample showed that is not a label.**
+- Attack cooldown: the dataset's `time_between_attacks_frames` is raw x2, as BCU counts it. The wiki's Attack Timings page ([revision 289931](https://battlecats.miraheze.org/w/index.php?title=Attack_Timings&oldid=289931)) gives the game's attack cooldown as that value minus 1 (0 stays 0), and every sampled cat page's "Attack CD" is the dataset value minus 1 (Fortressy 0 and 0). The data is not changed; the column's meaning, for cats and enemies, now says which convention it uses. Tools that compute an attack cycle or damage per second from it (bc-calc, bc-counters) should check it against the 2x - 1 rule.
+- Numbering: units match the wiki's Cat Release Order ([revision 514398](https://battlecats.miraheze.org/w/index.php?title=Cat_Release_Order&oldid=514398)), which settles OQ-6 and HUMAN_VERIFICATION step 5. Enemies are numbered 2 higher on the wiki (Enemy Release Order, [revision 514267](https://battlecats.miraheze.org/w/index.php?title=Enemy_Release_Order&oldid=514267): IDs 0 and 1 are "Empty", Doge is 2; all ten sampled enemies). README and ID_SCHEME say so; `enemy_id` does not change.
+- Enemies 595 and 601 have stats but no EN name in these files; the wiki calls them Tiger Doge and Secret Crush Base. Names are not copied from the wiki, so they stay unnamed; ID_SCHEME notes it.
+- OQ-8 gains one open point (An Encounter With Sin, Doge Dark under the 99% trigger with no time on the wiki), not settled.
+- Step 16 (one map, RN map 37): crown magnifications match `stage_maps`, and base hit points do not change with the crown. Step 8, Axe Cat part: Red only, as the dataset has.
+- Table schema 1.3.2 (column descriptions only: labels and the cooldown wording). Outputs rebuilt from the same fetch of ce139aac; the battlecatsinfo check files are unchanged.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

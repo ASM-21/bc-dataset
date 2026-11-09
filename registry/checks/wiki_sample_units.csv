@@ -1,181 +1,181 @@
 region,game_version,unit_id,form,en_name,column,dataset_value,wiki_value,wiki_level_shown,wiki_revision_url,checked_by,checked_on,result
-en,14.7.0,2,0,Axe Cat,hp,200,,,,,,
-en,14.7.0,2,0,Axe Cat,knockbacks,3,,,,,,
-en,14.7.0,2,0,Axe Cat,speed,12,,,,,,
-en,14.7.0,2,0,Axe Cat,attack_1_damage,25,,,,,,
-en,14.7.0,2,0,Axe Cat,range,150,,,,,,
-en,14.7.0,2,0,Axe Cat,time_between_attacks_frames,20,,,,,,
-en,14.7.0,2,0,Axe Cat,foreswing_frames,8,,,,,,
-en,14.7.0,2,0,Axe Cat,cost_eoc1_raw,200,,,,,,
-en,14.7.0,2,0,Axe Cat,recharge_frames,210,,,,,,
-en,14.7.0,2,1,Brave Cat,hp,200,,,,,,
-en,14.7.0,2,1,Brave Cat,knockbacks,3,,,,,,
-en,14.7.0,2,1,Brave Cat,speed,12,,,,,,
-en,14.7.0,2,1,Brave Cat,attack_1_damage,25,,,,,,
-en,14.7.0,2,1,Brave Cat,range,150,,,,,,
-en,14.7.0,2,1,Brave Cat,time_between_attacks_frames,20,,,,,,
-en,14.7.0,2,1,Brave Cat,foreswing_frames,8,,,,,,
-en,14.7.0,2,1,Brave Cat,cost_eoc1_raw,200,,,,,,
-en,14.7.0,2,1,Brave Cat,recharge_frames,210,,,,,,
-en,14.7.0,49,0,Thief Cat,hp,462,,,,,,
-en,14.7.0,49,0,Thief Cat,knockbacks,3,,,,,,
-en,14.7.0,49,0,Thief Cat,speed,13,,,,,,
-en,14.7.0,49,0,Thief Cat,attack_1_damage,54,,,,,,
-en,14.7.0,49,0,Thief Cat,range,170,,,,,,
-en,14.7.0,49,0,Thief Cat,time_between_attacks_frames,16,,,,,,
-en,14.7.0,49,0,Thief Cat,foreswing_frames,15,,,,,,
-en,14.7.0,49,0,Thief Cat,cost_eoc1_raw,330,,,,,,
-en,14.7.0,49,0,Thief Cat,recharge_frames,420,,,,,,
-en,14.7.0,49,1,Phantom Thief Cat,hp,540,,,,,,
-en,14.7.0,49,1,Phantom Thief Cat,knockbacks,3,,,,,,
-en,14.7.0,49,1,Phantom Thief Cat,speed,13,,,,,,
-en,14.7.0,49,1,Phantom Thief Cat,attack_1_damage,64,,,,,,
-en,14.7.0,49,1,Phantom Thief Cat,range,170,,,,,,
-en,14.7.0,49,1,Phantom Thief Cat,time_between_attacks_frames,16,,,,,,
-en,14.7.0,49,1,Phantom Thief Cat,foreswing_frames,15,,,,,,
-en,14.7.0,49,1,Phantom Thief Cat,cost_eoc1_raw,330,,,,,,
-en,14.7.0,49,1,Phantom Thief Cat,recharge_frames,420,,,,,,
-en,14.7.0,197,0,Psychocat,hp,380,,,,,,
-en,14.7.0,197,0,Psychocat,knockbacks,3,,,,,,
-en,14.7.0,197,0,Psychocat,speed,6,,,,,,
-en,14.7.0,197,0,Psychocat,attack_1_damage,50,,,,,,
-en,14.7.0,197,0,Psychocat,range,365,,,,,,
-en,14.7.0,197,0,Psychocat,time_between_attacks_frames,40,,,,,,
-en,14.7.0,197,0,Psychocat,foreswing_frames,66,,,,,,
-en,14.7.0,197,0,Psychocat,cost_eoc1_raw,350,,,,,,
-en,14.7.0,197,0,Psychocat,recharge_frames,500,,,,,,
-en,14.7.0,197,1,Neo Psychocat,hp,440,,,,,,
-en,14.7.0,197,1,Neo Psychocat,knockbacks,3,,,,,,
-en,14.7.0,197,1,Neo Psychocat,speed,6,,,,,,
-en,14.7.0,197,1,Neo Psychocat,attack_1_damage,60,,,,,,
-en,14.7.0,197,1,Neo Psychocat,range,365,,,,,,
-en,14.7.0,197,1,Neo Psychocat,time_between_attacks_frames,40,,,,,,
-en,14.7.0,197,1,Neo Psychocat,foreswing_frames,66,,,,,,
-en,14.7.0,197,1,Neo Psychocat,cost_eoc1_raw,350,,,,,,
-en,14.7.0,197,1,Neo Psychocat,recharge_frames,500,,,,,,
-en,14.7.0,280,0,Fortressy,hp,450,,,,,,
-en,14.7.0,280,0,Fortressy,knockbacks,1,,,,,,
-en,14.7.0,280,0,Fortressy,speed,7,,,,,,
-en,14.7.0,280,0,Fortressy,attack_1_damage,10,,,,,,
-en,14.7.0,280,0,Fortressy,range,130,,,,,,
-en,14.7.0,280,0,Fortressy,time_between_attacks_frames,0,,,,,,
-en,14.7.0,280,0,Fortressy,foreswing_frames,52,,,,,,
-en,14.7.0,280,0,Fortressy,cost_eoc1_raw,120,,,,,,
-en,14.7.0,280,0,Fortressy,recharge_frames,240,,,,,,
-en,14.7.0,280,1,Castley,hp,450,,,,,,
-en,14.7.0,280,1,Castley,knockbacks,1,,,,,,
-en,14.7.0,280,1,Castley,speed,7,,,,,,
-en,14.7.0,280,1,Castley,attack_1_damage,10,,,,,,
-en,14.7.0,280,1,Castley,range,130,,,,,,
-en,14.7.0,280,1,Castley,time_between_attacks_frames,0,,,,,,
-en,14.7.0,280,1,Castley,foreswing_frames,52,,,,,,
-en,14.7.0,280,1,Castley,cost_eoc1_raw,120,,,,,,
-en,14.7.0,280,1,Castley,recharge_frames,240,,,,,,
-en,14.7.0,287,0,Little Leaguer Cat,hp,690,,,,,,
-en,14.7.0,287,0,Little Leaguer Cat,knockbacks,2,,,,,,
-en,14.7.0,287,0,Little Leaguer Cat,speed,10,,,,,,
-en,14.7.0,287,0,Little Leaguer Cat,attack_1_damage,290,,,,,,
-en,14.7.0,287,0,Little Leaguer Cat,range,275,,,,,,
-en,14.7.0,287,0,Little Leaguer Cat,time_between_attacks_frames,76,,,,,,
-en,14.7.0,287,0,Little Leaguer Cat,foreswing_frames,30,,,,,,
-en,14.7.0,287,0,Little Leaguer Cat,cost_eoc1_raw,800,,,,,,
-en,14.7.0,287,0,Little Leaguer Cat,recharge_frames,660,,,,,,
-en,14.7.0,287,1,Major Leaguer Cat,hp,890,,,,,,
-en,14.7.0,287,1,Major Leaguer Cat,knockbacks,2,,,,,,
-en,14.7.0,287,1,Major Leaguer Cat,speed,10,,,,,,
-en,14.7.0,287,1,Major Leaguer Cat,attack_1_damage,390,,,,,,
-en,14.7.0,287,1,Major Leaguer Cat,range,275,,,,,,
-en,14.7.0,287,1,Major Leaguer Cat,time_between_attacks_frames,76,,,,,,
-en,14.7.0,287,1,Major Leaguer Cat,foreswing_frames,30,,,,,,
-en,14.7.0,287,1,Major Leaguer Cat,cost_eoc1_raw,800,,,,,,
-en,14.7.0,287,1,Major Leaguer Cat,recharge_frames,660,,,,,,
-en,14.7.0,294,0,Madoka Cat,hp,850,,,,,,
-en,14.7.0,294,0,Madoka Cat,knockbacks,4,,,,,,
-en,14.7.0,294,0,Madoka Cat,speed,9,,,,,,
-en,14.7.0,294,0,Madoka Cat,attack_1_damage,250,,,,,,
-en,14.7.0,294,0,Madoka Cat,range,120,,,,,,
-en,14.7.0,294,0,Madoka Cat,time_between_attacks_frames,72,,,,,,
-en,14.7.0,294,0,Madoka Cat,foreswing_frames,23,,,,,,
-en,14.7.0,294,0,Madoka Cat,cost_eoc1_raw,420,,,,,,
-en,14.7.0,294,0,Madoka Cat,recharge_frames,460,,,,,,
-en,14.7.0,294,1,Magical Girl Madoka Cat,hp,850,,,,,,
-en,14.7.0,294,1,Magical Girl Madoka Cat,knockbacks,4,,,,,,
-en,14.7.0,294,1,Magical Girl Madoka Cat,speed,9,,,,,,
-en,14.7.0,294,1,Magical Girl Madoka Cat,attack_1_damage,250,,,,,,
-en,14.7.0,294,1,Magical Girl Madoka Cat,range,250,,,,,,
-en,14.7.0,294,1,Magical Girl Madoka Cat,time_between_attacks_frames,70,,,,,,
-en,14.7.0,294,1,Magical Girl Madoka Cat,foreswing_frames,25,,,,,,
-en,14.7.0,294,1,Magical Girl Madoka Cat,cost_eoc1_raw,420,,,,,,
-en,14.7.0,294,1,Magical Girl Madoka Cat,recharge_frames,460,,,,,,
-en,14.7.0,340,0,Redhead Yuki Cat,hp,180,,,,,,
-en,14.7.0,340,0,Redhead Yuki Cat,knockbacks,3,,,,,,
-en,14.7.0,340,0,Redhead Yuki Cat,speed,8,,,,,,
-en,14.7.0,340,0,Redhead Yuki Cat,attack_1_damage,40,,,,,,
-en,14.7.0,340,0,Redhead Yuki Cat,range,340,,,,,,
-en,14.7.0,340,0,Redhead Yuki Cat,time_between_attacks_frames,40,,,,,,
-en,14.7.0,340,0,Redhead Yuki Cat,foreswing_frames,41,,,,,,
-en,14.7.0,340,0,Redhead Yuki Cat,cost_eoc1_raw,400,,,,,,
-en,14.7.0,340,0,Redhead Yuki Cat,recharge_frames,490,,,,,,
-en,14.7.0,340,1,Redhead Lovely Yuki Cat,hp,180,,,,,,
-en,14.7.0,340,1,Redhead Lovely Yuki Cat,knockbacks,3,,,,,,
-en,14.7.0,340,1,Redhead Lovely Yuki Cat,speed,8,,,,,,
-en,14.7.0,340,1,Redhead Lovely Yuki Cat,attack_1_damage,40,,,,,,
-en,14.7.0,340,1,Redhead Lovely Yuki Cat,range,340,,,,,,
-en,14.7.0,340,1,Redhead Lovely Yuki Cat,time_between_attacks_frames,40,,,,,,
-en,14.7.0,340,1,Redhead Lovely Yuki Cat,foreswing_frames,41,,,,,,
-en,14.7.0,340,1,Redhead Lovely Yuki Cat,cost_eoc1_raw,400,,,,,,
-en,14.7.0,340,1,Redhead Lovely Yuki Cat,recharge_frames,490,,,,,,
-en,14.7.0,419,0,Pokota,hp,450,,,,,,
-en,14.7.0,419,0,Pokota,knockbacks,3,,,,,,
-en,14.7.0,419,0,Pokota,speed,9,,,,,,
-en,14.7.0,419,0,Pokota,attack_1_damage,80,,,,,,
-en,14.7.0,419,0,Pokota,range,375,,,,,,
-en,14.7.0,419,0,Pokota,time_between_attacks_frames,98,,,,,,
-en,14.7.0,419,0,Pokota,foreswing_frames,52,,,,,,
-en,14.7.0,419,0,Pokota,cost_eoc1_raw,450,,,,,,
-en,14.7.0,419,0,Pokota,recharge_frames,530,,,,,,
-en,14.7.0,419,1,Pokota CC,hp,450,,,,,,
-en,14.7.0,419,1,Pokota CC,knockbacks,3,,,,,,
-en,14.7.0,419,1,Pokota CC,speed,9,,,,,,
-en,14.7.0,419,1,Pokota CC,attack_1_damage,80,,,,,,
-en,14.7.0,419,1,Pokota CC,range,375,,,,,,
-en,14.7.0,419,1,Pokota CC,time_between_attacks_frames,98,,,,,,
-en,14.7.0,419,1,Pokota CC,foreswing_frames,52,,,,,,
-en,14.7.0,419,1,Pokota CC,cost_eoc1_raw,450,,,,,,
-en,14.7.0,419,1,Pokota CC,recharge_frames,530,,,,,,
-en,14.7.0,678,0,Yuma Kuga & Cat,hp,600,,,,,,
-en,14.7.0,678,0,Yuma Kuga & Cat,knockbacks,3,,,,,,
-en,14.7.0,678,0,Yuma Kuga & Cat,speed,16,,,,,,
-en,14.7.0,678,0,Yuma Kuga & Cat,attack_1_damage,540,,,,,,
-en,14.7.0,678,0,Yuma Kuga & Cat,range,250,,,,,,
-en,14.7.0,678,0,Yuma Kuga & Cat,time_between_attacks_frames,134,,,,,,
-en,14.7.0,678,0,Yuma Kuga & Cat,foreswing_frames,40,,,,,,
-en,14.7.0,678,0,Yuma Kuga & Cat,cost_eoc1_raw,400,,,,,,
-en,14.7.0,678,0,Yuma Kuga & Cat,recharge_frames,760,,,,,,
-en,14.7.0,678,1,Yuma Kuga & Cat CC,hp,600,,,,,,
-en,14.7.0,678,1,Yuma Kuga & Cat CC,knockbacks,3,,,,,,
-en,14.7.0,678,1,Yuma Kuga & Cat CC,speed,16,,,,,,
-en,14.7.0,678,1,Yuma Kuga & Cat CC,attack_1_damage,540,,,,,,
-en,14.7.0,678,1,Yuma Kuga & Cat CC,range,250,,,,,,
-en,14.7.0,678,1,Yuma Kuga & Cat CC,time_between_attacks_frames,134,,,,,,
-en,14.7.0,678,1,Yuma Kuga & Cat CC,foreswing_frames,40,,,,,,
-en,14.7.0,678,1,Yuma Kuga & Cat CC,cost_eoc1_raw,400,,,,,,
-en,14.7.0,678,1,Yuma Kuga & Cat CC,recharge_frames,760,,,,,,
-en,14.7.0,798,0,Doppo Cat,hp,350,,,,,,
-en,14.7.0,798,0,Doppo Cat,knockbacks,3,,,,,,
-en,14.7.0,798,0,Doppo Cat,speed,8,,,,,,
-en,14.7.0,798,0,Doppo Cat,attack_1_damage,100,,,,,,
-en,14.7.0,798,0,Doppo Cat,range,300,,,,,,
-en,14.7.0,798,0,Doppo Cat,time_between_attacks_frames,100,,,,,,
-en,14.7.0,798,0,Doppo Cat,foreswing_frames,32,,,,,,
-en,14.7.0,798,0,Doppo Cat,cost_eoc1_raw,500,,,,,,
-en,14.7.0,798,0,Doppo Cat,recharge_frames,700,,,,,,
-en,14.7.0,798,1,Doppo Cat CC,hp,350,,,,,,
-en,14.7.0,798,1,Doppo Cat CC,knockbacks,3,,,,,,
-en,14.7.0,798,1,Doppo Cat CC,speed,8,,,,,,
-en,14.7.0,798,1,Doppo Cat CC,attack_1_damage,100,,,,,,
-en,14.7.0,798,1,Doppo Cat CC,range,300,,,,,,
-en,14.7.0,798,1,Doppo Cat CC,time_between_attacks_frames,100,,,,,,
-en,14.7.0,798,1,Doppo Cat CC,foreswing_frames,32,,,,,,
-en,14.7.0,798,1,Doppo Cat CC,cost_eoc1_raw,500,,,,,,
-en,14.7.0,798,1,Doppo Cat CC,recharge_frames,700,,,,,,
+en,14.7.0,2,0,Axe Cat,hp,200,200,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,0,Axe Cat,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,0,Axe Cat,speed,12,12,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,0,Axe Cat,attack_1_damage,25,25,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,0,Axe Cat,range,150,150,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,0,Axe Cat,time_between_attacks_frames,20,"Attack CD 19f, Attack Cycle 27f (last hit at 8f + max(CD, backswing 8f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,0,Axe Cat,foreswing_frames,8,8f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,0,Axe Cat,cost_eoc1_raw,200,"200 (shown as 200/300/400 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,0,Axe Cat,recharge_frames,210,7 seconds (shown as '7 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,1,Brave Cat,hp,200,200,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,1,Brave Cat,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,1,Brave Cat,speed,12,12,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,1,Brave Cat,attack_1_damage,25,25,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,1,Brave Cat,range,150,150,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,1,Brave Cat,time_between_attacks_frames,20,"Attack CD 19f, Attack Cycle 27f (last hit at 8f + max(CD, backswing 8f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,1,Brave Cat,foreswing_frames,8,8f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,1,Brave Cat,cost_eoc1_raw,200,"200 (shown as 200/300/400 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,2,1,Brave Cat,recharge_frames,210,7 seconds (shown as '7 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Axe_Cat_(Normal_Cat)&oldid=510358,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,0,Thief Cat,hp,462,462,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,0,Thief Cat,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,0,Thief Cat,speed,13,13,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,0,Thief Cat,attack_1_damage,54,54,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,0,Thief Cat,range,170,170,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,0,Thief Cat,time_between_attacks_frames,16,"Attack CD 15f, Attack Cycle 30f (last hit at 15f + max(CD, backswing 10f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,0,Thief Cat,foreswing_frames,15,15f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,0,Thief Cat,cost_eoc1_raw,330,"330 (shown as 330/495/660 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,0,Thief Cat,recharge_frames,420,14 seconds (shown as '14 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,1,Phantom Thief Cat,hp,540,540,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,1,Phantom Thief Cat,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,1,Phantom Thief Cat,speed,13,13,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,1,Phantom Thief Cat,attack_1_damage,64,64,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,1,Phantom Thief Cat,range,170,170,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,1,Phantom Thief Cat,time_between_attacks_frames,16,"Attack CD 15f, Attack Cycle 30f (last hit at 15f + max(CD, backswing 10f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,1,Phantom Thief Cat,foreswing_frames,15,15f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,1,Phantom Thief Cat,cost_eoc1_raw,330,"330 (shown as 330/495/660 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,49,1,Phantom Thief Cat,recharge_frames,420,14 seconds (shown as '14 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Thief_Cat_(Rare_Cat)&oldid=515453,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,0,Psychocat,hp,380,380,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,0,Psychocat,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,0,Psychocat,speed,6,6,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,0,Psychocat,attack_1_damage,50,50,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,0,Psychocat,range,365,365,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,0,Psychocat,time_between_attacks_frames,40,"Attack CD 39f, Attack Cycle 105f (last hit at 66f + max(CD, backswing 38f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,0,Psychocat,foreswing_frames,66,66f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,0,Psychocat,cost_eoc1_raw,350,"350 (shown as 350/525/700 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,0,Psychocat,recharge_frames,500,16.67 seconds (shown as '16.67 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,1,Neo Psychocat,hp,440,440,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,1,Neo Psychocat,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,1,Neo Psychocat,speed,6,6,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,1,Neo Psychocat,attack_1_damage,60,60,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,1,Neo Psychocat,range,365,365,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,1,Neo Psychocat,time_between_attacks_frames,40,"Attack CD 39f, Attack Cycle 105f (last hit at 66f + max(CD, backswing 38f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,1,Neo Psychocat,foreswing_frames,66,66f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,1,Neo Psychocat,cost_eoc1_raw,350,"350 (shown as 350/525/700 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,197,1,Neo Psychocat,recharge_frames,500,16.67 seconds (shown as '16.67 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Psychocat_(Rare_Cat)&oldid=515466,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,0,Fortressy,hp,450,450,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,0,Fortressy,knockbacks,1,1,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,0,Fortressy,speed,7,7,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,0,Fortressy,attack_1_damage,10,10,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,0,Fortressy,range,130,130,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,0,Fortressy,time_between_attacks_frames,0,"Attack CD 0f, Attack Cycle 126f (last hit at 52f + max(CD, backswing 74f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,0,Fortressy,foreswing_frames,52,52f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,0,Fortressy,cost_eoc1_raw,120,"120 (shown as 120/180/240 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,0,Fortressy,recharge_frames,240,8 seconds (shown as '8 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,1,Castley,hp,450,450,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,1,Castley,knockbacks,1,1,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,1,Castley,speed,7,7,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,1,Castley,attack_1_damage,10,10,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,1,Castley,range,130,130,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,1,Castley,time_between_attacks_frames,0,"Attack CD 0f, Attack Cycle 126f (last hit at 52f + max(CD, backswing 74f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,1,Castley,foreswing_frames,52,52f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,1,Castley,cost_eoc1_raw,120,"120 (shown as 120/180/240 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,280,1,Castley,recharge_frames,240,8 seconds (shown as '8 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Fortressy_(Special_Cat)&oldid=514118,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,0,Little Leaguer Cat,hp,690,690,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,0,Little Leaguer Cat,knockbacks,2,2,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,0,Little Leaguer Cat,speed,10,10,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,0,Little Leaguer Cat,attack_1_damage,290,290,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,0,Little Leaguer Cat,range,275,275,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,0,Little Leaguer Cat,time_between_attacks_frames,76,"Attack CD 75f, Attack Cycle 105f (last hit at 30f + max(CD, backswing 41f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,0,Little Leaguer Cat,foreswing_frames,30,30f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,0,Little Leaguer Cat,cost_eoc1_raw,800,"800 (shown as 800/1200/1600 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,0,Little Leaguer Cat,recharge_frames,660,22 seconds (shown as '22 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,1,Major Leaguer Cat,hp,890,890,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,1,Major Leaguer Cat,knockbacks,2,2,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,1,Major Leaguer Cat,speed,10,10,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,1,Major Leaguer Cat,attack_1_damage,390,390,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,1,Major Leaguer Cat,range,275,275,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,1,Major Leaguer Cat,time_between_attacks_frames,76,"Attack CD 75f, Attack Cycle 105f (last hit at 30f + max(CD, backswing 41f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,1,Major Leaguer Cat,foreswing_frames,30,30f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,1,Major Leaguer Cat,cost_eoc1_raw,800,"800 (shown as 800/1200/1600 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,287,1,Major Leaguer Cat,recharge_frames,660,22 seconds (shown as '22 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Little_Leaguer_Cat_(Super_Rare_Cat)&oldid=512991,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,0,Madoka Cat,hp,850,850,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,0,Madoka Cat,knockbacks,4,4,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,0,Madoka Cat,speed,9,9,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,0,Madoka Cat,attack_1_damage,250,250,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,0,Madoka Cat,range,120,120,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,0,Madoka Cat,time_between_attacks_frames,72,"Attack CD 71f, Attack Cycle 94f (last hit at 23f + max(CD, backswing 28f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,0,Madoka Cat,foreswing_frames,23,23f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,0,Madoka Cat,cost_eoc1_raw,420,"420 (shown as 420/630/840 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,0,Madoka Cat,recharge_frames,460,15.33 seconds (shown as '15.33 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,1,Magical Girl Madoka Cat,hp,850,850,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,1,Magical Girl Madoka Cat,knockbacks,4,4,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,1,Magical Girl Madoka Cat,speed,9,9,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,1,Magical Girl Madoka Cat,attack_1_damage,250,250,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,1,Magical Girl Madoka Cat,range,250,250,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,1,Magical Girl Madoka Cat,time_between_attacks_frames,70,"Attack CD 69f, Attack Cycle 94f (last hit at 25f + max(CD, backswing 11f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,1,Magical Girl Madoka Cat,foreswing_frames,25,25f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,1,Magical Girl Madoka Cat,cost_eoc1_raw,420,"420 (shown as 420/630/840 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,294,1,Magical Girl Madoka Cat,recharge_frames,460,15.33 seconds (shown as '15.33 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Madoka_Cat_(Rare_Cat)&oldid=504560,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,0,Redhead Yuki Cat,hp,180,180,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,0,Redhead Yuki Cat,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,0,Redhead Yuki Cat,speed,8,8,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,0,Redhead Yuki Cat,attack_1_damage,40,40,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,0,Redhead Yuki Cat,range,340,340,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,0,Redhead Yuki Cat,time_between_attacks_frames,40,"Attack CD 39f, Attack Cycle 81f (last hit at 41f + max(CD, backswing 40f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,0,Redhead Yuki Cat,foreswing_frames,41,41f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,0,Redhead Yuki Cat,cost_eoc1_raw,400,"400 (shown as 400/600/800 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,0,Redhead Yuki Cat,recharge_frames,490,16.33 seconds (shown as '16.33 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,1,Redhead Lovely Yuki Cat,hp,180,180,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,1,Redhead Lovely Yuki Cat,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,1,Redhead Lovely Yuki Cat,speed,8,8,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,1,Redhead Lovely Yuki Cat,attack_1_damage,40,40,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,1,Redhead Lovely Yuki Cat,range,340,340,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,1,Redhead Lovely Yuki Cat,time_between_attacks_frames,40,"Attack CD 39f, Attack Cycle 81f (last hit at 41f + max(CD, backswing 40f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,1,Redhead Lovely Yuki Cat,foreswing_frames,41,41f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,1,Redhead Lovely Yuki Cat,cost_eoc1_raw,400,"400 (shown as 400/600/800 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,340,1,Redhead Lovely Yuki Cat,recharge_frames,490,16.33 seconds (shown as '16.33 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Redhead_Yuki_Cat_(Rare_Cat)&oldid=509690,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,0,Pokota,hp,450,450,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,0,Pokota,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,0,Pokota,speed,9,9,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,0,Pokota,attack_1_damage,80,"Multi-Hit 1,360 at 52f and 1,360 at 57f at Lv.30 with max treasure (x17), so 80 per hit at base; Base row shows the total, 160","30 (x6.8 level, x2.5 treasure)",https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,0,Pokota,range,375,375,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,0,Pokota,time_between_attacks_frames,98,"Attack CD 97f, Attack Cycle 154f (last hit at 57f + max(CD, backswing 18f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,0,Pokota,foreswing_frames,52,52f (2nd hit 57f),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,0,Pokota,cost_eoc1_raw,450,"450 (shown as 450/675/900 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,0,Pokota,recharge_frames,530,17.67 seconds (shown as '17.67 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,1,Pokota CC,hp,450,450,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,1,Pokota CC,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,1,Pokota CC,speed,9,9,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,1,Pokota CC,attack_1_damage,80,"Multi-Hit 1,360 at 52f and 1,360 at 57f at Lv.30 with max treasure (x17), so 80 per hit at base; Base row shows the total, 160","30 (x6.8 level, x2.5 treasure)",https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,1,Pokota CC,range,375,375,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,1,Pokota CC,time_between_attacks_frames,98,"Attack CD 97f, Attack Cycle 154f (last hit at 57f + max(CD, backswing 18f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,1,Pokota CC,foreswing_frames,52,52f (2nd hit 57f),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,1,Pokota CC,cost_eoc1_raw,450,"450 (shown as 450/675/900 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,419,1,Pokota CC,recharge_frames,530,17.67 seconds (shown as '17.67 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Pokota_(Rare_Cat)&oldid=504876,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,0,Yuma Kuga & Cat,hp,600,600,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,0,Yuma Kuga & Cat,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,0,Yuma Kuga & Cat,speed,16,16,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,0,Yuma Kuga & Cat,attack_1_damage,540,540,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,0,Yuma Kuga & Cat,range,250,250,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,0,Yuma Kuga & Cat,time_between_attacks_frames,134,"Attack CD 133f, Attack Cycle 173f (last hit at 40f + max(CD, backswing 51f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,0,Yuma Kuga & Cat,foreswing_frames,40,40f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,0,Yuma Kuga & Cat,cost_eoc1_raw,400,"400 (shown as 400/600/800 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,0,Yuma Kuga & Cat,recharge_frames,760,25.33 seconds (shown as '25.33 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,1,Yuma Kuga & Cat CC,hp,600,600,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,1,Yuma Kuga & Cat CC,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,1,Yuma Kuga & Cat CC,speed,16,16,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,1,Yuma Kuga & Cat CC,attack_1_damage,540,540,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,1,Yuma Kuga & Cat CC,range,250,250,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,1,Yuma Kuga & Cat CC,time_between_attacks_frames,134,"Attack CD 133f, Attack Cycle 173f (last hit at 40f + max(CD, backswing 51f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,1,Yuma Kuga & Cat CC,foreswing_frames,40,40f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,1,Yuma Kuga & Cat CC,cost_eoc1_raw,400,"400 (shown as 400/600/800 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,678,1,Yuma Kuga & Cat CC,recharge_frames,760,25.33 seconds (shown as '25.33 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Yuma_Kuga_%26_Cat_(Rare_Cat)&oldid=514165,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,0,Doppo Cat,hp,350,350,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,0,Doppo Cat,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,0,Doppo Cat,speed,8,8,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,0,Doppo Cat,attack_1_damage,100,100,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,0,Doppo Cat,range,300,300,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,0,Doppo Cat,time_between_attacks_frames,100,"Attack CD 99f, Attack Cycle 131f (last hit at 32f + max(CD, backswing 22f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,0,Doppo Cat,foreswing_frames,32,32f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,0,Doppo Cat,cost_eoc1_raw,500,"500 (shown as 500/750/1000 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,0,Doppo Cat,recharge_frames,700,23.33 seconds (shown as '23.33 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,1,Doppo Cat CC,hp,350,350,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,1,Doppo Cat CC,knockbacks,3,3,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,1,Doppo Cat CC,speed,8,8,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,1,Doppo Cat CC,attack_1_damage,100,100,"Base (level 1, no treasure)",https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,1,Doppo Cat CC,range,300,300,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,1,Doppo Cat CC,time_between_attacks_frames,100,"Attack CD 99f, Attack Cycle 131f (last hit at 32f + max(CD, backswing 22f)); wiki Attack CD = 2x-1 for TBA stat x>0, else 0; dataset holds 2x",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,1,Doppo Cat CC,foreswing_frames,32,32f,n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,1,Doppo Cat CC,cost_eoc1_raw,500,"500 (shown as 500/750/1000 cents, chapters 1/2/3)",n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
+en,14.7.0,798,1,Doppo Cat CC,recharge_frames,700,23.33 seconds (shown as '23.33 ~ ...' seconds),n/a (level-independent),https://battlecats.miraheze.org/w/index.php?title=Doppo_Cat_(Special_Cat)&oldid=505713,"Claude orchestrator (Andrew's Chrome, read-only)",2026-11-06,match
