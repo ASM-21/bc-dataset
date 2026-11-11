@@ -1,0 +1,150 @@
+{
+  "$id": "https://github.com/ASM-21/bc-dataset/schemas/survey.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Output of `bc-dataset survey`: structure facts (counts, fields per row, header rows of the option files, format quirks) for every raw file the parser reads, per version folder. It holds no data values (docs/LIVE_DATA.md).",
+  "properties": {
+    "folders": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "files": {
+            "additionalProperties": {
+              "type": "object"
+            },
+            "type": "object"
+          },
+          "game_version": {
+            "pattern": "^\\d+(\\.\\d+)+$",
+            "type": "string"
+          },
+          "region": {
+            "enum": [
+              "en",
+              "jp",
+              "kr",
+              "tw"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "region",
+          "game_version",
+          "files"
+        ],
+        "type": "object"
+      },
+      "description": "Version folder name (for example 15.6.1en) to its survey.",
+      "examples": [
+        {
+          "15.6.1en": {
+            "files": {
+              "DataLocal/unitbuy.csv": {
+                "data_rows": 850,
+                "files": 1
+              }
+            },
+            "game_version": "15.6.1",
+            "region": "en"
+          }
+        }
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    "parser_files": {
+      "description": "The file patterns the parser reads, per version folder (rawio.PARSER_FILES).",
+      "examples": [
+        [
+          "DataLocal/unitbuy.csv"
+        ]
+      ],
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "description": "Version of this survey format.",
+      "examples": [
+        "1.0.0"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "source": {
+      "additionalProperties": false,
+      "description": "Where the surveyed files came from, copied from fetch_manifest.json.",
+      "examples": [
+        {
+          "retrieved_utc": "2026-11-11T04:00:00Z",
+          "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+          "source_name": "BCData (fieryhenry), Forgejo",
+          "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData"
+        }
+      ],
+      "properties": {
+        "retrieved_utc": {
+          "description": "When the fetch ran, UTC.",
+          "examples": [
+            "2026-11-11T04:00:00Z"
+          ],
+          "type": "string",
+          "x-unit": "utc"
+        },
+        "source_commit": {
+          "description": "Commit the files were read at.",
+          "examples": [
+            "8644713249966c10a880e056c2f3e58fe21cd4a3"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "source_name": {
+          "description": "Name of the source.",
+          "examples": [
+            "BCData (fieryhenry), Forgejo"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "source_repo": {
+          "description": "Repository URL of the source.",
+          "examples": [
+            "https://git.battlecatsmodding.org/fieryhenry/BCData"
+          ],
+          "type": "string",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "source_name",
+        "source_repo",
+        "source_commit",
+        "retrieved_utc"
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    "what": {
+      "description": "One sentence on what the file holds.",
+      "examples": [
+        "Structure of every raw file bc-dataset's parser reads."
+      ],
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "what",
+    "source",
+    "parser_files",
+    "folders"
+  ],
+  "title": "Raw file survey",
+  "type": "object"
+}

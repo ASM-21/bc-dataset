@@ -169,6 +169,24 @@ data/state/<region>/summary.json: what the last good build of a region was made 
 | `stage_option_rules.rules_linked` | integer | yes | no | none | Rules of a linked family's map. | `304` |
 | `stage_option_rules.rules_not_linked_by_collection` | object | yes | no | none | Rules of other collections, by collection number. | `{"3": 129}` |
 
+## Raw file survey
+
+File: `schemas/survey.schema.json`
+
+Output of `bc-dataset survey`: structure facts (counts, fields per row, header rows of the option files, format quirks) for every raw file the parser reads, per version folder. It holds no data values (docs/LIVE_DATA.md).
+
+| Field | Type | Required | Nullable | Unit | Description | Example |
+|---|---|---|---|---|---|---|
+| `folders` | object | yes | no | none | Version folder name (for example 15.6.1en) to its survey. | `{"15.6.1en": {"files": {"DataLocal/unitbuy.csv": {"data_r...` |
+| `parser_files` | array | yes | no | none | The file patterns the parser reads, per version folder (rawio.PARSER_FILES). | `["DataLocal/unitbuy.csv"]` |
+| `schema_version` | string | yes | no | none | Version of this survey format. | `"1.0.0"` |
+| `source` | object | yes | no | none | Where the surveyed files came from, copied from fetch_manifest.json. | `{"retrieved_utc": "2026-11-11T04:00:00Z", "source_commit"...` |
+| `source.retrieved_utc` | string | yes | no | utc | When the fetch ran, UTC. | `"2026-11-11T04:00:00Z"` |
+| `source.source_commit` | string | yes | no | none | Commit the files were read at. | `"8644713249966c10a880e056c2f3e58fe21cd4a3"` |
+| `source.source_name` | string | yes | no | none | Name of the source. | `"BCData (fieryhenry), Forgejo"` |
+| `source.source_repo` | string | yes | no | none | Repository URL of the source. | `"https://git.battlecatsmodding.org/fieryhenry/BCData"` |
+| `what` | string | yes | no | none | One sentence on what the file holds. | `"Structure of every raw file bc-dataset's parser reads."` |
+
 ## Table: Column registry slice (_columns)
 
 File: `schemas/table_columns_meta.schema.json`

@@ -2,7 +2,8 @@
 
 Exit codes: 0 ok, 1 a validation gate failed (nothing should be published),
 2 a setup or input problem (missing folder, bad raw file), 3 the requested
-source is disabled.
+source is disabled, 4 the upstream answered HTTP 403 or 429 (stopped, not
+retried; wait before the next run).
 """
 
 from __future__ import annotations
@@ -14,7 +15,19 @@ from pathlib import Path
 
 import yaml
 
-from . import __version__, crosscheck, fetch, golden, pipeline, rawio, release, schemagen, validate
+from . import (
+    __version__,
+    crosscheck,
+    fetch,
+    golden,
+    pipeline,
+    rawio,
+    release,
+    schemagen,
+    survey,
+    validate,
+    writers,
+)
 from .build import BuildError
 from .registry import DEFAULT_PATH, ROOT, RegistryError
 from .registry import load as load_registry
@@ -22,12 +35,15 @@ from .registry import load as load_registry
 EPILOG = """examples:
   bc-dataset run --input fixtures/SYNTHETIC_bcdata --work /tmp/bcds-demo
   bc-dataset fetch --source github-mirror --dest .cache/bcdata --commit ce139aac
+  bc-dataset fetch --source forgejo --dest .cache/forgejo --select newest
+  bc-dataset survey --input .cache/forgejo --out build/survey.json
   bc-dataset build --input .cache/bcdata --out build/tables --state data/state
   bc-dataset validate --out build/tables --state data/state
   bc-dataset release --out build/tables --dist dist --latest LATEST.json
   bc-dataset schemas --check
 
-exit codes: 0 ok, 1 a validation gate failed, 2 setup or input problem, 3 source disabled
+exit codes: 0 ok, 1 a validation gate failed, 2 setup or input problem, 3 source disabled,
+  4 upstream answered HTTP 403 or 429 (stopped without retrying)
 """
 
 
@@ -45,12 +61,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--registry", type=Path, default=DEFAULT_PATH, help=argparse.SUPPRESS)
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p = sub.add_parser("fetch", help="get BCData version folders (GitHub mirror only)")
-    p.add_argument("--source", choices=["github-mirror", "forgejo"], default="github-mirror")
+    p = sub.add_parser("fetch", help="get BCData version folders (Forgejo or the GitHub copy)")
+    p.add_argument("--source", choices=["github-mirror", "forgejo"], default="github-mirror",
+                   help="forgejo: the live upstream, by git (docs/LIVE_DATA.md); github-mirror: "
+                        "the stale GitHub copy (default)")
     p.add_argument("--dest", type=Path, required=True, help="empty folder to fetch into")
-    p.add_argument("--commit", default="HEAD", help="mirror commit to read (default HEAD)")
+    p.add_argument("--commit", default="HEAD",
+                   help="commit to read (default HEAD; for forgejo HEAD or a full commit id)")
     p.add_argument("--region", action="append", choices=sorted(rawio.REGION_LANG),
                    help="limit to these regions (repeatable)")
+    p.add_argument("--select", choices=list(fetch.SELECTIONS), default="newest",
+                   help="forgejo only: the newest version per region (default), or all")
+    p.add_argument("--min-version", help="forgejo only: leave out versions older than this")
+
+    p = sub.add_parser("survey", help="describe the shape of every raw file the parser reads")
+    p.add_argument("--input", type=Path, required=True, help="folder with fetch_manifest.json")
+    p.add_argument("--out", type=Path, required=True, help="JSON file to write")
 
     p = sub.add_parser("build", help="build all tables from a fetched folder")
     p.add_argument("--input", type=Path, required=True, help="folder with fetch_manifest.json")
@@ -119,6 +145,9 @@ def main(argv: list[str] | None = None) -> int:
     except RegistryError as exc:
         return _err(f"the registry is not valid: {exc}", "registry/columns.yml breaks a rule",
                     "fix the entry named above", 2)
+    except fetch.StopFetching as exc:
+        return _err(str(exc), "the upstream refused or rate-limited the request",
+                    "do not rerun at once; see docs/LIVE_DATA.md", 4)
     except fetch.FetchError as exc:
         code = 3 if "disabled" in str(exc) else 2
         return _err(str(exc), "the source could not be read", "see docs/MAINTAINING.md", code)
@@ -135,9 +164,8 @@ def _raw_folder(input_dir: Path | None, region_dir: Path) -> Path | None:
     if input_dir is None:
         return None
     manifest = fetch.load_manifest(input_dir)
-    root = input_dir / manifest.get("root", ".")
     region, version = region_dir.name.split("-", 1)
-    return root / f"{version}{region}" / "DataLocal"
+    return fetch.folder_path(input_dir, manifest, f"{version}{region}") / "DataLocal"
 
 
 def _commit(region_dir: Path) -> str:
@@ -148,13 +176,25 @@ def _commit(region_dir: Path) -> str:
 def _dispatch(args: argparse.Namespace, registry) -> int:
     if args.command == "fetch":
         if args.source == "forgejo":
-            print(fetch.forgejo_probe())
-            return _err("Forgejo refs listed; building from Forgejo is not implemented",
-                        "its folder layout is not verified (OQ-1)",
-                        "verify the layout by hand and record it in docs/RECON.md", 3)
+            manifest = fetch.fetch_forgejo(args.dest, args.commit, args.region, args.select,
+                                           args.min_version)
+            names = ", ".join(manifest["folders"])
+            print(f"fetched {len(manifest['folders'])} folder(s) ({names}) "
+                  f"at {manifest['source_commit']}")
+            return 0
+        if args.select != "newest" or args.min_version:
+            return _err("--select and --min-version work only with --source forgejo",
+                        "the GitHub copy holds one version per region (latest.txt)",
+                        "drop those options, or use --source forgejo", 2)
         commit = fetch.remote_head() if args.commit == "HEAD" else args.commit
         manifest = fetch.fetch_mirror(args.dest, commit, args.region)
         print(f"fetched {', '.join(manifest['folders'])} at {manifest['source_commit']}")
+        return 0
+    if args.command == "survey":
+        doc = survey.survey_input(args.input)
+        changed = writers.write_text_if_changed(args.out, survey.to_json(doc))
+        print(f"survey: {len(doc['folders'])} folder(s); {args.out} "
+              f"{'written' if changed else 'unchanged'}")
         return 0
     if args.command == "upstream":
         head = fetch.remote_head()

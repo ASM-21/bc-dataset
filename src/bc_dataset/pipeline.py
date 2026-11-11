@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from . import build, fetch, output, release, state, validate, writers
+from . import build, fetch, output, rawio, release, state, validate, writers
 from .registry import Registry
 from .tables import ALL_TABLE_NAMES, SCHEMA_VERSION, column_order
 
@@ -24,10 +24,21 @@ def build_all(input_dir: Path, out_root: Path, registry: Registry, state_dir: Pa
     Returns region -> (game_version, region build dir, tables).
     """
     manifest = fetch.load_manifest(input_dir)
-    root = input_dir / manifest.get("root", ".")
+    by_region: dict[str, list[str]] = {}
+    for folder_name in manifest["folders"]:
+        parsed = rawio.parse_folder_name(folder_name)
+        if parsed is not None:
+            by_region.setdefault(parsed[1], []).append(folder_name)
+    several = {r: names for r, names in by_region.items() if len(names) > 1}
+    if several:
+        raise build.BuildError(
+            f"the input holds more than one version for {', '.join(sorted(several))}; a build "
+            "makes one version per region (fetch with --select newest, or use `bc-dataset "
+            "survey` for many versions)")
     results = {}
     for folder_name in manifest["folders"]:
-        folder = build.SourceFolder.from_path(root / folder_name)
+        folder = build.SourceFolder.from_path(fetch.folder_path(input_dir, manifest, folder_name),
+                                              folder_name)
         previous = state.load(state_dir, folder.region) if state_dir else None
         first_seen = state.merged_first_seen(previous, folder.game_version)
         tables = build.build_region(folder, registry, first_seen)

@@ -45,6 +45,26 @@ STAGE_FAMILIES = ("EX", "G", "L", "RA", "RB", "RC", "RCA", "RH", "RM", "RN", "RN
 STAGE_NAME_FILE = {"EX": "RE"}
 STAGE_NAME_END = "＠"
 
+# Every raw file the build reads, as (subfolder, file name pattern) in gitignore glob syntax;
+# {lang} is the region's main language (REGION_LANG). `bc-dataset fetch --source forgejo`
+# checks out only these, and `bc-dataset survey` describes exactly these. Keep it in step
+# with build.py: a file the build reads but that is missing here is simply not fetched, and
+# the build stops on the missing file.
+PARSER_FILES = (
+    ("DataLocal", "unit[0-9][0-9][0-9]*.csv"),
+    ("DataLocal", "unitbuy.csv"),
+    ("DataLocal", "unitlevel.csv"),
+    ("DataLocal", "nyankoPictureBookData.csv"),
+    ("DataLocal", "t_unit.csv"),
+    ("DataLocal", "stage*.csv"),
+    ("DataLocal", "Map_option.csv"),
+    ("DataLocal", "Stage_option.csv"),
+    ("DataLocal", "Charagroup.csv"),
+    ("resLocal", "Unit_Explanation*_{lang}.csv"),
+    ("resLocal", "Enemyname.tsv"),
+    ("resLocal", "StageName_*_{lang}.csv"),
+)
+
 
 class RawFormatError(Exception):
     """A raw file does not have the shape this builder expects."""

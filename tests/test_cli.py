@@ -27,16 +27,6 @@ def test_missing_input_is_a_plain_error(tmp_path, capsys):
     assert "error:" in err and "what to do:" in err and "Traceback" not in err
 
 
-def test_forgejo_is_disabled(monkeypatch, tmp_path, capsys):
-    monkeypatch.delenv("BC_DATASET_FORGEJO_ENABLED", raising=False)
-    code = cli.main(["fetch", "--source", "forgejo", "--dest", str(tmp_path)])
-    assert code == 3
-    err = capsys.readouterr().err
-    assert "disabled" in err
-    # Audit 2 (A2-m2): robots.txt was read exactly (D-38); it does not bar git fetches.
-    assert "appears to refuse" not in err and "D-38" in err
-
-
 def test_find_root_after_pip_install(tmp_path):
     # Stage 3 audit: after `pip install`, the package has no registry/ next to it,
     # so every command failed with a misleading "missing file" error.

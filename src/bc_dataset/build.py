@@ -76,10 +76,16 @@ class SourceFolder:
     game_version: str
 
     @classmethod
-    def from_path(cls, path: Path) -> SourceFolder:
-        parsed = rawio.parse_folder_name(path.name)
+    def from_path(cls, path: Path, name: str | None = None) -> SourceFolder:
+        """A version folder; `name` (such as 15.6.1en) when the path itself is not so named.
+
+        The GitHub copy names folders <version><region>; Forgejo nests them as
+        game_data/<region>/<version>, and the fetch manifest gives the name.
+        """
+        name = name or path.name
+        parsed = rawio.parse_folder_name(name)
         if parsed is None:
-            raise BuildError(f"{path.name} is not a <version><region> folder name such as 14.7.0en")
+            raise BuildError(f"{name} is not a <version><region> folder name such as 14.7.0en")
         version, region = parsed
         return cls(path=path, region=region, game_version=version)
 
