@@ -196,6 +196,13 @@ Made after this audit, on battlecatsinfo's answer and Andrew's rule of 2026-10-3
 |---|---|
 | 674a086 | D-53: battlecatsinfo's main developer wrote on https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50 that "most of the formulas were indeed referenced from the Battle Cats Ulimate project", so its agreement is a consistency check, not a second source. `verification_rule.independent_sources` lists `bcu` only and `battlecatsinfo_xcheck` moves to `consistency_checks` (registry schema 1.1.0). All 108 cross-checked\* entries are single-source with `independence_unproven` false; counts now cross-checked\* 0, single-source 282. Nothing became verified-in-game. Table schema 1.3.1 (description text only); samples, `_columns`, LATEST.json, README, ACCURACY, HOW_COLUMNS, ID_SCHEME, NOTICE (中文網), CHANGELOG updated; check files unchanged |
 | f4ff6ec | D-54 to D-56: wiki sample of 2026-11-06 recorded (registry/checks/wiki_sample_*.csv; 0 values differ); `wiki_sample` counts as a second source with the asterisk; 20 columns cross-checked\*, 262 single-source; stage spawn rule D-55 is a decision for Andrew; attack cooldown convention and wiki enemy numbering documented. Not audited |
+| 1d3b593 | D-58, D-59: `fetch --source forgejo` (git only) and `survey`. Not audited |
+| 62d9142 | D-60: form count from nyankoPictureBookData.csv; wiki form count cases; HUMAN_VERIFICATION step 3. Not audited |
+| cc246fe | D-61, D-62: placeholder unit files left out (a decision for Andrew); steps 9 and 15 (in part). Not audited |
+| 7be7040 | D-57: BCData credit and licence evidence; docs/LIVE_DATA.md. Not audited |
+| 2691081 | Wiki enemy numbering reworded; D-55 confirmed by Andrew. Not audited |
+| 0e28022 | D-63, D-64: Map_option.csv read by its header row (layouts of 14.7.0 to 15.7.2); `build --folder`. Not audited |
+| 1fb7962 | D-65: wiki results folded in; settles audit 2's "Needs a browser or a human" item 1 (the 13 Labyrinth stages are real). Not audited |
 
 # Audit 2: increment
 
