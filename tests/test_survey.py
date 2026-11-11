@@ -35,7 +35,7 @@ def test_structure_facts():
     t_unit = files["DataLocal/t_unit.csv"]
     assert t_unit["header"]["lines"] == 2 and "text" not in t_unit["header"]
     assert t_unit["data_rows"] == 3
-    assert files["DataLocal/Map_option.csv"]["header"]["text"][0].startswith("SYNTHETIC header")
+    assert files["DataLocal/Map_option.csv"]["header"]["text"][0].startswith("stageID,")
     assert files["DataLocal/stageRS<map>_<stage>.csv"]["files"] == 2
     assert files["DataLocal/stageRS<map>_<stage>.csv"]["lines_after_end_of_spawns"] >= 1
     assert files["DataLocal/stage*.csv, not read"]["files_by_prefix"] == {"DM": 1}

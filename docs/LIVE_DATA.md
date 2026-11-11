@@ -65,11 +65,42 @@ echo "release $?" >> "$OUT/exit_codes.txt"
 uv run --frozen bc-dataset samples --out "$OUT/tables" --samples "$OUT/samples" \
   --summary "$OUT/row_counts.csv" > "$OUT/samples.log" 2>&1
 echo "samples $?" >> "$OUT/exit_codes.txt"
+git clone --quiet --filter=blob:none --no-checkout \
+  https://github.com/battlecatsinfo/battlecatsinfo.github.io .cache/bci
+git -C .cache/bci sparse-checkout set --no-cone /data/
+git -C .cache/bci checkout --quiet 4baf8c1b468230a14f9350d646f60d888e3fe75d
+uv run --frozen bc-dataset crosscheck --out "$OUT/tables" --battlecatsinfo .cache/bci/data \
+  --input .cache/forgejo --write "$OUT/battlecatsinfo_crosscheck.yml" \
+  --write-stages "$OUT/battlecatsinfo_stage_crosscheck.yml" > "$OUT/crosscheck.log" 2>&1
+echo "crosscheck $?" >> "$OUT/exit_codes.txt"
 ```
 
-Commit back: `out/live-build/` without `tables/` (the logs, exit_codes.txt, fetch_manifest.json, gate_report*.json, row_counts.csv, samples/ and dist/, whose zips are dev-only release assets of derived tables, never raw files). The first validation has no previous state; the second compares with the committed 14.7.0 and 15.0.0 state, so its row-count and changed-share gates are expected to fail across that many versions and are read as information, not as a verdict.
+Commit back: `out/live-build/` without `tables/` (the logs, exit_codes.txt, fetch_manifest.json, gate_report*.json, row_counts.csv, samples/, the two battlecatsinfo comparison files, and dist/, whose zips are dev-only release assets of derived tables, never raw files). The battlecatsinfo comparison (its tables are jp 15.7.1 and tw 15.5) is what shows that the cells read from the newer unit and enemy files did not move (D-63); it is read before any release. The first validation has no previous state; the second compares with the committed 14.7.0 and 15.0.0 state, so its row-count and changed-share gates are expected to fail across that many versions and are read as information, not as a verdict.
 
-Expected today: the build stops with exit code 2 at Map_option.csv if the newest versions use the newer layout (an 18-cell line; BCU commit b0eeed9; audit 3, A3-M2). That stop is the fail-closed behaviour; the parser changes for the new layouts come after the survey (milestone L2).
+Since D-63 the parser reads every Map_option.csv layout seen in the survey, so the build is expected to get through all four regions; a gate failure is still possible on data it has not seen (for example new regional differences), and fails closed.
+
+### Job 3 (optional): build and validate every version, as a parser check
+
+This shows the parser accepts all 55 version folders, not only the newest (D-64). It publishes nothing and needs no previous state.
+
+```sh
+OUT=out/every-version
+mkdir -p "$OUT"
+uv run --frozen bc-dataset fetch --source forgejo --dest .cache/forgejo-all \
+  --select all --min-version 14.7.0 > "$OUT/fetch.log" 2>&1
+echo "fetch $?" > "$OUT/exit_codes.txt"
+for name in $(python3 -c "import json; print(' '.join(json.load(open('.cache/forgejo-all/fetch_manifest.json'))['folders']))"); do
+  uv run --frozen bc-dataset build --input .cache/forgejo-all --folder "$name" \
+    --out "$OUT/tables-$name" > "$OUT/build-$name.log" 2>&1
+  echo "build $name $?" >> "$OUT/exit_codes.txt"
+  uv run --frozen bc-dataset validate --out "$OUT/tables-$name" \
+    --report "$OUT/gates-$name.json" > "$OUT/validate-$name.log" 2>&1
+  echo "validate $name $?" >> "$OUT/exit_codes.txt"
+  rm -rf "$OUT/tables-$name"
+done
+```
+
+Commit back: `out/every-version/` (logs, gate reports and exit codes only; the tables are deleted as it goes). The build logs list the row count of every table per folder.
 
 ## After the runs
 

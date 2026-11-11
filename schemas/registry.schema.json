@@ -189,6 +189,7 @@
                     "nyanko",
                     "battlecatsinfo_xcheck",
                     "bcdata",
+                    "bcdata_forgejo",
                     "bcsfe",
                     "registry",
                     "wiki_sample"
@@ -422,6 +423,7 @@
                     "nyanko",
                     "battlecatsinfo_xcheck",
                     "bcdata",
+                    "bcdata_forgejo",
                     "bcsfe",
                     "registry",
                     "wiki_sample"
@@ -741,6 +743,7 @@
                     "nyanko",
                     "battlecatsinfo_xcheck",
                     "bcdata",
+                    "bcdata_forgejo",
                     "bcsfe",
                     "registry",
                     "wiki_sample"

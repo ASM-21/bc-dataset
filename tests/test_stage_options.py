@@ -191,27 +191,71 @@ def test_a_rule_naming_an_unknown_group_type_fails(tmp_path, reg):
         build.build_region(build.SourceFolder.from_path(src), reg)
 
 
-def test_a_newer_map_option_layout_fails_the_build(tmp_path, reg):
-    """Audit 3 A3-M2: a Map_option.csv with one more cell (BCU b0eeed9's layout) used to build
-    and validate with every star_1_magnification_pct read from the wrong cell."""
+def _map_option_copy(tmp_path, header: str | None, shift: bool):
     import shutil
 
-    import pytest
-
-    from bc_dataset import build
     from tests.conftest import FIXTURE_INPUT
     data = tmp_path / "DataLocal"
     shutil.copytree(FIXTURE_INPUT / "0.1.0en" / "DataLocal", data)
     path = data / "Map_option.csv"
     lines = path.read_text(encoding="utf-8").split("\n")
-    shifted = [lines[0]]
+    out = [header if header is not None else lines[0]]
     for line in lines[1:]:
         cells = line.split(",")
-        shifted.append(",".join(cells[:2] + ["0"] + cells[2:]) if line.strip() else line)
-    path.write_text("\n".join(shifted), encoding="utf-8")
-    stages = [{"stage_family": "RS", "map_index": 0, "stage_index": 0}]
-    with pytest.raises(build.BuildError, match="D-45"):
-        build.stage_map_rows(data, reg, stages)
+        out.append(",".join(cells[:2] + ["0"] + cells[2:]) if shift and line.strip() else line)
+    path.write_text("\n".join(out), encoding="utf-8")
+    return data
+
+
+STAGES = [{"stage_family": "RS", "map_index": 0, "stage_index": 0}]
+
+
+def test_a_shifted_map_option_line_under_the_old_header_fails(tmp_path, reg):
+    """Audit 3 A3-M2: a line with one more cell than its header used to build with every
+    star_1_magnification_pct read from the wrong cell. Now the row does not fit its header."""
+    import pytest
+
+    from bc_dataset import build, rawio
+    data = _map_option_copy(tmp_path, None, shift=True)
+    with pytest.raises(rawio.RawFormatError, match="header names 17"):
+        build.stage_map_rows(data, reg, STAGES)
+
+
+def test_an_unknown_map_option_header_fails(tmp_path, reg):
+    import pytest
+
+    from bc_dataset import build, rawio
+    header = rawio.MAP_OPTION_HEADERS[0].replace("星1倍率", "SYNTHETIC_new_column,星1倍率")
+    data = _map_option_copy(tmp_path, header, shift=True)
+    with pytest.raises(rawio.RawFormatError, match="not a known layout"):
+        build.stage_map_rows(data, reg, STAGES)
+
+
+def test_every_known_map_option_layout_reads_the_same_stars(tmp_path, reg):
+    """D-63: the 18-, 19- and 20-cell layouts put 裏星解放 at cell 2; stars are read by name."""
+    from bc_dataset import build, rawio
+    want = build.stage_map_rows(_map_option_copy(tmp_path / "a", None, False), reg, STAGES)
+    assert want[0]["star_count"] == 3 and want[0]["star_3_magnification_pct"] == 200
+    for i, header in enumerate(rawio.MAP_OPTION_HEADERS[1:]):
+        extra = len(header.split(",")) - 18  # cells after 生産額倍率, before マップ名
+        data = _map_option_copy(tmp_path / f"h{i}", header, shift=True)
+        path = data / "Map_option.csv"
+        lines = path.read_text(encoding="utf-8").split("\n")
+        fixed = [lines[0]] + [",".join(line.split(",")[:-1] + ["0"] * extra +
+                                       line.split(",")[-1:]) if line.strip() else line
+                              for line in lines[1:]]
+        path.write_text("\n".join(fixed), encoding="utf-8")
+        assert build.stage_map_rows(data, reg, STAGES) == want, header
+
+
+def test_registry_star_indices_name_the_old_header(reg):
+    """The registry's raw_index for the star columns is the 17-cell layout's cell (D-45, D-63)."""
+    from bc_dataset import rawio
+    names = rawio.MAP_OPTION_HEADERS[0].split(",")
+    assert reg.column("stage_maps", "star_count").raw_index == names.index("星解放")
+    for k in range(1, 5):
+        col = reg.column("stage_maps", f"star_{k}_magnification_pct")
+        assert col.raw_index == names.index(f"星{k}倍率")
 
 
 def test_a_mislabelled_restriction_column_is_caught(tmp_path, reg):

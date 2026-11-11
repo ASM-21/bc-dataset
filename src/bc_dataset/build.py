@@ -34,11 +34,8 @@ MAP_OPTION_FILE = "DataLocal/Map_option.csv"
 CHARAGROUP_FILE = "DataLocal/Charagroup.csv"
 MAP_NUMBER_FACTOR = 1000  # game map number = collection * 1000 + map (BCU MapColc.getMap)
 MAX_STAR_LEVELS = 4
-# Cells per Map_option.csv line in the layout the star indices are cited for (D-45): BCU at
-# c84cc611 reads the star list from cell 2 and the map name from cell 16, and every line at
-# ce139aac has 17 cells. BCU b0eeed9 reads a newer layout with one more cell (cell 2 became a
-# flag, so the star list starts at cell 3). Any other count stops the build (audit 3, A3-M2).
-MAP_OPTION_CELLS = 17
+# Map_option.csv is read by its header row (rawio.map_option, D-63): the star cells moved by one
+# in game version 15.1 (BCU b0eeed9), and an unknown header stops the build (audit 3, A3-M2).
 GROUP_LIST_TYPES = {0: "allow", 2: "deny"}  # Charagroup.csv type; others are UNKNOWN (OQ-29)
 STAGE_DERIVED = {"enemy_base_enemy_id"}
 SPAWN_DERIVED = {"base_hp_trigger", "magnification_hp_pct", "magnification_atk_pct"}
@@ -269,16 +266,8 @@ def stage_map_rows(data_local: Path, registry: Registry, stages: list[dict[str, 
     """One stage_maps row per map of a linked family that has stage files (D-44, D-45)."""
     path = data_local / "Map_option.csv"
     with _naming(path):
-        option_rows = rawio.option_rows(path)
-    for r in option_rows:
-        if len(r) != MAP_OPTION_CELLS:
-            raise BuildError(
-                f"Map_option.csv line for map number {r[0]} has {len(r)} cells, not "
-                f"{MAP_OPTION_CELLS}: the file layout is not the one the star columns are read "
-                "with (D-45; BCU b0eeed9 reads a newer layout one cell later). Move the indices "
-                "in registry/columns.yml to the new layout first (docs/MAINTAINING.md)")
-    by_number = {rawio.cell(r, 0): r for r in option_rows}
-    count_col = registry.column("stage_maps", "star_count")
+        index, option_rows = rawio.map_option(path)
+    by_number = {rawio.cell(r, index["map_number"]): r for r in option_rows}
     star_cols = [registry.column("stage_maps", f"star_{k}_magnification_pct")
                  for k in range(1, MAX_STAR_LEVELS + 1)]
     family_to_collection = {f: c for c, f in linked_collections(registry).items()}
@@ -292,14 +281,14 @@ def stage_map_rows(data_local: Path, registry: Registry, stages: list[dict[str, 
             raise BuildError(f"Map_option.csv has no line for map number {number} "
                              f"({family} map {map_index})")
         with _naming(path):
-            count = _apply(count_col, row)
+            count = rawio.cell(row, index["star_count"])
             if not 1 <= count <= MAX_STAR_LEVELS:
                 raise BuildError(f"Map_option.csv map {number}: star count {count} is not 1 to "
                                  f"{MAX_STAR_LEVELS}")
             rec: dict[str, Any] = {"stage_family": family, "map_index": map_index,
                                    "star_count": count}
             for k, col in enumerate(star_cols, start=1):
-                rec[col.name] = rawio.cell(row, col.raw_index) if k <= count else None
+                rec[col.name] = rawio.cell(row, index[f"star_{k}"]) if k <= count else None
         out.append(rec)
     return out
 

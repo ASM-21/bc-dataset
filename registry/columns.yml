@@ -25,6 +25,12 @@ sources:
     commit: ce139aac2d644ecca895e90fc1151f8f1729ae74
     licence: none found
     kind: S1 (raw data layout)
+  bcdata_forgejo:
+    name: BCData (fieryhenry), Forgejo
+    repo: https://git.battlecatsmodding.org/fieryhenry/BCData
+    commit: 8644713249966c10a880e056c2f3e58fe21cd4a3
+    licence: none; the maintainer sets no licence or terms of his own and asks for credit (D-57)
+    kind: S1 (raw data layout; header rows read through the survey of 2026-11-11, D-63)
   bcsfe:
     name: BCSFE-Python (fieryhenry's save editor), its game data readers
     repo: https://github.com/fieryhenry/BCSFE-Python
@@ -3801,6 +3807,12 @@ columns:
   higher_is_better: neutral
   sources:
   - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L110
+    showed: int len = Integer.parseInt(strs[1]);
+  - source: bcdata_forgejo
+    path: https://git.battlecatsmodding.org/fieryhenry/BCData/src/commit/8644713249966c10a880e056c2f3e58fe21cd4a3/game_data/en/15.6.1/DataLocal/Map_option.csv#L1
+    showed: stageID,星解放,裏星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,生産額倍率,統率力フラグ,ステージ全表示設定,マップ名
+  - source: bcu
     path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/c84cc611f623643dd58351291a0b856ef28a3ac7/util/stage/MapColc.java#L110
     showed: int len = Integer.parseInt(strs[1]);
   - source: bcu
@@ -3819,7 +3831,7 @@ columns:
   verification: single-source
   independence_unproven: false
   notes: battlecatsinfo leaves its stars field empty for a map with one star level at 100% and reads an
-    empty field as [1] (js/stage.js line 139). D-45.
+    empty field as [1] (js/stage.js line 139). D-45. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x); the build reads the cell by its header name (星解放, 星k倍率), which is one cell later from 15.1 on, where 裏星解放 sits at cell 2 (D-63).
 - table: stage_maps
   name: star_1_magnification_pct
   raw_file: DataLocal/Map_option.csv
@@ -3833,6 +3845,12 @@ columns:
   higher_is_better: neutral
   sources:
   - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L113
+    showed: sm.stars[i] = Integer.parseInt(strs[3 + i]);
+  - source: bcdata_forgejo
+    path: https://git.battlecatsmodding.org/fieryhenry/BCData/src/commit/8644713249966c10a880e056c2f3e58fe21cd4a3/game_data/en/15.6.1/DataLocal/Map_option.csv#L1
+    showed: stageID,星解放,裏星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,生産額倍率,統率力フラグ,ステージ全表示設定,マップ名
+  - source: bcu
     path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/c84cc611f623643dd58351291a0b856ef28a3ac7/util/stage/MapColc.java#L113
     showed: sm.stars[i] = Integer.parseInt(strs[2 + i]);
   - source: bcu
@@ -3862,7 +3880,7 @@ columns:
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
-    here.
+    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x); the build reads the cell by its header name (星解放, 星k倍率), which is one cell later from 15.1 on, where 裏星解放 sits at cell 2 (D-63).
 - table: stage_maps
   name: star_2_magnification_pct
   raw_file: DataLocal/Map_option.csv
@@ -3876,6 +3894,12 @@ columns:
   higher_is_better: neutral
   sources:
   - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L113
+    showed: sm.stars[i] = Integer.parseInt(strs[3 + i]);
+  - source: bcdata_forgejo
+    path: https://git.battlecatsmodding.org/fieryhenry/BCData/src/commit/8644713249966c10a880e056c2f3e58fe21cd4a3/game_data/en/15.6.1/DataLocal/Map_option.csv#L1
+    showed: stageID,星解放,裏星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,生産額倍率,統率力フラグ,ステージ全表示設定,マップ名
+  - source: bcu
     path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/c84cc611f623643dd58351291a0b856ef28a3ac7/util/stage/MapColc.java#L113
     showed: sm.stars[i] = Integer.parseInt(strs[2 + i]);
   - source: bcu
@@ -3905,7 +3929,7 @@ columns:
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
-    here.
+    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x); the build reads the cell by its header name (星解放, 星k倍率), which is one cell later from 15.1 on, where 裏星解放 sits at cell 2 (D-63).
 - table: stage_maps
   name: star_3_magnification_pct
   raw_file: DataLocal/Map_option.csv
@@ -3919,6 +3943,12 @@ columns:
   higher_is_better: neutral
   sources:
   - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L113
+    showed: sm.stars[i] = Integer.parseInt(strs[3 + i]);
+  - source: bcdata_forgejo
+    path: https://git.battlecatsmodding.org/fieryhenry/BCData/src/commit/8644713249966c10a880e056c2f3e58fe21cd4a3/game_data/en/15.6.1/DataLocal/Map_option.csv#L1
+    showed: stageID,星解放,裏星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,生産額倍率,統率力フラグ,ステージ全表示設定,マップ名
+  - source: bcu
     path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/c84cc611f623643dd58351291a0b856ef28a3ac7/util/stage/MapColc.java#L113
     showed: sm.stars[i] = Integer.parseInt(strs[2 + i]);
   - source: bcu
@@ -3948,7 +3978,7 @@ columns:
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
-    here.
+    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x); the build reads the cell by its header name (星解放, 星k倍率), which is one cell later from 15.1 on, where 裏星解放 sits at cell 2 (D-63).
 - table: stage_maps
   name: star_4_magnification_pct
   raw_file: DataLocal/Map_option.csv
@@ -3962,6 +3992,12 @@ columns:
   higher_is_better: neutral
   sources:
   - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/MapColc.java#L113
+    showed: sm.stars[i] = Integer.parseInt(strs[3 + i]);
+  - source: bcdata_forgejo
+    path: https://git.battlecatsmodding.org/fieryhenry/BCData/src/commit/8644713249966c10a880e056c2f3e58fe21cd4a3/game_data/en/15.6.1/DataLocal/Map_option.csv#L1
+    showed: stageID,星解放,裏星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,生産額倍率,統率力フラグ,ステージ全表示設定,マップ名
+  - source: bcu
     path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/c84cc611f623643dd58351291a0b856ef28a3ac7/util/stage/MapColc.java#L113
     showed: sm.stars[i] = Integer.parseInt(strs[2 + i]);
   - source: bcu
@@ -3991,7 +4027,7 @@ columns:
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
-    here.
+    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x); the build reads the cell by its header name (星解放, 星k倍率), which is one cell later from 15.1 on, where 裏星解放 sits at cell 2 (D-63).
 - table: stage_restrictions
   name: region
   raw_file: null

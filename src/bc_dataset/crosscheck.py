@@ -460,9 +460,11 @@ def map_links(raw_data_local: Path, bci_data: Path, pairing: dict[str, dict[str,
     for row in rawio.option_rows(raw_data_local / "Stage_option.csv"):
         rules[rawio.cell(row, 0)].append([rawio.cell(row, i) for i in range(1, 9)])
     stars = {}
-    for row in rawio.option_rows(raw_data_local / "Map_option.csv"):
-        n = rawio.cell(row, 1)
-        stars[rawio.cell(row, 0)] = [rawio.cell(row, 2 + i) for i in range(n)]
+    index, rows = rawio.map_option(raw_data_local / "Map_option.csv")
+    for row in rows:
+        n = rawio.cell(row, index["star_count"])
+        stars[rawio.cell(row, index["map_number"])] = [rawio.cell(row, index[f"star_{i + 1}"])
+                                                       for i in range(n)]
     per_collection: dict[int, int] = defaultdict(int)
     for number in stars:
         per_collection[number // 1000] += 1

@@ -203,6 +203,54 @@ def option_rows(path: Path) -> list[list[str]]:
     return data_rows(path, header_lines=1)
 
 
+# Map_option.csv header rows seen in BCData, oldest first (D-63). The build reads the star
+# columns by these header names and refuses any other header, so a new layout stops the build
+# until someone has read it. Seen (survey of 2026-11-11, Forgejo 8644713): 17 cells in 14.7.0
+# to 15.0.3 (the GitHub copy's layout); 18 cells in 15.1.0 to 15.2.x (裏星解放 inserted at cell
+# 2, the second XP2倍広告 renamed 生産額倍率); 19 cells in 15.3.0 to 15.5.x (統率力フラグ); 20
+# cells in 15.6.0 on (ステージ全表示設定). BCU at 8920447e reads the newer layout: the star
+# count from cell 1 and the stars from cell 3 (MapColc.java lines 110 and 113), cell 2 as a flag
+# (line 118); at c84cc611 it read the stars from cell 2 (the older layout).
+MAP_OPTION_HEADERS = (
+    "stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,"
+    "インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名",
+    "stageID,星解放,裏星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,"
+    "表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,生産額倍率,マップ名",
+    "stageID,星解放,裏星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,"
+    "表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,生産額倍率,統率力フラグ,マップ名",
+    "stageID,星解放,裏星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,"
+    "表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,生産額倍率,統率力フラグ,"
+    "ステージ全表示設定,マップ名",
+)
+# Header names of the cells the dataset reads from Map_option.csv.
+MAP_OPTION_NAMES = {"map_number": "stageID", "star_count": "星解放",
+                    "star_1": "星1倍率", "star_2": "星2倍率", "star_3": "星3倍率",
+                    "star_4": "星4倍率"}
+
+
+def map_option(path: Path) -> tuple[dict[str, int], list[list[str]]]:
+    """(cell index by MAP_OPTION_NAMES key, rows) of Map_option.csv, laid out by its header.
+
+    The header must be one of MAP_OPTION_HEADERS, and every row must have as many cells as the
+    header names; otherwise the file is refused (fail closed, D-63).
+    """
+    if not path.is_file():
+        raise RawFormatError(f"{path.name}: missing (needed for stage restrictions and stars)")
+    first = read_text(path).split("\n", 1)[0].strip()
+    if first not in MAP_OPTION_HEADERS:
+        raise RawFormatError(
+            f"{path.name}: header row {first[:80]!r}... is not a known layout; read the new "
+            "layout and add it to rawio.MAP_OPTION_HEADERS with its source (docs/MAINTAINING.md)")
+    names = first.split(",")
+    index = {key: names.index(name) for key, name in MAP_OPTION_NAMES.items()}
+    rows = data_rows(path, header_lines=1)
+    for row in rows:
+        if len(row) != len(names):
+            raise RawFormatError(f"{path.name}: line for map number {row[0]} has {len(row)} "
+                                 f"cells, but its header names {len(names)}")
+    return index, rows
+
+
 def group_members(row: list[str], first: int) -> list[int]:
     """Unit IDs from cell `first` onward; empty cells (a trailing comma) are skipped."""
     out = []

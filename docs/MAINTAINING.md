@@ -151,9 +151,9 @@ Labels follow one recorded rule: `verification_rule.independent_sources` at the 
 2. `make registry-schemas` regenerates `schemas/table_*.schema.json`; `make dictionary` regenerates docs/DATA_DICTIONARY.md. `make verify` fails while either is stale.
 3. Rebuild, then commit the registry, schemas, dictionary, samples, state and LATEST.json together. LATEST.json's hashes change whenever the zip contents change, including the registry and dictionary copies inside it.
 
-### Map_option.csv layout (D-45)
+### Map_option.csv layout (D-45, D-63)
 
-The files at ce139aac use the older Map_option.csv layout, where the star list starts at cell 2. Game data from early 2026 on has one more cell before it (BCU commit b0eeed9 moved every index by one). When the source moves to newer data, check the file's header line, move the `stage_maps` raw indices in registry/columns.yml to the new cells, cite BCU at 8920447e or later for them, and rebuild; the star comparison with battlecatsinfo will drop sharply if the indices are wrong. The build stops if a Map_option.csv line does not have the 17 cells of the older layout (`MAP_OPTION_CELLS` in src/bc_dataset/build.py, audit 3 A3-M2); change that number together with the indices.
+Map_option.csv is read by its header row (`rawio.map_option`). `rawio.MAP_OPTION_HEADERS` lists the four layouts seen from 14.7.0 to 15.7.2 (17 cells up to 15.0.x, then 18, 19 and 20 cells); the star count and stars are found by their header names, `星解放` and `星1倍率` to `星4倍率`. A header not in that list, or a line with a different number of cells from its header, stops the build (audit 3 A3-M2). When that happens: read the new header (run `bc-dataset survey`, docs/LIVE_DATA.md), check where the named cells are and that BCU at its newest commit reads them the same way, add the header to the list with a comment saying where it was seen, add a fixture test, and rebuild. The registry's raw_index for these columns stays the 17-cell layout's cell; a test checks it against that header.
 
 ### When upstream changes format
 

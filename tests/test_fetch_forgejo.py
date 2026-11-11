@@ -201,3 +201,12 @@ def test_select_requires_forgejo(tmp_path, capsys):
     code = cli.main(["fetch", "--source", "github-mirror", "--dest", str(tmp_path),
                      "--select", "all"])
     assert code == 2
+
+
+def test_build_one_folder_of_a_many_version_input(forgejo_repo, tmp_path):
+    dest = tmp_path / "in"
+    fetch.fetch_forgejo(dest, regions=["en"], selection="all", repo=forgejo_repo["url"])
+    out = tmp_path / "out"
+    assert cli.main(["build", "--input", str(dest), "--out", str(out), "--folder", "0.1.0en"]) == 0
+    assert [p.name for p in out.iterdir() if p.is_dir()] == ["en-0.1.0"]
+    assert cli.main(["build", "--input", str(dest), "--out", str(out), "--folder", "9.9.9en"]) == 2

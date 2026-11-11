@@ -17,13 +17,20 @@ SAMPLE_ROWS = 20
 COVERAGE_FILE = "coverage.json"
 
 
-def build_all(input_dir: Path, out_root: Path, registry: Registry, state_dir: Path | None
+def build_all(input_dir: Path, out_root: Path, registry: Registry, state_dir: Path | None,
+              only: list[str] | None = None
               ) -> dict[str, tuple[str, Path, dict[str, list[dict]]]]:
-    """Build every folder listed in the input's fetch_manifest.json.
+    """Build every folder listed in the input's fetch_manifest.json (or only the named ones).
 
     Returns region -> (game_version, region build dir, tables).
     """
     manifest = fetch.load_manifest(input_dir)
+    if only:
+        missing = sorted(set(only) - set(manifest["folders"]))
+        if missing:
+            raise build.BuildError(f"the input has no folder {', '.join(missing)}; it has "
+                                   f"{', '.join(manifest['folders'])}")
+        manifest = dict(manifest, folders=[f for f in manifest["folders"] if f in only])
     by_region: dict[str, list[str]] = {}
     for folder_name in manifest["folders"]:
         parsed = rawio.parse_folder_name(folder_name)

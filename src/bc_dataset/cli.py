@@ -82,6 +82,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--input", type=Path, required=True, help="folder with fetch_manifest.json")
     p.add_argument("--out", type=Path, required=True, help="output folder for the tables")
     p.add_argument("--state", type=Path, help="state folder for first_seen_version")
+    p.add_argument("--folder", action="append",
+                   help="build only this version folder of the input, such as 15.6.1en "
+                        "(repeatable; one per region)")
 
     p = sub.add_parser("validate", help="run the sanity gates on a build")
     p.add_argument("--out", type=Path, required=True)
@@ -209,7 +212,7 @@ def _dispatch(args: argparse.Namespace, registry) -> int:
                 handle.write(f"changed={str(changed).lower()}\nhead={head}\n")
         return 0
     if args.command == "build":
-        results = pipeline.build_all(args.input, args.out, registry, args.state)
+        results = pipeline.build_all(args.input, args.out, registry, args.state, args.folder)
         for region, (version, _path, tables) in sorted(results.items()):
             counts = ", ".join(f"{k} {len(v)}" for k, v in tables.items())
             print(f"built {region} {version}: {counts}")
