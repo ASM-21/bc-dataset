@@ -7,7 +7,7 @@
 #
 # Publishing GitHub Releases is OFF. It runs only when the repository variable
 # BC_DATASET_PUBLISH is "true" (decision D-3: Andrew turns it on after telling
-# fieryhenry). The live Forgejo upstream is not used (decision D-2).
+# fieryhenry). The live Forgejo upstream is not read here yet (D-58, docs/LIVE_DATA.md).
 name: build
 
 on:

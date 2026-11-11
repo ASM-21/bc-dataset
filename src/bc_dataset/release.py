@@ -32,6 +32,10 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 REPO_URL = "https://github.com/ASM-21/bc-dataset"
 
+# fieryhenry's suggested credit for BCData (his message of 2026-11-09, docs/DECISIONS.md D-57).
+CREDIT = ("game data sourced from [BCData](https://git.battlecatsmodding.org/fieryhenry/BCData) "
+          "which is hosted by [fieryhenry](https://codeberg.org/fieryhenry)")
+
 README_TXT = """bc-dataset {region} {version}
 
 Interpreted Battle Cats data tables for region {region}, game version {version}.
@@ -40,9 +44,11 @@ Column meanings, sources and statuses: _columns table, registry/columns.yml and
 DATA_DICTIONARY.md. Where the data came from: PROVENANCE.json and _versions.
 
 Home: {repo}
-Raw data: BCData by fieryhenry. Column meanings learned from Battle Cats
-Ultimate and the nyanko crate. Values compared with battlecatsinfo as a
-consistency check (not a second source).
+Credit, in the words BCData's maintainer suggested:
+{credit}.
+Column meanings learned from Battle Cats Ultimate and the nyanko crate.
+Values compared with battlecatsinfo as a consistency check (not a second
+source).
 
 {notice}
 """
@@ -78,6 +84,7 @@ def package(region_dir: Path, dist: Path, registry_path: Path, dictionary_path: 
     files.append(("registry/columns.yml", registry_path.read_bytes()))
     files.append(("DATA_DICTIONARY.md", dictionary_path.read_bytes()))
     files.append(("README.txt", README_TXT.format(region=region, version=version, repo=REPO_URL,
+                                                  credit=CREDIT,
                                                   notice=NON_AFFILIATION).encode("utf-8")))
     files.sort()
     tmp = zip_path.with_suffix(".zip.tmp")

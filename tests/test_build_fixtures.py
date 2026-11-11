@@ -357,3 +357,12 @@ def test_placeholder_rule():
     assert not build.is_placeholder([([100, 4], []), ([200, 3], [{"ability": "x"}])], cat, [])
     assert not build.is_placeholder([([100, 3], [])], cat, [])
     assert not build.is_placeholder([], cat, [])
+
+
+def test_release_readme_carries_the_bcdata_credit(fixture_build, reg, tmp_path):
+    entry = release.package(fixture_build / "en-0.1.0", tmp_path, reg.path,
+                            ROOT / "docs" / "DATA_DICTIONARY.md")
+    with zipfile.ZipFile(entry["zip_path"]) as zf:
+        text = zf.read("README.txt").decode("utf-8")
+    assert ("sourced from [BCData](https://git.battlecatsmodding.org/fieryhenry/BCData) which is "
+            "hosted by [fieryhenry](https://codeberg.org/fieryhenry)") in text

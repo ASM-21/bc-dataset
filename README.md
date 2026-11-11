@@ -6,7 +6,7 @@ Unofficial fan project for The Battle Cats (にゃんこ大戦争).
 
 > Warning: this tool never asks for, stores or sends transfer codes, confirmation codes or any account data. Never paste them anywhere.
 
-<!-- caveat:stale-mirror -->**Scope today.** The tables are built from the GitHub copy of BCData, which stopped updating in late 2025: EN, KR and TW are game version <!-- claim:version-en -->14.7.0<!-- /claim -->, JP is <!-- claim:version-jp -->15.0.0<!-- /claim -->. The live upstream (BCData on Forgejo) is not used until its maintainer has been asked (docs/DECISIONS.md D-2, D-13). Stages cover the map-based stage families only, not the main chapters; stage restrictions and star levels cover the <!-- claim:links-jp-count -->9<!-- /claim --> families whose link to the game's map numbers is known (docs/ID_SCHEME.md). Releases are built but not yet published (D-3), so for now the data you can open is the 20-row samples in `samples/`.
+<!-- caveat:stale-mirror -->**Scope today.** The tables are built from the GitHub copy of BCData, which stopped updating in late 2025: EN, KR and TW are game version <!-- claim:version-en -->14.7.0<!-- /claim -->, JP is <!-- claim:version-jp -->15.0.0<!-- /claim -->. Its maintainer agreed on 2026-11-09 to automated fetches from the live upstream (BCData on Forgejo); the fetch is written (docs/LIVE_DATA.md) and the tables move to current versions once a live build has passed every gate (docs/DECISIONS.md D-57, D-58). Stages cover the map-based stage families only, not the main chapters; stage restrictions and star levels cover the <!-- claim:links-jp-count -->9<!-- /claim --> families whose link to the game's map numbers is known (docs/ID_SCHEME.md). Releases are built but not yet published (D-3), so for now the data you can open is the 20-row samples in `samples/`.
 
 ## Use it in 30 seconds
 
@@ -155,7 +155,7 @@ Use the "Report a wrong value" issue form (game version, region, what the game o
 
 ## Credits, license and non-affiliation
 
-- Raw data: [BCData](https://github.com/fieryhenry/BCData) by fieryhenry (no licence file found).
+- Raw data: game data sourced from [BCData](https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by [fieryhenry](https://codeberg.org/fieryhenry). fieryhenry agreed on 2026-11-09 to automated fetches and to derived tables being published with credit, and sets no licence or terms of his own for it; the game data itself belongs to PONOS (docs/DECISIONS.md D-57). The tables so far come from the older [GitHub copy](https://github.com/fieryhenry/BCData) of BCData.
 - Column meanings learned from [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common) (no licence file found; read only) and the nyanko data crate in [Battle-Cats-Complete](https://github.com/Battle-Cats-Complete/Battle-Cats-Complete) (Apache-2.0; cited for understanding, not counted as a source, D-29).
 - Values, including stage spawn lines, compared with [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) (MIT; 中文網 in Chinese) as a consistency check.
 - Explanations of game terms, and the sampled values in registry/checks/wiki_sample_*.csv: the [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/) (CC BY-SA 4.0). Only values and page revision links are recorded; no wiki text is copied.

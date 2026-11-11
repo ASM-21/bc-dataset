@@ -112,7 +112,7 @@ In M1, once the repo has its first real schema, output, claim and console exampl
 ### The build workflow (.github/workflows/build.yml)
 
 - **Schedule:** twice a day at minute 41 of hours 5 and 17 UTC, plus "Run workflow" by hand (inputs: `commit`, default HEAD; `force`).
-- **Fetch:** `bc-dataset upstream` runs one `git ls-remote` of https://github.com/fieryhenry/BCData and compares HEAD with the commit in LATEST.json. Only if it moved (or `force` is set) does `bc-dataset fetch` make one blobless, sparse clone holding the `DataLocal/` and `resLocal/` folders named in `latest.txt`. The User-Agent names this repo. The Forgejo upstream is not used (D-2); `bc-dataset fetch --source forgejo` refuses unless `BC_DATASET_FORGEJO_ENABLED=1`, and even then only lists refs, because its layout is not verified (OQ-1).
+- **Fetch:** `bc-dataset upstream` runs one `git ls-remote` of https://github.com/fieryhenry/BCData and compares HEAD with the commit in LATEST.json. Only if it moved (or `force` is set) does `bc-dataset fetch` make one blobless, sparse clone holding the `DataLocal/` and `resLocal/` folders named in `latest.txt`. The User-Agent names this repo. The scheduled workflow does not read the Forgejo upstream yet; `bc-dataset fetch --source forgejo` (one shallow, blobless git fetch and a sparse checkout of the parser's files, D-58) and `bc-dataset survey` are run by hand in Actions as docs/LIVE_DATA.md describes, until a live build passes every gate.
 - **Build:** `bc-dataset build --input .cache/bcdata --out build/tables --state data/state`.
 - **Gates:** `bc-dataset validate` (see the module docstring of src/bc_dataset/validate.py): schema, formats (CSV, Parquet and JSON equal), registry coverage, keys, text, row counts (90% to 150% of the last build), changed rows (at most 25%), version not going back, and agreement between regions on the same game version except registry/regional_differences.yml.
 - **Failure keys:** `gate-<name>-<region>` (for example `gate-rowcount-en`), `gate-regions-<a>-<b>`, and `build:workflow` for anything outside the gates. One issue per key, labelled `pipeline-failure`, through tools/gh_issue.py. On failure nothing is committed or published.
@@ -121,6 +121,9 @@ In M1, once the repo has its first real schema, output, claim and console exampl
 - **Commit:** samples, state, LATEST.json and claim markers, as `github-actions[bot]`, only when something changed. `make verify` runs before the commit.
 
 ### Rerun by hand
+
+For current versions from Forgejo, and the exact Actions commands for the survey and the live build, see docs/LIVE_DATA.md. The commands below read the GitHub copy.
+
 
 ```sh
 bc-dataset fetch --source github-mirror --dest .cache/bcdata --commit HEAD

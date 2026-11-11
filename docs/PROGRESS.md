@@ -1,5 +1,15 @@
 Status: STAGE 3 COMPLETE
 
+## Live data increment, milestone L1 (2026-11-09 to 2026-11-11)
+
+Prompt: the orchestrator's live-data increment, after fieryhenry agreed on 2026-11-09 to automated fetches from his Forgejo and to published derived tables with credit (D-57). Decisions D-57 to D-62.
+
+- Done: `bc-dataset fetch --source forgejo` (D-58), `bc-dataset survey` (D-59), with tests on a local file:// repository and on the fixtures; credit line in README, NOTICE and each release README; licence evidence in RECON and DECISIONS; form count from nyankoPictureBookData.csv (D-60, HUMAN_VERIFICATION step 3 done, Heracrist open); placeholder units left out (D-61, for Andrew; step 9 done); step 15 partly (D-62). Outputs rebuilt from the same fetch of ce139aac. BC_DATASET_PUBLISH stays unset.
+- The Actions commands for the survey and the live build, and what to commit back: docs/LIVE_DATA.md.
+- Next: L2 after the orchestrator sends the survey output: parser changes per version with sources (Map_option.csv's newer layout first), the live build of the newest version per region, dev-only release zips, claims and docs. Then the wiki results sent on 2026-11-11 (steps 15 to 18, the Labyrinth item, two semantics notes, two name differences to check in the live data, step 16 on RN map 0).
+- Not audited. `make verify` and `make ship-check` pass from a fresh clone (see the commit that adds this section).
+- Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md, docs/LIVE_DATA.md and docs/DECISIONS.md (D-57 on). Continue the live-data increment at L2 with the survey output in <path>."
+
 # Progress
 
 ## Wiki sample recorded (2026-11-09)
