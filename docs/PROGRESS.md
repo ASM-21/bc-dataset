@@ -4,7 +4,7 @@ Status: STAGE 3 COMPLETE
 
 Prompt: the orchestrator's live-data increment, after fieryhenry agreed on 2026-11-09 to automated fetches from his Forgejo and to published derived tables with credit (D-57). Decisions D-57 to D-62.
 
-- Done: `bc-dataset fetch --source forgejo` (D-58), `bc-dataset survey` (D-59), with tests on a local file:// repository and on the fixtures; credit line in README, NOTICE and each release README; licence evidence in RECON and DECISIONS; form count from nyankoPictureBookData.csv (D-60, HUMAN_VERIFICATION step 3 done, Heracrist open); placeholder units left out (D-61, for Andrew; step 9 done); step 15 partly (D-62). Outputs rebuilt from the same fetch of ce139aac. BC_DATASET_PUBLISH stays unset.
+- Done: `bc-dataset fetch --source forgejo` (D-58), `bc-dataset survey` (D-59), with tests on a local file:// repository and on the fixtures; credit line in README, NOTICE and each release README; licence evidence in RECON and DECISIONS; form count from nyankoPictureBookData.csv (D-60, HUMAN_VERIFICATION step 3 done, Heracrist open); placeholder units left out (D-61, for Andrew; step 9 done); step 15 partly (D-62); D-55 confirmed by Andrew; the wiki enemy numbering reworded (Enemy Release Order adds 2, version pages do not). Outputs rebuilt from the same fetch of ce139aac. BC_DATASET_PUBLISH stays unset.
 - The Actions commands for the survey and the live build, and what to commit back: docs/LIVE_DATA.md.
 - Next: L2 after the orchestrator sends the survey output: parser changes per version with sources (Map_option.csv's newer layout first), the live build of the newest version per region, dev-only release zips, claims and docs. Then the wiki results sent on 2026-11-11 (steps 15 to 18, the Labyrinth item, two semantics notes, two name differences to check in the live data, step 16 on RN map 0).
 - Not audited. `make verify` and `make ship-check` pass from a fresh clone (see the commit that adds this section).
@@ -14,7 +14,7 @@ Prompt: the orchestrator's live-data increment, after fieryhenry agreed on 2026-
 
 ## Wiki sample recorded (2026-11-09)
 
-- HUMAN_VERIFICATION steps 1, 2, 4, 5, 16 and the Axe Cat part of step 8, done on 2026-11-06 by the orchestrator through Andrew's Chrome, are recorded: sheets in registry/checks/, decisions D-54 to D-56. Labels: cross-checked\* 20, single-source 262; registry status stays single-source. D-55 (stage spawn rule) waits for Andrew, with the default applied. Listed under "Post-audit changes" in the Audit 3 section of docs/AUDIT.md; not audited.
+- HUMAN_VERIFICATION steps 1, 2, 4, 5, 16 and the Axe Cat part of step 8, done on 2026-11-06 by the orchestrator through Andrew's Chrome, are recorded: sheets in registry/checks/, decisions D-54 to D-56. Labels: cross-checked\* 20, single-source 262; registry status stays single-source. D-55 (stage spawn rule): default applied, confirmed by Andrew on 2026-11-11. Listed under "Post-audit changes" in the Audit 3 section of docs/AUDIT.md; not audited.
 - Next: more wiki results (steps 3, 9, 15, 17, 18 and audit 2's Labyrinth item) as the orchestrator sends them.
 
 ## After audit 3 (2026-11-05)

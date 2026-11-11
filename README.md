@@ -41,7 +41,7 @@ $ python examples/quickstart_duckdb.py
 [(18, 99999, 2000, 340), (17, 35000, 500, 150), (11, 15000, 500, 40)]
 ```
 
-Values are level 1 for cats and 100% magnification for enemies. `unit_id` 0 is the Cat; IDs are 0-based, and `unit_id` is the number the wiki's Cat Release Order uses. The wiki numbers enemies 2 higher: `enemy_id` 0 is the wiki's enemy 2, Doge (docs/ID_SCHEME.md).
+Values are level 1 for cats and 100% magnification for enemies. `unit_id` 0 is the Cat; IDs are 0-based, and `unit_id` is the number the wiki's Cat Release Order uses. For enemies, the wiki's Enemy Release Order numbers 2 higher (`enemy_id` 0, Doge, is its enemy 2), while its version update pages list new enemies by `enemy_id` itself (docs/ID_SCHEME.md).
 
 ## Example output
 
