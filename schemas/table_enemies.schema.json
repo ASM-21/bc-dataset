@@ -77,7 +77,7 @@
             "x-unit": null
           },
           "star_code": {
-            "description": "[single-source; single-source; source] Which treasure-based strength multiplier the game applies to this enemy: 0 none of the starred ones, 1 the starred-alien multiplier, 2 to 4 one of three further multipliers that BCU calls gods[0] to gods[2]. Names for 2 to 4 are UNKNOWN.",
+            "description": "[single-source; single-source; source] Which treasure-based strength multiplier the game applies to this enemy: 0 none of the starred ones, 1 the Starred Alien multiplier (Anti-Starred Alien treasures), 2 to 4 one each for the three Cat God bosses, tied to the Cats of the Cosmos chapter 1, 2 and 3 Mystery Mask treasures (BCU gods[0] to gods[2]; names from the wiki, docs/ID_SCHEME.md).",
             "examples": [
               0
             ],
@@ -236,7 +236,7 @@
     "schema_version": {
       "description": "Version of the table schemas, SemVer.",
       "examples": [
-        "1.3.2"
+        "1.3.3"
       ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",

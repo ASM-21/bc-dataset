@@ -73,6 +73,16 @@ A unit form's name is the first field of its row in `Unit_Explanation<N>_<lang>.
 
 `units.rarity_code` is the raw code from unitbuy.csv index 13 (BCU and nyanko agree on the index). No source in reach gives English names for the codes. battlecatsinfo's `data/units_scheme.json` (MIT, commit 4baf8c1b, line 2) lists six labels in code order, in Traditional Chinese: 基本, EX, 稀有, 激稀有, 超激稀有, 傳説稀有 (codes 0 to 5). That mapping is single-source and is not used in any table. The English names are UNKNOWN here (OQ-16).
 
+## Star codes (`enemies.star_code`)
+
+| Code | Meaning | Sources |
+|---|---|---|
+| 0 | none of the treasure-based multipliers below | BCU (DataEnemy.java lines 245 and 246) |
+| 1 | Starred Aliens: the Anti-Starred Alien treasures set the multiplier | BCU uses its starred-enemy treasure for code 1 (Treasure.java line 459 at 8920447e); the wiki shows a starred alien's stats "with 1,500% Anti-Starred Alien Treasures" ([General GreGory, revision 514314](https://battlecats.miraheze.org/w/index.php?title=General_GreGory&oldid=514314)) |
+| 2, 3, 4 | The Cat God, Cat God and Final Boss Giga-God: the Cats of the Cosmos chapter 1, 2 and 3 Mystery Mask treasures | BCU uses one treasure each, gods[0] to gods[2] (Treasure.java line 461); the wiki names the bosses and the treasures ([The Cat God, 515148](https://battlecats.miraheze.org/w/index.php?title=The_Cat_God&oldid=515148), [Cat God, 515162](https://battlecats.miraheze.org/w/index.php?title=Cat_God&oldid=515162), [Final Boss Giga-God, 507459](https://battlecats.miraheze.org/w/index.php?title=Final_Boss_Giga-God&oldid=507459)) |
+
+The column holds the code only; the names above are the wiki's (D-65, OQ-30).
+
 ## Ability keys
 
 `unit_form_abilities.ability` takes one of the <!-- claim:ability-count -->47<!-- /claim --> keys in the `abilities` list of registry/columns.yml. Each key is a label chosen for this dataset, with the raw index, presence rule and sources next to it. Keys are stable: a key is never reused for a different meaning.
@@ -84,6 +94,8 @@ A unit form's name is the first field of its row in `Unit_Explanation<N>_<lang>.
 `stage_id` is built from the raw stage file name and nothing else, so it needs no numbering table and does not change between versions or regions. Example: `stageRS000_00.csv` is `RS-000-00`, `stageEX012_03.csv` is `EX-012-03`. The family code is kept as written (`RS`, `RNA`, `EX`, `G` and so on). Do not join it with another tool's numeric stage IDs: battlecatsinfo, for example, numbers its categories differently, so the same number means a different stage there.
 
 Published families (<!-- claim:stagecheck-family-count -->18<!-- /claim -->): EX, G, L, RA, RB, RC, RCA, RH, RM, RN, RNA, RND, RQ, RR, RS, RSR, RT, RV. Each one was paired with one battlecatsinfo stage category by comparing enemy lists stage by stage (`family_pairing` in registry/checks/battlecatsinfo_stage_crosscheck.yml). The family code is a file-name prefix. `stage_families` gives battlecatsinfo's English and Japanese name for the paired category (for example RS is battlecatsinfo's "Special Stages"); these are battlecatsinfo's community labels, single-source (D-49), not text from the game files. Primary key: (`region`, `stage_family`).
+
+The L family includes `L-000-100` to `L-000-112`: the wiki's Underground Labyrinth page ([revision 510178](https://battlecats.miraheze.org/w/index.php?title=Underground_Labyrinth&oldid=510178)) lists 113 possible stages, of which each event uses 100, so these 13 are real alternates in the pool and stay in `stages` (audit 2, item 1, D-65).
 
 Not published:
 - The main chapters (files `stageNN.csv`, `stageW*`, `stageSpace*`, `stageZ*` and `stageNormal*`). BCU reads them with separate, hard-coded layouts per chapter that were not cross-checked.
@@ -121,7 +133,8 @@ Spawn line rules, each followed by both BCU and battlecatsinfo (agreement in the
 3. Swap rule: outside timed stages, when the base trigger (index 5) is above 100 and the magnification (index 9) is 100, the two are swapped: the magnification is the index 5 value and the trigger is 100 (BCU Stage.java line 224).
 4. The magnification is 100 when the line has no index 9. The attack magnification is index 11 when it is present and not 0, otherwise the same as the hit point magnification.
 5. The line whose enemy is the stage's `enemy_base_enemy_id` stands in for the enemy base; its `base_hp_trigger` is 0 and `is_enemy_base` is true.
-6. In timed stages (`time_limit_min` above 0) the trigger is not swapped. BCU reads it there as damage dealt to the base, not a percent; battlecatsinfo also shows large values as hit points for some timed stages.
+6. In timed stages (`time_limit_min` above 0) the trigger is not swapped. BCU reads it there as damage dealt to the base, not a percent; battlecatsinfo also shows large values as hit points for some timed stages. Where the enemy base is a dummy with unlimited hit points, the wiki reads the trigger the same way, "when the base takes N damage" ([Crimson Trial, RR-000-00, revision 271565](https://battlecats.miraheze.org/w/index.php?title=Arena_of_Honor/Crimson_Trial&oldid=271565)); values there run into the millions.
+7. Many stage files end with a Ms. Sign line whose first spawn is at 27,000 frames (15 minutes). The wiki leaves such lines out unless they spawn as a boss; the tables keep them, as the files have them.
 
 ### Which stage features are in the tables
 

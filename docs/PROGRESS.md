@@ -1,5 +1,13 @@
 Status: STAGE 3 COMPLETE
 
+## Live data increment, milestone L2 (from 2026-11-11)
+
+- Survey read (bc-suite-wip run 43016863661, 55 folders at Forgejo 8644713). Layout changes and parser decisions: D-63. The one change to cells the dataset reads, Map_option.csv's star cells (17, 18, 19 and 20-cell layouts), is handled by reading the file by its header; unknown headers stop the build. `build --folder` and an every-version parser check (D-64, docs/LIVE_DATA.md job 3).
+- Wiki results folded in (D-65): steps 15, 16 (second map), 17 and 18 done; OQ-30 settled for names, OQ-28 partly; Labyrinth item of audit 2 settled; trigger and Ms. Sign notes in the column meanings (table schema 1.3.3); D-61 wiki check recorded; two name differences wait for the live build's name_checks.csv.
+- Next: the orchestrator runs docs/LIVE_DATA.md job 2 (and job 3 if wanted). Then: read the gate reports and the battlecatsinfo comparison (which shows whether cells in the newer unit and enemy files moved, D-63), fix what they show, then claims, samples and docs from the live build, and the dev-only release zips.
+- Not audited.
+- Resume prompt: "Read CLAUDE.md, docs/PROGRESS.md, docs/LIVE_DATA.md and docs/DECISIONS.md (D-57 on). Continue L2 with the live build outputs in <path>."
+
 ## Live data increment, milestone L1 (2026-11-09 to 2026-11-11)
 
 Prompt: the orchestrator's live-data increment, after fieryhenry agreed on 2026-11-09 to automated fetches from his Forgejo and to published derived tables with credit (D-57). Decisions D-57 to D-62.

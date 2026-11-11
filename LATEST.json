@@ -4,7 +4,7 @@
   "regions": {
     "en": {
       "asset_name": "bc-dataset-en-14.7.0.zip",
-      "asset_sha256": "2a92fb1decae1a1b59967dea03e129c874f64f7fadfd7402216b243392e6eeca",
+      "asset_sha256": "c0bbf5ffe4182433df46ad73436880a07ab1f36f899a8e3e4c2887cbc2386e65",
       "asset_url": null,
       "game_version": "14.7.0",
       "published": false,
@@ -14,7 +14,7 @@
     },
     "jp": {
       "asset_name": "bc-dataset-jp-15.0.0.zip",
-      "asset_sha256": "88b27ece17d1c5c9255b7babac52f23225feaa38e2618787e9475a3b26747e53",
+      "asset_sha256": "1d5984e9b822b4c4c4d3e5b4c9c71fc28d438c6651d562a3d70913c66c543988",
       "asset_url": null,
       "game_version": "15.0.0",
       "published": false,
@@ -24,7 +24,7 @@
     },
     "kr": {
       "asset_name": "bc-dataset-kr-14.7.0.zip",
-      "asset_sha256": "24a0956588a38f9fb1e058009bbcf9a3a272f5d827f7c4be5d362f2d5ee010f3",
+      "asset_sha256": "abd201f6fb12c8ffe375f4ddce34ee4a8e15ea59e609bf42a4967e470afda51c",
       "asset_url": null,
       "game_version": "14.7.0",
       "published": false,
@@ -34,7 +34,7 @@
     },
     "tw": {
       "asset_name": "bc-dataset-tw-14.7.0.zip",
-      "asset_sha256": "2262552830065eca08efd4bdb2b77f2837c2348f901a36d78d2bc54fa4f0abb6",
+      "asset_sha256": "e41d0daca276b39509955bb7913cec4508de715847222db36e72422566266b92",
       "asset_url": null,
       "game_version": "14.7.0",
       "published": false,
@@ -43,5 +43,5 @@
       "tag": "tw-14.7.0"
     }
   },
-  "schema_version": "1.3.2"
+  "schema_version": "1.3.3"
 }

@@ -3256,7 +3256,8 @@ columns:
   dtype: integer
   unit: frames
   meaning: 'Time of the first spawn: raw value times 2, in frames (30 per second). See first_spawn_after_trigger
-    for when the count starts.'
+    for when the count starts. Many stages end with a Ms. Sign line first spawning at 27,000 frames (15
+    minutes), which the wiki leaves out unless it spawns as a boss.'
   higher_is_better: neutral
   sources:
   - source: bcu
@@ -3338,8 +3339,10 @@ columns:
   dtype: integer
   unit: none
   meaning: The line spawns only once the enemy base is at or below this percent of its hit points. In
-    timed stages (time_limit_min above 0) BCU reads it as damage dealt to the base instead. Set to 0 on
-    the enemy-base line. See docs/ID_SCHEME.md for the swap rule.
+    timed stages (time_limit_min above 0) BCU reads it as damage dealt to the base instead, and so does
+    the wiki where the enemy base is a dummy with unlimited hit points (for example RR-000-00, Crimson
+    Trial, where values run into the millions). Set to 0 on the enemy-base line. See docs/ID_SCHEME.md
+    for the swap rule.
   higher_is_better: neutral
   sources:
   - source: bcu
@@ -4585,8 +4588,9 @@ columns:
   dtype: integer
   unit: none
   meaning: 'Which treasure-based strength multiplier the game applies to this enemy: 0 none of the starred
-    ones, 1 the starred-alien multiplier, 2 to 4 one of three further multipliers that BCU calls gods[0]
-    to gods[2]. Names for 2 to 4 are UNKNOWN.'
+    ones, 1 the Starred Alien multiplier (Anti-Starred Alien treasures), 2 to 4 one each for the three
+    Cat God bosses, tied to the Cats of the Cosmos chapter 1, 2 and 3 Mystery Mask treasures (BCU gods[0]
+    to gods[2]; names from the wiki, docs/ID_SCHEME.md).'
   higher_is_better: neutral
   sources:
   - source: bcu

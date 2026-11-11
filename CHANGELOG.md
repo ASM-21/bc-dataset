@@ -9,6 +9,32 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- Live data (D-57 to D-59, D-63, D-64): `bc-dataset fetch --source forgejo`
+  reads BCData on fieryhenry's Forgejo by git only (one shallow, blobless fetch
+  and a sparse checkout of the parser's files; 403 or 429 exits 4);
+  `bc-dataset survey` describes the structure of every raw file the parser
+  reads, without values (schemas/survey.schema.json); `bc-dataset build
+  --folder` builds one folder of a many-version input. Commands for GitHub
+  Actions: docs/LIVE_DATA.md.
+- Map_option.csv is read by its header row; the four layouts seen from 14.7.0
+  to 15.7.2 are known, and any other stops the build (D-63).
+- registry/checks/wiki_form_counts.csv, wiki_stage_restrictions.csv and
+  wiki_enemy_abilities.csv: wiki evidence of 2026-11-09 and 2026-11-11.
+
+### Changed
+
+- `units.form_count` comes from nyankoPictureBookData.csv (D-60): units whose
+  only third-form evidence was a name (en 714, jp 202, kr 635 and 648, tw 77
+  and 622) and three unnamed units now list fewer forms.
+- Unit files that copy the Cat's values and have no name in the region are left
+  out (D-61): 155, 788 (en, tw, jp), 497 to 500 and 741 to 745 (jp).
+- Credit for BCData in fieryhenry's words in README, NOTICE and each release
+  README (D-57). Registry schema 1.3.0 (sources `bcsfe`, `bcdata_forgejo`).
+- Table schema 1.3.3 (descriptions only): form_count, base_hp_trigger,
+  first_spawn_frames and star_code meanings.
+
+### Added (earlier, unreleased)
+
 - Second increment (table schema 1.3.0, additive; decisions D-43 to D-51):
   tables `stage_families` (battlecatsinfo's labels per stage family),
   `stage_maps` (star levels and the enemy magnification at each, per map),

@@ -323,6 +323,6 @@
       "verification_shown": "single-source"
     }
   ], 
-  "schema_version": "1.3.2", 
+  "schema_version": "1.3.3", 
   "table": "_columns"
 }

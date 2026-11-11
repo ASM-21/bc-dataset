@@ -73,9 +73,11 @@ uv run --frozen bc-dataset crosscheck --out "$OUT/tables" --battlecatsinfo .cach
   --input .cache/forgejo --write "$OUT/battlecatsinfo_crosscheck.yml" \
   --write-stages "$OUT/battlecatsinfo_stage_crosscheck.yml" > "$OUT/crosscheck.log" 2>&1
 echo "crosscheck $?" >> "$OUT/exit_codes.txt"
+grep -hE '^en,[^,]*,en,unit_form,(76|324),' "$OUT"/tables/en-*/csv/names.csv \
+  > "$OUT/name_checks.csv"
 ```
 
-Commit back: `out/live-build/` without `tables/` (the logs, exit_codes.txt, fetch_manifest.json, gate_report*.json, row_counts.csv, samples/, the two battlecatsinfo comparison files, and dist/, whose zips are dev-only release assets of derived tables, never raw files). The battlecatsinfo comparison (its tables are jp 15.7.1 and tw 15.5) is what shows that the cells read from the newer unit and enemy files did not move (D-63); it is read before any release. The first validation has no previous state; the second compares with the committed 14.7.0 and 15.0.0 state, so its row-count and changed-share gates are expected to fail across that many versions and are read as information, not as a verdict.
+Commit back: `out/live-build/` without `tables/` (the logs, exit_codes.txt, fetch_manifest.json, gate_report*.json, row_counts.csv, samples/, the two battlecatsinfo comparison files, name_checks.csv (the en form names of units 76 and 324, which a wiki spot check found renamed after 14.7.0, D-65), and dist/, whose zips are dev-only release assets of derived tables, never raw files). The battlecatsinfo comparison (its tables are jp 15.7.1 and tw 15.5) is what shows that the cells read from the newer unit and enemy files did not move (D-63); it is read before any release. The first validation has no previous state; the second compares with the committed 14.7.0 and 15.0.0 state, so its row-count and changed-share gates are expected to fail across that many versions and are read as information, not as a verdict.
 
 Since D-63 the parser reads every Map_option.csv layout seen in the survey, so the build is expected to get through all four regions; a gate failure is still possible on data it has not seen (for example new regional differences), and fails closed.
 
