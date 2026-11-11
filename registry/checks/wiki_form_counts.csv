@@ -1,0 +1,18 @@
+region,game_version,unit_id,en_name,wiki_revision_url,wiki_says,forms_expected,expected_basis,dataset_forms,result
+en,14.7.0,714,Coastal Explorer Kanna,https://battlecats.miraheze.org/w/index.php?title=Coastal_Explorer_Kanna_(Uber_Rare_Cat)&oldid=505666,2 forms; no True Form in game; the files hold only a translated name and description for one,2,wiki,2,match
+kr,14.7.0,714,Coastal Explorer Kanna,https://battlecats.miraheze.org/w/index.php?title=Coastal_Explorer_Kanna_(Uber_Rare_Cat)&oldid=505666,2 forms; no True Form in game,2,wiki,2,match
+tw,14.7.0,714,Coastal Explorer Kanna,https://battlecats.miraheze.org/w/index.php?title=Coastal_Explorer_Kanna_(Uber_Rare_Cat)&oldid=505666,2 forms; no True Form in game,2,wiki,2,match
+jp,15.0.0,202,Baozi Cat,https://battlecats.miraheze.org/w/index.php?title=Baozi_Cat_(Special_Cat)&oldid=478714,2 forms; an unused True Form name and description sit in the Japanese files,2,wiki,2,match
+jp,15.0.0,471,Heracrist,https://battlecats.miraheze.org/w/index.php?title=Heracrist_(Uber_Rare_Cat)&oldid=506993,3 forms; True Form added in version 13.6,3,wiki,3,match
+en,14.7.0,471,Heracrist,https://battlecats.miraheze.org/w/index.php?title=Heracrist_(Uber_Rare_Cat)&oldid=506993,3 forms; True Form added in version 13.6 (the JP files gain it at 13.6.0: picture book 2 at 13.5.0 and 3 at 13.6.0),2,files (en 14.7.0 has no third-form trace: picture book 2; no evolution cells; no third name),2,open
+kr,14.7.0,471,Heracrist,https://battlecats.miraheze.org/w/index.php?title=Heracrist_(Uber_Rare_Cat)&oldid=506993,3 forms; True Form added in version 13.6,2,files (as en),2,open
+tw,14.7.0,471,Heracrist,https://battlecats.miraheze.org/w/index.php?title=Heracrist_(Uber_Rare_Cat)&oldid=506993,3 forms; True Form added in version 13.6,2,files (as en),2,open
+en,14.7.0,137,Kasa Jizo,https://battlecats.miraheze.org/w/index.php?oldid=514193,Ultra Form added in version 15.0,3,wiki,3,match
+jp,15.0.0,137,Kasa Jizo,https://battlecats.miraheze.org/w/index.php?oldid=514193,Ultra Form added in version 15.0,4,wiki,4,match
+en,14.7.0,196,Catman,https://battlecats.miraheze.org/w/index.php?oldid=515615,Ultra Form added in version 15.6,3,wiki,3,match
+en,14.7.0,401,Voli,https://battlecats.miraheze.org/w/index.php?oldid=516042,Ultra Form added in version 15.7,3,wiki,3,match
+en,14.7.0,417,Mighty Thermae D-Lux,https://battlecats.miraheze.org/w/index.php?oldid=513346,Ultra Form added in version 15.5,3,wiki,3,match
+en,14.7.0,427,Cat Clan Heroes,https://battlecats.miraheze.org/w/index.php?oldid=515844,Ultra Form added in version 15.3,3,wiki,3,match
+en,14.7.0,496,Narita Kaihime,https://battlecats.miraheze.org/w/index.php?oldid=515853,Ultra Form added in version 15.4,3,wiki,3,match
+en,14.7.0,449,Jeanne,https://battlecats.miraheze.org/w/index.php?oldid=514660,True Form added in version 15.2,2,wiki,2,match
+en,14.7.0,455,Wonder MOMOCO,https://battlecats.miraheze.org/w/index.php?oldid=513916,True Form added in version 15.5.1,2,wiki,2,match

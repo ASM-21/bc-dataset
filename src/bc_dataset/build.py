@@ -52,6 +52,9 @@ BUY_ULTRA_FORM_ID = 24
 BUY_TRUE_FORM_LEVEL = 25
 BUY_ULTRA_FORM_LEVEL = 26
 BUY_TRUE_FORM_OBTAIN_LEVEL = 20
+# nyankoPictureBookData.csv, one row per unit: cell 2 is the number of forms (D-60).
+PICTURE_BOOK_FILE = "nyankoPictureBookData.csv"
+PICTURE_BOOK_FORMS = 2
 
 
 class BuildError(Exception):
@@ -157,25 +160,34 @@ def ability_rows(abilities: tuple[Ability, ...], row: list[str],
     return out
 
 
-def form_count(n_rows: int, buy: list[str], names: list[str | None]) -> int:
-    """The form_count rule from docs/ID_SCHEME.md."""
+def form_count(n_rows: int, buy: list[str], picture_book: list[str] | None) -> int:
+    """The form_count rule from docs/ID_SCHEME.md (D-60).
+
+    The count is cell 2 of the unit's row in nyankoPictureBookData.csv (BCSFE reads it as
+    the unit's total forms). A unit with no row there (the file can be shorter than the unit
+    list) falls back to unitbuy.csv evolution evidence; names are no longer evidence, since a
+    name or description in the files does not prove a form (Coastal Explorer Kanna, Baozi
+    Cat). A count outside 1 to the number of raw rows stops the build.
+    """
     if n_rows <= 0:
         return 0
+    if picture_book is not None:
+        count = rawio.cell(picture_book, PICTURE_BOOK_FORMS)
+        if not 1 <= count <= min(n_rows, MAX_FORMS):
+            raise BuildError(f"nyankoPictureBookData.csv gives {count} forms for a unit file with "
+                             f"{n_rows} rows; expected 1 to {min(n_rows, MAX_FORMS)}")
+        return count
     if n_rows == 1:
         return 1
-    count = 2
-
-    def named(k: int) -> bool:
-        return k < len(names) and names[k] is not None
-
     true_evidence = (rawio.cell(buy, BUY_TRUE_FORM_ID) != 0
                      or rawio.cell(buy, BUY_TRUE_FORM_LEVEL) != -1
                      or rawio.cell(buy, BUY_TRUE_FORM_OBTAIN_LEVEL) != -1)
     ultra_evidence = (rawio.cell(buy, BUY_ULTRA_FORM_ID) != 0
                       or rawio.cell(buy, BUY_ULTRA_FORM_LEVEL) != -1)
-    if n_rows >= 3 and (true_evidence or named(2)):
+    count = 2
+    if n_rows >= 3 and true_evidence:
         count = 3
-        if n_rows >= 4 and (ultra_evidence or named(3)):
+        if n_rows >= 4 and ultra_evidence:
             count = 4
     return count
 
@@ -368,6 +380,11 @@ def build_region(folder: SourceFolder, registry: Registry,
     unit_paths = rawio.unit_files(data_local)
     buy_rows = rawio.data_rows(data_local / "unitbuy.csv")
     level_rows = rawio.data_rows(data_local / "unitlevel.csv")
+    book_path = data_local / PICTURE_BOOK_FILE
+    if not book_path.is_file():
+        raise BuildError(f"{folder.path.name}: DataLocal/{PICTURE_BOOK_FILE} is missing (the "
+                         "form count comes from it, D-60)")
+    book_rows = rawio.data_rows(book_path)
     if len(buy_rows) < len(unit_paths) or len(level_rows) < len(unit_paths):
         raise BuildError(f"{folder.path.name}: unitbuy.csv or unitlevel.csv has fewer rows than "
                          f"there are unit files ({len(unit_paths)})")
@@ -383,8 +400,9 @@ def build_region(folder: SourceFolder, registry: Registry,
         rows = rawio.data_rows(path)[:MAX_FORMS]
         buy = buy_rows[unit_id]
         unit_names = rawio.form_names(res_local / f"Unit_Explanation{unit_id + 1}_{lang}.csv")
-        with _naming(data_local / "unitbuy.csv"):
-            count = form_count(len(rows), buy, unit_names)
+        with _naming(book_path):
+            count = form_count(len(rows), buy,
+                               book_rows[unit_id] if unit_id < len(book_rows) else None)
         urow = dict(base, unit_id=unit_id, form_count=count,
                     first_seen_version=first_seen.get(("unit", unit_id), version))
         with _naming(data_local / "unitbuy.csv"):

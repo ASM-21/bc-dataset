@@ -2022,7 +2022,6 @@ unit_form_stats,478/0,d6d0a9011743
 unit_form_stats,478/1,d65e367e6690
 unit_form_stats,479/0,6f7a64a0532e
 unit_form_stats,479/1,3328b6271aa4
-unit_form_stats,479/2,055d87164b25
 unit_form_stats,480/0,aa4fbc0e2360
 unit_form_stats,480/1,ae07725ae47d
 unit_form_stats,481/0,2b2066187495
@@ -2230,7 +2229,6 @@ unit_form_stats,566/1,6a6e84c4021a
 unit_form_stats,566/2,67a85167bd7a
 unit_form_stats,567/0,5d17c4e07330
 unit_form_stats,567/1,2c500b103934
-unit_form_stats,567/2,6377a36f7405
 unit_form_stats,568/0,8ab92c3a4eeb
 unit_form_stats,568/1,14eb5c65d641
 unit_form_stats,568/2,529dd6aea9d3
@@ -2487,8 +2485,6 @@ unit_form_stats,671/1,bb9b412c1c9f
 unit_form_stats,672/0,5bfe02b70961
 unit_form_stats,672/1,fdf84c76c39d
 unit_form_stats,673/0,9e8597935313
-unit_form_stats,673/1,51754e776f58
-unit_form_stats,673/2,4fcb7e2f1c6e
 unit_form_stats,674/0,99844be6d4cc
 unit_form_stats,674/1,928d25b8eb64
 unit_form_stats,674/2,24d85a2ddcd7
@@ -2588,7 +2584,6 @@ unit_form_stats,713/1,870edb7bae3f
 unit_form_stats,713/2,215d8f16c203
 unit_form_stats,714/0,4791d3bf9783
 unit_form_stats,714/1,8fa6517a84cc
-unit_form_stats,714/2,7f31d028c51e
 unit_form_stats,715/0,d32ff2059bf0
 unit_form_stats,715/1,b24dada138ff
 unit_form_stats,715/2,b2e0f2701422
@@ -3290,7 +3285,7 @@ units,475,c8bdbe54b8c2
 units,476,5c8b0537380a
 units,477,a564bf827705
 units,478,6676355a7198
-units,479,1b641618d3b1
+units,479,17900d763e58
 units,480,b422e948215c
 units,481,8ba2de5e0e52
 units,482,df6b3c4917c0
@@ -3378,7 +3373,7 @@ units,563,dc9466d4dd97
 units,564,34667e95003d
 units,565,179053556efe
 units,566,4b7955141c2a
-units,567,0d621acda2a8
+units,567,3647ca0b84ae
 units,568,829901c4cd52
 units,569,c1ba918f1ed1
 units,570,e959a54c3138
@@ -3484,7 +3479,7 @@ units,669,a279769816d8
 units,670,a8e2bb05f7d7
 units,671,3556482e2a4c
 units,672,021940cb7a75
-units,673,d3aa2590e399
+units,673,2f2448b8aeb4
 units,674,8773575d558e
 units,675,770460c55904
 units,676,9f860755ef28
@@ -3525,7 +3520,7 @@ units,710,f31c374778c2
 units,711,913cba10c2f2
 units,712,1cd893cb411e
 units,713,eff75d04f77e
-units,714,7a82a1809514
+units,714,d111e4dc9e2a
 units,715,d78f065d915b
 units,716,ccf00d83b874
 units,717,8839f7730cf6

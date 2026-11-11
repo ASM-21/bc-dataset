@@ -6,8 +6,10 @@ plumbing. None of it is game data, and the version numbers 0.1.0 and 0.1.1 are
 not real game versions.
 
 What it exercises:
-- unit 0: three raw rows but only two forms (no true form evidence, empty third name)
-- unit 1: three forms (true form evidence in unitbuy index 25), mini-wave, surge,
+- nyankoPictureBookData.csv: en has rows for units 0 and 1 only (2 and 3 forms), so unit 2
+  takes the unitbuy fallback; jp has rows for all three
+- unit 0: three raw rows but only two forms (picture book count 2, no true form evidence)
+- unit 1: three forms (picture book count 3; true form evidence in unitbuy index 25), mini-wave, surge,
   strengthen, wave immunity, multi-hit and a negative long-distance width
 - unit 2: one short row, so missing cells read as 0
 - t_unit.csv: two header lines and three enemies

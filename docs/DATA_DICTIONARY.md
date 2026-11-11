@@ -122,7 +122,7 @@ registry/columns.yml: every column of the clean tables, the unit and enemy abili
 | `not_published[].raw_file` | string | yes | no | none | Raw file. | `"DataLocal/t_unit.csv"` |
 | `not_published[].raw_indices` | array | yes | no | none | Indices not published. | `[7, 8]` |
 | `not_published[].reason` | string | yes | no | none | Why they are not published. | `"No v1 column reads these indices."` |
-| `schema_version` | string | yes | no | none | Version of this file's schema, SemVer. | `"1.2.0"` |
+| `schema_version` | string | yes | no | none | Version of this file's schema, SemVer. | `"1.3.0"` |
 | `sources` | object | yes | no | none | Source key to source details. | `{}` |
 | `verification_rule` | object | yes | no | none | The one recorded rule for the cross-checked label: which source ids count as independent and how many must agree, and which are consistency checks only (docs/DECISIONS.md D-29, D-53). | `{"consistency_checks": ["battlecatsinfo_xcheck"], "indepe...` |
 | `verification_rule.consistency_checks` | array | no | no | none | Source ids compared value by value as a consistency check; they catch reading errors but do not count toward cross-checked (D-53). Optional; added in registry schema 1.1.0. | `["battlecatsinfo_xcheck"]` |
@@ -595,7 +595,7 @@ One row per unit in a region's data: rarity, level caps, level growth and how ma
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | array | yes | no | none | The table rows, sorted by primary key. | `[]` |
 | `rows[].first_seen_version` | string | yes | no | none | [single-source; single-source; derived] Earliest game version, among the builds this dataset has made for this region, in which the ID appears. It is not the version that added it to the game. | `"14.7.0"` |
-| `rows[].form_count` | integer | yes | no | none | [single-source; single-source; derived] Number of forms this dataset lists for the unit, by the rule in docs/ID_SCHEME.md (raw rows, unitbuy evolution fields and regional names). | `0` |
+| `rows[].form_count` | integer | yes | no | none | [single-source; single-source; derived] Number of forms this dataset lists for the unit, by the rule in docs/ID_SCHEME.md (cell 2 of the unit's row in nyankoPictureBookData.csv; unitbuy evolution fields for a unit without a row). | `0` |
 | `rows[].game_version` | string | yes | no | none | [single-source; single-source; derived] Game version of the source data for this region, as written in the source folder name. | `"14.7.0"` |
 | `rows[].growth_pct_lv001_010` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 1 to 10 (row = unit_id). Level 1 itself adds nothing. | `0` |
 | `rows[].growth_pct_lv011_020` | integer | yes | no | pct | [single-source; single-source; source] Percent of the level-1 stat added for each level gained within levels 11 to 20 (row = unit_id). Level 1 itself adds nothing. | `0` |

@@ -977,7 +977,6 @@ unit_form_stats,76/2,704ee5859029
 unit_form_stats,76/3,36c998ecd254
 unit_form_stats,77/0,0a098caf57b6
 unit_form_stats,77/1,d752ca45113c
-unit_form_stats,77/2,f3f77285be60
 unit_form_stats,78/0,48c4fc0a630c
 unit_form_stats,78/1,4426b1442c3e
 unit_form_stats,78/2,d91aaec6046c
@@ -2022,7 +2021,6 @@ unit_form_stats,478/0,d6d0a9011743
 unit_form_stats,478/1,d65e367e6690
 unit_form_stats,479/0,6f7a64a0532e
 unit_form_stats,479/1,3328b6271aa4
-unit_form_stats,479/2,055d87164b25
 unit_form_stats,480/0,aa4fbc0e2360
 unit_form_stats,480/1,ae07725ae47d
 unit_form_stats,481/0,2b2066187495
@@ -2230,7 +2228,6 @@ unit_form_stats,566/1,6a6e84c4021a
 unit_form_stats,566/2,67a85167bd7a
 unit_form_stats,567/0,5d17c4e07330
 unit_form_stats,567/1,2c500b103934
-unit_form_stats,567/2,6377a36f7405
 unit_form_stats,568/0,8ab92c3a4eeb
 unit_form_stats,568/1,14eb5c65d641
 unit_form_stats,568/2,529dd6aea9d3
@@ -2357,7 +2354,6 @@ unit_form_stats,621/1,888804278f05
 unit_form_stats,621/2,400db12541e5
 unit_form_stats,622/0,05a3f4861cb3
 unit_form_stats,622/1,21a34212ec40
-unit_form_stats,622/2,6f437c65bdc0
 unit_form_stats,623/0,ee2c2fac8009
 unit_form_stats,623/1,a50773411339
 unit_form_stats,623/2,1c319e43f86d
@@ -2488,8 +2484,6 @@ unit_form_stats,671/1,bb9b412c1c9f
 unit_form_stats,672/0,5bfe02b70961
 unit_form_stats,672/1,fdf84c76c39d
 unit_form_stats,673/0,9e8597935313
-unit_form_stats,673/1,51754e776f58
-unit_form_stats,673/2,4fcb7e2f1c6e
 unit_form_stats,674/0,99844be6d4cc
 unit_form_stats,674/1,928d25b8eb64
 unit_form_stats,674/2,24d85a2ddcd7
@@ -2888,7 +2882,7 @@ units,73,ebaabad21371
 units,74,2e243798cb23
 units,75,60e586885d5a
 units,76,e9f7bbcd660d
-units,77,46ed8e37da2b
+units,77,f059fa93b7d4
 units,78,fc6afff2f272
 units,79,f93dd55c229d
 units,80,8b48a33eb6b8
@@ -3290,7 +3284,7 @@ units,475,c8bdbe54b8c2
 units,476,5c8b0537380a
 units,477,a564bf827705
 units,478,6676355a7198
-units,479,1b641618d3b1
+units,479,17900d763e58
 units,480,b422e948215c
 units,481,8ba2de5e0e52
 units,482,df6b3c4917c0
@@ -3378,7 +3372,7 @@ units,563,dc9466d4dd97
 units,564,34667e95003d
 units,565,179053556efe
 units,566,4b7955141c2a
-units,567,0d621acda2a8
+units,567,3647ca0b84ae
 units,568,829901c4cd52
 units,569,c1ba918f1ed1
 units,570,e959a54c3138
@@ -3433,7 +3427,7 @@ units,618,d4805130c235
 units,619,ea76e8193f77
 units,620,de50c8a9e8c9
 units,621,a976e8351915
-units,622,cb048e370079
+units,622,7b3d826895fc
 units,623,fbbb030ad6e1
 units,624,414ca2ff33e1
 units,625,78b901e2d842
@@ -3484,7 +3478,7 @@ units,669,a279769816d8
 units,670,a8e2bb05f7d7
 units,671,3556482e2a4c
 units,672,021940cb7a75
-units,673,d3aa2590e399
+units,673,2f2448b8aeb4
 units,674,8773575d558e
 units,675,770460c55904
 units,676,9f860755ef28

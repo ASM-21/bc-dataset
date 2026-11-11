@@ -45,7 +45,7 @@
             "x-unit": null
           },
           "form_count": {
-            "description": "[single-source; single-source; derived] Number of forms this dataset lists for the unit, by the rule in docs/ID_SCHEME.md (raw rows, unitbuy evolution fields and regional names).",
+            "description": "[single-source; single-source; derived] Number of forms this dataset lists for the unit, by the rule in docs/ID_SCHEME.md (cell 2 of the unit's row in nyankoPictureBookData.csv; unitbuy evolution fields for a unit without a row).",
             "examples": [
               0
             ],

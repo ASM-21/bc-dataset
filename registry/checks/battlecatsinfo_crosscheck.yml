@@ -12,84 +12,84 @@ results:
   game_version: 14.7.0
   unit_form_stats:
     attack_1_damage:
-      compared: 2059
-      equal: 2057
+      compared: 2057
+      equal: 2055
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 8, battlecatsinfo 200'
       - 'unit 788 form 1: ours 8, battlecatsinfo 200'
     attack_2_damage:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     attack_2_foreswing_frames:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     attack_3_damage:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     attack_3_foreswing_frames:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     cost_eoc1_raw:
-      compared: 2059
-      equal: 2057
+      compared: 2057
+      equal: 2055
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 50, battlecatsinfo 360'
       - 'unit 788 form 1: ours 50, battlecatsinfo 360'
     foreswing_frames:
-      compared: 2059
-      equal: 2057
+      compared: 2057
+      equal: 2055
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 8, battlecatsinfo 10'
       - 'unit 788 form 1: ours 8, battlecatsinfo 10'
     hp:
-      compared: 2059
-      equal: 2057
+      compared: 2057
+      equal: 2055
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 100, battlecatsinfo 450'
       - 'unit 788 form 1: ours 100, battlecatsinfo 450'
     knockbacks:
-      compared: 2059
-      equal: 2057
+      compared: 2057
+      equal: 2055
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 3, battlecatsinfo 1'
       - 'unit 788 form 1: ours 3, battlecatsinfo 1'
     range:
-      compared: 2059
-      equal: 2057
+      compared: 2057
+      equal: 2055
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 140, battlecatsinfo 160'
       - 'unit 788 form 1: ours 140, battlecatsinfo 160'
     recharge_frames:
-      compared: 2059
-      equal: 2057
+      compared: 2057
+      equal: 2055
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 150, battlecatsinfo 1100'
       - 'unit 788 form 1: ours 150, battlecatsinfo 1100'
     speed:
-      compared: 2059
-      equal: 2057
+      compared: 2057
+      equal: 2055
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 10, battlecatsinfo 15'
       - 'unit 788 form 1: ours 10, battlecatsinfo 15'
     time_between_attacks_frames:
-      compared: 2059
-      equal: 2057
+      compared: 2057
+      equal: 2055
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 30, battlecatsinfo 0'
@@ -630,17 +630,17 @@ results:
   units:
     form_count:
       compared: 837
-      equal: 821
-      agreement_pct: 98.1
+      equal: 823
+      agreement_pct: 98.3
       mismatch_examples:
       - 'unit 196: ours 3, battlecatsinfo 4'
-      - 'unit 202: ours 3, battlecatsinfo 2'
       - 'unit 401: ours 3, battlecatsinfo 4'
       - 'unit 417: ours 3, battlecatsinfo 4'
       - 'unit 427: ours 3, battlecatsinfo 4'
       - 'unit 449: ours 2, battlecatsinfo 3'
       - 'unit 455: ours 2, battlecatsinfo 3'
       - 'unit 496: ours 3, battlecatsinfo 4'
+      - 'unit 507: ours 2, battlecatsinfo 3'
     max_level:
       compared: 837
       equal: 837
@@ -1039,75 +1039,75 @@ results:
   game_version: 14.7.0
   unit_form_stats:
     attack_1_damage:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     attack_2_damage:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     attack_2_foreswing_frames:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     attack_3_damage:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     attack_3_foreswing_frames:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     cost_eoc1_raw:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     foreswing_frames:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     hp:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     knockbacks:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     range:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     recharge_frames:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     speed:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
     time_between_attacks_frames:
-      compared: 2059
-      equal: 2059
+      compared: 2057
+      equal: 2057
       agreement_pct: 100.0
       mismatch_examples: []
   units:
     form_count:
       compared: 830
-      equal: 809
-      agreement_pct: 97.5
+      equal: 810
+      agreement_pct: 97.6
       mismatch_examples:
       - 'unit 137: ours 3, battlecatsinfo 4'
       - 'unit 196: ours 3, battlecatsinfo 4'
@@ -1500,84 +1500,84 @@ results:
   game_version: 14.7.0
   unit_form_stats:
     attack_1_damage:
-      compared: 2059
-      equal: 2057
+      compared: 2056
+      equal: 2054
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 8, battlecatsinfo 200'
       - 'unit 788 form 1: ours 8, battlecatsinfo 200'
     attack_2_damage:
-      compared: 2059
-      equal: 2059
+      compared: 2056
+      equal: 2056
       agreement_pct: 100.0
       mismatch_examples: []
     attack_2_foreswing_frames:
-      compared: 2059
-      equal: 2059
+      compared: 2056
+      equal: 2056
       agreement_pct: 100.0
       mismatch_examples: []
     attack_3_damage:
-      compared: 2059
-      equal: 2059
+      compared: 2056
+      equal: 2056
       agreement_pct: 100.0
       mismatch_examples: []
     attack_3_foreswing_frames:
-      compared: 2059
-      equal: 2059
+      compared: 2056
+      equal: 2056
       agreement_pct: 100.0
       mismatch_examples: []
     cost_eoc1_raw:
-      compared: 2059
-      equal: 2057
+      compared: 2056
+      equal: 2054
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 50, battlecatsinfo 360'
       - 'unit 788 form 1: ours 50, battlecatsinfo 360'
     foreswing_frames:
-      compared: 2059
-      equal: 2057
+      compared: 2056
+      equal: 2054
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 8, battlecatsinfo 10'
       - 'unit 788 form 1: ours 8, battlecatsinfo 10'
     hp:
-      compared: 2059
-      equal: 2057
+      compared: 2056
+      equal: 2054
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 100, battlecatsinfo 450'
       - 'unit 788 form 1: ours 100, battlecatsinfo 450'
     knockbacks:
-      compared: 2059
-      equal: 2057
+      compared: 2056
+      equal: 2054
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 3, battlecatsinfo 1'
       - 'unit 788 form 1: ours 3, battlecatsinfo 1'
     range:
-      compared: 2059
-      equal: 2057
+      compared: 2056
+      equal: 2054
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 140, battlecatsinfo 160'
       - 'unit 788 form 1: ours 140, battlecatsinfo 160'
     recharge_frames:
-      compared: 2059
-      equal: 2057
+      compared: 2056
+      equal: 2054
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 150, battlecatsinfo 1100'
       - 'unit 788 form 1: ours 150, battlecatsinfo 1100'
     speed:
-      compared: 2059
-      equal: 2057
+      compared: 2056
+      equal: 2054
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 10, battlecatsinfo 15'
       - 'unit 788 form 1: ours 10, battlecatsinfo 15'
     time_between_attacks_frames:
-      compared: 2059
-      equal: 2057
+      compared: 2056
+      equal: 2054
       agreement_pct: 99.9
       mismatch_examples:
       - 'unit 788 form 0: ours 30, battlecatsinfo 0'
@@ -1585,9 +1585,10 @@ results:
   units:
     form_count:
       compared: 830
-      equal: 810
-      agreement_pct: 97.6
+      equal: 809
+      agreement_pct: 97.5
       mismatch_examples:
+      - 'unit 77: ours 2, battlecatsinfo 3'
       - 'unit 137: ours 3, battlecatsinfo 4'
       - 'unit 196: ours 3, battlecatsinfo 4'
       - 'unit 401: ours 3, battlecatsinfo 4'
@@ -1595,7 +1596,6 @@ results:
       - 'unit 427: ours 3, battlecatsinfo 4'
       - 'unit 449: ours 2, battlecatsinfo 3'
       - 'unit 455: ours 2, battlecatsinfo 3'
-      - 'unit 471: ours 2, battlecatsinfo 3'
     max_level:
       compared: 830
       equal: 830
@@ -1687,8 +1687,8 @@ results:
       agreement_pct: 100.0
       mismatch_examples: []
     unit_form_name:
-      compared: 1892
-      equal: 1885
+      compared: 1891
+      equal: 1884
       agreement_pct: 99.6
       mismatch_examples:
       - 'unit 139 form 0: ours ''跆拳貓'', battlecatsinfo ''태권도 냥코'''

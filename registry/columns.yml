@@ -1,4 +1,4 @@
-schema_version: 1.2.0
+schema_version: 1.3.0
 sources:
   bcu:
     name: Battle Cats Ultimate, BCU_java_util_common
@@ -25,6 +25,13 @@ sources:
     commit: ce139aac2d644ecca895e90fc1151f8f1729ae74
     licence: none found
     kind: S1 (raw data layout)
+  bcsfe:
+    name: BCSFE-Python (fieryhenry's save editor), its game data readers
+    repo: https://github.com/fieryhenry/BCSFE-Python
+    commit: 85fb94cbf00c6a74dbef58932610fb94ec8f7495
+    licence: GPL-3.0 (LICENSE); read only, nothing copied
+    kind: S2 (read for one file layout, nyankoPictureBookData.csv; not counted toward
+      cross-checked, D-60)
   registry:
     name: this registry
     repo: https://github.com/ASM-21/bc-dataset
@@ -2673,10 +2680,19 @@ columns:
   transform: derived
   dtype: integer
   unit: none
-  meaning: Number of forms this dataset lists for the unit, by the rule in docs/ID_SCHEME.md (raw rows,
-    unitbuy evolution fields and regional names).
+  meaning: Number of forms this dataset lists for the unit, by the rule in docs/ID_SCHEME.md (cell 2 of
+    the unit's row in nyankoPictureBookData.csv; unitbuy evolution fields for a unit without a row).
   higher_is_better: neutral
   sources:
+  - source: bcsfe
+    path: https://github.com/fieryhenry/BCSFE-Python/blob/85fb94cbf00c6a74dbef58932610fb94ec8f7495/src/bcsfe/core/game/catbase/cat.py#L324
+    showed: data = gdg.download("DataLocal", "nyankoPictureBookData.csv")
+  - source: bcsfe
+    path: https://github.com/fieryhenry/BCSFE-Python/blob/85fb94cbf00c6a74dbef58932610fb94ec8f7495/src/bcsfe/core/game/catbase/cat.py#L334
+    showed: line[2].to_int(),
+  - source: bcsfe
+    path: https://github.com/fieryhenry/BCSFE-Python/blob/85fb94cbf00c6a74dbef58932610fb94ec8f7495/src/bcsfe/core/game/catbase/cat.py#L299
+    showed: 'total_forms: int,'
   - source: bcu
     path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L241
     showed: tf = Integer.parseInt(strs[25]);
@@ -2689,17 +2705,16 @@ columns:
   - source: nyanko
     path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitbuy.rs#L308
     showed: 'ultra_form_id                  : 24;'
-  - source: nyanko
-    path: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitexplanation.rs#L32
-    showed: /// An array of parsed display names, indexed by form. `None` if the form does not exist or
-      was deduplicated.
   - source: battlecatsinfo_xcheck
     path: registry/checks/battlecatsinfo_crosscheck.yml
     showed: form counts compared with catstat.tsv rows per id
   status: single-source
   verification: single-source
   independence_unproven: false
-  notes: A derived rule, not a raw column. Disagreements with battlecatsinfo are listed in registry/checks/battlecatsinfo_crosscheck.yml.
+  notes: A derived rule, not a raw column (D-60). BCU counts a unit's animation folders, which BCData
+    does not hold (Unit.java lines 127 to 132), so it gives no count here; it is cited for the unitbuy
+    fallback. The wiki evidence of 2026-11-09 is in registry/checks/wiki_form_counts.csv (tests/test_form_counts.py).
+    Disagreements with battlecatsinfo are in registry/checks/battlecatsinfo_crosscheck.yml.
 - table: unit_forms
   name: form_label
   raw_file: null
@@ -7355,7 +7370,7 @@ not_published:
   - 60
   - 61
   - 62
-  reason: Not published in v1. Indices 20, 23, 24, 25 and 26 are read only to derive units.form_count
+  reason: Not published in v1. Indices 20, 23, 24, 25 and 26 are read only to derive units.form_count for a unit without a picture book row
     (docs/ID_SCHEME.md).
 - raw_file: DataLocal/stage<family><map>_<stage>.csv, line 1
   raw_indices:

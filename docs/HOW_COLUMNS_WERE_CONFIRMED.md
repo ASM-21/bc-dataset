@@ -27,14 +27,14 @@ Agreement with battlecatsinfo for EN 14.7.0 (registry/checks/battlecatsinfo_cros
 
 | Column | Unit forms agreeing |
 |---|---|
-| hp | <!-- claim:xcheck-en-unit_form_stats-hp -->2,057 of 2,059<!-- /claim --> |
-| attack_1_damage | <!-- claim:xcheck-en-unit_form_stats-attack_1_damage -->2,057 of 2,059<!-- /claim --> |
-| time_between_attacks_frames | <!-- claim:xcheck-en-unit_form_stats-time_between_attacks_frames -->2,057 of 2,059<!-- /claim --> |
-| foreswing_frames | <!-- claim:xcheck-en-unit_form_stats-foreswing_frames -->2,057 of 2,059<!-- /claim --> |
-| range | <!-- claim:xcheck-en-unit_form_stats-range -->2,057 of 2,059<!-- /claim --> |
-| speed | <!-- claim:xcheck-en-unit_form_stats-speed -->2,057 of 2,059<!-- /claim --> |
-| cost_eoc1_raw | <!-- claim:xcheck-en-unit_form_stats-cost_eoc1_raw -->2,057 of 2,059<!-- /claim --> |
-| recharge_frames | <!-- claim:xcheck-en-unit_form_stats-recharge_frames -->2,057 of 2,059<!-- /claim --> |
+| hp | <!-- claim:xcheck-en-unit_form_stats-hp -->2,055 of 2,057<!-- /claim --> |
+| attack_1_damage | <!-- claim:xcheck-en-unit_form_stats-attack_1_damage -->2,055 of 2,057<!-- /claim --> |
+| time_between_attacks_frames | <!-- claim:xcheck-en-unit_form_stats-time_between_attacks_frames -->2,055 of 2,057<!-- /claim --> |
+| foreswing_frames | <!-- claim:xcheck-en-unit_form_stats-foreswing_frames -->2,055 of 2,057<!-- /claim --> |
+| range | <!-- claim:xcheck-en-unit_form_stats-range -->2,055 of 2,057<!-- /claim --> |
+| speed | <!-- claim:xcheck-en-unit_form_stats-speed -->2,055 of 2,057<!-- /claim --> |
+| cost_eoc1_raw | <!-- claim:xcheck-en-unit_form_stats-cost_eoc1_raw -->2,055 of 2,057<!-- /claim --> |
+| recharge_frames | <!-- claim:xcheck-en-unit_form_stats-recharge_frames -->2,055 of 2,057<!-- /claim --> |
 
 | Column | Enemies agreeing |
 |---|---|

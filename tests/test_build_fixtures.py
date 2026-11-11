@@ -295,21 +295,48 @@ def test_first_seen_version_is_kept(reg, tmp_path):
     assert tables["units"][1]["first_seen_version"] == "0.1.0"
 
 
-@pytest.mark.parametrize("rows,buy,names,want", [
-    (3, {}, ["a", "b", None], 2),
-    (3, {25: 30}, ["a", "b", None], 3),
-    (3, {23: 15002}, ["a", "b", None], 3),
-    (3, {20: 30}, ["a", "b", None], 3),
-    (3, {}, ["a", "b", "c"], 3),
-    (4, {25: 30}, ["a", "b", "c", None], 3),
-    (4, {25: 30, 26: 60}, ["a", "b", "c", None], 4),
-    (4, {}, ["a", "b", None, "d"], 2),
-    (1, {25: 30}, ["a"], 1),
-    (2, {}, [], 2),
-])
-def test_form_count_rule(rows, buy, names, want):
+def _buy(values: dict[int, int]) -> list[str]:
     raw = ["0"] * 63
     raw[20] = raw[25] = raw[26] = "-1"
-    for k, v in buy.items():
+    for k, v in values.items():
         raw[k] = str(v)
-    assert build.form_count(rows, raw, names) == want
+    return raw
+
+
+def _book(forms: int) -> list[str]:
+    return ["1", "0", str(forms), "0", "100", "100", "100", "100"]
+
+
+# Fallback when the unit has no nyankoPictureBookData.csv row: unitbuy evidence only (D-60).
+@pytest.mark.parametrize("rows,buy,want", [
+    (3, {}, 2),
+    (3, {25: 30}, 3),
+    (3, {23: 15002}, 3),
+    (3, {20: 30}, 3),
+    (4, {25: 30}, 3),
+    (4, {25: 30, 26: 60}, 4),
+    (4, {26: 60}, 2),
+    (1, {25: 30}, 1),
+    (2, {}, 2),
+])
+def test_form_count_fallback(rows, buy, want):
+    assert build.form_count(rows, _buy(buy), None) == want
+
+
+@pytest.mark.parametrize("rows,forms", [(3, 2), (3, 3), (4, 4), (3, 1), (1, 1)])
+def test_form_count_reads_the_picture_book(rows, forms):
+    # The picture book count wins over unitbuy evidence either way.
+    assert build.form_count(rows, _buy({25: 30, 26: 60}), _book(forms)) == forms
+    assert build.form_count(rows, _buy({}), _book(forms)) == forms
+
+
+@pytest.mark.parametrize("rows,forms", [(3, 4), (3, 0), (2, 3), (4, 5)])
+def test_form_count_out_of_range_stops_the_build(rows, forms):
+    with pytest.raises(build.BuildError, match="nyankoPictureBookData"):
+        build.form_count(rows, _buy({}), _book(forms))
+
+
+def test_fixture_unit_without_a_picture_book_row_falls_back(fixture_build, reg):
+    # The en fixture's picture book has rows for units 0 and 1 only; unit 2 has one raw row.
+    units = validate.load_build(fixture_build / "en-0.1.0", reg)["units"]
+    assert [u["form_count"] for u in units] == [2, 3, 1]
