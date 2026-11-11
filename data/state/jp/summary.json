@@ -14,16 +14,16 @@
     "stage_spawns": 49821, 
     "stages": 5102, 
     "unit_form_abilities": 3895, 
-    "unit_form_stats": 2077, 
-    "unit_forms": 2077, 
+    "unit_form_stats": 2055, 
+    "unit_forms": 2055, 
     "unit_group_members": 32, 
     "unit_groups": 9, 
-    "units": 837
+    "units": 826
   }, 
   "rows_without_name": {
     "enemies": 178, 
     "stages": 140, 
-    "units": 36
+    "units": 25
   }, 
   "schema_version": "1.2.0", 
   "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74", 

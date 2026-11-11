@@ -29,9 +29,9 @@ def test_structure_facts():
     assert en["region"] == "en" and en["game_version"] == "0.1.0"
     files = en["files"]
     units = files["DataLocal/unitNNN.csv"]
-    assert units["files"] == 3
-    assert units["numbers"] == {"min": 1, "max": 3, "missing": []}
-    assert units["rows_per_file"] == {"1": 1, "3": 2}
+    assert units["files"] == 4
+    assert units["numbers"] == {"min": 1, "max": 4, "missing": []}
+    assert units["rows_per_file"] == {"1": 1, "3": 3}
     t_unit = files["DataLocal/t_unit.csv"]
     assert t_unit["header"]["lines"] == 2 and "text" not in t_unit["header"]
     assert t_unit["data_rows"] == 3
@@ -70,6 +70,6 @@ def test_quirks_are_seen(tmp_path):
     unit.write_bytes(b"\xef\xbb\xbf" + unit.read_bytes().replace(b"\n", b"\r\n") + b"\r\n\r\n")
     files = survey.survey_input(src)["folders"]["0.1.0en"]["files"]
     quirks = files["DataLocal/unitNNN.csv"]["quirks"]
-    assert quirks["encoding"] == {"utf8": 2, "utf8_bom": 1}
+    assert quirks["encoding"] == {"utf8": 3, "utf8_bom": 1}
     assert quirks["line_ends"].get("crlf") == 1
     assert quirks["blank_lines_trailing"] == 2

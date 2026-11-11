@@ -55,3 +55,11 @@ def test_both_kinds_of_case_are_recorded():
     names = {(r["unit_id"], r["result"]) for r in ROWS}
     assert ("714", "match") in names and ("202", "match") in names  # former over-counts
     assert ("471", "open") in names and ("471", "match") in names  # Heracrist
+
+
+def test_unit_788_placeholder_follows_the_wiki():
+    # Stealth Cat, Stealth_Cat_(Special_Cat) revision 505198: exclusive to the Korean version,
+    # with the stats kr has. en, tw and jp hold the Cat's values and no name: left out (D-61).
+    for region in ("en", "tw", "jp"):
+        assert 788 not in _forms(region), region
+    assert _forms("kr")[788] == 2

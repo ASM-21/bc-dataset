@@ -340,3 +340,20 @@ def test_fixture_unit_without_a_picture_book_row_falls_back(fixture_build, reg):
     # The en fixture's picture book has rows for units 0 and 1 only; unit 2 has one raw row.
     units = validate.load_build(fixture_build / "en-0.1.0", reg)["units"]
     assert [u["form_count"] for u in units] == [2, 3, 1]
+
+
+def test_placeholder_unit_is_left_out(fixture_build, reg):
+    # unit004.csv (unit_id 3) copies unit 0's file, with extra zero cells, and has no name (D-61).
+    tables = validate.load_build(fixture_build / "en-0.1.0", reg)
+    assert [u["unit_id"] for u in tables["units"]] == [0, 1, 2]
+    assert all(r["unit_id"] != 3 for t in ("unit_forms", "unit_form_stats", "unit_form_abilities")
+               for r in tables[t])
+
+
+def test_placeholder_rule():
+    cat = [([100, 3], []), ([200, 3], [{"ability": "x"}])]
+    assert build.is_placeholder([([100, 3], []), ([200, 3], [{"ability": "x"}])], cat, [None])
+    assert not build.is_placeholder(list(cat), cat, [None, "Name"])
+    assert not build.is_placeholder([([100, 4], []), ([200, 3], [{"ability": "x"}])], cat, [])
+    assert not build.is_placeholder([([100, 3], [])], cat, [])
+    assert not build.is_placeholder([], cat, [])

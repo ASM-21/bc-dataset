@@ -192,6 +192,22 @@ def form_count(n_rows: int, buy: list[str], picture_book: list[str] | None) -> i
     return count
 
 
+def is_placeholder(published: list[Any], cat_published: list[Any],
+                   names: list[str | None]) -> bool:
+    """The placeholder rule (D-61): unit 0's values again, with no name in the region.
+
+    `published` holds, per raw row of the unit file, every value this dataset would publish
+    from that row (stat columns and abilities); `cat_published` the same for unit 0. The unit
+    is a placeholder when the files have the same number of rows, every row gives the same
+    published values as unit 0's row in the same position, and the region's name file gives
+    the unit no name at all. Cells the dataset does not publish may differ (unit 788 in en,
+    tw and jp has later default cells that unit 0's shorter rows lack).
+    """
+    if not published or any(n is not None for n in names):
+        return False
+    return published == cat_published
+
+
 def stage_id(family: str, map_index: int, stage_index: int) -> str:
     """The stage_id rule from docs/ID_SCHEME.md, for example RS-000-00."""
     return f"{family}-{map_index:03d}-{stage_index:02d}"
@@ -396,10 +412,19 @@ def build_region(folder: SourceFolder, registry: Registry,
     level_cols = registry.raw_columns("units", UNITLEVEL_FILE)
 
     units, forms, stats, abilities, names = [], [], [], [], []
+
+    def published(path: Path) -> list[Any]:
+        with _naming(path):
+            return [([_apply(col, row) for col in stat_cols], ability_rows(registry.abilities, row))
+                    for row in rawio.data_rows(path)]
+
+    cat_published = published(unit_paths[0]) if 0 in unit_paths else []
     for unit_id, path in unit_paths.items():
         rows = rawio.data_rows(path)[:MAX_FORMS]
         buy = buy_rows[unit_id]
         unit_names = rawio.form_names(res_local / f"Unit_Explanation{unit_id + 1}_{lang}.csv")
+        if unit_id != 0 and is_placeholder(published(path), cat_published, unit_names):
+            continue
         with _naming(book_path):
             count = form_count(len(rows), buy,
                                book_rows[unit_id] if unit_id < len(book_rows) else None)

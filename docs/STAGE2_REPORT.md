@@ -48,7 +48,7 @@ Not met from the v1 scope at that time: `stages` and `stage_spawns` (deferred, D
 - No in-game check: no golden cases exist.
 - Live upstream: Forgejo is blocked here and is off by decision (D-2). Data is from the stale GitHub copy.
 - Form counts rest on a derived rule (docs/ID_SCHEME.md); differences with battlecatsinfo are unexplained beyond the likely version gap.
-- Regional differences between en, kr and tw 14.7.0 (<!-- claim:regional-difference-count -->20<!-- /claim --> listed entries) are unexplained (OQ-17, OQ-18).
+- Regional differences between en, kr and tw 14.7.0 (<!-- claim:regional-difference-count -->26<!-- /claim --> listed entries) are unexplained (OQ-17, OQ-18).
 
 ## Top human tasks (by impact)
 
