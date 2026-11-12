@@ -155,6 +155,10 @@ data/state/<region>/summary.json: what the last good build of a region was made 
 
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
+| `forms_beyond_stat_file` | array | no | no | none | Units whose nyankoPictureBookData.csv form count is above the rows of their stat file; only the forms with stats are listed (D-66). Added in state schema 1.3.0. | `[{"picture_book_forms": 2, "stat_file_rows": 1, "unit_id"...` |
+| `forms_beyond_stat_file[].picture_book_forms` | integer | yes | no | none | Forms the picture book file gives. | `2` |
+| `forms_beyond_stat_file[].stat_file_rows` | integer | yes | no | none | Rows of the unit's stat file (at most 4 counted). | `1` |
+| `forms_beyond_stat_file[].unit_id` | integer | yes | no | none | Unit. | `845` |
 | `game_version` | string | yes | no | none | Game version. | `"14.7.0"` |
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `rows` | object | yes | no | none | Table name to row count. | `{"units": 830}` |

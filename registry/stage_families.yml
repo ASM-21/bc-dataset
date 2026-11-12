@@ -82,7 +82,7 @@ families:
   label_en: Zero Legends
   label_ja: レジェンドストーリー0
   label_source: https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/data/stage_scheme.json#L107
-  map_option_collection: null
+  map_option_collection: 34
 - stage_family: RQ
   battlecatsinfo_category: 14
   label_en: Behemoth Culling Stages

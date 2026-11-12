@@ -104,6 +104,41 @@ done
 
 Commit back: `out/every-version/` (logs, gate reports and exit codes only; the tables are deleted as it goes). The build logs list the row count of every table per folder.
 
+### Job 4: final build, with the repo files that move to the live data
+
+The same build as job 2, but with the committed state as the previous build (so `first_seen_version` and the row-count and changed-share gates compare with it), and writing the repo's own outputs in place: LATEST.json, samples/, data/state/ and the two battlecatsinfo check files. It stops before writing anything if a gate fails. The release zips it makes are the ones to hand to the sibling tools; LATEST.json records their hashes.
+
+```sh
+OUT=out/final
+mkdir -p "$OUT"
+set -e
+uv run --frozen bc-dataset fetch --source forgejo --dest .cache/forgejo --select newest \
+  > "$OUT/fetch.log" 2>&1
+cp .cache/forgejo/fetch_manifest.json "$OUT/fetch_manifest.json"
+uv run --frozen bc-dataset build --input .cache/forgejo --out "$OUT/tables" --state data/state \
+  > "$OUT/build.log" 2>&1
+uv run --frozen bc-dataset validate --out "$OUT/tables" --state data/state \
+  --report "$OUT/gate_report.json" > "$OUT/validate.log" 2>&1
+uv run --frozen bc-dataset release --out "$OUT/tables" --dist "$OUT/dist" --latest LATEST.json \
+  > "$OUT/release.log" 2>&1
+uv run --frozen bc-dataset samples --out "$OUT/tables" --samples samples \
+  --summary "$OUT/row_counts.csv" > "$OUT/samples.log" 2>&1
+uv run --frozen bc-dataset save-state --out "$OUT/tables" --state data/state \
+  > "$OUT/save_state.log" 2>&1
+git clone --quiet --filter=blob:none --no-checkout \
+  https://github.com/battlecatsinfo/battlecatsinfo.github.io .cache/bci
+git -C .cache/bci sparse-checkout set --no-cone /data/
+git -C .cache/bci checkout --quiet 4baf8c1b468230a14f9350d646f60d888e3fe75d
+uv run --frozen bc-dataset crosscheck --out "$OUT/tables" --battlecatsinfo .cache/bci/data \
+  --input .cache/forgejo --write registry/checks/battlecatsinfo_crosscheck.yml \
+  --write-stages registry/checks/battlecatsinfo_stage_crosscheck.yml > "$OUT/crosscheck.log" 2>&1
+uv run --frozen bc-dataset golden --out "$OUT/tables" > "$OUT/golden.log" 2>&1
+git status --porcelain > "$OUT/repo_status.txt"
+git diff --binary > "$OUT/repo.patch"
+```
+
+Commit back: `out/final/` without `tables/` (logs, gate_report.json, row_counts.csv, fetch_manifest.json, dist/ with the zips and SHA256SUMS, repo_status.txt and repo.patch). `repo.patch` holds the changes to LATEST.json, samples/, data/state/ and registry/checks/; the maintainer applies it to the same commit, then runs `make claims` and `make verify` and commits. Nothing is published (BC_DATASET_PUBLISH stays unset).
+
 ## After the runs
 
 - Read `survey.json` version by version: field counts per file show where columns were added (for example Map_option.csv going from 17 to 18 fields, t_unit.csv rows growing past 110 cells), header rows show renamed columns, and quirks show encoding or delimiter changes.

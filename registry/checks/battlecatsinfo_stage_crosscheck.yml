@@ -4,17 +4,17 @@ battlecatsinfo_repo: https://github.com/battlecatsinfo/battlecatsinfo.github.io
 battlecatsinfo_commit: 4baf8c1b468230a14f9350d646f60d888e3fe75d
 battlecatsinfo_versions: JP 15.7.1 and TW 15.5 (data/config.json)
 source_commits:
-- ce139aac2d644ecca895e90fc1151f8f1729ae74
+- 8644713249966c10a880e056c2f3e58fe21cd4a3
 caveat: battlecatsinfo is built from newer game versions than the BCData GitHub copy, so mismatches can
   be balance changes. Its extractor is not public.
 results:
 - region: en
-  game_version: 14.7.0
+  game_version: 15.6.1
   family_pairing:
     EX:
       battlecatsinfo_category: 4
-      stages_with_equal_enemy_lists: 169
-      stages_in_family: 169
+      stages_with_equal_enemy_lists: 192
+      stages_in_family: 192
     G:
       battlecatsinfo_category: 18
       stages_with_equal_enemy_lists: 29
@@ -25,20 +25,20 @@ results:
       stages_in_family: 113
     RA:
       battlecatsinfo_category: 11
-      stages_with_equal_enemy_lists: 1062
-      stages_in_family: 1062
+      stages_with_equal_enemy_lists: 1147
+      stages_in_family: 1147
     RB:
       battlecatsinfo_category: 10
       stages_with_equal_enemy_lists: 74
       stages_in_family: 74
     RC:
       battlecatsinfo_category: 2
-      stages_with_equal_enemy_lists: 782
-      stages_in_family: 784
+      stages_with_equal_enemy_lists: 828
+      stages_in_family: 830
     RCA:
       battlecatsinfo_category: 13
-      stages_with_equal_enemy_lists: 419
-      stages_in_family: 419
+      stages_with_equal_enemy_lists: 459
+      stages_in_family: 459
     RH:
       battlecatsinfo_category: 12
       stages_with_equal_enemy_lists: 85
@@ -57,206 +57,196 @@ results:
       stages_in_family: 286
     RND:
       battlecatsinfo_category: 16
-      stages_with_equal_enemy_lists: 145
-      stages_in_family: 145
+      stages_with_equal_enemy_lists: 205
+      stages_in_family: 205
     RQ:
       battlecatsinfo_category: 14
       stages_with_equal_enemy_lists: 60
       stages_in_family: 60
     RR:
       battlecatsinfo_category: 7
-      stages_with_equal_enemy_lists: 34
-      stages_in_family: 38
+      stages_with_equal_enemy_lists: 48
+      stages_in_family: 49
     RS:
       battlecatsinfo_category: 1
-      stages_with_equal_enemy_lists: 1116
-      stages_in_family: 1119
+      stages_with_equal_enemy_lists: 1213
+      stages_in_family: 1217
     RSR:
       battlecatsinfo_category: 17
-      stages_with_equal_enemy_lists: 85
-      stages_in_family: 85
+      stages_with_equal_enemy_lists: 140
+      stages_in_family: 140
     RT:
       battlecatsinfo_category: 5
       stages_with_equal_enemy_lists: 2
       stages_in_family: 2
     RV:
       battlecatsinfo_category: 6
-      stages_with_equal_enemy_lists: 230
-      stages_in_family: 230
-  stages_paired: 5017
-  stages_with_different_enemy_lists: 6
+      stages_with_equal_enemy_lists: 260
+      stages_in_family: 260
+  stages_paired: 5465
+  stages_with_different_enemy_lists: 4
   stages:
     enemy_base_hp:
-      compared: 5017
-      equal: 5016
+      compared: 5465
+      equal: 5465
       agreement_pct: 100.0
-      mismatch_examples:
-      - 'RS-402-00: ours 7777, battlecatsinfo 777'
+      mismatch_examples: []
     max_enemies:
-      compared: 5017
-      equal: 5017
+      compared: 5465
+      equal: 5465
       agreement_pct: 100.0
       mismatch_examples: []
     stage_width:
-      compared: 5017
-      equal: 4994
-      agreement_pct: 99.5
+      compared: 5465
+      equal: 5455
+      agreement_pct: 99.8
       mismatch_examples:
-      - 'EX-075-00: ours 4500, battlecatsinfo 4600'
-      - 'EX-076-00: ours 4500, battlecatsinfo 4600'
-      - 'RNA-031-00: ours 4100, battlecatsinfo 4200'
-      - 'RNA-031-01: ours 4500, battlecatsinfo 4600'
-      - 'RNA-031-02: ours 4800, battlecatsinfo 4900'
-      - 'RNA-031-03: ours 4000, battlecatsinfo 4100'
-      - 'RNA-031-04: ours 4500, battlecatsinfo 4600'
-      - 'RNA-031-05: ours 4200, battlecatsinfo 4300'
+      - 'RA-078-05: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-06: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-07: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-08: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-09: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-10: ours 4000, battlecatsinfo 3600'
+      - 'RA-078-11: ours 4000, battlecatsinfo 3600'
+      - 'RA-078-12: ours 4000, battlecatsinfo 3600'
   stage_spawns:
     base_hp_trigger:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     boss_code:
-      compared: 48777
-      equal: 48776
+      compared: 53886
+      equal: 53885
       agreement_pct: 100.0
       mismatch_examples:
       - 'RS-267-02 line 0: ours 0, battlecatsinfo 1'
     cat_deaths_trigger:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     enemy_id:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     first_spawn_after_trigger:
-      compared: 37617
-      equal: 37617
+      compared: 42038
+      equal: 42038
       agreement_pct: 100.0
       mismatch_examples: []
     first_spawn_frames:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     is_enemy_base:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     magnification_atk_pct:
-      compared: 48777
-      equal: 48776
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
-      mismatch_examples:
-      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+      mismatch_examples: []
     magnification_hp_pct:
-      compared: 48777
-      equal: 48776
+      compared: 53886
+      equal: 53886
+      agreement_pct: 100.0
+      mismatch_examples: []
+    respawn_max_frames:
+      compared: 25418
+      equal: 25417
       agreement_pct: 100.0
       mismatch_examples:
-      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
-    respawn_max_frames:
-      compared: 22873
-      equal: 22873
-      agreement_pct: 100.0
-      mismatch_examples: []
+      - 'RSR-021-02 line 3: ours 2100, battlecatsinfo 2200'
     respawn_min_frames:
-      compared: 32346
-      equal: 32346
+      compared: 35523
+      equal: 35522
       agreement_pct: 100.0
-      mismatch_examples: []
+      mismatch_examples:
+      - 'RSR-021-02 line 3: ours 2200, battlecatsinfo 2100'
     spawn_count:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
   stage_names: {}
   map_stars:
     star_1_magnification_pct:
-      compared: 1032
-      equal: 1032
+      compared: 1100
+      equal: 1100
       agreement_pct: 100.0
       mismatch_examples: []
     star_2_magnification_pct:
-      compared: 1032
-      equal: 1028
-      agreement_pct: 99.6
-      mismatch_examples:
-      - 'RC map 87: ours None, battlecatsinfo 150'
-      - 'RC map 198: ours 200, battlecatsinfo 150'
-      - 'RS map 343: ours None, battlecatsinfo 150'
-      - 'RS map 380: ours None, battlecatsinfo 150'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_3_magnification_pct:
-      compared: 1032
-      equal: 1031
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'RC map 198: ours 250, battlecatsinfo 200'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_4_magnification_pct:
-      compared: 1032
-      equal: 1031
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'RC map 198: ours 250, battlecatsinfo 200'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_count:
-      compared: 1032
-      equal: 1029
-      agreement_pct: 99.7
-      mismatch_examples:
-      - 'RC map 87: ours 1, battlecatsinfo 2'
-      - 'RS map 343: ours 1, battlecatsinfo 2'
-      - 'RS map 380: ours 1, battlecatsinfo 2'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
   stage_restrictions:
     applies_to_whole_map:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     cost_max:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     cost_min:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     deploy_limit:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     first_row_only:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     rarity_mask:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     stage_index:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     star_level:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     unit_group_id:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
-  stage_restriction_maps_compared: 276
+  stage_restriction_maps_compared: 278
   stage_restriction_maps_with_other_rule_count: 0
   unit_groups:
     list_type:
@@ -266,21 +256,26 @@ results:
       mismatch_examples: []
     members:
       compared: 9
-      equal: 8
-      agreement_pct: 88.9
-      mismatch_examples:
-      - 'group 5: ours [650, 651, 652, 696, 735], battlecatsinfo [650, 651, 652, 696, 735, 853]'
+      equal: 9
+      agreement_pct: 100.0
+      mismatch_examples: []
   map_links:
     EX:
-      maps_in_family: 77
+      maps_in_family: 82
       candidates:
       - collection: 4
-        maps_equal: 77
+        maps_equal: 82
         maps_informative: 2
+      - collection: 24
+        maps_equal: 55
+        maps_informative: 0
       link: 4
     G:
       maps_in_family: 12
       candidates:
+      - collection: 7
+        maps_equal: 12
+        maps_informative: 0
       - collection: 37
         maps_equal: 12
         maps_informative: 0
@@ -299,11 +294,14 @@ results:
         maps_informative: 0
       link: null
     RA:
-      maps_in_family: 75
+      maps_in_family: 82
       candidates:
       - collection: 24
-        maps_equal: 75
+        maps_equal: 82
         maps_informative: 26
+      - collection: 4
+        maps_equal: 55
+        maps_informative: 0
       link: 24
     RB:
       maps_in_family: 52
@@ -313,20 +311,20 @@ results:
         maps_informative: 1
       link: 14
     RC:
-      maps_in_family: 263
+      maps_in_family: 273
       candidates:
       - collection: 2
-        maps_equal: 261
-        maps_informative: 120
+        maps_equal: 273
+        maps_informative: 127
       link: 2
     RCA:
-      maps_in_family: 25
+      maps_in_family: 28
       candidates:
       - collection: 27
-        maps_equal: 25
+        maps_equal: 28
         maps_informative: 0
-      - collection: 34
-        maps_equal: 25
+      - collection: 36
+        maps_equal: 0
         maps_informative: 0
       link: null
     RH:
@@ -355,6 +353,9 @@ results:
       - collection: 0
         maps_equal: 49
         maps_informative: 49
+      - collection: 11
+        maps_equal: 0
+        maps_informative: 0
       - collection: 13
         maps_equal: 0
         maps_informative: 0
@@ -368,17 +369,17 @@ results:
       - collection: 0
         maps_equal: 0
         maps_informative: 0
+      - collection: 11
+        maps_equal: 0
+        maps_informative: 0
       link: 13
     RND:
-      maps_in_family: 25
+      maps_in_family: 35
       candidates:
-      - collection: 27
-        maps_equal: 10
-        maps_informative: 0
       - collection: 34
-        maps_equal: 10
-        maps_informative: 0
-      link: null
+        maps_equal: 33
+        maps_informative: 13
+      link: 34
     RQ:
       maps_in_family: 3
       candidates:
@@ -393,25 +394,34 @@ results:
         maps_informative: 0
       link: null
     RR:
-      maps_in_family: 38
+      maps_in_family: 49
       candidates:
       - collection: 11
-        maps_equal: 38
+        maps_equal: 49
         maps_informative: 5
+      - collection: 0
+        maps_equal: 0
+        maps_informative: 0
+      - collection: 13
+        maps_equal: 0
+        maps_informative: 0
       link: 11
     RS:
-      maps_in_family: 412
+      maps_in_family: 436
       candidates:
       - collection: 1
-        maps_equal: 410
-        maps_informative: 130
+        maps_equal: 436
+        maps_informative: 135
       link: 1
     RSR:
-      maps_in_family: 17
+      maps_in_family: 28
       candidates:
       - collection: 36
-        maps_equal: 17
-        maps_informative: 17
+        maps_equal: 28
+        maps_informative: 28
+      - collection: 27
+        maps_equal: 0
+        maps_informative: 0
       link: 36
     RT:
       maps_in_family: 2
@@ -421,19 +431,22 @@ results:
         maps_informative: 0
       link: null
     RV:
-      maps_in_family: 11
+      maps_in_family: 12
       candidates:
       - collection: 7
-        maps_equal: 11
+        maps_equal: 12
+        maps_informative: 0
+      - collection: 37
+        maps_equal: 12
         maps_informative: 0
       link: null
 - region: jp
-  game_version: 15.0.0
+  game_version: 15.7.2
   family_pairing:
     EX:
       battlecatsinfo_category: 4
-      stages_with_equal_enemy_lists: 179
-      stages_in_family: 179
+      stages_with_equal_enemy_lists: 192
+      stages_in_family: 192
     G:
       battlecatsinfo_category: 18
       stages_with_equal_enemy_lists: 29
@@ -444,20 +457,20 @@ results:
       stages_in_family: 113
     RA:
       battlecatsinfo_category: 11
-      stages_with_equal_enemy_lists: 1082
-      stages_in_family: 1082
+      stages_with_equal_enemy_lists: 1147
+      stages_in_family: 1147
     RB:
       battlecatsinfo_category: 10
       stages_with_equal_enemy_lists: 74
       stages_in_family: 74
     RC:
       battlecatsinfo_category: 2
-      stages_with_equal_enemy_lists: 766
-      stages_in_family: 783
+      stages_with_equal_enemy_lists: 830
+      stages_in_family: 847
     RCA:
       battlecatsinfo_category: 13
-      stages_with_equal_enemy_lists: 409
-      stages_in_family: 419
+      stages_with_equal_enemy_lists: 449
+      stages_in_family: 459
     RH:
       battlecatsinfo_category: 12
       stages_with_equal_enemy_lists: 85
@@ -476,38 +489,38 @@ results:
       stages_in_family: 286
     RND:
       battlecatsinfo_category: 16
-      stages_with_equal_enemy_lists: 151
-      stages_in_family: 151
+      stages_with_equal_enemy_lists: 217
+      stages_in_family: 217
     RQ:
       battlecatsinfo_category: 14
       stages_with_equal_enemy_lists: 60
       stages_in_family: 60
     RR:
       battlecatsinfo_category: 7
-      stages_with_equal_enemy_lists: 35
-      stages_in_family: 40
+      stages_with_equal_enemy_lists: 49
+      stages_in_family: 50
     RS:
       battlecatsinfo_category: 1
-      stages_with_equal_enemy_lists: 1154
-      stages_in_family: 1154
+      stages_with_equal_enemy_lists: 1215
+      stages_in_family: 1215
     RSR:
       battlecatsinfo_category: 17
-      stages_with_equal_enemy_lists: 90
-      stages_in_family: 90
+      stages_with_equal_enemy_lists: 145
+      stages_in_family: 145
     RT:
       battlecatsinfo_category: 5
       stages_with_equal_enemy_lists: 2
       stages_in_family: 2
     RV:
       battlecatsinfo_category: 6
-      stages_with_equal_enemy_lists: 230
-      stages_in_family: 230
-  stages_paired: 5097
-  stages_with_different_enemy_lists: 32
+      stages_with_equal_enemy_lists: 260
+      stages_in_family: 260
+  stages_paired: 5501
+  stages_with_different_enemy_lists: 28
   stages:
     enemy_base_hp:
-      compared: 5097
-      equal: 5069
+      compared: 5501
+      equal: 5474
       agreement_pct: 99.5
       mismatch_examples:
       - 'RC-101-00: ours 4000, battlecatsinfo 20000'
@@ -519,9 +532,9 @@ results:
       - 'RC-105-04: ours 300000, battlecatsinfo 240000'
       - 'RC-214-00: ours 1000, battlecatsinfo 2000'
     max_enemies:
-      compared: 5097
-      equal: 5073
-      agreement_pct: 99.5
+      compared: 5501
+      equal: 5477
+      agreement_pct: 99.6
       mismatch_examples:
       - 'RC-101-00: ours 12, battlecatsinfo 10'
       - 'RC-101-01: ours 15, battlecatsinfo 8'
@@ -532,87 +545,86 @@ results:
       - 'RC-214-00: ours 10, battlecatsinfo 7'
       - 'RC-214-01: ours 10, battlecatsinfo 7'
     stage_width:
-      compared: 5097
-      equal: 5054
-      agreement_pct: 99.2
+      compared: 5501
+      equal: 5481
+      agreement_pct: 99.6
       mismatch_examples:
-      - 'EX-075-00: ours 4500, battlecatsinfo 4600'
-      - 'EX-076-00: ours 4500, battlecatsinfo 4600'
       - 'RC-101-00: ours 4000, battlecatsinfo 3600'
       - 'RC-101-01: ours 4000, battlecatsinfo 4500'
       - 'RC-105-00: ours 4200, battlecatsinfo 3200'
       - 'RC-105-01: ours 5000, battlecatsinfo 3600'
       - 'RC-105-02: ours 4600, battlecatsinfo 4000'
       - 'RC-105-03: ours 5500, battlecatsinfo 5000'
+      - 'RC-105-04: ours 5000, battlecatsinfo 3500'
+      - 'RC-214-00: ours 4000, battlecatsinfo 3200'
   stage_spawns:
     base_hp_trigger:
-      compared: 49431
-      equal: 49431
+      compared: 54062
+      equal: 54062
       agreement_pct: 100.0
       mismatch_examples: []
     boss_code:
-      compared: 49431
-      equal: 49431
+      compared: 54062
+      equal: 54062
       agreement_pct: 100.0
       mismatch_examples: []
     cat_deaths_trigger:
-      compared: 49431
-      equal: 49431
+      compared: 54062
+      equal: 54062
       agreement_pct: 100.0
       mismatch_examples: []
     enemy_id:
-      compared: 49431
-      equal: 49431
+      compared: 54062
+      equal: 54062
       agreement_pct: 100.0
       mismatch_examples: []
     first_spawn_after_trigger:
-      compared: 38226
-      equal: 38226
+      compared: 42203
+      equal: 42203
       agreement_pct: 100.0
       mismatch_examples: []
     first_spawn_frames:
-      compared: 49431
-      equal: 49430
+      compared: 54062
+      equal: 54062
       agreement_pct: 100.0
-      mismatch_examples:
-      - 'RND-025-04 line 0: ours 400, battlecatsinfo 200'
+      mismatch_examples: []
     is_enemy_base:
-      compared: 49431
-      equal: 49431
+      compared: 54062
+      equal: 54062
       agreement_pct: 100.0
       mismatch_examples: []
     magnification_atk_pct:
-      compared: 49431
-      equal: 49430
+      compared: 54062
+      equal: 54062
       agreement_pct: 100.0
-      mismatch_examples:
-      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+      mismatch_examples: []
     magnification_hp_pct:
-      compared: 49431
-      equal: 49430
+      compared: 54062
+      equal: 54062
+      agreement_pct: 100.0
+      mismatch_examples: []
+    respawn_max_frames:
+      compared: 25526
+      equal: 25525
       agreement_pct: 100.0
       mismatch_examples:
-      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
-    respawn_max_frames:
-      compared: 23228
-      equal: 23228
-      agreement_pct: 100.0
-      mismatch_examples: []
+      - 'RSR-021-02 line 3: ours 2100, battlecatsinfo 2200'
     respawn_min_frames:
-      compared: 32770
-      equal: 32770
+      compared: 35630
+      equal: 35629
       agreement_pct: 100.0
-      mismatch_examples: []
+      mismatch_examples:
+      - 'RSR-021-02 line 3: ours 2200, battlecatsinfo 2100'
     spawn_count:
-      compared: 49431
-      equal: 49431
+      compared: 54062
+      equal: 54062
       agreement_pct: 100.0
       mismatch_examples: []
   stage_names:
     stage_name:
-      compared: 4962
-      equal: 4923
-      agreement_pct: 99.2
+      compared: 5366
+      equal: 5328
+      agreement_pct: 99.3
       mismatch_examples:
       - 'RR-000-00: ours ''赤てん大会'', battlecatsinfo '' 赤てん大会'''
       - 'RR-001-00: ours ''メン・イン・ブラック大会'', battlecatsinfo '' メン・イン・ブラック大会'''
@@ -624,86 +636,77 @@ results:
       - 'RR-007-00: ours ''おさかな天国'', battlecatsinfo '' おさかな天国'''
   map_stars:
     star_1_magnification_pct:
-      compared: 1044
-      equal: 1044
+      compared: 1106
+      equal: 1106
       agreement_pct: 100.0
       mismatch_examples: []
     star_2_magnification_pct:
-      compared: 1044
-      equal: 1040
-      agreement_pct: 99.6
-      mismatch_examples:
-      - 'RC map 87: ours None, battlecatsinfo 150'
-      - 'RC map 198: ours 200, battlecatsinfo 150'
-      - 'RS map 343: ours None, battlecatsinfo 150'
-      - 'RS map 380: ours None, battlecatsinfo 150'
+      compared: 1106
+      equal: 1106
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_3_magnification_pct:
-      compared: 1044
-      equal: 1043
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'RC map 198: ours 250, battlecatsinfo 200'
+      compared: 1106
+      equal: 1106
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_4_magnification_pct:
-      compared: 1044
-      equal: 1043
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'RC map 198: ours 250, battlecatsinfo 200'
+      compared: 1106
+      equal: 1106
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_count:
-      compared: 1044
-      equal: 1041
-      agreement_pct: 99.7
-      mismatch_examples:
-      - 'RC map 87: ours 1, battlecatsinfo 2'
-      - 'RS map 343: ours 1, battlecatsinfo 2'
-      - 'RS map 380: ours 1, battlecatsinfo 2'
+      compared: 1106
+      equal: 1106
+      agreement_pct: 100.0
+      mismatch_examples: []
   stage_restrictions:
     applies_to_whole_map:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     cost_max:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     cost_min:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     deploy_limit:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     first_row_only:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     rarity_mask:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     stage_index:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     star_level:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     unit_group_id:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
-  stage_restriction_maps_compared: 276
+  stage_restriction_maps_compared: 278
   stage_restriction_maps_with_other_rule_count: 0
   unit_groups:
     list_type:
@@ -713,21 +716,26 @@ results:
       mismatch_examples: []
     members:
       compared: 9
-      equal: 8
-      agreement_pct: 88.9
-      mismatch_examples:
-      - 'group 5: ours [650, 651, 652, 696, 735], battlecatsinfo [650, 651, 652, 696, 735, 853]'
+      equal: 9
+      agreement_pct: 100.0
+      mismatch_examples: []
   map_links:
     EX:
-      maps_in_family: 78
+      maps_in_family: 82
       candidates:
       - collection: 4
-        maps_equal: 78
+        maps_equal: 82
         maps_informative: 2
+      - collection: 24
+        maps_equal: 55
+        maps_informative: 0
       link: 4
     G:
       maps_in_family: 12
       candidates:
+      - collection: 7
+        maps_equal: 12
+        maps_informative: 0
       - collection: 37
         maps_equal: 12
         maps_informative: 0
@@ -746,11 +754,14 @@ results:
         maps_informative: 0
       link: null
     RA:
-      maps_in_family: 77
+      maps_in_family: 82
       candidates:
       - collection: 24
-        maps_equal: 77
+        maps_equal: 82
         maps_informative: 26
+      - collection: 4
+        maps_equal: 55
+        maps_informative: 0
       link: 24
     RB:
       maps_in_family: 52
@@ -760,17 +771,17 @@ results:
         maps_informative: 1
       link: 14
     RC:
-      maps_in_family: 263
+      maps_in_family: 277
       candidates:
       - collection: 2
-        maps_equal: 261
-        maps_informative: 120
+        maps_equal: 277
+        maps_informative: 129
       link: 2
     RCA:
-      maps_in_family: 25
+      maps_in_family: 28
       candidates:
       - collection: 27
-        maps_equal: 25
+        maps_equal: 28
         maps_informative: 0
       link: null
     RH:
@@ -814,12 +825,12 @@ results:
         maps_informative: 0
       link: 13
     RND:
-      maps_in_family: 26
+      maps_in_family: 37
       candidates:
       - collection: 34
-        maps_equal: 12
-        maps_informative: 1
-      link: null
+        maps_equal: 37
+        maps_informative: 15
+      link: 34
     RQ:
       maps_in_family: 3
       candidates:
@@ -834,25 +845,25 @@ results:
         maps_informative: 0
       link: null
     RR:
-      maps_in_family: 40
+      maps_in_family: 50
       candidates:
       - collection: 11
-        maps_equal: 40
+        maps_equal: 50
         maps_informative: 5
       link: 11
     RS:
-      maps_in_family: 418
+      maps_in_family: 436
       candidates:
       - collection: 1
-        maps_equal: 416
-        maps_informative: 131
+        maps_equal: 436
+        maps_informative: 135
       link: 1
     RSR:
-      maps_in_family: 18
+      maps_in_family: 29
       candidates:
       - collection: 36
-        maps_equal: 18
-        maps_informative: 18
+        maps_equal: 29
+        maps_informative: 29
       link: 36
     RT:
       maps_in_family: 2
@@ -862,19 +873,22 @@ results:
         maps_informative: 0
       link: null
     RV:
-      maps_in_family: 11
+      maps_in_family: 12
       candidates:
       - collection: 7
-        maps_equal: 11
+        maps_equal: 12
+        maps_informative: 0
+      - collection: 37
+        maps_equal: 12
         maps_informative: 0
       link: null
 - region: kr
-  game_version: 14.7.0
+  game_version: 15.6.1
   family_pairing:
     EX:
       battlecatsinfo_category: 4
-      stages_with_equal_enemy_lists: 169
-      stages_in_family: 169
+      stages_with_equal_enemy_lists: 192
+      stages_in_family: 192
     G:
       battlecatsinfo_category: 18
       stages_with_equal_enemy_lists: 29
@@ -885,20 +899,20 @@ results:
       stages_in_family: 113
     RA:
       battlecatsinfo_category: 11
-      stages_with_equal_enemy_lists: 1062
-      stages_in_family: 1062
+      stages_with_equal_enemy_lists: 1147
+      stages_in_family: 1147
     RB:
       battlecatsinfo_category: 10
       stages_with_equal_enemy_lists: 74
       stages_in_family: 74
     RC:
       battlecatsinfo_category: 2
-      stages_with_equal_enemy_lists: 782
-      stages_in_family: 784
+      stages_with_equal_enemy_lists: 828
+      stages_in_family: 830
     RCA:
       battlecatsinfo_category: 13
-      stages_with_equal_enemy_lists: 419
-      stages_in_family: 419
+      stages_with_equal_enemy_lists: 459
+      stages_in_family: 459
     RH:
       battlecatsinfo_category: 12
       stages_with_equal_enemy_lists: 85
@@ -917,206 +931,196 @@ results:
       stages_in_family: 286
     RND:
       battlecatsinfo_category: 16
-      stages_with_equal_enemy_lists: 145
-      stages_in_family: 145
+      stages_with_equal_enemy_lists: 205
+      stages_in_family: 205
     RQ:
       battlecatsinfo_category: 14
       stages_with_equal_enemy_lists: 60
       stages_in_family: 60
     RR:
       battlecatsinfo_category: 7
-      stages_with_equal_enemy_lists: 34
-      stages_in_family: 38
+      stages_with_equal_enemy_lists: 48
+      stages_in_family: 49
     RS:
       battlecatsinfo_category: 1
-      stages_with_equal_enemy_lists: 1116
-      stages_in_family: 1119
+      stages_with_equal_enemy_lists: 1213
+      stages_in_family: 1217
     RSR:
       battlecatsinfo_category: 17
-      stages_with_equal_enemy_lists: 85
-      stages_in_family: 85
+      stages_with_equal_enemy_lists: 140
+      stages_in_family: 140
     RT:
       battlecatsinfo_category: 5
       stages_with_equal_enemy_lists: 2
       stages_in_family: 2
     RV:
       battlecatsinfo_category: 6
-      stages_with_equal_enemy_lists: 230
-      stages_in_family: 230
-  stages_paired: 5017
-  stages_with_different_enemy_lists: 6
+      stages_with_equal_enemy_lists: 260
+      stages_in_family: 260
+  stages_paired: 5465
+  stages_with_different_enemy_lists: 4
   stages:
     enemy_base_hp:
-      compared: 5017
-      equal: 5016
+      compared: 5465
+      equal: 5465
       agreement_pct: 100.0
-      mismatch_examples:
-      - 'RS-402-00: ours 7777, battlecatsinfo 777'
+      mismatch_examples: []
     max_enemies:
-      compared: 5017
-      equal: 5017
+      compared: 5465
+      equal: 5465
       agreement_pct: 100.0
       mismatch_examples: []
     stage_width:
-      compared: 5017
-      equal: 4994
-      agreement_pct: 99.5
+      compared: 5465
+      equal: 5455
+      agreement_pct: 99.8
       mismatch_examples:
-      - 'EX-075-00: ours 4500, battlecatsinfo 4600'
-      - 'EX-076-00: ours 4500, battlecatsinfo 4600'
-      - 'RNA-031-00: ours 4100, battlecatsinfo 4200'
-      - 'RNA-031-01: ours 4500, battlecatsinfo 4600'
-      - 'RNA-031-02: ours 4800, battlecatsinfo 4900'
-      - 'RNA-031-03: ours 4000, battlecatsinfo 4100'
-      - 'RNA-031-04: ours 4500, battlecatsinfo 4600'
-      - 'RNA-031-05: ours 4200, battlecatsinfo 4300'
+      - 'RA-078-05: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-06: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-07: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-08: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-09: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-10: ours 4000, battlecatsinfo 3600'
+      - 'RA-078-11: ours 4000, battlecatsinfo 3600'
+      - 'RA-078-12: ours 4000, battlecatsinfo 3600'
   stage_spawns:
     base_hp_trigger:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     boss_code:
-      compared: 48777
-      equal: 48776
+      compared: 53886
+      equal: 53885
       agreement_pct: 100.0
       mismatch_examples:
       - 'RS-267-02 line 0: ours 0, battlecatsinfo 1'
     cat_deaths_trigger:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     enemy_id:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     first_spawn_after_trigger:
-      compared: 37617
-      equal: 37617
+      compared: 42038
+      equal: 42038
       agreement_pct: 100.0
       mismatch_examples: []
     first_spawn_frames:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     is_enemy_base:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     magnification_atk_pct:
-      compared: 48777
-      equal: 48776
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
-      mismatch_examples:
-      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+      mismatch_examples: []
     magnification_hp_pct:
-      compared: 48777
-      equal: 48776
+      compared: 53886
+      equal: 53886
+      agreement_pct: 100.0
+      mismatch_examples: []
+    respawn_max_frames:
+      compared: 25418
+      equal: 25417
       agreement_pct: 100.0
       mismatch_examples:
-      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
-    respawn_max_frames:
-      compared: 22873
-      equal: 22873
-      agreement_pct: 100.0
-      mismatch_examples: []
+      - 'RSR-021-02 line 3: ours 2100, battlecatsinfo 2200'
     respawn_min_frames:
-      compared: 32346
-      equal: 32346
+      compared: 35523
+      equal: 35522
       agreement_pct: 100.0
-      mismatch_examples: []
+      mismatch_examples:
+      - 'RSR-021-02 line 3: ours 2200, battlecatsinfo 2100'
     spawn_count:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
   stage_names: {}
   map_stars:
     star_1_magnification_pct:
-      compared: 1032
-      equal: 1032
+      compared: 1100
+      equal: 1100
       agreement_pct: 100.0
       mismatch_examples: []
     star_2_magnification_pct:
-      compared: 1032
-      equal: 1028
-      agreement_pct: 99.6
-      mismatch_examples:
-      - 'RC map 87: ours None, battlecatsinfo 150'
-      - 'RC map 198: ours 200, battlecatsinfo 150'
-      - 'RS map 343: ours None, battlecatsinfo 150'
-      - 'RS map 380: ours None, battlecatsinfo 150'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_3_magnification_pct:
-      compared: 1032
-      equal: 1031
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'RC map 198: ours 250, battlecatsinfo 200'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_4_magnification_pct:
-      compared: 1032
-      equal: 1031
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'RC map 198: ours 250, battlecatsinfo 200'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_count:
-      compared: 1032
-      equal: 1029
-      agreement_pct: 99.7
-      mismatch_examples:
-      - 'RC map 87: ours 1, battlecatsinfo 2'
-      - 'RS map 343: ours 1, battlecatsinfo 2'
-      - 'RS map 380: ours 1, battlecatsinfo 2'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
   stage_restrictions:
     applies_to_whole_map:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     cost_max:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     cost_min:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     deploy_limit:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     first_row_only:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     rarity_mask:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     stage_index:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     star_level:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     unit_group_id:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
-  stage_restriction_maps_compared: 276
+  stage_restriction_maps_compared: 278
   stage_restriction_maps_with_other_rule_count: 0
   unit_groups:
     list_type:
@@ -1126,21 +1130,26 @@ results:
       mismatch_examples: []
     members:
       compared: 9
-      equal: 8
-      agreement_pct: 88.9
-      mismatch_examples:
-      - 'group 5: ours [650, 651, 652, 696, 735], battlecatsinfo [650, 651, 652, 696, 735, 853]'
+      equal: 9
+      agreement_pct: 100.0
+      mismatch_examples: []
   map_links:
     EX:
-      maps_in_family: 77
+      maps_in_family: 82
       candidates:
       - collection: 4
-        maps_equal: 77
+        maps_equal: 82
         maps_informative: 2
+      - collection: 24
+        maps_equal: 55
+        maps_informative: 0
       link: 4
     G:
       maps_in_family: 12
       candidates:
+      - collection: 7
+        maps_equal: 12
+        maps_informative: 0
       - collection: 37
         maps_equal: 12
         maps_informative: 0
@@ -1159,11 +1168,14 @@ results:
         maps_informative: 0
       link: null
     RA:
-      maps_in_family: 75
+      maps_in_family: 82
       candidates:
       - collection: 24
-        maps_equal: 75
+        maps_equal: 82
         maps_informative: 26
+      - collection: 4
+        maps_equal: 55
+        maps_informative: 0
       link: 24
     RB:
       maps_in_family: 52
@@ -1173,20 +1185,20 @@ results:
         maps_informative: 1
       link: 14
     RC:
-      maps_in_family: 263
+      maps_in_family: 273
       candidates:
       - collection: 2
-        maps_equal: 261
-        maps_informative: 120
+        maps_equal: 273
+        maps_informative: 127
       link: 2
     RCA:
-      maps_in_family: 25
+      maps_in_family: 28
       candidates:
       - collection: 27
-        maps_equal: 25
+        maps_equal: 28
         maps_informative: 0
-      - collection: 34
-        maps_equal: 25
+      - collection: 36
+        maps_equal: 0
         maps_informative: 0
       link: null
     RH:
@@ -1215,6 +1227,9 @@ results:
       - collection: 0
         maps_equal: 49
         maps_informative: 49
+      - collection: 11
+        maps_equal: 0
+        maps_informative: 0
       - collection: 13
         maps_equal: 0
         maps_informative: 0
@@ -1228,17 +1243,17 @@ results:
       - collection: 0
         maps_equal: 0
         maps_informative: 0
+      - collection: 11
+        maps_equal: 0
+        maps_informative: 0
       link: 13
     RND:
-      maps_in_family: 25
+      maps_in_family: 35
       candidates:
-      - collection: 27
-        maps_equal: 10
-        maps_informative: 0
       - collection: 34
-        maps_equal: 10
-        maps_informative: 0
-      link: null
+        maps_equal: 33
+        maps_informative: 13
+      link: 34
     RQ:
       maps_in_family: 3
       candidates:
@@ -1253,25 +1268,34 @@ results:
         maps_informative: 0
       link: null
     RR:
-      maps_in_family: 38
+      maps_in_family: 49
       candidates:
       - collection: 11
-        maps_equal: 38
+        maps_equal: 49
         maps_informative: 5
+      - collection: 0
+        maps_equal: 0
+        maps_informative: 0
+      - collection: 13
+        maps_equal: 0
+        maps_informative: 0
       link: 11
     RS:
-      maps_in_family: 412
+      maps_in_family: 436
       candidates:
       - collection: 1
-        maps_equal: 410
-        maps_informative: 130
+        maps_equal: 436
+        maps_informative: 135
       link: 1
     RSR:
-      maps_in_family: 17
+      maps_in_family: 28
       candidates:
       - collection: 36
-        maps_equal: 17
-        maps_informative: 17
+        maps_equal: 28
+        maps_informative: 28
+      - collection: 27
+        maps_equal: 0
+        maps_informative: 0
       link: 36
     RT:
       maps_in_family: 2
@@ -1281,19 +1305,22 @@ results:
         maps_informative: 0
       link: null
     RV:
-      maps_in_family: 11
+      maps_in_family: 12
       candidates:
       - collection: 7
-        maps_equal: 11
+        maps_equal: 12
+        maps_informative: 0
+      - collection: 37
+        maps_equal: 12
         maps_informative: 0
       link: null
 - region: tw
-  game_version: 14.7.0
+  game_version: 15.6.1
   family_pairing:
     EX:
       battlecatsinfo_category: 4
-      stages_with_equal_enemy_lists: 169
-      stages_in_family: 169
+      stages_with_equal_enemy_lists: 192
+      stages_in_family: 192
     G:
       battlecatsinfo_category: 18
       stages_with_equal_enemy_lists: 29
@@ -1304,20 +1331,20 @@ results:
       stages_in_family: 113
     RA:
       battlecatsinfo_category: 11
-      stages_with_equal_enemy_lists: 1062
-      stages_in_family: 1062
+      stages_with_equal_enemy_lists: 1147
+      stages_in_family: 1147
     RB:
       battlecatsinfo_category: 10
       stages_with_equal_enemy_lists: 74
       stages_in_family: 74
     RC:
       battlecatsinfo_category: 2
-      stages_with_equal_enemy_lists: 782
-      stages_in_family: 784
+      stages_with_equal_enemy_lists: 828
+      stages_in_family: 830
     RCA:
       battlecatsinfo_category: 13
-      stages_with_equal_enemy_lists: 419
-      stages_in_family: 419
+      stages_with_equal_enemy_lists: 459
+      stages_in_family: 459
     RH:
       battlecatsinfo_category: 12
       stages_with_equal_enemy_lists: 85
@@ -1336,127 +1363,126 @@ results:
       stages_in_family: 286
     RND:
       battlecatsinfo_category: 16
-      stages_with_equal_enemy_lists: 145
-      stages_in_family: 145
+      stages_with_equal_enemy_lists: 205
+      stages_in_family: 205
     RQ:
       battlecatsinfo_category: 14
       stages_with_equal_enemy_lists: 60
       stages_in_family: 60
     RR:
       battlecatsinfo_category: 7
-      stages_with_equal_enemy_lists: 34
-      stages_in_family: 38
+      stages_with_equal_enemy_lists: 48
+      stages_in_family: 49
     RS:
       battlecatsinfo_category: 1
-      stages_with_equal_enemy_lists: 1116
-      stages_in_family: 1119
+      stages_with_equal_enemy_lists: 1213
+      stages_in_family: 1217
     RSR:
       battlecatsinfo_category: 17
-      stages_with_equal_enemy_lists: 85
-      stages_in_family: 85
+      stages_with_equal_enemy_lists: 140
+      stages_in_family: 140
     RT:
       battlecatsinfo_category: 5
       stages_with_equal_enemy_lists: 2
       stages_in_family: 2
     RV:
       battlecatsinfo_category: 6
-      stages_with_equal_enemy_lists: 230
-      stages_in_family: 230
-  stages_paired: 5017
-  stages_with_different_enemy_lists: 6
+      stages_with_equal_enemy_lists: 260
+      stages_in_family: 260
+  stages_paired: 5465
+  stages_with_different_enemy_lists: 4
   stages:
     enemy_base_hp:
-      compared: 5017
-      equal: 5016
+      compared: 5465
+      equal: 5465
       agreement_pct: 100.0
-      mismatch_examples:
-      - 'RS-402-00: ours 7777, battlecatsinfo 777'
+      mismatch_examples: []
     max_enemies:
-      compared: 5017
-      equal: 5017
+      compared: 5465
+      equal: 5465
       agreement_pct: 100.0
       mismatch_examples: []
     stage_width:
-      compared: 5017
-      equal: 4994
-      agreement_pct: 99.5
+      compared: 5465
+      equal: 5455
+      agreement_pct: 99.8
       mismatch_examples:
-      - 'EX-075-00: ours 4500, battlecatsinfo 4600'
-      - 'EX-076-00: ours 4500, battlecatsinfo 4600'
-      - 'RNA-031-00: ours 4100, battlecatsinfo 4200'
-      - 'RNA-031-01: ours 4500, battlecatsinfo 4600'
-      - 'RNA-031-02: ours 4800, battlecatsinfo 4900'
-      - 'RNA-031-03: ours 4000, battlecatsinfo 4100'
-      - 'RNA-031-04: ours 4500, battlecatsinfo 4600'
-      - 'RNA-031-05: ours 4200, battlecatsinfo 4300'
+      - 'RA-078-05: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-06: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-07: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-08: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-09: ours 4900, battlecatsinfo 4500'
+      - 'RA-078-10: ours 4000, battlecatsinfo 3600'
+      - 'RA-078-11: ours 4000, battlecatsinfo 3600'
+      - 'RA-078-12: ours 4000, battlecatsinfo 3600'
   stage_spawns:
     base_hp_trigger:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     boss_code:
-      compared: 48777
-      equal: 48776
+      compared: 53886
+      equal: 53885
       agreement_pct: 100.0
       mismatch_examples:
       - 'RS-267-02 line 0: ours 0, battlecatsinfo 1'
     cat_deaths_trigger:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     enemy_id:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     first_spawn_after_trigger:
-      compared: 37617
-      equal: 37617
+      compared: 42038
+      equal: 42038
       agreement_pct: 100.0
       mismatch_examples: []
     first_spawn_frames:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     is_enemy_base:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
     magnification_atk_pct:
-      compared: 48777
-      equal: 48776
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
-      mismatch_examples:
-      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
+      mismatch_examples: []
     magnification_hp_pct:
-      compared: 48777
-      equal: 48776
+      compared: 53886
+      equal: 53886
+      agreement_pct: 100.0
+      mismatch_examples: []
+    respawn_max_frames:
+      compared: 25418
+      equal: 25417
       agreement_pct: 100.0
       mismatch_examples:
-      - 'RS-402-00 line 3: ours 10, battlecatsinfo 2'
-    respawn_max_frames:
-      compared: 22873
-      equal: 22873
-      agreement_pct: 100.0
-      mismatch_examples: []
+      - 'RSR-021-02 line 3: ours 2100, battlecatsinfo 2200'
     respawn_min_frames:
-      compared: 32346
-      equal: 32346
+      compared: 35523
+      equal: 35522
       agreement_pct: 100.0
-      mismatch_examples: []
+      mismatch_examples:
+      - 'RSR-021-02 line 3: ours 2200, battlecatsinfo 2100'
     spawn_count:
-      compared: 48777
-      equal: 48777
+      compared: 53886
+      equal: 53886
       agreement_pct: 100.0
       mismatch_examples: []
   stage_names:
     stage_name:
-      compared: 4576
-      equal: 4570
+      compared: 4964
+      equal: 4958
       agreement_pct: 99.9
       mismatch_examples:
       - 'RC-077-00: ours ''蛋黃貓進化之路 超高級'', battlecatsinfo ''蛋黃貓進化之路 超高級 '''
@@ -1467,86 +1493,77 @@ results:
       - 'RS-192-02: ours ''酸民的無情吐槽'', battlecatsinfo ''酸民的無情吐槽 '''
   map_stars:
     star_1_magnification_pct:
-      compared: 1032
-      equal: 1032
+      compared: 1100
+      equal: 1100
       agreement_pct: 100.0
       mismatch_examples: []
     star_2_magnification_pct:
-      compared: 1032
-      equal: 1028
-      agreement_pct: 99.6
-      mismatch_examples:
-      - 'RC map 87: ours None, battlecatsinfo 150'
-      - 'RC map 198: ours 200, battlecatsinfo 150'
-      - 'RS map 343: ours None, battlecatsinfo 150'
-      - 'RS map 380: ours None, battlecatsinfo 150'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_3_magnification_pct:
-      compared: 1032
-      equal: 1031
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'RC map 198: ours 250, battlecatsinfo 200'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_4_magnification_pct:
-      compared: 1032
-      equal: 1031
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'RC map 198: ours 250, battlecatsinfo 200'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
     star_count:
-      compared: 1032
-      equal: 1029
-      agreement_pct: 99.7
-      mismatch_examples:
-      - 'RC map 87: ours 1, battlecatsinfo 2'
-      - 'RS map 343: ours 1, battlecatsinfo 2'
-      - 'RS map 380: ours 1, battlecatsinfo 2'
+      compared: 1100
+      equal: 1100
+      agreement_pct: 100.0
+      mismatch_examples: []
   stage_restrictions:
     applies_to_whole_map:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     cost_max:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     cost_min:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     deploy_limit:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     first_row_only:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     rarity_mask:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     stage_index:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     star_level:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
     unit_group_id:
-      compared: 304
-      equal: 304
+      compared: 306
+      equal: 306
       agreement_pct: 100.0
       mismatch_examples: []
-  stage_restriction_maps_compared: 276
+  stage_restriction_maps_compared: 278
   stage_restriction_maps_with_other_rule_count: 0
   unit_groups:
     list_type:
@@ -1556,21 +1573,26 @@ results:
       mismatch_examples: []
     members:
       compared: 9
-      equal: 8
-      agreement_pct: 88.9
-      mismatch_examples:
-      - 'group 5: ours [650, 651, 652, 696, 735], battlecatsinfo [650, 651, 652, 696, 735, 853]'
+      equal: 9
+      agreement_pct: 100.0
+      mismatch_examples: []
   map_links:
     EX:
-      maps_in_family: 77
+      maps_in_family: 82
       candidates:
       - collection: 4
-        maps_equal: 77
+        maps_equal: 82
         maps_informative: 2
+      - collection: 24
+        maps_equal: 55
+        maps_informative: 0
       link: 4
     G:
       maps_in_family: 12
       candidates:
+      - collection: 7
+        maps_equal: 12
+        maps_informative: 0
       - collection: 37
         maps_equal: 12
         maps_informative: 0
@@ -1589,11 +1611,14 @@ results:
         maps_informative: 0
       link: null
     RA:
-      maps_in_family: 75
+      maps_in_family: 82
       candidates:
       - collection: 24
-        maps_equal: 75
+        maps_equal: 82
         maps_informative: 26
+      - collection: 4
+        maps_equal: 55
+        maps_informative: 0
       link: 24
     RB:
       maps_in_family: 52
@@ -1603,20 +1628,20 @@ results:
         maps_informative: 1
       link: 14
     RC:
-      maps_in_family: 263
+      maps_in_family: 273
       candidates:
       - collection: 2
-        maps_equal: 261
-        maps_informative: 120
+        maps_equal: 273
+        maps_informative: 127
       link: 2
     RCA:
-      maps_in_family: 25
+      maps_in_family: 28
       candidates:
       - collection: 27
-        maps_equal: 25
+        maps_equal: 28
         maps_informative: 0
-      - collection: 34
-        maps_equal: 25
+      - collection: 36
+        maps_equal: 0
         maps_informative: 0
       link: null
     RH:
@@ -1645,6 +1670,9 @@ results:
       - collection: 0
         maps_equal: 49
         maps_informative: 49
+      - collection: 11
+        maps_equal: 0
+        maps_informative: 0
       - collection: 13
         maps_equal: 0
         maps_informative: 0
@@ -1658,17 +1686,17 @@ results:
       - collection: 0
         maps_equal: 0
         maps_informative: 0
+      - collection: 11
+        maps_equal: 0
+        maps_informative: 0
       link: 13
     RND:
-      maps_in_family: 25
+      maps_in_family: 35
       candidates:
-      - collection: 27
-        maps_equal: 10
-        maps_informative: 0
       - collection: 34
-        maps_equal: 10
-        maps_informative: 0
-      link: null
+        maps_equal: 33
+        maps_informative: 13
+      link: 34
     RQ:
       maps_in_family: 3
       candidates:
@@ -1683,25 +1711,34 @@ results:
         maps_informative: 0
       link: null
     RR:
-      maps_in_family: 38
+      maps_in_family: 49
       candidates:
       - collection: 11
-        maps_equal: 38
+        maps_equal: 49
         maps_informative: 5
+      - collection: 0
+        maps_equal: 0
+        maps_informative: 0
+      - collection: 13
+        maps_equal: 0
+        maps_informative: 0
       link: 11
     RS:
-      maps_in_family: 412
+      maps_in_family: 436
       candidates:
       - collection: 1
-        maps_equal: 410
-        maps_informative: 130
+        maps_equal: 436
+        maps_informative: 135
       link: 1
     RSR:
-      maps_in_family: 17
+      maps_in_family: 28
       candidates:
       - collection: 36
-        maps_equal: 17
-        maps_informative: 17
+        maps_equal: 28
+        maps_informative: 28
+      - collection: 27
+        maps_equal: 0
+        maps_informative: 0
       link: 36
     RT:
       maps_in_family: 2
@@ -1711,9 +1748,12 @@ results:
         maps_informative: 0
       link: null
     RV:
-      maps_in_family: 11
+      maps_in_family: 12
       candidates:
       - collection: 7
-        maps_equal: 11
+        maps_equal: 12
+        maps_informative: 0
+      - collection: 37
+        maps_equal: 12
         maps_informative: 0
       link: null

@@ -4,6 +4,58 @@
   "additionalProperties": false,
   "description": "data/state/<region>/summary.json: what the last good build of a region was made from, with row counts.",
   "properties": {
+    "forms_beyond_stat_file": {
+      "description": "Units whose nyankoPictureBookData.csv form count is above the rows of their stat file; only the forms with stats are listed (D-66). Added in state schema 1.3.0.",
+      "examples": [
+        [
+          {
+            "picture_book_forms": 2,
+            "stat_file_rows": 1,
+            "unit_id": 845
+          }
+        ]
+      ],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "picture_book_forms": {
+            "description": "Forms the picture book file gives.",
+            "examples": [
+              2
+            ],
+            "minimum": 1,
+            "type": "integer",
+            "x-unit": null
+          },
+          "stat_file_rows": {
+            "description": "Rows of the unit's stat file (at most 4 counted).",
+            "examples": [
+              1
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "unit_id": {
+            "description": "Unit.",
+            "examples": [
+              845
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "unit_id",
+          "picture_book_forms",
+          "stat_file_rows"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
     "game_version": {
       "description": "Game version.",
       "examples": [

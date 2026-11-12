@@ -15,6 +15,8 @@ from .tables import ALL_TABLE_NAMES, SCHEMA_VERSION, column_order
 SAMPLE_ROWS = 20
 # Per region build: how the Stage_option.csv rules were used (not part of the release zip).
 COVERAGE_FILE = "coverage.json"
+# Per region build: units whose picture book count is above their stat file's rows (D-66).
+FORMS_FILE = "forms_beyond_stat_file.json"
 
 
 def build_all(input_dir: Path, out_root: Path, registry: Registry, state_dir: Path | None,
@@ -58,6 +60,9 @@ def build_all(input_dir: Path, out_root: Path, registry: Registry, state_dir: Pa
         _rows, coverage = build.stage_restriction_rows(folder.path / "DataLocal", registry,
                                                        tables["stages"])
         writers.write_text_if_changed(region_dir / COVERAGE_FILE, writers.json_text(coverage))
+        beyond = build.forms_beyond_stat_file(folder.path / "DataLocal")
+        writers.write_text_if_changed(region_dir / FORMS_FILE,
+                                      writers.json_text({"units": beyond}))
         results[folder.region] = (folder.game_version, region_dir, tables)
     return results
 
@@ -126,7 +131,11 @@ def save_state(out_root: Path, state_dir: Path, registry: Registry) -> list[Path
         tables = validate.load_build(region_dir, registry)
         cov_path = region_dir / COVERAGE_FILE
         coverage = json.loads(cov_path.read_text(encoding="utf-8")) if cov_path.is_file() else None
-        changed += state.save(state_dir, region, version, _commit(region_dir), tables, coverage)
+        forms_path = region_dir / FORMS_FILE
+        beyond = (json.loads(forms_path.read_text(encoding="utf-8"))["units"]
+                  if forms_path.is_file() else None)
+        changed += state.save(state_dir, region, version, _commit(region_dir), tables, coverage,
+                              beyond)
     return changed
 
 

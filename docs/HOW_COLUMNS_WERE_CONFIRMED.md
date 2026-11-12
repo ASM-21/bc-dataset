@@ -27,37 +27,37 @@ Agreement with battlecatsinfo for EN 14.7.0 (registry/checks/battlecatsinfo_cros
 
 | Column | Unit forms agreeing |
 |---|---|
-| hp | <!-- claim:xcheck-en-unit_form_stats-hp -->2,053 of 2,053<!-- /claim --> |
-| attack_1_damage | <!-- claim:xcheck-en-unit_form_stats-attack_1_damage -->2,053 of 2,053<!-- /claim --> |
-| time_between_attacks_frames | <!-- claim:xcheck-en-unit_form_stats-time_between_attacks_frames -->2,053 of 2,053<!-- /claim --> |
-| foreswing_frames | <!-- claim:xcheck-en-unit_form_stats-foreswing_frames -->2,053 of 2,053<!-- /claim --> |
-| range | <!-- claim:xcheck-en-unit_form_stats-range -->2,053 of 2,053<!-- /claim --> |
-| speed | <!-- claim:xcheck-en-unit_form_stats-speed -->2,053 of 2,053<!-- /claim --> |
-| cost_eoc1_raw | <!-- claim:xcheck-en-unit_form_stats-cost_eoc1_raw -->2,053 of 2,053<!-- /claim --> |
-| recharge_frames | <!-- claim:xcheck-en-unit_form_stats-recharge_frames -->2,053 of 2,053<!-- /claim --> |
+| hp | <!-- claim:xcheck-en-unit_form_stats-hp -->2,155 of 2,155<!-- /claim --> |
+| attack_1_damage | <!-- claim:xcheck-en-unit_form_stats-attack_1_damage -->2,155 of 2,155<!-- /claim --> |
+| time_between_attacks_frames | <!-- claim:xcheck-en-unit_form_stats-time_between_attacks_frames -->2,155 of 2,155<!-- /claim --> |
+| foreswing_frames | <!-- claim:xcheck-en-unit_form_stats-foreswing_frames -->2,155 of 2,155<!-- /claim --> |
+| range | <!-- claim:xcheck-en-unit_form_stats-range -->2,155 of 2,155<!-- /claim --> |
+| speed | <!-- claim:xcheck-en-unit_form_stats-speed -->2,155 of 2,155<!-- /claim --> |
+| cost_eoc1_raw | <!-- claim:xcheck-en-unit_form_stats-cost_eoc1_raw -->2,155 of 2,155<!-- /claim --> |
+| recharge_frames | <!-- claim:xcheck-en-unit_form_stats-recharge_frames -->2,155 of 2,155<!-- /claim --> |
 
 | Column | Enemies agreeing |
 |---|---|
-| hp | <!-- claim:xcheck-en-enemy_stats-hp -->750 of 750<!-- /claim --> |
-| attack_1_damage | <!-- claim:xcheck-en-enemy_stats-attack_1_damage -->750 of 750<!-- /claim --> |
-| range | <!-- claim:xcheck-en-enemy_stats-range -->750 of 750<!-- /claim --> |
-| money_drop_raw | <!-- claim:xcheck-en-enemy_stats-money_drop_raw -->750 of 750<!-- /claim --> |
+| hp | <!-- claim:xcheck-en-enemy_stats-hp -->788 of 788<!-- /claim --> |
+| attack_1_damage | <!-- claim:xcheck-en-enemy_stats-attack_1_damage -->788 of 788<!-- /claim --> |
+| range | <!-- claim:xcheck-en-enemy_stats-range -->788 of 788<!-- /claim --> |
+| money_drop_raw | <!-- claim:xcheck-en-enemy_stats-money_drop_raw -->788 of 788<!-- /claim --> |
 
 | Column | Units agreeing |
 |---|---|
-| rarity_code | <!-- claim:xcheck-en-units-rarity_code -->828 of 828<!-- /claim --> |
-| max_level | <!-- claim:xcheck-en-units-max_level -->828 of 828<!-- /claim --> |
-| max_plus_level | <!-- claim:xcheck-en-units-max_plus_level -->798 of 828<!-- /claim --> |
-| form_count | <!-- claim:xcheck-en-units-form_count -->808 of 828<!-- /claim --> |
+| rarity_code | <!-- claim:xcheck-en-units-rarity_code -->874 of 874<!-- /claim --> |
+| max_level | <!-- claim:xcheck-en-units-max_level -->874 of 874<!-- /claim --> |
+| max_plus_level | <!-- claim:xcheck-en-units-max_plus_level -->866 of 874<!-- /claim --> |
+| form_count | <!-- claim:xcheck-en-units-form_count -->867 of 874<!-- /claim --> |
 
-Names (JP names compared with battlecatsinfo's JP names): unit forms <!-- claim:xcheck-jp-names-unit_form_name -->1,878 of 1,881<!-- /claim -->, enemies <!-- claim:xcheck-jp-names-enemy_name -->581 of 582<!-- /claim -->.
+Names (JP names compared with battlecatsinfo's JP names): unit forms <!-- claim:xcheck-jp-names-unit_form_name -->1,946 of 1,955<!-- /claim -->, enemies <!-- claim:xcheck-jp-names-enemy_name -->617 of 617<!-- /claim -->.
 
 Unit abilities have no numeric cross-check yet: battlecatsinfo's ability format was learned from its display code only in the second increment, for enemies.
 
 Second increment (schema 1.3.0), JP 15.0.0 against battlecatsinfo at 4baf8c1b:
-- Enemy abilities: battlecatsinfo's enemy.tsv lists each enemy's abilities as numbered entries with parameters, and immunities as a bit mask. The number and parameter order of each ability were learned from its display code (template/js/unit.mjs) and listed in src/bc_dataset/crosscheck.py. Presence agrees on <!-- claim:enemyab-jp-presence-range -->100.0%<!-- /claim --> of <!-- claim:enemyab-jp-presence-compared -->760<!-- /claim --> enemies for every ability and immunity, and parameters on <!-- claim:enemyab-jp-parameters-range -->100.0%<!-- /claim --> of <!-- claim:enemyab-jp-parameters-compared -->555<!-- /claim --> ability rows. `star_code`: <!-- claim:starcode-jp -->760 of 760<!-- /claim -->.
-- Stage restrictions: each linked map's rules, in file order, against battlecatsinfo's map.tsv `limit` list: <!-- claim:rules-jp-range -->100.0%<!-- /claim --> per column on <!-- claim:rules-jp-compared -->304<!-- /claim --> rules. Unit groups against its stage_scheme.json: type <!-- claim:groups-jp-type -->9 of 9<!-- /claim -->, members <!-- claim:groups-jp-members -->8 of 9<!-- /claim -->.
-- Star levels: against map.tsv `stars`: <!-- claim:mapstars-jp-range -->99.6% to 100.0%<!-- /claim --> per column on <!-- claim:mapstars-jp-compared -->1,044<!-- /claim --> maps. BCU's index for these is from its commit c84cc611, because BCU at 8920447e reads a newer Map_option.csv layout (D-45).
+- Enemy abilities: battlecatsinfo's enemy.tsv lists each enemy's abilities as numbered entries with parameters, and immunities as a bit mask. The number and parameter order of each ability were learned from its display code (template/js/unit.mjs) and listed in src/bc_dataset/crosscheck.py. Presence agrees on <!-- claim:enemyab-jp-presence-range -->100.0%<!-- /claim --> of <!-- claim:enemyab-jp-presence-compared -->792<!-- /claim --> enemies for every ability and immunity, and parameters on <!-- claim:enemyab-jp-parameters-range -->100.0%<!-- /claim --> of <!-- claim:enemyab-jp-parameters-compared -->591<!-- /claim --> ability rows. `star_code`: <!-- claim:starcode-jp -->792 of 792<!-- /claim -->.
+- Stage restrictions: each linked map's rules, in file order, against battlecatsinfo's map.tsv `limit` list: <!-- claim:rules-jp-range -->100.0%<!-- /claim --> per column on <!-- claim:rules-jp-compared -->306<!-- /claim --> rules. Unit groups against its stage_scheme.json: type <!-- claim:groups-jp-type -->9 of 9<!-- /claim -->, members <!-- claim:groups-jp-members -->9 of 9<!-- /claim -->.
+- Star levels: against map.tsv `stars`: <!-- claim:mapstars-jp-range -->100.0%<!-- /claim --> per column on <!-- claim:mapstars-jp-compared -->1,106<!-- /claim --> maps. BCU's index for these is from its commit c84cc611, because BCU at 8920447e reads a newer Map_option.csv layout (D-45).
 - Family to map-number link: single-source, from the rule in docs/ID_SCHEME.md applied to battlecatsinfo's map rows (`map_links`); the same 9 links hold in all four regions.
 
 ## What a test checks

@@ -2643,8 +2643,6 @@ unit_form_stats,737/1,5f06adeb1666
 unit_form_stats,738/0,0251ec5efab9
 unit_form_stats,738/1,e626f33e40c8
 unit_form_stats,739/0,d79ce6fce320
-unit_form_stats,740/0,d81a6ae36c57
-unit_form_stats,740/1,79dfbd16b098
 unit_form_stats,746/0,365ea5e5f807
 unit_form_stats,746/1,5d6b4d2ca1be
 unit_form_stats,747/0,817789444c34
@@ -3549,7 +3547,6 @@ units,736,47208fa7a248
 units,737,fd67804b068c
 units,738,74f77af1625b
 units,739,76c431d6445e
-units,740,1b8976fe8e2c
 units,746,b513af3bd705
 units,747,8c291e268dd7
 units,748,0bfac080a197

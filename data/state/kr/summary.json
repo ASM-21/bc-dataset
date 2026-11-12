@@ -1,4 +1,5 @@
 {
+  "forms_beyond_stat_file": [], 
   "game_version": "14.7.0", 
   "region": "kr", 
   "rows": {
@@ -9,7 +10,7 @@
     "enemy_stats": 750, 
     "names": 6939, 
     "stage_families": 18, 
-    "stage_maps": 1032, 
+    "stage_maps": 1057, 
     "stage_restrictions": 1410, 
     "stage_spawns": 49043, 
     "stages": 5025, 
@@ -25,7 +26,7 @@
     "stages": 495, 
     "units": 98
   }, 
-  "schema_version": "1.2.0", 
+  "schema_version": "1.3.0", 
   "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74", 
   "stage_option_rules": {
     "rules": 577, 

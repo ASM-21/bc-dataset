@@ -164,16 +164,19 @@ def form_count(n_rows: int, buy: list[str], picture_book: list[str] | None) -> i
     the unit's total forms). A unit with no row there (the file can be shorter than the unit
     list) falls back to unitbuy.csv evolution evidence; names are no longer evidence, since a
     name or description in the files does not prove a form (Coastal Explorer Kanna, Baozi
-    Cat). A count outside 1 to the number of raw rows stops the build.
+    Cat). The stat file's rows bound the count (D-66): when the picture book names more forms
+    than the file has rows (en, kr and tw 15.1.0 to 15.3.0 have such units), only the forms
+    with stats are listed, and the unit is recorded in the state summary
+    (`forms_beyond_stat_file`). A count below 1 or above 4 stops the build.
     """
     if n_rows <= 0:
         return 0
     if picture_book is not None:
         count = rawio.cell(picture_book, PICTURE_BOOK_FORMS)
-        if not 1 <= count <= min(n_rows, MAX_FORMS):
-            raise BuildError(f"nyankoPictureBookData.csv gives {count} forms for a unit file with "
-                             f"{n_rows} rows; expected 1 to {min(n_rows, MAX_FORMS)}")
-        return count
+        if not 1 <= count <= MAX_FORMS:
+            raise BuildError(f"nyankoPictureBookData.csv gives {count} forms; expected 1 to "
+                             f"{MAX_FORMS}")
+        return min(count, n_rows)
     if n_rows == 1:
         return 1
     true_evidence = (rawio.cell(buy, BUY_TRUE_FORM_ID) != 0
@@ -189,20 +192,37 @@ def form_count(n_rows: int, buy: list[str], picture_book: list[str] | None) -> i
     return count
 
 
+def forms_beyond_stat_file(data_local: Path) -> list[dict[str, int]]:
+    """Units whose picture book count is above their stat file's rows (D-66), by unit_id."""
+    book_path = data_local / PICTURE_BOOK_FILE
+    book_rows = rawio.data_rows(book_path) if book_path.is_file() else []
+    out = []
+    for unit_id, path in rawio.unit_files(data_local).items():
+        if unit_id >= len(book_rows):
+            continue
+        forms = rawio.cell(book_rows[unit_id], PICTURE_BOOK_FORMS)
+        rows = len(rawio.data_rows(path)[:MAX_FORMS])
+        if forms > rows:
+            out.append({"unit_id": unit_id, "picture_book_forms": forms, "stat_file_rows": rows})
+    return out
+
+
 def is_placeholder(published: list[Any], cat_published: list[Any],
                    names: list[str | None]) -> bool:
     """The placeholder rule (D-61): unit 0's values again, with no name in the region.
 
-    `published` holds, per raw row of the unit file, every value this dataset would publish
-    from that row (stat columns and abilities); `cat_published` the same for unit 0. The unit
-    is a placeholder when the files have the same number of rows, every row gives the same
-    published values as unit 0's row in the same position, and the region's name file gives
-    the unit no name at all. Cells the dataset does not publish may differ (unit 788 in en,
-    tw and jp has later default cells that unit 0's shorter rows lack).
+    `published` holds, per listed form, every value this dataset would publish for it (stat
+    columns and abilities); `cat_published` the same for unit 0's forms. The unit is a
+    placeholder when each of its listed forms gives the same published values as unit 0's
+    form in the same position, and the region's name file gives the unit no name at all
+    (D-61; since D-66 the listed forms are compared, so a copy with fewer forms than unit 0,
+    such as jp 15.7.2 unit 740, is caught too). Cells the dataset does not publish may
+    differ (unit 788 in en, tw and jp has later default cells that unit 0's shorter rows
+    lack).
     """
     if not published or any(n is not None for n in names):
         return False
-    return published == cat_published
+    return published == cat_published[:len(published)] and len(published) <= len(cat_published)
 
 
 def stage_id(family: str, map_index: int, stage_index: int) -> str:
@@ -408,15 +428,21 @@ def build_region(folder: SourceFolder, registry: Registry,
                     for row in rawio.data_rows(path)]
 
     cat_published = published(unit_paths[0]) if 0 in unit_paths else []
+    cat_count = (form_count(len(cat_published[:MAX_FORMS]), buy_rows[0],
+                            book_rows[0] if book_rows else None) if cat_published else 0)
     for unit_id, path in unit_paths.items():
         rows = rawio.data_rows(path)[:MAX_FORMS]
         buy = buy_rows[unit_id]
         unit_names = rawio.form_names(res_local / f"Unit_Explanation{unit_id + 1}_{lang}.csv")
-        if unit_id != 0 and is_placeholder(published(path), cat_published, unit_names):
-            continue
-        with _naming(book_path):
+        try:
             count = form_count(len(rows), buy,
                                book_rows[unit_id] if unit_id < len(book_rows) else None)
+        except (BuildError, rawio.RawFormatError) as exc:
+            raise BuildError(f"unit_id {unit_id} ({path.name}, {PICTURE_BOOK_FILE} row "
+                             f"{unit_id + 1}): {exc}") from exc
+        if unit_id != 0 and is_placeholder(published(path)[:count], cat_published[:cat_count],
+                                           unit_names):
+            continue
         urow = dict(base, unit_id=unit_id, form_count=count,
                     first_seen_version=first_seen.get(("unit", unit_id), version))
         with _naming(data_local / "unitbuy.csv"):

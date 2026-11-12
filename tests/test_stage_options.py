@@ -29,9 +29,10 @@ def test_every_published_family_has_one_entry(reg):
 
 
 def test_only_linked_families_have_a_collection(reg):
-    """D-44: the link holds for these nine families; the rest stay UNKNOWN."""
+    """D-44, D-67: the link holds for these ten families (RND from the live data); the rest stay
+    UNKNOWN."""
     linked = {f for f, e in stage_families(reg).items() if e["map_option_collection"] is not None}
-    assert linked == {"EX", "RA", "RB", "RC", "RN", "RNA", "RR", "RS", "RSR"}
+    assert linked == {"EX", "RA", "RB", "RC", "RN", "RNA", "RND", "RR", "RS", "RSR"}
 
 
 def test_new_tables_take_every_column_from_the_registry(reg):

@@ -330,10 +330,43 @@ def test_form_count_reads_the_picture_book(rows, forms):
     assert build.form_count(rows, _buy({}), _book(forms)) == forms
 
 
-@pytest.mark.parametrize("rows,forms", [(3, 4), (3, 0), (2, 3), (4, 5)])
+@pytest.mark.parametrize("rows,forms", [(3, 0), (4, 5), (1, -1)])
 def test_form_count_out_of_range_stops_the_build(rows, forms):
     with pytest.raises(build.BuildError, match="nyankoPictureBookData"):
         build.form_count(rows, _buy({}), _book(forms))
+
+
+@pytest.mark.parametrize("rows,forms,want", [(1, 2, 1), (3, 4, 3), (2, 3, 2)])
+def test_stat_file_rows_bound_the_form_count(rows, forms, want):
+    # D-66: en, kr and tw 15.1.0 to 15.3.0 hold units whose picture book names more forms than
+    # their stat file has rows; only the forms with stats are listed.
+    assert build.form_count(rows, _buy({}), _book(forms)) == want
+
+
+def test_forms_beyond_the_stat_file_are_recorded(tmp_path, reg):
+    import shutil
+    src = tmp_path / "0.1.1jp"
+    shutil.copytree(FIXTURE_INPUT / "0.1.1jp", src)
+    book = src / "DataLocal" / "nyankoPictureBookData.csv"
+    lines = book.read_text(encoding="utf-8").splitlines()
+    lines[2] = "1,0,2,0,100,100,100,100"  # unit 2 has a 1-row stat file
+    book.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    assert build.forms_beyond_stat_file(src / "DataLocal") == [
+        {"unit_id": 2, "picture_book_forms": 2, "stat_file_rows": 1}]
+    tables = build.build_region(build.SourceFolder.from_path(src), reg)
+    assert [u["form_count"] for u in tables["units"] if u["unit_id"] == 2] == [1]
+
+
+def test_form_count_error_names_the_unit(tmp_path, reg):
+    import shutil
+    src = tmp_path / "0.1.1jp"
+    shutil.copytree(FIXTURE_INPUT / "0.1.1jp", src)
+    book = src / "DataLocal" / "nyankoPictureBookData.csv"
+    lines = book.read_text(encoding="utf-8").splitlines()
+    lines[1] = "1,0,9,0,100,100,100,100"
+    book.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    with pytest.raises(build.BuildError, match=r"unit_id 1 \(unit002\.csv, nyankoPictureBookData"):
+        build.build_region(build.SourceFolder.from_path(src), reg)
 
 
 def test_fixture_unit_without_a_picture_book_row_falls_back(fixture_build, reg):
@@ -353,9 +386,11 @@ def test_placeholder_unit_is_left_out(fixture_build, reg):
 def test_placeholder_rule():
     cat = [([100, 3], []), ([200, 3], [{"ability": "x"}])]
     assert build.is_placeholder([([100, 3], []), ([200, 3], [{"ability": "x"}])], cat, [None])
+    # D-66: fewer listed forms than unit 0, each equal to unit 0's (jp 15.7.2 unit 740).
+    assert build.is_placeholder([([100, 3], [])], cat, [None])
+    assert not build.is_placeholder(cat + [([300, 3], [])], cat, [None])
     assert not build.is_placeholder(list(cat), cat, [None, "Name"])
     assert not build.is_placeholder([([100, 4], []), ([200, 3], [{"ability": "x"}])], cat, [])
-    assert not build.is_placeholder([([100, 3], [])], cat, [])
     assert not build.is_placeholder([], cat, [])
 
 
