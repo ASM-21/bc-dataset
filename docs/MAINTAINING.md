@@ -112,8 +112,8 @@ In M1, once the repo has its first real schema, output, claim and console exampl
 ### The build workflow (.github/workflows/build.yml)
 
 - **Schedule:** twice a day at minute 41 of hours 5 and 17 UTC, plus "Run workflow" by hand (inputs: `commit`, default HEAD; `force`).
-- **Fetch:** `bc-dataset upstream` runs one `git ls-remote` of https://github.com/fieryhenry/BCData and compares HEAD with the commit in LATEST.json. Only if it moved (or `force` is set) does `bc-dataset fetch` make one blobless, sparse clone holding the `DataLocal/` and `resLocal/` folders named in `latest.txt`. The User-Agent names this repo. The scheduled workflow does not read the Forgejo upstream yet; `bc-dataset fetch --source forgejo` (one shallow, blobless git fetch and a sparse checkout of the parser's files, D-58) and `bc-dataset survey` are run by hand in Actions as docs/LIVE_DATA.md describes, until a live build passes every gate.
-- **Build:** `bc-dataset build --input .cache/bcdata --out build/tables --state data/state`.
+- **Fetch:** `bc-dataset upstream --source forgejo` runs one `git ls-remote` of https://git.battlecatsmodding.org/fieryhenry/BCData and compares HEAD, and the source repository, with LATEST.json. Only if it moved (or `force` is set) does `bc-dataset fetch --source forgejo --select newest` make one shallow, blobless git fetch and a sparse checkout of the parser's files in the newest version folder per region (D-58). The User-Agent names this repo; an HTTP 403 or 429 stops the run with exit code 4 and nothing is retried. The workflow read the GitHub copy until the live build passed every gate (D-68). Do not point it back at the GitHub copy: that copy stopped at 14.7.0, so `upstream` would report a change against LATEST.json's Forgejo commit, and the build of 14.7.0 would fail the version gate.
+- **Build:** `bc-dataset build --input .cache/forgejo --out build/tables --state data/state`.
 - **Gates:** `bc-dataset validate` (see the module docstring of src/bc_dataset/validate.py): schema, formats (CSV, Parquet and JSON equal), registry coverage, keys, text, row counts (90% to 150% of the last build), changed rows (at most 25%), version not going back, and agreement between regions on the same game version except registry/regional_differences.yml.
 - **Failure keys:** `gate-<name>-<region>` (for example `gate-rowcount-en`), `gate-regions-<a>-<b>`, and `build:workflow` for anything outside the gates. One issue per key, labelled `pipeline-failure`, through tools/gh_issue.py. On failure nothing is committed or published.
 - **Package:** `bc-dataset release --out build/tables --dist dist --latest LATEST.json` writes `dist/<region>-<version>/bc-dataset-<region>-<version>.zip` and `SHA256SUMS`, and updates LATEST.json with `published: false`.
@@ -122,12 +122,13 @@ In M1, once the repo has its first real schema, output, claim and console exampl
 
 ### Rerun by hand
 
-For current versions from Forgejo, and the exact Actions commands for the survey and the live build, see docs/LIVE_DATA.md. The commands below read the GitHub copy.
+The exact Actions commands for the survey, the live build and the final build job are in docs/LIVE_DATA.md. The commands below are what the build workflow runs. Forgejo is blocked from some sandboxes; run them in GitHub Actions if so.
 
 
 ```sh
-bc-dataset fetch --source github-mirror --dest .cache/bcdata --commit HEAD
-bc-dataset build --input .cache/bcdata --out build/tables --state data/state
+bc-dataset upstream --source forgejo
+bc-dataset fetch --source forgejo --select newest --dest .cache/forgejo
+bc-dataset build --input .cache/forgejo --out build/tables --state data/state
 bc-dataset validate --out build/tables --state data/state
 bc-dataset release --out build/tables --dist dist --latest LATEST.json
 bc-dataset samples --out build/tables --samples samples
@@ -135,7 +136,7 @@ bc-dataset save-state --out build/tables --state data/state
 make claims
 ```
 
-To check against battlecatsinfo after a build, with its `data/` folder at the pinned commit: `bc-dataset crosscheck --out build/tables --battlecatsinfo path/to/data --input .cache/bcdata --write registry/checks/battlecatsinfo_crosscheck.yml --write-stages registry/checks/battlecatsinfo_stage_crosscheck.yml`. `--input` (the fetched folder the build came from) adds `map_links`, the evidence for the family to map-number links in registry/stage_families.yml; `make verify` fails if the recorded links and the committed evidence disagree, so after a new game version, rerun it and update registry/stage_families.yml to what `map_links` finds (a link that no longer holds becomes null, and its family's star levels drop out). To check golden cases against a full build: `bc-dataset golden --out build/tables` (it prints how many cases passed, failed or wait for a build of their own region and game version).
+To check against battlecatsinfo after a build, with its `data/` folder at the pinned commit: `bc-dataset crosscheck --out build/tables --battlecatsinfo path/to/data --input .cache/forgejo --write registry/checks/battlecatsinfo_crosscheck.yml --write-stages registry/checks/battlecatsinfo_stage_crosscheck.yml`. `--input` (the fetched folder the build came from) adds `map_links`, the evidence for the family to map-number links in registry/stage_families.yml; `make verify` fails if the recorded links and the committed evidence disagree, so after a new game version, rerun it and update registry/stage_families.yml to what `map_links` finds (a link that no longer holds becomes null, and its family's star levels drop out). To check golden cases against a full build: `bc-dataset golden --out build/tables` (it prints how many cases passed, failed or wait for a build of their own region and game version).
 
 To run the release path on the SYNTHETIC fixtures in Actions, start the build workflow by hand with the `fixtures` input set; it builds, validates and packages the fixtures and stops, with read-only permissions. Locally, `make fixtures-run` does the same.
 

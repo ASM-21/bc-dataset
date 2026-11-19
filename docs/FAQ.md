@@ -22,13 +22,13 @@ Not necessarily. `cost_eoc1_raw` is the stored value before the chapter cost mul
 Not published. Both sources compute it from the attack animation length, and the data used here has no animation files. `time_between_attacks_frames` and `foreswing_frames` are published; they are parts of the cycle, not the whole (OQ-15).
 
 **Why do some units have 2 forms in one region and 3 in another?**
-The rule that decides which forms to list uses each region's own names (docs/ID_SCHEME.md). A third form name that exists in one region but not another changes the count. These cases are listed in registry/regional_differences.yml.
+The form count is read from each region's own picture book file, `nyankoPictureBookData.csv` (docs/ID_SCHEME.md, D-60). A form that one region's files already have and another's do not yet changes the count, and so does the game version: for example Voli has 3 forms in EN <!-- claim:version-en -->15.6.1<!-- /claim --> and 4 in JP <!-- claim:version-jp -->15.7.2<!-- /claim -->, because the wiki dates its Ultra Form to version 15.7 (registry/checks/wiki_form_counts.csv). Differences between regions are listed in registry/regional_differences.yml.
 
-**Why is the data from 14.7.0 when the game is newer?**
-The GitHub copy of BCData stopped updating in late 2025. The live copy is on another host (Forgejo). Its robots.txt disallows the web paths for raw files and downloads, though not git fetches, and its maintainer has not been asked yet, so it is not used until Andrew decides (D-2, D-38).
+**Which game version is the data from?**
+EN, KR and TW <!-- claim:version-en -->15.6.1<!-- /claim --> and JP <!-- claim:version-jp -->15.7.2<!-- /claim -->, from BCData on Forgejo at commit 8644713, fetched on 2026-11-12. fieryhenry, who maintains BCData, agreed on 2026-11-09 to automated fetches by git (D-57). The scheduled build asks Forgejo twice a day whether it has moved, and a new version appears here only after its build passes every gate (D-68). The `_versions` table and each release's PROVENANCE.json name the exact commit. The older GitHub copy of BCData stopped at 14.7.0 (JP 15.0.0); earlier builds of this dataset used it.
 
 **Which stages are in the tables?**
-The map-based stage families, 18 in all, listed by their file code in docs/ID_SCHEME.md. The main chapters are not in yet, and neither are star or crown multipliers and stage restrictions. `stage_id` comes from the stage file name, for example `RS-000-00`.
+The map-based stage families, 18 in all, listed by their file code in docs/ID_SCHEME.md. The main chapters are not in yet. Star (crown) multipliers and stage restrictions are in `stage_maps` and `stage_restrictions` for the <!-- claim:links-jp-count -->10<!-- /claim --> families whose link to the game's map numbers is known. `stage_id` comes from the stage file name, for example `RS-000-00`.
 
 **Why are there no rarity names, only codes?**
 The game files hold two different sets of rarity labels, and no second source says which set the game shows. Until someone checks in game, only `rarity_code` is published (OQ-16).

@@ -472,107 +472,89 @@ results:
   game_version: 15.7.2
   unit_form_stats:
     attack_1_damage:
-      compared: 2155
+      compared: 2153
       equal: 2153
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'unit 740 form 0: ours 8, battlecatsinfo 555'
-      - 'unit 740 form 1: ours 8, battlecatsinfo 555'
+      agreement_pct: 100.0
+      mismatch_examples: []
     attack_2_damage:
-      compared: 2155
-      equal: 2155
+      compared: 2153
+      equal: 2153
       agreement_pct: 100.0
       mismatch_examples: []
     attack_2_foreswing_frames:
-      compared: 2155
-      equal: 2155
+      compared: 2153
+      equal: 2153
       agreement_pct: 100.0
       mismatch_examples: []
     attack_3_damage:
-      compared: 2155
-      equal: 2155
+      compared: 2153
+      equal: 2153
       agreement_pct: 100.0
       mismatch_examples: []
     attack_3_foreswing_frames:
-      compared: 2155
-      equal: 2155
+      compared: 2153
+      equal: 2153
       agreement_pct: 100.0
       mismatch_examples: []
     cost_eoc1_raw:
-      compared: 2155
+      compared: 2153
       equal: 2153
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'unit 740 form 0: ours 50, battlecatsinfo 400'
-      - 'unit 740 form 1: ours 50, battlecatsinfo 400'
+      agreement_pct: 100.0
+      mismatch_examples: []
     foreswing_frames:
-      compared: 2155
+      compared: 2153
       equal: 2153
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'unit 740 form 0: ours 8, battlecatsinfo 41'
-      - 'unit 740 form 1: ours 8, battlecatsinfo 41'
+      agreement_pct: 100.0
+      mismatch_examples: []
     hp:
-      compared: 2155
+      compared: 2153
       equal: 2153
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'unit 740 form 0: ours 100, battlecatsinfo 400'
-      - 'unit 740 form 1: ours 100, battlecatsinfo 400'
+      agreement_pct: 100.0
+      mismatch_examples: []
     knockbacks:
-      compared: 2155
+      compared: 2153
       equal: 2153
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'unit 740 form 0: ours 3, battlecatsinfo 2'
-      - 'unit 740 form 1: ours 3, battlecatsinfo 2'
+      agreement_pct: 100.0
+      mismatch_examples: []
     range:
-      compared: 2155
+      compared: 2153
       equal: 2153
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'unit 740 form 0: ours 140, battlecatsinfo 300'
-      - 'unit 740 form 1: ours 140, battlecatsinfo 300'
+      agreement_pct: 100.0
+      mismatch_examples: []
     recharge_frames:
-      compared: 2155
+      compared: 2153
       equal: 2153
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'unit 740 form 0: ours 150, battlecatsinfo 730'
-      - 'unit 740 form 1: ours 150, battlecatsinfo 730'
+      agreement_pct: 100.0
+      mismatch_examples: []
     speed:
-      compared: 2155
+      compared: 2153
       equal: 2153
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'unit 740 form 0: ours 10, battlecatsinfo 8'
-      - 'unit 740 form 1: ours 10, battlecatsinfo 8'
+      agreement_pct: 100.0
+      mismatch_examples: []
     time_between_attacks_frames:
-      compared: 2155
+      compared: 2153
       equal: 2153
-      agreement_pct: 99.9
-      mismatch_examples:
-      - 'unit 740 form 0: ours 30, battlecatsinfo 288'
-      - 'unit 740 form 1: ours 30, battlecatsinfo 288'
+      agreement_pct: 100.0
+      mismatch_examples: []
   units:
     form_count:
-      compared: 871
-      equal: 871
+      compared: 870
+      equal: 870
       agreement_pct: 100.0
       mismatch_examples: []
     max_level:
-      compared: 871
-      equal: 871
+      compared: 870
+      equal: 870
       agreement_pct: 100.0
       mismatch_examples: []
     max_plus_level:
-      compared: 871
-      equal: 871
+      compared: 870
+      equal: 870
       agreement_pct: 100.0
       mismatch_examples: []
     rarity_code:
-      compared: 871
-      equal: 871
+      compared: 870
+      equal: 870
       agreement_pct: 100.0
       mismatch_examples: []
   enemy_stats:

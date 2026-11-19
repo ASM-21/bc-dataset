@@ -36,6 +36,7 @@ EPILOG = """examples:
   bc-dataset run --input fixtures/SYNTHETIC_bcdata --work /tmp/bcds-demo
   bc-dataset fetch --source github-mirror --dest .cache/bcdata --commit ce139aac
   bc-dataset fetch --source forgejo --dest .cache/forgejo --select newest
+  bc-dataset upstream --source forgejo
   bc-dataset survey --input .cache/forgejo --out build/survey.json
   bc-dataset build --input .cache/bcdata --out build/tables --state data/state
   bc-dataset validate --out build/tables --state data/state
@@ -93,7 +94,10 @@ def main(argv: list[str] | None = None) -> int:
                    default=ROOT / "registry" / "regional_differences.yml")
     p.add_argument("--report", type=Path, help="write the failures as JSON to this file")
 
-    p = sub.add_parser("upstream", help="has the GitHub mirror moved since LATEST.json?")
+    p = sub.add_parser("upstream", help="has BCData moved since LATEST.json? (one git ls-remote)")
+    p.add_argument("--source", choices=["github-mirror", "forgejo"], default="github-mirror",
+                   help="forgejo: the live upstream, which the scheduled build reads (D-68); "
+                        "github-mirror: the stale GitHub copy (default)")
     p.add_argument("--latest", type=Path, default=ROOT / "LATEST.json")
     p.add_argument("--github-output", type=Path, help="append changed=... and head=... here")
 
@@ -200,12 +204,16 @@ def _dispatch(args: argparse.Namespace, registry) -> int:
               f"{'written' if changed else 'unchanged'}")
         return 0
     if args.command == "upstream":
-        head = fetch.remote_head()
+        # Read the module attribute at call time, so tests can point it at a local repository.
+        repo = fetch.FORGEJO_REPO if args.source == "forgejo" else fetch.MIRROR_REPO
+        head = fetch.remote_head(repo)
         latest = json.loads(args.latest.read_text(encoding="utf-8")) if args.latest.is_file() \
             else {"regions": {}}
         known = {r["source_commit"] for r in latest["regions"].values()}
-        changed = known != {head}
-        print(f"mirror HEAD {head}; LATEST.json built from {sorted(known) or 'nothing'}; "
+        repos = {r.get("source_repo") for r in latest["regions"].values()}
+        # A LATEST.json built from the other source counts as a change, whatever its commits.
+        changed = known != {head} or repos != {repo}
+        print(f"{args.source} HEAD {head}; LATEST.json built from {sorted(known) or 'nothing'}; "
               f"changed={str(changed).lower()}")
         if args.github_output:
             with args.github_output.open("a", encoding="utf-8") as handle:

@@ -1,57 +1,57 @@
 {
-  "game_version": "14.7.0", 
+  "game_version": "15.6.1", 
   "region": "kr", 
   "rows": [
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "list_type": "allow", 
       "region": "kr", 
       "unit_group_id": 1
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "list_type": "deny", 
       "region": "kr", 
       "unit_group_id": 2
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "list_type": "deny", 
       "region": "kr", 
       "unit_group_id": 3
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "list_type": "allow", 
       "region": "kr", 
       "unit_group_id": 4
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "list_type": "allow", 
       "region": "kr", 
       "unit_group_id": 5
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "list_type": "allow", 
       "region": "kr", 
       "unit_group_id": 6
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "list_type": "allow", 
       "region": "kr", 
       "unit_group_id": 7
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "list_type": "allow", 
       "region": "kr", 
       "unit_group_id": 8
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "list_type": "allow", 
       "region": "kr", 
       "unit_group_id": 9

@@ -1,11 +1,11 @@
 {
-  "game_version": "15.0.0", 
+  "game_version": "15.7.2", 
   "region": "jp", 
   "rows": [
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 0, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -18,7 +18,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 0, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -31,7 +31,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 0, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -44,7 +44,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 1, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -57,7 +57,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 1, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -70,7 +70,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 1, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -83,7 +83,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 2, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -96,7 +96,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 2, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -109,7 +109,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 2, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -122,7 +122,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 3, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -135,7 +135,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 3, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -148,7 +148,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 3, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -161,7 +161,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 4, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -174,7 +174,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 4, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -187,7 +187,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 444444, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 4, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -200,7 +200,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 200000, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 5, 
       "max_enemies": 7, 
       "region": "jp", 
@@ -213,7 +213,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 400000, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 6, 
       "max_enemies": 7, 
       "region": "jp", 
@@ -226,7 +226,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 800000, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 7, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -239,7 +239,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 150000, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 8, 
       "max_enemies": 8, 
       "region": "jp", 
@@ -252,7 +252,7 @@
     {
       "enemy_base_enemy_id": null, 
       "enemy_base_hp": 180000, 
-      "game_version": "15.0.0", 
+      "game_version": "15.7.2", 
       "map_index": 9, 
       "max_enemies": 9, 
       "region": "jp", 

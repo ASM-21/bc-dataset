@@ -1,11 +1,11 @@
 {
-  "game_version": "14.7.0", 
+  "game_version": "15.6.1", 
   "region": "en", 
   "rows": [
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -35,7 +35,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -65,7 +65,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -95,7 +95,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -125,7 +125,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -155,7 +155,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -185,7 +185,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -215,7 +215,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -245,7 +245,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -275,7 +275,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -305,7 +305,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -335,7 +335,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -365,7 +365,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -395,7 +395,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -425,7 +425,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -455,7 +455,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -485,7 +485,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -515,7 +515,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -545,7 +545,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -575,7 +575,7 @@
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 

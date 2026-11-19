@@ -176,30 +176,34 @@ results:
   stage_names: {}
   map_stars:
     star_1_magnification_pct:
-      compared: 1100
-      equal: 1100
+      compared: 1135
+      equal: 1135
       agreement_pct: 100.0
       mismatch_examples: []
     star_2_magnification_pct:
-      compared: 1100
-      equal: 1100
-      agreement_pct: 100.0
-      mismatch_examples: []
+      compared: 1135
+      equal: 1133
+      agreement_pct: 99.8
+      mismatch_examples:
+      - 'RND map 13: ours None, battlecatsinfo 120'
+      - 'RND map 14: ours None, battlecatsinfo 120'
     star_3_magnification_pct:
-      compared: 1100
-      equal: 1100
+      compared: 1135
+      equal: 1135
       agreement_pct: 100.0
       mismatch_examples: []
     star_4_magnification_pct:
-      compared: 1100
-      equal: 1100
+      compared: 1135
+      equal: 1135
       agreement_pct: 100.0
       mismatch_examples: []
     star_count:
-      compared: 1100
-      equal: 1100
-      agreement_pct: 100.0
-      mismatch_examples: []
+      compared: 1135
+      equal: 1133
+      agreement_pct: 99.8
+      mismatch_examples:
+      - 'RND map 13: ours 1, battlecatsinfo 2'
+      - 'RND map 14: ours 1, battlecatsinfo 2'
   stage_restrictions:
     applies_to_whole_map:
       compared: 306
@@ -636,28 +640,28 @@ results:
       - 'RR-007-00: ours ''おさかな天国'', battlecatsinfo '' おさかな天国'''
   map_stars:
     star_1_magnification_pct:
-      compared: 1106
-      equal: 1106
+      compared: 1143
+      equal: 1143
       agreement_pct: 100.0
       mismatch_examples: []
     star_2_magnification_pct:
-      compared: 1106
-      equal: 1106
+      compared: 1143
+      equal: 1143
       agreement_pct: 100.0
       mismatch_examples: []
     star_3_magnification_pct:
-      compared: 1106
-      equal: 1106
+      compared: 1143
+      equal: 1143
       agreement_pct: 100.0
       mismatch_examples: []
     star_4_magnification_pct:
-      compared: 1106
-      equal: 1106
+      compared: 1143
+      equal: 1143
       agreement_pct: 100.0
       mismatch_examples: []
     star_count:
-      compared: 1106
-      equal: 1106
+      compared: 1143
+      equal: 1143
       agreement_pct: 100.0
       mismatch_examples: []
   stage_restrictions:
@@ -1050,30 +1054,34 @@ results:
   stage_names: {}
   map_stars:
     star_1_magnification_pct:
-      compared: 1100
-      equal: 1100
+      compared: 1135
+      equal: 1135
       agreement_pct: 100.0
       mismatch_examples: []
     star_2_magnification_pct:
-      compared: 1100
-      equal: 1100
-      agreement_pct: 100.0
-      mismatch_examples: []
+      compared: 1135
+      equal: 1133
+      agreement_pct: 99.8
+      mismatch_examples:
+      - 'RND map 13: ours None, battlecatsinfo 120'
+      - 'RND map 14: ours None, battlecatsinfo 120'
     star_3_magnification_pct:
-      compared: 1100
-      equal: 1100
+      compared: 1135
+      equal: 1135
       agreement_pct: 100.0
       mismatch_examples: []
     star_4_magnification_pct:
-      compared: 1100
-      equal: 1100
+      compared: 1135
+      equal: 1135
       agreement_pct: 100.0
       mismatch_examples: []
     star_count:
-      compared: 1100
-      equal: 1100
-      agreement_pct: 100.0
-      mismatch_examples: []
+      compared: 1135
+      equal: 1133
+      agreement_pct: 99.8
+      mismatch_examples:
+      - 'RND map 13: ours 1, battlecatsinfo 2'
+      - 'RND map 14: ours 1, battlecatsinfo 2'
   stage_restrictions:
     applies_to_whole_map:
       compared: 306
@@ -1493,30 +1501,34 @@ results:
       - 'RS-192-02: ours ''酸民的無情吐槽'', battlecatsinfo ''酸民的無情吐槽 '''
   map_stars:
     star_1_magnification_pct:
-      compared: 1100
-      equal: 1100
+      compared: 1135
+      equal: 1135
       agreement_pct: 100.0
       mismatch_examples: []
     star_2_magnification_pct:
-      compared: 1100
-      equal: 1100
-      agreement_pct: 100.0
-      mismatch_examples: []
+      compared: 1135
+      equal: 1133
+      agreement_pct: 99.8
+      mismatch_examples:
+      - 'RND map 13: ours None, battlecatsinfo 120'
+      - 'RND map 14: ours None, battlecatsinfo 120'
     star_3_magnification_pct:
-      compared: 1100
-      equal: 1100
+      compared: 1135
+      equal: 1135
       agreement_pct: 100.0
       mismatch_examples: []
     star_4_magnification_pct:
-      compared: 1100
-      equal: 1100
+      compared: 1135
+      equal: 1135
       agreement_pct: 100.0
       mismatch_examples: []
     star_count:
-      compared: 1100
-      equal: 1100
-      agreement_pct: 100.0
-      mismatch_examples: []
+      compared: 1135
+      equal: 1133
+      agreement_pct: 99.8
+      mismatch_examples:
+      - 'RND map 13: ours 1, battlecatsinfo 2'
+      - 'RND map 14: ours 1, battlecatsinfo 2'
   stage_restrictions:
     applies_to_whole_map:
       compared: 306

@@ -1,7 +1,7 @@
 """The committed real-data outputs: samples/, LATEST.json and data/state/.
 
-These were produced from the BCData GitHub copy by the pipeline (see
-docs/PROGRESS.md for the exact commands). The tests check that they agree with
+These were produced by the pipeline from BCData on Forgejo (the final build job of
+docs/LIVE_DATA.md, D-68; earlier from the BCData GitHub copy). The tests check that they agree with
 each other and with the registry; they do not re-read the raw data.
 """
 

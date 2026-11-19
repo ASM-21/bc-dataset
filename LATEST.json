@@ -3,44 +3,44 @@
   "note": "asset_url is null while releases are not published (decision D-3). The sha256 is that of the zip built in the same run; the zip includes the retrieval time, so a later rebuild of the same source has a different hash. A published release is never replaced, and its entry is kept.",
   "regions": {
     "en": {
-      "asset_name": "bc-dataset-en-14.7.0.zip",
-      "asset_sha256": "08a59eed7a292dd820a2812d9adf5a75970849cb41fe54a521eafa8d702aba95",
+      "asset_name": "bc-dataset-en-15.6.1.zip",
+      "asset_sha256": "a6381d9708fe148616b3896231fb56d1cb60f94b3558a102f5153f6bb33e4c82",
       "asset_url": null,
-      "game_version": "14.7.0",
+      "game_version": "15.6.1",
       "published": false,
-      "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
-      "source_repo": "https://github.com/fieryhenry/BCData",
-      "tag": "en-14.7.0"
+      "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+      "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
+      "tag": "en-15.6.1"
     },
     "jp": {
-      "asset_name": "bc-dataset-jp-15.0.0.zip",
-      "asset_sha256": "170c4c112497b5abd49dfd2b83f3666957fcae87a52d72bb6b4ef427318f9466",
+      "asset_name": "bc-dataset-jp-15.7.2.zip",
+      "asset_sha256": "b6437bb64da2fc5cb84c857000ea00d8632c959251d5a86eb9f522df6bc56adf",
       "asset_url": null,
-      "game_version": "15.0.0",
+      "game_version": "15.7.2",
       "published": false,
-      "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
-      "source_repo": "https://github.com/fieryhenry/BCData",
-      "tag": "jp-15.0.0"
+      "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+      "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
+      "tag": "jp-15.7.2"
     },
     "kr": {
-      "asset_name": "bc-dataset-kr-14.7.0.zip",
-      "asset_sha256": "53da94eb68311c9e529bf89ba7186b3492839e6878cfed99dbfde7418c307b44",
+      "asset_name": "bc-dataset-kr-15.6.1.zip",
+      "asset_sha256": "51cc16a86354b8adfdb07c37cecf8bdd6ecbb9f57a8fad1ae323e9857c01faa7",
       "asset_url": null,
-      "game_version": "14.7.0",
+      "game_version": "15.6.1",
       "published": false,
-      "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
-      "source_repo": "https://github.com/fieryhenry/BCData",
-      "tag": "kr-14.7.0"
+      "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+      "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
+      "tag": "kr-15.6.1"
     },
     "tw": {
-      "asset_name": "bc-dataset-tw-14.7.0.zip",
-      "asset_sha256": "42414929060ddeba9b42a7290efbbced1959fffd88306576076b76ac43590faa",
+      "asset_name": "bc-dataset-tw-15.6.1.zip",
+      "asset_sha256": "0112aa0ca570a4da248a09883fc04271b2aeb4ce8b8e5226978753db7a65b81d",
       "asset_url": null,
-      "game_version": "14.7.0",
+      "game_version": "15.6.1",
       "published": false,
-      "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
-      "source_repo": "https://github.com/fieryhenry/BCData",
-      "tag": "tw-14.7.0"
+      "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+      "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
+      "tag": "tw-15.6.1"
     }
   },
   "schema_version": "1.3.3"

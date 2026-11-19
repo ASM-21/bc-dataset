@@ -1,11 +1,11 @@
 {
-  "game_version": "14.7.0", 
+  "game_version": "15.6.1", 
   "region": "kr", 
   "rows": [
     {
       "enemy_id": 0, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -27,7 +27,7 @@
     {
       "enemy_id": 1, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -49,7 +49,7 @@
     {
       "enemy_id": 2, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -71,7 +71,7 @@
     {
       "enemy_id": 3, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -93,7 +93,7 @@
     {
       "enemy_id": 4, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -115,7 +115,7 @@
     {
       "enemy_id": 5, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -137,7 +137,7 @@
     {
       "enemy_id": 6, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -159,7 +159,7 @@
     {
       "enemy_id": 7, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -181,7 +181,7 @@
     {
       "enemy_id": 8, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -203,7 +203,7 @@
     {
       "enemy_id": 9, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -225,7 +225,7 @@
     {
       "enemy_id": 10, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -247,7 +247,7 @@
     {
       "enemy_id": 11, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -269,7 +269,7 @@
     {
       "enemy_id": 12, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -291,7 +291,7 @@
     {
       "enemy_id": 13, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -313,7 +313,7 @@
     {
       "enemy_id": 14, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -335,7 +335,7 @@
     {
       "enemy_id": 15, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -357,7 +357,7 @@
     {
       "enemy_id": 16, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -379,7 +379,7 @@
     {
       "enemy_id": 17, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -401,7 +401,7 @@
     {
       "enemy_id": 18, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 
@@ -423,7 +423,7 @@
     {
       "enemy_id": 19, 
       "first_seen_version": "14.7.0", 
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "region": "kr", 
       "star_code": 0, 
       "trait_aku": false, 

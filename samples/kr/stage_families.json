@@ -1,128 +1,128 @@
 {
-  "game_version": "14.7.0", 
+  "game_version": "15.6.1", 
   "region": "kr", 
   "rows": [
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Continuation Stages", 
       "label_ja": "EXステージ", 
       "region": "kr", 
       "stage_family": "EX"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Catclaw Championships", 
       "label_ja": "にゃんこ道検定", 
       "region": "kr", 
       "stage_family": "G"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Underground Labyrinth", 
       "label_ja": "地底迷宮", 
       "region": "kr", 
       "stage_family": "L"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Gauntlets", 
       "label_ja": "強襲ステージ", 
       "region": "kr", 
       "stage_family": "RA"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Catamin Stages", 
       "label_ja": "ネコビタンステージ", 
       "region": "kr", 
       "stage_family": "RB"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Collaboration Stages", 
       "label_ja": "コラボステージ", 
       "region": "kr", 
       "stage_family": "RC"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Collaboration Gauntlets", 
       "label_ja": "コラボ強襲ステージ", 
       "region": "kr", 
       "stage_family": "RCA"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Enigma Stages", 
       "label_ja": "発掘ステージ", 
       "region": "kr", 
       "stage_family": "RH"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Challenge Battle", 
       "label_ja": "チャレンジバトル", 
       "region": "kr", 
       "stage_family": "RM"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Stories of Legend", 
       "label_ja": "レジェンドストーリー", 
       "region": "kr", 
       "stage_family": "RN"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Uncanny Legends", 
       "label_ja": "真レジェンドステージ", 
       "region": "kr", 
       "stage_family": "RNA"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Zero Legends", 
       "label_ja": "レジェンドストーリー0", 
       "region": "kr", 
       "stage_family": "RND"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Behemoth Culling Stages", 
       "label_ja": "超獣研究ステージ", 
       "region": "kr", 
       "stage_family": "RQ"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Ranking Dojo", 
       "label_ja": "ネコ道場ランキングイベント", 
       "region": "kr", 
       "stage_family": "RR"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Special Stages", 
       "label_ja": "イベントステージ", 
       "region": "kr", 
       "stage_family": "RS"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Otherworld Colosseum", 
       "label_ja": "異次元コロシアム", 
       "region": "kr", 
       "stage_family": "RSR"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Catclaw Dojo", 
       "label_ja": "ネコ道場", 
       "region": "kr", 
       "stage_family": "RT"
     }, 
     {
-      "game_version": "14.7.0", 
+      "game_version": "15.6.1", 
       "label_en": "Towers", 
       "label_ja": "にゃんこ塔", 
       "region": "kr", 

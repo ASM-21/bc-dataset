@@ -203,6 +203,87 @@ def test_select_requires_forgejo(tmp_path, capsys):
     assert code == 2
 
 
+def _latest(path: Path, repo: str, commit: str) -> Path:
+    regions = {r: {"source_commit": commit, "source_repo": repo, "game_version": "0.1.0"}
+               for r in ("en", "jp")}
+    path.write_text(json.dumps({"regions": regions}), encoding="utf-8")
+    return path
+
+
+def _upstream(tmp_path: Path, latest: Path, source: str = "forgejo") -> dict[str, str]:
+    out = tmp_path / "github_output"
+    out.unlink(missing_ok=True)
+    code = cli.main(["upstream", "--source", source, "--latest", str(latest),
+                     "--github-output", str(out)])
+    assert code == 0
+    return dict(line.split("=", 1) for line in out.read_text(encoding="utf-8").splitlines())
+
+
+def test_upstream_forgejo_unchanged_and_moved(forgejo_repo, tmp_path, monkeypatch, capsys):
+    # The scheduled build asks Forgejo, not the GitHub copy (D-68).
+    monkeypatch.setattr(fetch, "FORGEJO_REPO", forgejo_repo["url"])
+    same = _upstream(tmp_path, _latest(tmp_path / "a.json", forgejo_repo["url"],
+                                       forgejo_repo["head"]))
+    assert same == {"changed": "false", "head": forgejo_repo["head"]}
+    assert "forgejo HEAD" in capsys.readouterr().out
+    moved = _upstream(tmp_path, _latest(tmp_path / "b.json", forgejo_repo["url"],
+                                        forgejo_repo["first"]))
+    assert moved == {"changed": "true", "head": forgejo_repo["head"]}
+    assert _upstream(tmp_path, tmp_path / "missing.json")["changed"] == "true"
+
+
+def test_upstream_counts_a_latest_json_from_the_other_source_as_a_change(
+        forgejo_repo, tmp_path, monkeypatch):
+    # A LATEST.json built from Forgejo, checked against the GitHub copy, is a change (and the
+    # reverse), which is why the workflow must ask the source it fetches from.
+    monkeypatch.setattr(fetch, "FORGEJO_REPO", forgejo_repo["url"])
+    monkeypatch.setattr(fetch, "MIRROR_REPO", forgejo_repo["url"] + "-mirror")
+    shutil.copytree(Path(forgejo_repo["url"].removeprefix("file://")),
+                    Path(forgejo_repo["url"].removeprefix("file://") + "-mirror"),
+                    dirs_exist_ok=True)
+    latest = _latest(tmp_path / "a.json", forgejo_repo["url"], forgejo_repo["head"])
+    assert _upstream(tmp_path, latest, "forgejo")["changed"] == "false"
+    assert _upstream(tmp_path, latest, "github-mirror")["changed"] == "true"
+
+
+def test_upstream_forgejo_is_one_ls_remote_with_the_user_agent(monkeypatch, tmp_path):
+    calls = []
+
+    def fake_run(args, **kwargs):
+        calls.append((args, kwargs["env"]))
+        return subprocess.CompletedProcess(args, 0, f"{'a' * 40}\tHEAD\n", "")
+
+    monkeypatch.setattr(fetch.subprocess, "run", fake_run)
+    out = _upstream(tmp_path, tmp_path / "missing.json")
+    assert out["head"] == "a" * 40
+    assert len(calls) == 1
+    args, env = calls[0]
+    assert args == ["git", "ls-remote", fetch.FORGEJO_REPO, "HEAD"]
+    assert env["GIT_HTTP_USER_AGENT"] == fetch.USER_AGENT
+    assert env["GIT_NO_LAZY_FETCH"] == "1"
+
+
+@pytest.mark.parametrize("status", ["403", "429"])
+def test_upstream_forgejo_403_and_429_stop_with_exit_4(monkeypatch, tmp_path, capsys, status):
+    calls = []
+
+    def fake_run(args, **kwargs):
+        calls.append(args)
+        return subprocess.CompletedProcess(
+            args, 128, "", f"fatal: unable to access '{fetch.FORGEJO_REPO}/': The requested URL "
+                           f"returned error: {status}\n")
+
+    monkeypatch.setattr(fetch.subprocess, "run", fake_run)
+    out = tmp_path / "github_output"
+    code = cli.main(["upstream", "--source", "forgejo", "--latest", str(tmp_path / "x.json"),
+                     "--github-output", str(out)])
+    assert code == 4
+    err = capsys.readouterr().err
+    assert f"HTTP {status}" in err and "Traceback" not in err
+    assert len(calls) == 1
+    assert not out.exists()
+
+
 def test_build_one_folder_of_a_many_version_input(forgejo_repo, tmp_path):
     dest = tmp_path / "in"
     fetch.fetch_forgejo(dest, regions=["en"], selection="all", repo=forgejo_repo["url"])

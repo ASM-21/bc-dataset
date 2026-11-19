@@ -4,8 +4,9 @@ The committed state (data/state/<region>/fingerprints.csv) lists every published
 form count per unit can be checked without raw files. Two kinds of case are recorded (D-60):
 units the old rule over-counted from a name in the files (Coastal Explorer Kanna, Baozi Cat),
 and units whose extra form came after the dataset's version. Heracrist in en, kr and tw 14.7.0
-is `open`: the wiki dates its True Form to version 13.6, which is when the JP files gain it,
-while the en, kr and tw 14.7.0 files show no third form.
+and 15.6.1 is `open`: the wiki dates its True Form to version 13.6, which is when the JP files
+gain it, while the en, kr and tw files show no third form. Rows for a version the committed state
+does not hold are skipped; since D-68 the state holds en, kr and tw 15.6.1 and jp 15.7.2.
 """
 
 from __future__ import annotations

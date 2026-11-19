@@ -1,13 +1,21 @@
-# Builds the tables from the BCData GitHub copy, runs the sanity gates, packages
-# the release assets and commits LATEST.json, samples/ and data/state/ when they
-# changed. See docs/MAINTAINING.md ("This repo's pipelines").
+# Builds the tables from BCData on Forgejo (the live upstream; D-57, D-58, D-68),
+# runs the sanity gates, packages the release assets and commits LATEST.json,
+# samples/ and data/state/ when they changed. See docs/MAINTAINING.md ("This
+# repo's pipelines") and docs/LIVE_DATA.md.
+#
+# Forgejo is asked and fetched by git only: one `git ls-remote` to see whether it
+# moved, then (only if it did) one shallow, blobless fetch and a sparse checkout of
+# the parser's files in the newest version folder per region. An HTTP 403 or 429
+# stops the run with exit code 4 and nothing is retried. Do not point this at the
+# GitHub copy: it stopped at 14.7.0, so it would see LATEST.json's Forgejo commit as
+# a change, build 14.7.0 again and fail the version gate.
 #
 # Fail closed: if any gate fails, nothing is committed or published, and one
 # issue per failure key is opened or updated (tools/gh_issue.py).
 #
 # Publishing GitHub Releases is OFF. It runs only when the repository variable
 # BC_DATASET_PUBLISH is "true" (decision D-3: Andrew turns it on after telling
-# fieryhenry). The live Forgejo upstream is not read here yet (D-58, docs/LIVE_DATA.md).
+# fieryhenry). It is still off after the move to Forgejo (D-68).
 name: build
 
 on:
@@ -17,11 +25,11 @@ on:
   workflow_dispatch:
     inputs:
       commit:
-        description: "BCData GitHub copy commit to build (HEAD = newest)"
+        description: "BCData commit on Forgejo to build: HEAD (newest) or a full 40-character commit id"
         required: false
         default: "HEAD"
       force:
-        description: "Build even if the mirror has not moved"
+        description: "Build even if Forgejo has not moved"
         type: boolean
         default: false
       fixtures:
@@ -82,21 +90,24 @@ jobs:
           version: "0.11.32"
           python-version: "3.12"
 
-      - name: Has the mirror moved?
+      - name: Has BCData on Forgejo moved? (one git ls-remote)
         id: upstream
-        run: uv run --frozen python -m bc_dataset upstream --github-output "$GITHUB_OUTPUT"
+        run: uv run --frozen python -m bc_dataset upstream --source forgejo --github-output "$GITHUB_OUTPUT"
 
-      - name: Fetch the mirror (one sparse clone)
+      - name: Fetch the newest version per region from Forgejo (one shallow, blobless git fetch)
         id: fetch
         if: steps.upstream.outputs.changed == 'true' || inputs.force
+        env:
+          COMMIT_INPUT: ${{ inputs.commit }}
+          FORGEJO_HEAD: ${{ steps.upstream.outputs.head }}
         run: |
-          commit="${{ inputs.commit }}"
-          if [ -z "$commit" ] || [ "$commit" = "HEAD" ]; then commit="${{ steps.upstream.outputs.head }}"; fi
-          uv run --frozen python -m bc_dataset fetch --source github-mirror --dest .cache/bcdata --commit "$commit"
+          commit="$COMMIT_INPUT"
+          if [ -z "$commit" ] || [ "$commit" = "HEAD" ]; then commit="$FORGEJO_HEAD"; fi
+          uv run --frozen python -m bc_dataset fetch --source forgejo --select newest --dest .cache/forgejo --commit "$commit"
 
       - name: Build
         if: steps.fetch.outcome == 'success'
-        run: uv run --frozen python -m bc_dataset build --input .cache/bcdata --out build/tables --state data/state
+        run: uv run --frozen python -m bc_dataset build --input .cache/forgejo --out build/tables --state data/state
 
       - name: Validate (sanity gates)
         id: validate
@@ -131,6 +142,8 @@ jobs:
 
       - name: Commit only if something changed
         if: steps.validate.outcome == 'success'
+        env:
+          FORGEJO_HEAD: ${{ steps.upstream.outputs.head }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -138,7 +151,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "no output changed; nothing to commit"
           else
-            git commit -m "Update tables from BCData mirror ${{ steps.upstream.outputs.head }}"
+            git commit -m "Update tables from BCData on Forgejo ${FORGEJO_HEAD}"
             git push origin "HEAD:${GITHUB_REF}"
           fi
 

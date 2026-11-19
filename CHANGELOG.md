@@ -23,6 +23,13 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- The repo moves to the live data (D-68): samples/, data/state/, LATEST.json
+  and the battlecatsinfo check files come from the final live build (BCData on
+  Forgejo at 8644713: en, kr and tw 15.6.1, jp 15.7.2; still unpublished), and
+  every claim in README and docs follows it. The scheduled build workflow asks
+  Forgejo (`bc-dataset upstream --source forgejo`, new option) and fetches the
+  newest version per region from it. registry/checks/wiki_form_counts.csv
+  gains the live versions; Heracrist stays open.
 - `units.form_count` comes from nyankoPictureBookData.csv (D-60): units whose
   only third-form evidence was a name (en 714, jp 202, kr 635 and 648, tw 77
   and 622) and three unnamed units now list fewer forms.
