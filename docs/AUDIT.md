@@ -203,6 +203,8 @@ Made after this audit, on battlecatsinfo's answer and Andrew's rule of 2026-10-3
 | 2691081 | Wiki enemy numbering reworded; D-55 confirmed by Andrew. Not audited |
 | 0e28022 | D-63, D-64: Map_option.csv read by its header row (layouts of 14.7.0 to 15.7.2); `build --folder`. Not audited |
 | 1fb7962 | D-65: wiki results folded in; settles audit 2's "Needs a browser or a human" item 1 (the 13 Labyrinth stages are real). Not audited |
+| 9d8aafd | D-66, D-67: the stat file's rows bound the form count (`forms_beyond_stat_file`, state schema 1.3.0); placeholders compared by listed forms (jp 15.7.2 unit 740); every item of the live battlecatsinfo comparison below 100% explained; RND's map link; the live check files committed. Not audited |
+| 9206346 | D-68: the repo moves to the live data. The final build job's repo.patch (run 43124596021 at 9d8aafd; Forgejo 8644713) applied unchanged: LATEST.json (en, kr and tw 15.6.1, jp 15.7.2; published: false), samples/, data/state/, the two battlecatsinfo check files. Claims and docs follow; wiki form count rows for the live versions (Heracrist stays open); the scheduled build asks and fetches from Forgejo (`upstream --source forgejo`, new). Redone on 2026-11-19 after a workspace reset (first made 2026-11-15). Not audited |
 
 # Audit 2: increment
 

@@ -1,5 +1,49 @@
 Status: STAGE 3 COMPLETE
 
+## Live-data increment done; ready for a delta audit
+
+- Done (D-68, commit 9206346): the repo's samples, state, LATEST.json, battlecatsinfo check files and claims are the final live build (bc-suite-wip run 43124596021 at 9d8aafd; BCData on Forgejo at 8644713: en, kr and tw 15.6.1, jp 15.7.2), whose repo.patch was applied unchanged; its four zips are the ones handed to the sibling tools, and LATEST.json holds their hashes with published: false. The every-version check on the same commit built and validated all 55 folders (run 43124610164). The scheduled build asks and fetches from Forgejo (`upstream --source forgejo`, then `fetch --source forgejo --select newest`); publishing stays off.
+- The D-68 commit was first made on 2026-11-15, lost when the workspace was reset (the repo was restored from its backup at 9d8aafd), and redone on 2026-11-19 from the same run outputs, each fact checked again.
+- `make verify` and `make ship-check` pass from a fresh clone of 9206346 (2026-11-19).
+- Not audited. The last audit (audit 3) audited eb96afa and committed its fixes and report up to 5b30c99. Every commit after that is unaudited: the live-data increment (a8bc79d..HEAD) and, before it, the post-audit commits of D-53 to D-56 (5b30c99..a8bc79d).
+
+Commits since the last audit (5b30c99):
+
+| Commit | Change | Decisions |
+|---|---|---|
+| 674a086 | battlecatsinfo counts as a consistency check, not a second source | D-53 |
+| b584f08 | AUDIT.md post-audit rows for audit 3; progress note | none (docs) |
+| f4ff6ec | Wiki sample of 2026-11-06 recorded; `wiki_sample` counts as a second source with the asterisk | D-54 to D-56 |
+| a8bc79d | AUDIT.md: post-audit row names the wiki sample commit | none (docs) |
+| 1d3b593 | `fetch --source forgejo` by git, and `survey` | D-58, D-59 |
+| 62d9142 | Form count from nyankoPictureBookData.csv; wiki form count cases | D-60 |
+| cc246fe | Placeholder unit files left out; step 9 done, step 15 partly | D-61, D-62 |
+| 7be7040 | BCData credit and licence evidence; docs/LIVE_DATA.md with the Actions commands | D-57 |
+| 2691081 | Wiki enemy numbering reworded; D-55 confirmed by Andrew | D-55 |
+| 0e28022 | Map_option.csv read by its header row; `build --folder` | D-63, D-64 |
+| 1fb7962 | Wiki results of 2026-11-09 and 2026-11-11 folded in | D-65 |
+| 77cdf99 | AUDIT.md: post-audit rows for the live-data increment | none (docs) |
+| 9d8aafd | Form count bounded by the stat file's rows; placeholders by listed forms; RND link; live comparison explained | D-66, D-67 |
+| 9206346 | The repo moves to the live data; the scheduled build reads Forgejo | D-68 |
+| the commit adding this section | This section; AUDIT.md post-audit rows for 9d8aafd and 9206346 | none (docs) |
+
+Where to look first:
+- src/bc_dataset/fetch.py (Forgejo by git only: one shallow, blobless fetch, a sparse checkout of the parser's files, 403 or 429 stops with exit code 4) and the `upstream` command in src/bc_dataset/cli.py.
+- src/bc_dataset/survey.py (no values in its output, D-59).
+- `rawio.map_option` (Map_option.csv read by its header row, D-63).
+- `build.form_count` (picture book count, bounded by the stat file's rows, D-60, D-66).
+- `build.is_placeholder` (D-61, refined in D-66).
+- D-67, the explanation of every item of the battlecatsinfo comparison below 100%; check it against registry/checks/battlecatsinfo_crosscheck.yml and battlecatsinfo_stage_crosscheck.yml.
+- docs/LIVE_DATA.md (the Actions jobs whose outputs the repo now holds).
+
+Open:
+- D-61 (placeholder units left out): a decision for Andrew; he has not answered.
+- Heracrist (471), OQ-5: 2 forms in en, kr and tw 15.6.1, 3 in jp 15.7.2.
+- OQ-32: stage family RPR (new in 15.6.0) is not published.
+- OQ-33: unit file cells 117 and 118 (from 15.6.0) are UNKNOWN and not published.
+
+Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md (this section), docs/DECISIONS.md D-53 to D-68 and docs/LIVE_DATA.md. Run a Stage 3 delta audit of 5b30c99..HEAD, with weight on the live-data increment a8bc79d..HEAD (D-57 to D-68)."
+
 ## L2, after the live build (2026-11-12)
 
 - Live build (run 43120088043) passed every gate in all four regions; every-version check (run 43120101880) built 45 of 55 folders. Fixed: the stat file's rows bound the form count, with the gap recorded (D-66), which makes the 10 failing folders buildable; placeholders compared by listed forms (jp 15.7.2 unit 740, D-66); RND's map link holds on the live data (D-67). Every non-100% item of the battlecatsinfo comparison is explained in D-67.
