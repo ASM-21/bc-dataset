@@ -46,7 +46,7 @@ Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md (this section), d
 
 ## L2, after the live build (2026-11-12)
 
-- Live build (run 43120088043) passed every gate in all four regions; every-version check (run 43120101880) built 45 of 55 folders. Fixed: the stat file's rows bound the form count, with the gap recorded (D-66), which makes the 10 failing folders buildable; placeholders compared by listed forms (jp 15.7.2 unit 740, D-66); RND's map link holds on the live data (D-67). Every non-100% item of the battlecatsinfo comparison is explained in D-67.
+- Live build (run 43120088043) passed every gate in all four regions; every-version check (run 43120101880) built 45 of 55 folders. Fixed: the stat file's rows bound the form count, with the gap recorded (D-66), which makes the 10 failing folders buildable; placeholders compared by listed forms (jp 15.7.2 unit 740, D-66); RND's map link holds on the live data (D-67). D-67 explains the items of the battlecatsinfo comparison below 100%, except three stage items that audit 4 added to it (A4-m3).
 - The live check files are committed. The repo's tables, samples, state and claims move to the live data with the final build job's patch (docs/LIVE_DATA.md job 4); until then samples/ and data/state/ still hold the 14.7.0 build.
 - Next: the orchestrator runs job 4 (and job 3 again, to confirm all 55 folders build); apply repo.patch, `make claims`, update the README scope caveat and data version text, commit.
 
