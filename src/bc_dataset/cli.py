@@ -310,9 +310,7 @@ def _dispatch(args: argparse.Namespace, registry) -> int:
                "battlecatsinfo_commit": crosscheck.BCI_COMMIT,
                "battlecatsinfo_versions": "JP 15.7.1 and TW 15.5 (data/config.json)",
                "source_commits": sorted({_commit(d) for d in args.out.iterdir() if d.is_dir()}),
-               "caveat": ("battlecatsinfo is built from newer game versions than the BCData GitHub "
-                          "copy, so mismatches can be balance changes. Its extractor is not "
-                          "public."),
+               "caveat": crosscheck.CAVEAT,
                "results": results}
         text = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=100)
         if args.write_stages:

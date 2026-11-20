@@ -72,7 +72,7 @@ def write_region(out_root: Path, registry: Registry, region: str, version: str,
         "source": asdict(source),
         "notice": NON_AFFILIATION,
         "credits": "Raw data: BCData by fieryhenry. Column meanings: Battle Cats Ultimate and "
-                   "the nyanko crate. Value cross-check: battlecatsinfo.",
+                   "the nyanko crate. Consistency check (not a second source): battlecatsinfo.",
     }
     writers.write_text_if_changed(out / "PROVENANCE.json", writers.json_text(provenance))
     return out

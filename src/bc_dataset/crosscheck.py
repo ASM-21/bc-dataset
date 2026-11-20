@@ -8,8 +8,9 @@ its formulas were referenced from Battle Cats Ultimate (decision D-53), so it
 does not raise any label in registry/columns.yml.
 
 Its tables are built from JP 15.7.1 and TW 15.5 (data/config.json at the pinned
-commit), while the BCData GitHub copy holds JP 15.0.0 and EN/KR/TW 14.7.0, so
-some disagreement is expected from balance changes between versions.
+commit). The build compared can be newer or older than that (the live build is
+JP 15.7.2 and EN, KR and TW 15.6.1), so some disagreement is expected from
+version and regional differences; docs/DECISIONS.md D-67 lists them.
 
 Run by a maintainer with a local checkout; not part of `make verify`.
 """
@@ -26,6 +27,10 @@ from .registry import Registry
 from .validate import load_build
 
 BCI_COMMIT = "4baf8c1b468230a14f9350d646f60d888e3fe75d"
+# Written into both check files (registry/checks/battlecatsinfo_*crosscheck.yml).
+CAVEAT = ("battlecatsinfo's tables are built from JP 15.7.1 and TW 15.5 (battlecatsinfo_versions), "
+          "which can be newer or older than the build compared here, so mismatches can be version "
+          "or regional differences. Its extractor is not public.")
 UNIT_STATS = {"hp": "health_point", "knockbacks": "knockbacks", "speed": "speed",
               "attack_1_damage": "attack_power_1", "attack_2_damage": "attack_power_2",
               "attack_3_damage": "attack_power_3",

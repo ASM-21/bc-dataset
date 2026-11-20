@@ -5,8 +5,9 @@ battlecatsinfo_commit: 4baf8c1b468230a14f9350d646f60d888e3fe75d
 battlecatsinfo_versions: JP 15.7.1 and TW 15.5 (data/config.json)
 source_commits:
 - 8644713249966c10a880e056c2f3e58fe21cd4a3
-caveat: battlecatsinfo is built from newer game versions than the BCData GitHub copy, so mismatches can
-  be balance changes. Its extractor is not public.
+caveat: battlecatsinfo's tables are built from JP 15.7.1 and TW 15.5 (battlecatsinfo_versions), which
+  can be newer or older than the build compared here, so mismatches can be version or regional differences.
+  Its extractor is not public.
 results:
 - region: en
   game_version: 15.6.1

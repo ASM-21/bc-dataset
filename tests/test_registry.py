@@ -183,3 +183,20 @@ def test_battlecatsinfo_is_a_consistency_check_only(tmp_path, reg):
     load, path = _registry_copy(tmp_path, promote)
     with pytest.raises(RegistryError, match="allow only single-source"):
         load(path)
+
+
+def test_check_files_and_provenance_call_battlecatsinfo_a_consistency_check(fixture_build):
+    """Audit 4, A4-m2: D-53 made battlecatsinfo a consistency check; the release metadata and
+    the check files' caveat (written for the GitHub copy's 14.7.0) had not followed."""
+    import json
+
+    from bc_dataset import crosscheck
+    for name in ("battlecatsinfo_crosscheck.yml", "battlecatsinfo_stage_crosscheck.yml"):
+        doc = yaml.safe_load((ROOT / "registry" / "checks" / name).read_text(encoding="utf-8"))
+        assert doc["caveat"] == crosscheck.CAVEAT
+        assert "GitHub copy" not in doc["caveat"]
+    provenance = sorted(fixture_build.glob("*/PROVENANCE.json"))
+    assert provenance
+    for path in provenance:
+        credits = json.loads(path.read_text(encoding="utf-8"))["credits"]
+        assert "cross-check" not in credits and "Consistency check" in credits
