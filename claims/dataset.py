@@ -6,6 +6,7 @@ data/state/, LATEST.json, registry/columns.yml or registry/checks/.
 
 from __future__ import annotations
 
+import csv
 import json
 from collections import Counter
 from collections.abc import Callable
@@ -113,7 +114,31 @@ def regional_difference_count() -> str:
     return str(len(data["differences"]))
 
 
+def _one(values: set[str], what: str) -> str:
+    if len(values) != 1:
+        raise ValueError(f"the regions disagree on the {what}: {sorted(values)}")
+    return next(iter(values))
+
+
+def source_commit() -> str:
+    """The upstream commit of the current build, shortened to 7 characters (audit 4, A4-m1)."""
+    commits = {r["source_commit"] for r in _latest()["regions"].values()}
+    return _one(commits, "source commit")[:7]
+
+
+def retrieved_date() -> str:
+    """The day (UTC) the current build's files were fetched, from samples/<region>/_versions.csv."""
+    days = set()
+    for region in REGIONS:
+        path = ROOT / "samples" / region / "_versions.csv"
+        with path.open(encoding="utf-8", newline="") as fh:
+            days.update(row["retrieved_utc"][:10] for row in csv.DictReader(fh))
+    return _one(days, "retrieval day")
+
+
 CLAIMS: dict[str, Callable[[], str]] = {
+    "source-commit": source_commit,
+    "retrieved-date": retrieved_date,
     "formcount-agree-en": agree("en", "units", "form_count"),
     "column-count": column_count,
     "ability-count": ability_count,
