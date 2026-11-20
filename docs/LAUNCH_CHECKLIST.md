@@ -4,7 +4,7 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 
 ## Repo settings
 
-- Description (under 160 characters): `Clean, documented Battle Cats data tables (units, enemies, names) as CSV, Parquet and JSON for EN, JP, KR and TW. Every column explained and sourced.`
+- Description (under 160 characters, the spec's wording): `Clean, documented Battle Cats data tables (units, enemies, stages) as CSV, Parquet and JSON for EN, JP, KR and TW. Every column explained and sourced.`
 - Topics: `battle-cats`, `the-battle-cats`, `nyanko-daisensou`, `ponos`, `dataset`, `csv`, `parquet`, `game-data`, `data-dictionary`.
 - Social preview: upload `.github/social-preview.png` (Settings, General, Social preview).
 - Labels: `wrong-value`, `column-meaning` and `pipeline-failure` (issue forms and workflows use them; GitHub does not create missing labels).
@@ -13,10 +13,10 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 
 ## Before announcing
 
-- Tell fieryhenry (BCData) about the dataset and ask how it may fetch from the Forgejo copy, if at all (D-2, D-3, docs/HUMAN_VERIFICATION.md step 11). Only then publish releases.
-- Tell the battlecatsinfo maintainers that their tables are used as a value cross-check and are credited (D-10).
+- fieryhenry (BCData): done. He agreed on 2026-11-09 to automated fetches from his Forgejo and to published derived tables with credit (D-57). Before announcing, send him the links to the first releases, as the optional thank-you message promised.
+- battlecatsinfo: done. Its main developer answered on issue 50 (D-53); their tables are used as a consistency check, not a second source, and are credited as battlecatsinfo (中文網). The issue can be closed with a short thank-you.
 - Optionally tell the Battle Cats Ultimate and Battle-Cats-Complete (nyanko) maintainers that their parsers are cited line by line.
-- Make sure at least steps 1 and 2 of docs/HUMAN_VERIFICATION.md are recorded, so some columns are `confirmed`.
+- Steps 1 and 2 of docs/HUMAN_VERIFICATION.md are recorded (2026-11-06), but they make columns `cross-checked*`, not `confirmed`: `confirmed` also needs a second source whose independence from BCU is shown, which none has yet (D-54). Say so in the announcement rather than implying confirmed values.
 
 ## Where to announce
 
@@ -28,6 +28,6 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 
 > bc-dataset: Battle Cats data tables for spreadsheets and code
 >
-> I made a free, open dataset of Battle Cats unit, form, ability and enemy stats as CSV, Parquet and JSON, for EN, JP, KR and TW. Every column has a plain-language meaning, its sources and a verification status, and IDs are documented. It is built from fieryhenry's BCData, with column meanings checked against Battle Cats Ultimate and nyanko, and values compared with battlecatsinfo. No images or descriptions, names and numbers only. Some values still need wiki checks, and there is a short list of steps if you would like to help. Feedback and "this value is wrong" reports are very welcome.
+> I made an open dataset of Battle Cats unit, enemy and stage tables as CSV, Parquet and JSON, for EN, JP, KR and TW. Every column has a plain-language meaning, its sources and a verification status, and IDs are documented. Game data sourced from BCData, hosted by fieryhenry; column meanings come from Battle Cats Ultimate, and values are compared with battlecatsinfo as a consistency check. No images or descriptions, names and numbers only. Some values still need wiki checks, and there is a short list of steps if you would like to help. Feedback and "this value is wrong" reports are very welcome.
 >
 > Unofficial fan project, not affiliated with PONOS.

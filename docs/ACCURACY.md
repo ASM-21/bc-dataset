@@ -84,7 +84,7 @@ Every column group with a consistency check agrees on almost every row. The comp
 - **stage_restrictions**: every Stage_option.csv rule of a linked family's map, once per stage it applies to. In EN, <!-- claim:optionrules-en-rules_linked -->306<!-- /claim --> of <!-- claim:optionrules-en-rules -->579<!-- /claim --> rules are published this way; the other <!-- claim:optionrules-en-not_linked -->273<!-- /claim --> belong to main-chapter collections, which `stages` does not hold (per collection in `data/state/<region>/summary.json`, `stage_option_rules`).
 - **unit_groups, unit_group_members**: every Charagroup.csv group of type allow or deny. Groups of another type are left out (OQ-29); the build fails if a published rule names one.
 - **enemy_abilities**: only the abilities in the registry's `enemy_abilities` list.
-- **stages, stage_spawns**: one `stages` row per stage file of the 18 published families, and one `stage_spawns` row per spawn line up to the file's first empty slot. Main chapter stages and the DM family are not included (docs/ID_SCHEME.md, "Stages").
+- **stages, stage_spawns**: one `stages` row per stage file of the 18 published families, and one `stage_spawns` row per spawn line up to the file's first empty slot. Main chapter stages, the DM family and the RPR family (new in 15.6.0, OQ-32) are not included (docs/ID_SCHEME.md, "Stages").
 
 ## Unverified items
 

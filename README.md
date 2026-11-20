@@ -6,7 +6,7 @@ Unofficial fan project for The Battle Cats (にゃんこ大戦争).
 
 > Warning: this tool never asks for, stores or sends transfer codes, confirmation codes or any account data. Never paste them anywhere.
 
-<!-- caveat:stale-mirror -->**Scope today.** The tables are built from the live upstream, BCData on Forgejo, at commit <!-- claim:source-commit -->8644713<!-- /claim --> (fetched on <!-- claim:retrieved-date -->2026-11-12<!-- /claim -->): EN, KR and TW are game version <!-- claim:version-en -->15.6.1<!-- /claim -->, JP is <!-- claim:version-jp -->15.7.2<!-- /claim -->. Its maintainer agreed on 2026-11-09 to automated fetches (docs/DECISIONS.md D-57). That build passed every gate, and the scheduled build now asks Forgejo twice a day whether it has moved; a newer game version reaches these tables only after BCData has it and a new build passes every gate (D-68, docs/LIVE_DATA.md). The recorded wiki sample was compared with the earlier EN 14.7.0 tables and has not been repeated on these versions (D-54). Stages cover the map-based stage families only, not the main chapters; stage restrictions and star levels cover the <!-- claim:links-jp-count -->10<!-- /claim --> families whose link to the game's map numbers is known (docs/ID_SCHEME.md). Releases are built but not yet published (D-3), so for now the data you can open is the 20-row samples in `samples/`.
+<!-- caveat:stale-mirror -->**Scope today.** The tables are built from the live upstream, BCData on Forgejo, at commit <!-- claim:source-commit -->8644713<!-- /claim --> (fetched on <!-- claim:retrieved-date -->2026-11-12<!-- /claim -->): EN, KR and TW are game version <!-- claim:version-en -->15.6.1<!-- /claim -->, JP is <!-- claim:version-jp -->15.7.2<!-- /claim -->. Its maintainer agreed on 2026-11-09 to automated fetches (docs/DECISIONS.md D-57). That build passed every gate, and the scheduled build now asks Forgejo twice a day whether it has moved; a newer game version reaches these tables only after BCData has it and a new build passes every gate (D-68, docs/LIVE_DATA.md). The recorded wiki sample was compared with the earlier EN 14.7.0 tables and has not been repeated on these versions (D-54). Stages cover the map-based stage families only, not the main chapters, and not yet the RPR family that appeared in 15.6.0 (OQ-32); stage restrictions and star levels cover the <!-- claim:links-jp-count -->10<!-- /claim --> families whose link to the game's map numbers is known (docs/ID_SCHEME.md). Releases are built but not yet published (D-3), so for now the data you can open is the 20-row samples in `samples/`.
 
 ## Use it in 30 seconds
 
@@ -134,7 +134,7 @@ en-0.1.0: bc-dataset-en-0.1.0.zip ok
 jp-0.1.1: bc-dataset-jp-0.1.1.zip ok
 ```
 
-That builds, validates and packages the SYNTHETIC fixture (made-up data that tests the plumbing). The real pipeline is `bc-dataset fetch`, `build`, `validate`, `release`; see docs/MAINTAINING.md. Exit codes: 0 ok, 1 a validation gate failed, 2 a setup or input problem, 3 the source is disabled.
+That builds, validates and packages the SYNTHETIC fixture (made-up data that tests the plumbing). The real pipeline is `bc-dataset fetch`, `build`, `validate`, `release`; see docs/MAINTAINING.md. Exit codes: 0 ok, 1 a validation gate failed, 2 a setup or input problem, 3 the source is disabled, 4 the upstream answered HTTP 403 or 429 (the run stopped without retrying; wait before the next one).
 
 ## Data dictionary
 
