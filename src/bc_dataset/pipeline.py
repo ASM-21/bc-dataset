@@ -55,8 +55,9 @@ def build_all(input_dir: Path, out_root: Path, registry: Registry, state_dir: Pa
             source_name=manifest["source_name"], source_repo=manifest["source_repo"],
             source_commit=manifest["source_commit"], source_folder=folder_name,
             retrieved_utc=manifest["retrieved_utc"])
+        cells = build.header_cells(folder.path, registry)
         region_dir = output.write_region(out_root, registry, folder.region, folder.game_version,
-                                         tables, source)
+                                         tables, source, cells)
         _rows, coverage = build.stage_restriction_rows(folder.path / "DataLocal", registry,
                                                        tables["stages"])
         writers.write_text_if_changed(region_dir / COVERAGE_FILE, writers.json_text(coverage))

@@ -1,4 +1,4 @@
-schema_version: 1.3.0
+schema_version: 1.4.0
 sources:
   bcu:
     name: Battle Cats Ultimate, BCU_java_util_common
@@ -3803,6 +3803,12 @@ columns:
   name: star_count
   raw_file: DataLocal/Map_option.csv
   raw_index: 1
+  raw_header: 星解放
+  raw_index_by_layout:
+    '17': 1
+    '18': 1
+    '19': 1
+    '20': 1
   transform: raw
   dtype: integer
   unit: none
@@ -3834,11 +3840,17 @@ columns:
   verification: single-source
   independence_unproven: false
   notes: battlecatsinfo leaves its stars field empty for a map with one star level at 100% and reads an
-    empty field as [1] (js/stage.js line 139). D-45. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x); the build reads the cell by its header name (星解放, 星k倍率), which is one cell later from 15.1 on, where 裏星解放 sits at cell 2 (D-63).
+    empty field as [1] (js/stage.js line 139). D-45. raw_index is cell 1 in every known layout (raw_index_by_layout). The build reads the cell by raw_header, and each build's _columns gives the cell of the layout it read (D-63, D-69).
 - table: stage_maps
   name: star_1_magnification_pct
   raw_file: DataLocal/Map_option.csv
   raw_index: 2
+  raw_header: 星1倍率
+  raw_index_by_layout:
+    '17': 2
+    '18': 3
+    '19': 3
+    '20': 3
   transform: derived
   dtype: integer
   unit: percent
@@ -3883,11 +3895,17 @@ columns:
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
-    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x); the build reads the cell by its header name (星解放, 星k倍率), which is one cell later from 15.1 on, where 裏星解放 sits at cell 2 (D-63).
+    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x), the registry's reference layout; raw_index_by_layout gives the cell in each known layout, one later from 15.1.0 on, where 裏星解放 sits at cell 2. The build reads the cell by raw_header, and each build's _columns gives the cell of the layout it read (D-63, D-69).
 - table: stage_maps
   name: star_2_magnification_pct
   raw_file: DataLocal/Map_option.csv
   raw_index: 3
+  raw_header: 星2倍率
+  raw_index_by_layout:
+    '17': 3
+    '18': 4
+    '19': 4
+    '20': 4
   transform: derived
   dtype: integer
   unit: percent
@@ -3932,11 +3950,17 @@ columns:
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
-    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x); the build reads the cell by its header name (星解放, 星k倍率), which is one cell later from 15.1 on, where 裏星解放 sits at cell 2 (D-63).
+    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x), the registry's reference layout; raw_index_by_layout gives the cell in each known layout, one later from 15.1.0 on, where 裏星解放 sits at cell 2. The build reads the cell by raw_header, and each build's _columns gives the cell of the layout it read (D-63, D-69).
 - table: stage_maps
   name: star_3_magnification_pct
   raw_file: DataLocal/Map_option.csv
   raw_index: 4
+  raw_header: 星3倍率
+  raw_index_by_layout:
+    '17': 4
+    '18': 5
+    '19': 5
+    '20': 5
   transform: derived
   dtype: integer
   unit: percent
@@ -3981,11 +4005,17 @@ columns:
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
-    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x); the build reads the cell by its header name (星解放, 星k倍率), which is one cell later from 15.1 on, where 裏星解放 sits at cell 2 (D-63).
+    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x), the registry's reference layout; raw_index_by_layout gives the cell in each known layout, one later from 15.1.0 on, where 裏星解放 sits at cell 2. The build reads the cell by raw_header, and each build's _columns gives the cell of the layout it read (D-63, D-69).
 - table: stage_maps
   name: star_4_magnification_pct
   raw_file: DataLocal/Map_option.csv
   raw_index: 5
+  raw_header: 星4倍率
+  raw_index_by_layout:
+    '17': 5
+    '18': 6
+    '19': 6
+    '20': 6
   transform: derived
   dtype: integer
   unit: percent
@@ -4030,7 +4060,7 @@ columns:
   notes: BCU at 8920447e reads this list one cell later, for a newer file layout (BCU commit b0eeed9,
     2026-01-13); the files at ce139aac have the older layout, which BCU read at c84cc611 (D-45). The two
     sources differ on enemy-base lines and castle hit points (OQ-28), so only spawn lines are described
-    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x); the build reads the cell by its header name (星解放, 星k倍率), which is one cell later from 15.1 on, where 裏星解放 sits at cell 2 (D-63).
+    here. raw_index is the cell in the 17-cell layout (game versions up to 15.0.x), the registry's reference layout; raw_index_by_layout gives the cell in each known layout, one later from 15.1.0 on, where 裏星解放 sits at cell 2. The build reads the cell by raw_header, and each build's _columns gives the cell of the layout it read (D-63, D-69).
 - table: stage_restrictions
   name: region
   raw_file: null
@@ -4136,6 +4166,7 @@ columns:
   name: star_level
   raw_file: DataLocal/Stage_option.csv
   raw_index: 1
+  raw_header: 対応★
   transform: star_level
   dtype: integer
   unit: none
@@ -4172,6 +4203,7 @@ columns:
   name: applies_to_whole_map
   raw_file: DataLocal/Stage_option.csv
   raw_index: 2
+  raw_header: stageID
   transform: derived
   dtype: boolean
   unit: none
@@ -4205,6 +4237,7 @@ columns:
   name: rarity_mask
   raw_file: DataLocal/Stage_option.csv
   raw_index: 3
+  raw_header: レア度制限
   transform: zero_null
   dtype: integer
   unit: none
@@ -4238,6 +4271,7 @@ columns:
   name: deploy_limit
   raw_file: DataLocal/Stage_option.csv
   raw_index: 4
+  raw_header: 出撃制限数
   transform: zero_null
   dtype: integer
   unit: none
@@ -4274,6 +4308,7 @@ columns:
   name: first_row_only
   raw_file: DataLocal/Stage_option.csv
   raw_index: 5
+  raw_header: スロット編成数制限
   transform: flag
   dtype: boolean
   unit: none
@@ -4306,6 +4341,7 @@ columns:
   name: cost_min
   raw_file: DataLocal/Stage_option.csv
   raw_index: 6
+  raw_header: 生産コスト制限条件下限
   transform: zero_null
   dtype: integer
   unit: cost
@@ -4340,6 +4376,7 @@ columns:
   name: cost_max
   raw_file: DataLocal/Stage_option.csv
   raw_index: 7
+  raw_header: 上限
   transform: zero_null
   dtype: integer
   unit: cost
@@ -4373,6 +4410,7 @@ columns:
   name: unit_group_id
   raw_file: DataLocal/Stage_option.csv
   raw_index: 8
+  raw_header: groupID
   transform: zero_null
   dtype: integer
   unit: none
@@ -4437,6 +4475,7 @@ columns:
   name: unit_group_id
   raw_file: DataLocal/Charagroup.csv
   raw_index: 0
+  raw_header: group_id
   transform: raw
   dtype: integer
   unit: none
@@ -4463,6 +4502,7 @@ columns:
   name: list_type
   raw_file: DataLocal/Charagroup.csv
   raw_index: 2
+  raw_header: group_type
   transform: derived
   dtype: string
   unit: none
@@ -4531,6 +4571,7 @@ columns:
   name: unit_group_id
   raw_file: DataLocal/Charagroup.csv
   raw_index: 0
+  raw_header: group_id
   transform: raw
   dtype: integer
   unit: none
@@ -4557,6 +4598,7 @@ columns:
   name: unit_id
   raw_file: DataLocal/Charagroup.csv
   raw_index: 3
+  raw_header: chara_id
   transform: derived
   dtype: integer
   unit: none
@@ -7471,6 +7513,9 @@ not_published:
     16 (reset type, display order, wait time, difficulty mask, map name and others in the file's
     header) are not published in this increment; BCU at 8920447e reads them one cell later for a
     newer layout (D-45), so their index meaning for these files rests on BCU's older reading only.
+    The indices are cells of the 17-cell layout (up to 15.0.x). From 15.1.0 on 裏星解放 sits at
+    cell 2 and these cells are one later; 生産額倍率 (15.1.0, replacing the second XP2倍広告),
+    統率力フラグ (15.3.0) and ステージ全表示設定 (15.6.0) are not published either (D-63, D-69).
 - raw_file: DataLocal/Charagroup.csv
   raw_indices:
   - 1

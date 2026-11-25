@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from .registry import Registry
 
-SCHEMA_VERSION = "1.3.3"
+SCHEMA_VERSION = "1.4.0"
 
 
 @dataclass(frozen=True)
@@ -105,7 +105,14 @@ COLUMNS_TABLE = (
     ("name", "string", None, "Column name in that table.", "hp"),
     ("raw_file", "string", None, "Raw file the column is read from; empty for derived columns.",
      "DataLocal/unitNNN.csv"),
-    ("raw_index", "integer", None, "0-based index in a raw row; empty for derived columns.", 0),
+    ("raw_index", "integer", None,
+     "0-based index in a raw row of the file this build read; empty for derived columns. For a "
+     "column with raw_header it is that name's cell in this build's own file (Map_option.csv's "
+     "star cells are one cell later from game version 15.1.0 on).", 0),
+    ("raw_header", "string", None,
+     "Name of the cell in the first line of the raw file, for files whose first line names "
+     "their cells (Map_option.csv, Stage_option.csv, Charagroup.csv); empty for other columns.",
+     "星1倍率"),
     ("transform", "string", None,
      "How the raw value becomes the clean value: raw, x2, minus2, div4, flag, zero_null, "
      "star_level or derived.", "raw"),
@@ -195,7 +202,7 @@ def nullable_columns(table: str) -> set[str]:
     if table == "enemy_abilities":
         return set(ENEMY_ABILITY_PARAMS)
     if table == "_columns":
-        return {"raw_file", "raw_index"}
+        return {"raw_file", "raw_index", "raw_header"}
     return set()
 
 

@@ -33,14 +33,25 @@ def build_dir_name(region: str, version: str) -> str:
     return f"{region}-{version}"
 
 
-def columns_rows(registry: Registry) -> list[dict[str, Any]]:
+def columns_rows(registry: Registry, header_cells: dict[tuple[str, str], int]
+                 ) -> list[dict[str, Any]]:
+    """The _columns table. header_cells (build.header_cells of the folder this build read) gives
+    the real cell of every column with a raw_header, so that raw_index follows the file's own
+    layout (D-69); a missing entry is an error, never a silent fallback to the registry."""
     rows = []
     for table in CLEAN_TABLES:
         for name in column_order(registry, table.name):
             c = registry.column(table.name, name)
+            raw_index = c.raw_index
+            if c.raw_header is not None:
+                if (c.table, c.name) not in header_cells:
+                    raise ValueError(f"no header cell for {c.table}.{c.name}; pass "
+                                     "build.header_cells() of the folder this build read")
+                raw_index = header_cells[(c.table, c.name)]
             rows.append({
                 "table": c.table, "name": c.name, "raw_file": c.raw_file,
-                "raw_index": c.raw_index, "transform": c.transform, "dtype": c.dtype,
+                "raw_index": raw_index, "raw_header": c.raw_header,
+                "transform": c.transform, "dtype": c.dtype,
                 "unit": c.unit, "meaning": c.meaning, "higher_is_better": c.higher_is_better,
                 "status": c.status, "verification": c.verification,
                 "independence_unproven": c.independence_unproven, "verification_shown": c.label,
@@ -50,13 +61,14 @@ def columns_rows(registry: Registry) -> list[dict[str, Any]]:
 
 
 def write_region(out_root: Path, registry: Registry, region: str, version: str,
-                 tables: dict[str, list[dict[str, Any]]], source: SourceInfo) -> Path:
+                 tables: dict[str, list[dict[str, Any]]], source: SourceInfo,
+                 header_cells: dict[tuple[str, str], int]) -> Path:
     out = out_root / build_dir_name(region, version)
     for sub in ("csv", "parquet", "json"):
         (out / sub).mkdir(parents=True, exist_ok=True)
     version_rows = []
     all_tables = dict(tables)
-    all_tables["_columns"] = columns_rows(registry)
+    all_tables["_columns"] = columns_rows(registry, header_cells)
     for name in [t.name for t in CLEAN_TABLES] + ["_columns"]:
         sha = _write_table(out, registry, name, region, version, all_tables[name])
         version_rows.append(_version_row(region, version, name, len(all_tables[name]), sha, source))

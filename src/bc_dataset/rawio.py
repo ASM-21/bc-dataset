@@ -192,6 +192,25 @@ def stage_lines(path: Path) -> tuple[list[str], list[str], list[list[str]]]:
     return cells(lines[0]), cells(lines[1]), spawns
 
 
+# Raw files whose first line names their cells (D-63, D-69). The registry gives each column read
+# from them a `raw_header`; Map_option.csv is read by those names, the other two by raw_index,
+# and a build checks every name against the file it reads (build.header_cells).
+HEADER_ROW_FILES = ("DataLocal/Map_option.csv", "DataLocal/Stage_option.csv",
+                    "DataLocal/Charagroup.csv")
+
+
+def header_names(path: Path) -> list[str]:
+    """Cell names in the first line of a header-row file, in order.
+
+    Stage_option.csv and Charagroup.csv start the line with "//" (a comment mark, not part of
+    the first name); it is dropped.
+    """
+    if not path.is_file():
+        raise RawFormatError(f"{path.name}: missing (needed for stage restrictions and stars)")
+    first = read_text(path).split("\n", 1)[0].strip()
+    return [name.strip() for name in first.removeprefix("//").split(",")]
+
+
 def option_rows(path: Path) -> list[list[str]]:
     """Rows of Stage_option.csv, Map_option.csv or Charagroup.csv after their one header line.
 

@@ -38,3 +38,7 @@ What it exercises:
   rule for stage 0 at star level 1 with group 2), and one rule for map number 3000 with
   7777777 that must not be published
 - Charagroup.csv: a deny group, an allow group, and a group of type 3 (UNKNOWN, not published)
+- the first lines of Map_option.csv, Stage_option.csv and Charagroup.csv are the column-name
+  rows of the real files (names only, no values), because the build checks each column's
+  `raw_header` against them (D-63, D-69); en has the 17-cell Map_option.csv layout and jp the
+  20-cell one

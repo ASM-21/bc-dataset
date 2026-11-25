@@ -1,4 +1,4 @@
-//SYNTHETIC header: map number,star,stage,rarity,deploy,row,cost min,cost max,group
+//mapID,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,生産コスト制限条件下限,上限,groupID
 1000,-1,-1,6,0,0,0,0,0,
 1000,2,1,0,10,1,300,4000,1,
 1000,0,0,0,0,0,0,0,2,

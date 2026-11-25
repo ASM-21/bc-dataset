@@ -150,8 +150,9 @@ def test_columns_table_and_schemas_show_the_labels(reg):
     """D-53, D-54: only columns with a recorded wiki sample are cross-checked*."""
     import json
 
-    from bc_dataset import output
-    rows = output.columns_rows(reg)
+    from bc_dataset import build, output
+    from tests.conftest import FIXTURE_INPUT
+    rows = output.columns_rows(reg, build.header_cells(FIXTURE_INPUT / "0.1.1jp", reg))
     starred = {(r["table"], r["name"]) for r in rows if r["independence_unproven"]}
     sampled = {(c.table, c.name) for c in reg.columns
                if "wiki_sample" in {s["source"] for s in c.sources}}

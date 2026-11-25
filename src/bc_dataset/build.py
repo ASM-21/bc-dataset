@@ -281,6 +281,39 @@ def linked_collections(registry: Registry) -> dict[int, str]:
             if e["map_option_collection"] is not None}
 
 
+def header_cells(folder: Path, registry: Registry) -> dict[tuple[str, str], int]:
+    """(table, column) -> cell, for every column with a raw_header, in this folder's files (D-69).
+
+    The cell is where the column's raw_header sits in the first line of its raw file, so the
+    _columns table can give the cell of the layout a build really read. Map_option.csv is read by
+    its header row, so its cells may move between layouts (D-63). Stage_option.csv and
+    Charagroup.csv are read by the registry's raw_index; if a name is missing or not at that
+    index, their layout moved and the build stops, rather than reading the wrong cells.
+    """
+    names: dict[str, list[str]] = {}
+    out: dict[tuple[str, str], int] = {}
+    for c in registry.columns:
+        if c.raw_header is None or c.raw_file is None:
+            continue
+        path = folder / c.raw_file
+        if c.raw_file not in names:
+            with _naming(path):
+                names[c.raw_file] = rawio.header_names(path)
+        found = [i for i, n in enumerate(names[c.raw_file]) if n == c.raw_header]
+        if len(found) != 1:
+            raise rawio.RawFormatError(
+                f"{path.name}: its first line names {c.raw_header} {len(found)} times, expected "
+                f"once ({c.table}.{c.name}); the file's layout changed, so read the new layout "
+                "and record it with its source (docs/MAINTAINING.md)")
+        if c.raw_file != MAP_OPTION_FILE and found[0] != c.raw_index:
+            raise rawio.RawFormatError(
+                f"{path.name}: {c.raw_header} is cell {found[0]}, but {c.table}.{c.name} reads "
+                f"cell {c.raw_index}; the file's layout changed, so read the new layout and "
+                "record it with its source (docs/MAINTAINING.md)")
+        out[(c.table, c.name)] = found[0]
+    return out
+
+
 def stage_map_rows(data_local: Path, registry: Registry, stages: list[dict[str, Any]]
                    ) -> list[dict[str, Any]]:
     """One stage_maps row per map of a linked family that has stage files (D-44, D-45)."""
@@ -397,6 +430,7 @@ def build_region(folder: SourceFolder, registry: Registry,
     res_local = folder.path / "resLocal"
     if not data_local.is_dir():
         raise BuildError(f"{folder.path}: no DataLocal folder")
+    header_cells(folder.path, registry)  # stops the build if an option file's layout moved
     region, version = folder.region, folder.game_version
     lang = rawio.REGION_LANG[region]
     first_seen = first_seen or {}

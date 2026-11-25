@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 import yaml
 
 from bc_dataset import rawio
@@ -250,13 +251,104 @@ def test_every_known_map_option_layout_reads_the_same_stars(tmp_path, reg):
 
 
 def test_registry_star_indices_name_the_old_header(reg):
-    """The registry's raw_index for the star columns is the 17-cell layout's cell (D-45, D-63)."""
+    """The registry's raw_index for the star columns is the 17-cell layout's cell (D-45, D-63),
+    and raw_index_by_layout gives the cell of raw_header in every known layout (D-69)."""
     from bc_dataset import rawio
     names = rawio.MAP_OPTION_HEADERS[0].split(",")
-    assert reg.column("stage_maps", "star_count").raw_index == names.index("星解放")
+    layouts = {str(len(h.split(","))): h.split(",") for h in rawio.MAP_OPTION_HEADERS}
+    assert set(layouts) == {"17", "18", "19", "20"}
+    for key, header in rawio.MAP_OPTION_NAMES.items():
+        if key == "map_number":
+            continue
+        name = "star_count" if key == "star_count" else f"{key}_magnification_pct"
+        col = reg.column("stage_maps", name)
+        assert col.raw_header == header  # the name the reader uses
+        assert col.raw_index == names.index(header)
+        assert col.raw_index_by_layout == {n: cells.index(header) for n, cells in layouts.items()}
+    star_1 = reg.column("stage_maps", "star_1_magnification_pct").raw_index_by_layout
+    assert star_1 == {"17": 2, "18": 3, "19": 3, "20": 3}
+
+
+def _with_map_option_header(tmp_path, header: str):
+    import shutil
+
+    from tests.conftest import FIXTURE_INPUT
+    shutil.copytree(FIXTURE_INPUT / "0.1.0en", tmp_path, dirs_exist_ok=True)
+    path = tmp_path / "DataLocal" / "Map_option.csv"
+    lines = path.read_text(encoding="utf-8").split("\n")
+    path.write_text("\n".join([header] + lines[1:]), encoding="utf-8")
+    return tmp_path
+
+
+@pytest.mark.parametrize("cells", [17, 18, 19, 20])
+def test_columns_table_gives_the_cell_of_the_layout_it_read(tmp_path, reg, cells):
+    """A4-m6, D-69: _columns gives each star column's cell in the layout the build read (cell 3
+    for star 1 from 15.1.0 on, cell 2 in the 17-cell layout) and its header name."""
+    from bc_dataset import build, output, rawio
+    header = next(h for h in rawio.MAP_OPTION_HEADERS if len(h.split(",")) == cells)
+    folder = _with_map_option_header(tmp_path, header)
+    rows = {(r["table"], r["name"]): r
+            for r in output.columns_rows(reg, build.header_cells(folder, reg))}
+    shift = 0 if cells == 17 else 1
+    assert rows[("stage_maps", "star_count")]["raw_index"] == 1
+    assert rows[("stage_maps", "star_count")]["raw_header"] == "星解放"
     for k in range(1, 5):
-        col = reg.column("stage_maps", f"star_{k}_magnification_pct")
-        assert col.raw_index == names.index(f"星{k}倍率")
+        row = rows[("stage_maps", f"star_{k}_magnification_pct")]
+        assert row["raw_header"] == f"星{k}倍率"
+        assert row["raw_index"] == 1 + k + shift == header.split(",").index(f"星{k}倍率")
+    # Columns of files without a header row carry no raw_header and keep the registry's index.
+    hp = rows[("unit_form_stats", "hp")]
+    assert hp["raw_header"] is None and hp["raw_index"] == reg.column("unit_form_stats",
+                                                                      "hp").raw_index
+    assert rows[("stage_restrictions", "rarity_mask")]["raw_header"] == "レア度制限"
+    assert rows[("unit_group_members", "unit_id")]["raw_header"] == "chara_id"
+
+
+def test_fixture_builds_write_their_own_layout_into_columns(tmp_path, reg):
+    """The en fixture has the 17-cell Map_option.csv and jp the 20-cell one (D-69)."""
+    import csv
+
+    from bc_dataset import pipeline
+    from tests.conftest import FIXTURE_INPUT
+    pipeline.build_all(FIXTURE_INPUT, tmp_path, reg, None)
+    got = {}
+    for region_dir in sorted(tmp_path.iterdir()):
+        with (region_dir / "csv" / "_columns.csv").open(encoding="utf-8") as handle:
+            for r in csv.DictReader(handle):
+                if r["table"] == "stage_maps" and r["name"] == "star_1_magnification_pct":
+                    got[region_dir.name] = (r["raw_index"], r["raw_header"])
+    assert got == {"en-0.1.0": ("2", "星1倍率"), "jp-0.1.1": ("3", "星1倍率")}
+
+
+def test_columns_table_needs_the_header_cells(reg):
+    from bc_dataset import output
+    with pytest.raises(ValueError, match="header cell"):
+        output.columns_rows(reg, {})
+
+
+@pytest.mark.parametrize("name,header", [
+    ("Stage_option.csv", "//mapID,新しい列,対応★,stageID,レア度制限,出撃制限数,スロット編成数制限,"
+                         "生産コスト制限条件下限,上限,groupID"),
+    ("Stage_option.csv", "//mapID,対応★,stageID,出撃制限数,スロット編成数制限,"
+                         "生産コスト制限条件下限,上限,groupID"),
+    ("Charagroup.csv", "//group_id,group_type,text_id,chara_id"),
+])
+def test_a_moved_option_file_cell_stops_the_build(tmp_path, reg, name, header):
+    """D-69: Stage_option.csv and Charagroup.csv are read by raw_index, so a header that moves or
+    drops a published cell stops the build instead of being read silently (as A3-M2 was)."""
+    import shutil
+
+    from bc_dataset import build, pipeline, rawio
+    from tests.conftest import FIXTURE_INPUT
+    src = tmp_path / "in"
+    shutil.copytree(FIXTURE_INPUT, src)
+    path = src / "0.1.0en" / "DataLocal" / name
+    lines = path.read_text(encoding="utf-8").split("\n")
+    path.write_text("\n".join([header] + lines[1:]), encoding="utf-8")
+    with pytest.raises(rawio.RawFormatError, match=name):
+        build.header_cells(src / "0.1.0en", reg)
+    with pytest.raises(rawio.RawFormatError, match=name):
+        pipeline.build_all(src, tmp_path / "out", reg, None)
 
 
 def test_a_mislabelled_restriction_column_is_caught(tmp_path, reg):

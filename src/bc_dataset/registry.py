@@ -13,6 +13,8 @@ from typing import Any
 
 import yaml
 
+from .rawio import HEADER_ROW_FILES
+
 REGISTRY_REL = Path("registry") / "columns.yml"
 
 
@@ -103,6 +105,12 @@ class Column:
     sources: tuple[dict[str, str], ...]
     notes: str
     independence_unproven: bool = False
+    # For raw files whose first line names the cells (rawio.HEADER_ROW_FILES, D-69): the cell's
+    # name in that line. raw_index is then the cell in the registry's reference layout, and
+    # raw_index_by_layout (Map_option.csv only) gives the cell for each known layout, keyed by
+    # the number of cells.
+    raw_header: str | None = None
+    raw_index_by_layout: dict[str, int] | None = None
 
     @property
     def label(self) -> str:
@@ -168,6 +176,24 @@ def stage_families(registry: Registry) -> dict[str, dict[str, Any]]:
     return out
 
 
+def _check_raw_header(c: Column) -> None:
+    """A column read from a header-row file names its cell; no other column does (D-69)."""
+    label = f"{c.table}.{c.name}"
+    in_header_file = c.raw_file in HEADER_ROW_FILES and c.raw_index is not None
+    if in_header_file and not c.raw_header:
+        raise RegistryError(f"{label} is read from {c.raw_file}, whose first line names its "
+                            "cells; give its raw_header (D-69)")
+    if c.raw_header and not in_header_file:
+        raise RegistryError(f"{label} has a raw_header but is not read from a header-row file")
+    if c.raw_index_by_layout is not None:
+        if c.raw_file != "DataLocal/Map_option.csv":
+            raise RegistryError(f"{label}: raw_index_by_layout is only for Map_option.csv, the "
+                                "one file read by its header row")
+        if c.raw_index_by_layout.get("17") != c.raw_index:
+            raise RegistryError(f"{label}: raw_index must be the 17-cell layout's cell "
+                                f"({c.raw_index_by_layout.get('17')})")
+
+
 def load(path: Path = DEFAULT_PATH) -> Registry:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     columns = tuple(
@@ -178,6 +204,7 @@ def load(path: Path = DEFAULT_PATH) -> Registry:
             status=e["status"], verification=e["verification"],
             sources=tuple(e["sources"]), notes=e.get("notes", ""),
             independence_unproven=e["independence_unproven"],
+            raw_header=e.get("raw_header"), raw_index_by_layout=e.get("raw_index_by_layout"),
         )
         for e in data["columns"]
     )
@@ -206,6 +233,7 @@ def load(path: Path = DEFAULT_PATH) -> Registry:
                 "columns may be listed as table columns (unknown ones go under not_published)")
         if not c.sources:
             raise RegistryError(f"{c.table}.{c.name} has no sources")
+        _check_raw_header(c)
     for item in list(columns) + list(abilities) + list(enemy_abilities):
         allowed = highest_label(data, item.sources)
         if LABEL_RANK[item.verification] > LABEL_RANK[allowed]:

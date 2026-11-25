@@ -23,6 +23,12 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- `_columns` gains `raw_header`, and its `raw_index` is the cell in the file
+  each build read (D-69, audit 4 A4-m6; table schema 1.4.0, registry schema
+  1.4.0, additive). The star columns of `stage_maps` now say cell 3 to 6 for
+  15.1.0 and later (cell 2 to 5 in the 17-cell layout) with their header
+  names. A Stage_option.csv or Charagroup.csv header whose named cell moved
+  stops the build.
 - The repo moves to the live data (D-68): samples/, data/state/, LATEST.json
   and the battlecatsinfo check files come from the final live build (BCData on
   Forgejo at 8644713: en, kr and tw 15.6.1, jp 15.7.2; still unpublished), and

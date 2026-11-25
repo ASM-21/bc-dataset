@@ -2,7 +2,7 @@
   "$id": "https://github.com/ASM-21/bc-dataset/schemas/_columns.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Every column of the clean tables with its raw source, meaning, status and source locations. Copied from registry/columns.yml. Columns: table, name, raw_file, raw_index, transform, dtype, unit, meaning, higher_is_better, status, verification, independence_unproven, verification_shown, source_paths.",
+  "description": "Every column of the clean tables with its raw source, meaning, status and source locations. Copied from registry/columns.yml. Columns: table, name, raw_file, raw_index, raw_header, transform, dtype, unit, meaning, higher_is_better, status, verification, independence_unproven, verification_shown, source_paths.",
   "properties": {
     "game_version": {
       "description": "Game version of the source data.",
@@ -86,8 +86,19 @@
             ],
             "x-unit": null
           },
+          "raw_header": {
+            "description": "Name of the cell in the first line of the raw file, for files whose first line names their cells (Map_option.csv, Stage_option.csv, Charagroup.csv); empty for other columns.",
+            "examples": [
+              "星1倍率"
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
           "raw_index": {
-            "description": "0-based index in a raw row; empty for derived columns.",
+            "description": "0-based index in a raw row of the file this build read; empty for derived columns. For a column with raw_header it is that name's cell in this build's own file (Map_option.csv's star cells are one cell later from game version 15.1.0 on).",
             "examples": [
               0
             ],
@@ -159,6 +170,7 @@
           "name",
           "raw_file",
           "raw_index",
+          "raw_header",
           "transform",
           "dtype",
           "unit",
@@ -178,7 +190,7 @@
     "schema_version": {
       "description": "Version of the table schemas, SemVer.",
       "examples": [
-        "1.3.3"
+        "1.4.0"
       ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",
