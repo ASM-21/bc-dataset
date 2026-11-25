@@ -32,6 +32,8 @@ Breaking changes to outputs or schemas happen only in major versions.
   15.1.0 and later (cell 2 to 5 in the 17-cell layout) with their header
   names. A Stage_option.csv or Charagroup.csv header whose named cell moved
   stops the build.
+- `respawn_min_frames` and `respawn_max_frames` notes: BCU waits for the
+  first cell when it is not below the second (OQ-34, D-73). Data unchanged.
 - The build workflow runs once a day at 05:41 UTC, so that the suite's
   scheduled reads of Forgejo total two a day (D-75), and stops if git is
   older than 2.44 (D-74).

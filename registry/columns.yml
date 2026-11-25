@@ -3299,11 +3299,20 @@ columns:
   - source: battlecatsinfo_xcheck
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: respawn_min_frames agreement
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L56
+    showed: if(data.respawn_0 >= data.respawn_1)
   status: single-source
   verification: single-source
   independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
+    When this cell is not below respawn_max_frames, BCU at 8920447e waits exactly this long every
+    time and never draws from the range (EStage.java lines 56 to 59); otherwise it draws a wait
+    between the two. Two lines hold it above the maximum in all four live regions, RA-068-01 line 3
+    (600 and 300; spawn count 1, so it never respawns, EStage.java lines 63 to 67) and RSR-021-02
+    line 3 (2,200 and 2,100; unlimited). Published as in the raw cells; what the game does is
+    UNKNOWN (OQ-34, D-73).
 - table: stage_spawns
   name: respawn_max_frames
   raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
@@ -3326,11 +3335,18 @@ columns:
   - source: battlecatsinfo_xcheck
     path: registry/checks/battlecatsinfo_stage_crosscheck.yml
     showed: respawn_max_frames agreement
+  - source: bcu
+    path: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/stage/EStage.java#L56
+    showed: if(data.respawn_0 >= data.respawn_1)
   status: single-source
   verification: single-source
   independence_unproven: false
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
+    BCU at 8920447e ignores this cell when respawn_min_frames is not below it, and waits for
+    respawn_min_frames every time (EStage.java lines 56 to 59). Two lines hold it below the minimum
+    in all four live regions (RA-068-01 line 3, RSR-021-02 line 3). Published as in the raw cells;
+    what the game does is UNKNOWN (OQ-34, D-73).
 - table: stage_spawns
   name: base_hp_trigger
   raw_file: DataLocal/stage<family><map>_<stage>.csv, spawn lines
