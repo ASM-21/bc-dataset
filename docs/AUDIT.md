@@ -514,7 +514,7 @@ Made after this audit, on battlecatsinfo's answer and Andrew's rule of 2026-10-3
 | f4ff6ec | D-54 to D-56: wiki sample of 2026-11-06 recorded (registry/checks/wiki_sample_*.csv; 0 values differ); `wiki_sample` counts as a second source with the asterisk; 20 columns cross-checked\*, 262 single-source; stage spawn rule D-55 is a decision for Andrew; attack cooldown convention and wiki enemy numbering documented. Not audited |
 | 1d3b593 | D-58, D-59: `fetch --source forgejo` (git only) and `survey`. Not audited |
 | 62d9142 | D-60: form count from nyankoPictureBookData.csv; wiki form count cases; HUMAN_VERIFICATION step 3. Not audited |
-| cc246fe | D-61, D-62: placeholder unit files left out (a decision for Andrew); steps 9 and 15 (in part). Not audited |
+| cc246fe | D-61, D-62: placeholder unit files left out (a decision for Andrew then; he kept the default on 2026-11-19, D-71); steps 9 and 15 (in part). Not audited |
 | 7be7040 | D-57: BCData credit and licence evidence; docs/LIVE_DATA.md. Not audited |
 | 2691081 | Wiki enemy numbering reworded; D-55 confirmed by Andrew. Not audited |
 | 0e28022 | D-63, D-64: Map_option.csv read by its header row (layouts of 14.7.0 to 15.7.2); `build --folder`. Not audited |

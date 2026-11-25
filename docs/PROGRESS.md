@@ -5,7 +5,7 @@ Status: STAGE 3 COMPLETE
 - Verdict: ship. Blocker 0, major 0, minor 7 (5 fixed in c3e30d6, a745a49, 9bcd654, df5d77a; 2 open). Report: the "Audit 4" section at the top of docs/AUDIT.md.
 - The four zips handed to the sibling tools are sound: an independent re-derivation from the live raw files (audit-rederive run 44680041847) matched every compared table in all four regions with 0 differences, and 24 of 24 seeded records (seed 20261119).
 - Open: A4-m6 (the zips' `_columns` gives the 17-cell raw_index for the `stage_maps` star columns; needs a decision and a rebuild), A4-m7 (10 stale entries in registry/regional_differences.yml). Human items: jp unit 740 wiki check, OQ-34, Heracrist (OQ-5).
-- D-61: Andrew chose the default on 2026-11-19 (orchestrator's note); the decision record is to be updated by the orchestrator.
+- D-61: Andrew chose the default on 2026-11-19 (orchestrator's note); recorded on 2026-11-25 in D-61 and D-71.
 - `make verify` and `make ship-check` pass from a fresh clone after the audit's commits.
 
 ## Live-data increment done; ready for a delta audit
@@ -45,7 +45,7 @@ Where to look first:
 - docs/LIVE_DATA.md (the Actions jobs whose outputs the repo now holds).
 
 Open:
-- D-61 (placeholder units left out): a decision for Andrew; he has not answered.
+- D-61 (placeholder units left out): settled on 2026-11-19, Andrew kept the default (D-71).
 - Heracrist (471), OQ-5: 2 forms in en, kr and tw 15.6.1, 3 in jp 15.7.2.
 - OQ-32: stage family RPR (new in 15.6.0) is not published.
 - OQ-33: unit file cells 117 and 118 (from 15.6.0) are UNKNOWN and not published.
@@ -70,7 +70,7 @@ Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md (this section), d
 
 Prompt: the orchestrator's live-data increment, after fieryhenry agreed on 2026-11-09 to automated fetches from his Forgejo and to published derived tables with credit (D-57). Decisions D-57 to D-62.
 
-- Done: `bc-dataset fetch --source forgejo` (D-58), `bc-dataset survey` (D-59), with tests on a local file:// repository and on the fixtures; credit line in README, NOTICE and each release README; licence evidence in RECON and DECISIONS; form count from nyankoPictureBookData.csv (D-60, HUMAN_VERIFICATION step 3 done, Heracrist open); placeholder units left out (D-61, for Andrew; step 9 done); step 15 partly (D-62); D-55 confirmed by Andrew; the wiki enemy numbering reworded (Enemy Release Order adds 2, version pages do not). Outputs rebuilt from the same fetch of ce139aac. BC_DATASET_PUBLISH stays unset.
+- Done: `bc-dataset fetch --source forgejo` (D-58), `bc-dataset survey` (D-59), with tests on a local file:// repository and on the fixtures; credit line in README, NOTICE and each release README; licence evidence in RECON and DECISIONS; form count from nyankoPictureBookData.csv (D-60, HUMAN_VERIFICATION step 3 done, Heracrist open); placeholder units left out (D-61, for Andrew then, settled on 2026-11-19 by D-71; step 9 done); step 15 partly (D-62); D-55 confirmed by Andrew; the wiki enemy numbering reworded (Enemy Release Order adds 2, version pages do not). Outputs rebuilt from the same fetch of ce139aac. BC_DATASET_PUBLISH stays unset.
 - The Actions commands for the survey and the live build, and what to commit back: docs/LIVE_DATA.md.
 - Next: L2 after the orchestrator sends the survey output: parser changes per version with sources (Map_option.csv's newer layout first), the live build of the newest version per region, dev-only release zips, claims and docs. Then the wiki results sent on 2026-11-11 (steps 15 to 18, the Labyrinth item, two semantics notes, two name differences to check in the live data, step 16 on RN map 0).
 - Not audited. `make verify` and `make ship-check` pass from a fresh clone (see the commit that adds this section).
