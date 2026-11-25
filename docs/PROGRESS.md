@@ -1,5 +1,19 @@
 Status: STAGE 3 COMPLETE
 
+## After audit 4: Andrew's decisions applied (2026-11-25)
+
+- Done, as builder changes after audit 4 (decisions D-69 to D-75; rows under "Post-audit changes (2026-11-25)" in the Audit 4 section of docs/AUDIT.md). Not audited.
+  - A4-m6 (D-69, 1745408): `_columns` gives the real cell and `raw_header`; Stage_option.csv and Charagroup.csv layout moves stop the build.
+  - A4-m7 (D-70, 768dcb4): 10 stale regional differences pruned; `validate` warns about stale ones.
+  - D-61 settled (D-71, 0e2fc27).
+  - Releases (D-72, 6f3c426): a fresh build at launch, which must hold the handed-over tables (`match-tables`, input `require_same_tables`, data/handover).
+  - OQ-34 (D-73, 84a6419): BCU waits for the first respawn cell when it is not below the second; status unchanged; human step 19.
+  - Audit notes (D-74) and two reads a day (D-75), in 6f3c426: git 2.44 check; build.yml once a day at 05:41 UTC. bc-changes must move its own schedule to once a day at 17:41 UTC for the total to be two (its repo, not changed here).
+- No table changed and nothing was rebuilt. The launch build (FIRST_RUN_CHECKLIST item 15) writes the new `_columns` and PROVENANCE text into the release zips.
+- `make verify` and `make ship-check` pass from a fresh clone (see the commit that adds this section).
+- Open: the human items of audit 4 (jp unit 740 on the wiki, OQ-34 in game as step 19, Heracrist OQ-5); A3-m3, A3-m4 and A3-m5 as before (D-74).
+- Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md (this section), docs/DECISIONS.md D-69 to D-75 and docs/AUDIT.md (Audit 4). Run a Stage 3 delta audit of a06b9be..HEAD before the launch build."
+
 ## Audit 4 (delta audit of 5b30c99..f48d1eb) done (2026-11-25)
 
 - Verdict: ship. Blocker 0, major 0, minor 7 (5 fixed in c3e30d6, a745a49, 9bcd654, df5d77a; 2 open). Report: the "Audit 4" section at the top of docs/AUDIT.md.

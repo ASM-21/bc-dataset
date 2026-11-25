@@ -314,6 +314,18 @@ All in /home/claude/scratch/delta-bc-dataset/ (scratch, not committed):
   - `scripts/sample_live.py` (seed 20261119) wrote `sample_live.json`.
 - `fetchtest/`: the traced Forgejo-layout fetch.
 
+## Post-audit changes (2026-11-25)
+
+Made after this audit, on Andrew's decisions of 2026-11-25 and two items from the orchestrator. Not audited. No table changed; the next build (the launch build) writes the new metadata.
+
+| Commit | Change |
+|---|---|
+| 1745408 | A4-m6, D-69: `_columns` gains `raw_header`, and raw_index is the cell in the file each build read (table schema 1.4.0; registry schema 1.4.0 with `raw_header` and, for Map_option.csv, `raw_index_by_layout`). A Stage_option.csv or Charagroup.csv header whose named cell moved stops the build. SYNTHETIC option-file headers are the real column-name rows; samples/*/_columns.* rewritten (only the empty new column and schema_version change). Not audited |
+| 768dcb4 | A4-m7, D-70: the 10 stale `max_plus_level` entries removed from registry/regional_differences.yml (the 16 left occur in the four zips, and the gate passes on them); `bc-dataset validate` warns about a listed difference that does not occur. Not audited |
+| 0e2fc27 | D-71: Andrew kept D-61's default on 2026-11-19; D-61 leaves every "for Andrew" list. Docs only. Not audited |
+| 6f3c426 | D-72: releases from a fresh build at launch; `bc-dataset match-tables` and the build input `require_same_tables` stop the launch run unless every table equals the handed-over zips' (data/handover). D-74: build.yml checks for git 2.44 or later. D-75: build.yml runs once a day at 05:41 UTC, so the suite's scheduled Forgejo reads total two a day with bc-changes at 17:41. Not audited |
+| 84a6419 | D-73, OQ-34: BCU at 8920447e waits for the first respawn cell when it is not below the second (EStage.java lines 56 to 59); a second such line (RA-068-01 line 3, spawn count 1) found; HUMAN_VERIFICATION step 19. Notes only. Not audited |
+
 # Audit 3: increment 2
 
 Audit dates: 2026-11-02 to 2026-11-03, with one pause for a usage limit. Run by a fresh session that did not build this repo or its increments. Audited: the whole repo at `eb96afa`, with weight on the post-audit relabel `96f3120..04eb5bc` (D-41: `independence_unproven` per column, shown as `cross-checked*`) and the second Stage 2 increment `04eb5bc..eb96afa` (`stage_restrictions`, `stage_maps`, `stage_families`, `unit_groups`, `unit_group_members`, `enemy_abilities`, `enemies.star_code`; table schema 1.3.0). Every "done", "verified", "accurate" and "passes" claim was treated as unverified. docs/DECISIONS.md, docs/PROGRESS.md and the earlier audits were read only after the checks in sections A3-1 to A3-5 were done.
