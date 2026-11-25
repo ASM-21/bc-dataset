@@ -1,5 +1,13 @@
 Status: STAGE 3 COMPLETE
 
+## Audit 4 (delta audit of 5b30c99..f48d1eb) done (2026-11-25)
+
+- Verdict: ship. Blocker 0, major 0, minor 7 (5 fixed in c3e30d6, a745a49, 9bcd654, df5d77a; 2 open). Report: the "Audit 4" section at the top of docs/AUDIT.md.
+- The four zips handed to the sibling tools are sound: an independent re-derivation from the live raw files (audit-rederive run 44680041847) matched every compared table in all four regions with 0 differences, and 24 of 24 seeded records (seed 20261119).
+- Open: A4-m6 (the zips' `_columns` gives the 17-cell raw_index for the `stage_maps` star columns; needs a decision and a rebuild), A4-m7 (10 stale entries in registry/regional_differences.yml). Human items: jp unit 740 wiki check, OQ-34, Heracrist (OQ-5).
+- D-61: Andrew chose the default on 2026-11-19 (orchestrator's note); the decision record is to be updated by the orchestrator.
+- `make verify` and `make ship-check` pass from a fresh clone after the audit's commits.
+
 ## Live-data increment done; ready for a delta audit
 
 - Done (D-68, commit 9206346): the repo's samples, state, LATEST.json, battlecatsinfo check files and claims are the final live build (bc-suite-wip run 43124596021 at 9d8aafd; BCData on Forgejo at 8644713: en, kr and tw 15.6.1, jp 15.7.2), whose repo.patch was applied unchanged; its four zips are the ones handed to the sibling tools, and LATEST.json holds their hashes with published: false. The every-version check on the same commit built and validated all 55 folders (run 43124610164). The scheduled build asks and fetches from Forgejo (`upstream --source forgejo`, then `fetch --source forgejo --select newest`); publishing stays off.

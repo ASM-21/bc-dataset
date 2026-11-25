@@ -1,3 +1,319 @@
+# Audit 4: delta audit of 5b30c99..HEAD (live data)
+
+Audit dates: 2026-11-19 to 2026-11-25, with pauses for usage limits and one container restart. Run by a fresh session that did not build this repo or the increment. Audited: every commit after audit 3's last commit `5b30c99`, up to `f48d1eb`. That covers battlecatsinfo's move to a consistency check (D-53), the wiki sample counted as a second source with the asterisk (D-54 to D-56), the Forgejo fetch by git and `survey` (D-58, D-59), the picture-book form count and its bound (D-60, D-66), the placeholder rule (D-61, D-66), the Map_option.csv header reader (D-63), the wiki results (D-65), the battlecatsinfo item list (D-67), and the move of samples, state, LATEST.json and claims to the live data (D-68). The last two commits (9206346, f48d1eb) redo a commit lost in a workspace reset; they were judged like the rest. Every "done", "verified", "matches" and "passes" claim was treated as unverified. docs/DECISIONS.md and docs/PROGRESS.md were read only after the checks in sections A4-1 to A4-5.
+
+## Summary
+
+**Verdict: ship.** The fixes this audit found are committed (c3e30d6, a745a49, 9bcd654, df5d77a). No blocker or major finding. The four zips handed to the sibling tools (en, kr and tw 15.6.1, jp 15.7.2; Forgejo 8644713) are sound: an independent re-derivation from the live raw files matched every compared value of every compared table, in all four regions. Publishing stays off (D-3).
+
+| Severity | Found | Fixed in this audit | Left open |
+|---|---|---|---|
+| Blocker | 0 | 0 | 0 |
+| Major | 0 | 0 | 0 |
+| Minor | 7 | 5 | 2 |
+
+Top risks:
+1. **Metadata in the handed-over zips is behind the code (A4-m2, A4-m6).** Their `_columns` table gives the star columns of `stage_maps` the raw_index of the 17-cell Map_option.csv layout (cell 2 for star 1), while in 15.6.1 and 15.7.2 star 1 is cell 3. Their PROVENANCE.json still calls battlecatsinfo a "Value cross-check". The values themselves are right. The PROVENANCE text is fixed for the next build; the raw_index needs a decision and a rebuild.
+2. **Doc numbers that the scheduled build would have left stale (A4-m1, fixed).** The README, FAQ and ACCURACY named the source commit and the fetch day as plain text. The build workflow rewrites claim markers and commits the README, so after the next Forgejo move they would have named the old commit.
+3. **D-67 said it explained every battlecatsinfo item below 100%, and it missed three stage items (A4-m3, fixed).** One of them is a real raw-data oddity: spawn line RSR-021-02 line 3 has its respawn minimum above its maximum in every region. The value is published as it is; what the game does is UNKNOWN (OQ-34).
+
+What held up:
+- The live tables. An independent script, written for this audit from BCU's index meanings (not importing this repo), read the live raw files in Actions (run 44680041847). It compared every row of `units`, `unit_form_stats`, `enemies`, `enemy_stats`, `stages` and `stage_maps`, and every stage's spawn lines and every map's restriction rows by hash, with the four zips: **0 differences**. 24 of 24 seeded records also match (A4-3).
+- The new rules. Every unit left out as a placeholder is a copy of the Cat with no name in its region; no unnamed unit with a Cat row is kept. The form-count bound only acts in en 15.1.0 to 15.3.0, and there it gives the count that later versions' own picture book confirms. Map_option.csv's 18-, 19- and 20-cell layouts are read correctly.
+- The fetch. Traced on a local repository, it opens exactly two connections to the server (one shallow blobless fetch, one batched blob fetch at checkout) and checks out only the parser's files. git sends the User-Agent that names the repo.
+
+## A4-1. Fresh clone: make verify and make ship-check
+
+Method: `git clone` of the local repo into /home/claude/scratch/delta-bc-dataset/, then `make verify` and `make ship-check` there.
+
+| Commit | `make verify` | `make ship-check` |
+|---|---|---|
+| `f48d1eb` (as handed over) | exit 0. ruff clean; schemas current; pytest 432 passed, 20 skipped (17 form-count rows for 14.7.0 and 15.0.0, which the live state does not hold; the golden test; two template-only tests); validate_schemas ok (24 schemas, 76 files); dictionary current; claims ok (346 markers, 12 caveats); examples ok (4 commands); social preview ok; 198 "producer is not used" warnings (A3-m5, still open) | exit 0, "ready to ship" |
+| `df5d77a` (after the fixes) | exit 0, 438 passed, 20 skipped; claims ok (353 markers, 12 caveats) | exit 0, "ready to ship" |
+
+Other checks:
+- LATEST.json's four `asset_sha256` values equal the sha256 of the four zips in the final run's dist/ (run 43124596021) and their SHA256SUMS.
+- `samples/` (CSV and JSON) are the first rows of the zips' tables, file by file: 0 differences.
+- `data/state/`: `bc-dataset save-state` run on the zips' tables rewrites fingerprints.csv and first_seen.csv byte for byte in all four regions; summary.json differs only in the two fields the zips do not carry (`stage_option_rules`, `forms_beyond_stat_file`). Row counts in summary.json equal the zips'.
+- The final run's repo.patch, applied to 9d8aafd, reproduces 9206346 on all 147 files it touches. No source, registry or schema file that shapes the tables changed between 9d8aafd (where the zips were built) and HEAD.
+- A local build at HEAD from the GitHub copy (ce139aac; 14.7.0 en, kr, tw and 15.0.0 jp) matches the same independent script on every compared value (A4-3).
+
+## A4-2. The changes, commit by commit
+
+| Commit | Claim | Checked | Test | Result |
+|---|---|---|---|---|
+| 674a086 | battlecatsinfo is a consistency check (D-53) | `verification_rule` lists `bcu` and `wiki_sample`; battlecatsinfo is under `consistency_checks`; labels recomputed from the registry | tests/test_registry.py | Holds. PROVENANCE.json and the check files' caveat had not followed (A4-m2) |
+| f4ff6ec, 2691081 | Wiki sample recorded; `wiki_sample` counted with the asterisk (D-54 to D-56) | Sheets byte-identical to the orchestrator's captures; all 385 dataset values in the sheets equal the 14.7.0 build and the 15.6.1 zip | tests/test_wiki_sample.py | Holds (A4-4 for the cooldown convention) |
+| 1d3b593 | `fetch --source forgejo` by git; `survey` | Traced on a local file:// repository: 2 upload-pack connections, only parser files checked out; `GIT_TRACE_CURL` against github.com shows the User-Agent; no web paths in the module; 403 and 429 stop with exit code 4 | tests/test_fetch_forgejo.py, tests/test_survey.py | Holds. `GIT_NO_LAZY_FETCH` needs git 2.44 or later; the sandbox's git is 2.43, GitHub's runners are newer, and build.yml does not print the version (note) |
+| 62d9142, 9d8aafd | Form count from nyankoPictureBookData.csv, bounded by the stat file's rows (D-60, D-66) | Re-derived for every unit of 6 live folders and 4 GitHub-copy folders; removing the bound fails a test | tests/test_build_fixtures.py, tests/test_form_counts.py | Holds (A4-3) |
+| cc246fe, 9d8aafd | Placeholder units left out, by listed forms (D-61, D-66) | Every unit left out in each live region checked against the raw files; removing the rule, or comparing all rows instead of listed forms, fails a test | tests/test_build_fixtures.py | Holds (A4-3) |
+| 0e28022 | Map_option.csv read by its header row (D-63, D-64) | The survey of 55 folders shows exactly the four headers in `MAP_OPTION_HEADERS`, at the versions the comment gives; in the 18-, 19- and 20-cell files every row's stars by header name equal BCU's fixed index (cell 3 on) | tests/test_stage_options.py (unknown header and misfit row stop the build; every layout reads the same stars) | Holds. The registry keeps the 17-cell raw_index on purpose, and the zips' `_columns` shows it (A4-m6) |
+| 7be7040 | BCData credit and licence evidence (D-57) | Credit wording, README, NOTICE and the four zips' README.txt; fieryhenry's reply | n/a | Holds (A4-6) |
+| 1fb7962 | Wiki results folded in (D-65) | Revision ids in registry/checks/ against the orchestrator's captures | tests/test_wiki_checks.py | Holds |
+| 9d8aafd | Live comparison explained item by item (D-67); RND link | Every item below 100% checked against the zips and battlecatsinfo's data | n/a | Three stage items missing (A4-m3) |
+| 9206346 | Repo moves to the live data; scheduled build reads Forgejo (D-68) | A4-1; build.yml | tests/test_fetch_forgejo.py (`upstream`) | Holds. Doc numbers outside markers (A4-m1); stale docs (A4-m4, A4-m5) |
+
+The workflows:
+- build.yml: third-party actions pinned to full SHAs, each equal to its tag by `git ls-remote` (checkout v7.0.1, setup-python v7.0.0, setup-uv v10.3.0). Top-level permissions `contents: read`; the build job adds only `contents: write` and `issues: write`. User inputs reach the shell through `env`, not inline expressions, and the fetch accepts only HEAD or a full 40-character commit id. No secret beyond `github.token` is used, and none is printed.
+- The schedule runs twice a day (05:41 and 17:41 UTC). Each run makes one `git ls-remote` and fetches only if Forgejo moved. Runs started by hand are not capped; that is a person's choice (note).
+- Publishing runs only when `vars.BC_DATASET_PUBLISH == 'true'`. While it is unset, a run commits LATEST.json (with `published: false`), samples/, data/state/ and docs, and creates no release.
+- ci.yml and keepalive.yml did not change in the delta.
+
+## A4-3. Re-derived records
+
+Method:
+- Independent script /home/claude/scratch/delta-bc-dataset/rederive/rederive_live.py (sha256 d7a07aa92ce940023d6cdb9eeb07c4a5fc0b916014a9777ec7a783dc6d32bb16). Python standard library only; it does not import bc_dataset.
+  - Index meanings: BCU at 8920447e (DataUnit.java lines 26 to 160, DataEnemy.java lines 29 to 200, Stage.java lines 143 to 253, Limit.java, MapColc.java lines 103 to 118).
+  - Map_option.csv: the file's own header row, cross-checked with BCU's fixed index.
+  - Family links: taken as given from registry/stage_families.yml (single-source, D-44).
+- It ran in Actions on the live raw files (run 44680041847, BCData 8644713, 47,991 raw files): full output for en, kr and tw 15.6.1 and jp 15.7.2, and units plus Map_option only for en 15.1.0 and en 15.3.0.
+- Locally it ran on the GitHub copy (ce139aac) for comparison with a HEAD build. /home/claude/scratch/delta-bc-dataset/scripts/compare.py compares the output with the tables.
+- Seeded sample: `random.Random(20261119)`, script /home/claude/scratch/delta-bc-dataset/scripts/sample_live.py. For each draw it picks a region with `rng.choice` over the sorted codes, then a row with `rng.randrange` over that region's zip table. Then two units added after 14.7.0 per region for en, kr and jp (`rng.sample`).
+
+Whole tables, live (zips against the live raw files):
+
+| Region | units | unit_form_stats | enemies + enemy_stats | stages | stage_spawns (hash per stage) | stage_maps | stage_restrictions (hash per map) | Differences |
+|---|---|---|---|---|---|---|---|---|
+| en 15.6.1 | 874 | 2,155 | 788 + 788 | 5,473 | 54,013 lines | 1,135 | 1,417 rows | 0 |
+| kr 15.6.1 | 875 | 2,157 | 788 + 788 | 5,473 | 54,013 lines | 1,135 | 1,417 rows | 0 |
+| tw 15.6.1 | 874 | 2,154 | 788 + 788 | 5,473 | 54,013 lines | 1,135 | 1,417 rows | 0 |
+| jp 15.7.2 | 870 | 2,153 | 792 + 792 | 5,506 | 54,256 lines | 1,143 | 1,417 rows | 0 |
+
+The same comparison on the GitHub copy against a HEAD build (en, kr and tw 14.7.0, jp 15.0.0) also gives 0 differences in every table. The units columns compared are form_count, rarity_code, the two max levels and the 20 growth values (by hash); unit_form_stats compares 26 columns; enemies compares 15 traits and star_code; enemy_stats compares 15 columns.
+
+Seeded records (seed 20261119), all from the live zips:
+
+| # | Region | Table | Key | Values | Result |
+|---|---|---|---|---|---|
+| 1 | tw | units | 723 | rarity 4, max level 60 plus 70, form_count 3 (picture book 3, 3 rows) | match |
+| 2 | jp | units | 877 | rarity 4, 60 plus 70, form_count 2 (picture book 2, 3 rows) | match |
+| 3 | en | unit_form_stats | 385/0 | hp 660, attack 120, range 180, all 26 values | match |
+| 4 | tw | unit_form_stats | 566/1 | hp 700, attack 480, range 325, cooldown 104, all 26 | match |
+| 5 | en | unit_form_stats | 418/0 | hp 1000, attack 150, range 210, all 26 | match |
+| 6 | en | enemies | 694 | star_code 1, alien and sage | match |
+| 7 | jp | enemies | 741 | star_code 0, traitless | match |
+| 8 | kr | enemy_stats | 28 | hp 100, attack 1000, range 110, all 15 | match |
+| 9 | tw | enemy_stats | 519 | hp 160000, attack 2500, range 550, all 15 | match |
+| 10 | kr | stages | RCA-003-09 | width 5000, base 700000, max 12 | match |
+| 11 | jp | stages | RA-007-05 | width 5800, base 500000, max 20 | match |
+| 12 | en | stage_spawns | RC-050-02 line 4 | enemy 118, count 8, all 15 columns | match |
+| 13 | jp | stage_spawns | RNA-037-05 line 7 | enemy 5, all 15 columns | match |
+| 14 | en | stage_spawns | RA-066-07 line 1 | enemy 14, magnification 600, all 15 columns | match |
+| 15 | kr | stage_maps | RS 122 (map 1122, 20-cell file) | 1 star level, 100 | match |
+| 16 | en | stage_maps | RA 32 (map 24032, 20-cell file) | 1 star level, 100 | match |
+| 17 | jp | stage_restrictions | RNA-046-01 rule 0 (map 13046) | star level 4, rarity mask 6; the map's 6 rows by hash | match |
+| 18 | kr | stage_restrictions | RC-194-00 rule 0 (map 2194) | star level 4, rarity mask 6; the map's 2 rows by hash | match |
+| 19 | en | new unit | 843 | 2 forms, hp 4000 and 4800, picture book 2 | match |
+| 20 | en | new unit | 866 | 2 forms, picture book 2 | match |
+| 21 | kr | new unit | 846 | 2 forms, hp 5500 and 6300 | match |
+| 22 | kr | new unit | 835 | 2 forms, hp 450 and 550 | match |
+| 23 | jp | new unit | 864 | 2 forms, hp 3200 and 4000 | match |
+| 24 | jp | new unit | 865 | 2 forms, hp 1360 and 1700 | match |
+
+24 of 24 match.
+
+Named cases (live raw files against the zips):
+
+| Unit | en | kr | tw | jp | What the raw files show |
+|---|---|---|---|---|---|
+| 155 | left out | left out | left out | left out | 3 rows equal to the Cat's, no name (jp has only "156-1"-style names); the wiki calls it removed (D-61) |
+| 471 Heracrist | 2 | 2 | 2 | 3 | picture book 2 in en, kr and tw 15.6.1, 3 in jp; still open (OQ-5) |
+| 714 Kanna | 2 | 2 | 2 | 2 | picture book 2 everywhere, though the files hold 3 names |
+| 740 | 2 | 2 (no name) | 2 | left out | jp: all 3 rows copy the Cat's first form, names are "741-1, 仮1" placeholders, picture book 2; elsewhere real stats |
+| 788 Stealth Cat | left out | 2 | left out | left out | Cat copies with only "789-2"-style names outside kr |
+| new units after 14.7.0 | 46 published | | | 45 published | see records 19 to 24 |
+
+Placeholder rule, every unit left out:
+- en and tw: 155 and 788.
+- kr: 155.
+- jp: 155, 497 to 500, 740 to 745 and 788.
+- Each has no name in its region and each listed form equals the Cat's. No kept unit without a name has a row equal to the Cat's on the stat cells. jp 497 to 500 and 741 to 745 are EN-exclusive units (the wiki readings in D-61). jp 740 has no wiki reading yet, but its raw rows are three copies of the Cat's first form (see "Needs a browser or a human").
+
+Form-count bound (D-66):
+- en 15.1.0: units 838 and 839 have picture book 2 and a 1-row stat file; en 15.3.0 adds unit 860.
+- All three are unnamed one-row units.
+- In en 15.6.1 their picture book says 1. So the bound gives the count the files themselves settle on later.
+- No unit in the four newest folders is bounded.
+
+Star multipliers in the older layouts:
+- en 15.1.0 (18 cells) and en 15.3.0 (19 cells): for all 1,232 and 1,267 rows, the stars read by header name equal BCU's cell-3 reading, and no star 1 is below 100 (a misread of `裏星解放` would give 0 or 1).
+- 1,218 and 1,257 of those rows equal the same map's 15.6.1 row. Every other row is a map that later gained star levels or changed them (for example RND maps 3 and 4, 1 star level then 2).
+
+## A4-4. Headline claims, with the analyst choices varied
+
+| Claim | Choices it depends on | Varied how | Survives? |
+|---|---|---|---|
+| Row counts per table and region (README) | The fetch, file patterns, form and placeholder rules | Recounted from the live raw files by the independent script | Yes |
+| Scope: EN, KR, TW 15.6.1 and JP 15.7.2 from Forgejo 8644713 | Which commit and folders | fetch_manifest.json, LATEST.json, PROVENANCE.json, the run's raw-file record | Yes. The commit and date were plain text (A4-m1, fixed) |
+| Labels: cross-checked 0, cross-checked\* 20, single-source 262 | Andrew's rule (D-41, note 7), whether the wiki sample counts | Recomputed from the registry: every cross-checked entry carries `independence_unproven: true`; none is `confirmed`. If the wiki is treated like battlecatsinfo (not counted), all 20 become single-source (282). If the cooldown must match without D-56's "wiki shows one frame less" convention, `time_between_attacks_frames` drops out (19 and 263) | Yes, as labelled: the asterisk states exactly this, and D-56 records the convention |
+| The wiki sample was compared with EN 14.7.0 and not repeated on 15.6.1 | Version of the comparison | All 385 dataset values in the sheets are unchanged in the 15.6.1 zip | Yes. README, ACCURACY and D-68 say it is a 14.7.0 comparison; nothing presents it as a 15.6.1 check |
+| battlecatsinfo consistency 100.0% on EN unit forms and enemies; JP stage pairing 5,501 and 5,473 | Rounding; battlecatsinfo's JP 15.7.1 and TW 15.5 basis | Every item below 100% checked against the zips and battlecatsinfo's own data (below) | Yes. D-67 missed three stage items (A4-m3, fixed) |
+| 10 families linked, RND new (D-67) | The D-44 rule | RND: the 2 of 35 maps that disagree are RND 13 and 14, 1 star level in en, kr and tw against 2 in jp and battlecatsinfo, confirmed in the raw files | Yes under the recorded rule; single-source, as labelled |
+| Form counts (wiki_form_counts.csv: 41 match, Heracrist open) | Picture book cell 2 (BCSFE's reading), the bound | Bound removed: en 15.1.0 to 15.3.0 stop the build, newest versions unchanged; names as evidence: Kanna and Baozi Cat over-count (D-60) | Yes |
+| Placeholders left out | Listed forms vs all rows; names | All rows instead of listed forms: jp 740 (a Cat copy with placeholder names) would be published | Yes; D-66's refinement is needed |
+| fieryhenry's permission and credit | His reply | A4-6 | Yes |
+
+The battlecatsinfo items below 100%, checked here against D-67's reasons:
+- **form_count, en and kr** (401, 471, 472, 479, 567, 746, 754): the jp 15.7.2 zip has battlecatsinfo's count for each. That is the JP basis.
+- **form_count, tw 77**: TW's own picture book gives 2 forms. It is listed in registry/regional_differences.yml.
+- **max_plus_level, en and kr** (82, 213, 474 to 477, 557, 831): the jp zip has battlecatsinfo's value for each.
+  - For 82, battlecatsinfo's JP value is 0 and its TW value is 10.
+  - For tw 213, battlecatsinfo has no TW value, so the comparison meets its JP 40.
+- **Names, jp 213 and tw 139 and 213**: battlecatsinfo's catstat.tsv row for 213 holds the Japanese name in its TW column and the English name in its JP column. The raw files hold the region's own names.
+- **Names, jp 841, 846 and 849**: the raw names carry one variation selector each, which this dataset strips (D-19) and battlecatsinfo keeps.
+- **stage_width, RA-078-05 to -12**: en 4900 against jp 4500, which equals battlecatsinfo.
+- **jp RC-101, RC-105 and RC-214**: en 15.6.1 equals battlecatsinfo and the 14.7.0 raw files; jp 15.7.2 changed them.
+- **Not in D-67** (added in df5d77a):
+  - RS-267-02 line 0 `boss_code`: 0 in en, kr and tw, 1 in jp and battlecatsinfo.
+  - RSR-021-02 line 3 respawn: minimum 2,200 above maximum 2,100 in every region's raw cells; battlecatsinfo shows them the other way round.
+  - RND maps 13 and 14 star levels: as above.
+
+## A4-5. Legal and content sweep of the diff
+
+- **Raw data.** No raw file is tracked.
+  - The new files in the delta are tests, a schema, survey.py, LIVE_DATA.md, wiki check sheets (values and revision links) and SYNTHETIC fixtures.
+  - The largest data files are data/state/*/fingerprints.csv (about 118 KB each, short hashes) and registry/columns.yml (334 KB, allowed by exact path, D-52).
+- **Secrets and personal data.** None. I ran `git grep` for token, key and password patterns, the maintainer's contact details and employer.
+  - The ORCID appears in CITATION.cff and CLAUDE.md, as the identity block intends.
+  - The docs name the private workspace repo (bc-suite-wip) and run ids. That is not personal data.
+- **Commit addresses.** All 58 commits at f48d1eb, and this audit's commits, use `Andrew Morrissey <77601626+ASM-21@users.noreply.github.com>` as author and committer.
+- **Non-affiliation text.** Verbatim in README.md, NOTICE, docs/TAKEDOWN.md, the release notes in build.yml and each of the four zips' README.txt. docs/TAKEDOWN.md is plain and unchanged.
+- **Credit.** fieryhenry's wording, character for character ("game data sourced from [BCData](https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by [fieryhenry](https://codeberg.org/fieryhenry)"), is in README.md, NOTICE and each zip's README.txt. Each zip's PROVENANCE.json has a shorter credits field, whose battlecatsinfo wording was stale (A4-m2).
+- **Permission.** captures/2026-11-09-fieryhenry-reply.md matches D-57's quotes. The repo says he agreed to automated fetches and to derived tables published with credit, and sets no licence or terms of his own, while the game data is PONOS's. That is what he wrote, no more. The message he answered promised a sparse, blobless git fetch at most twice a day with a User-Agent naming the repo, which is what the workflow does.
+- **NOTICE.** Adds the credit, BCSFE-Python (GPL-3.0, read only for one file layout, not counted) and the wiki (CC BY-SA 4.0, values and revision links only).
+
+## A4-6. Statuses against their evidence, and the decisions D-53 to D-68
+
+Read after A4-1 to A4-5.
+- Every post-audit commit has a decision with its basis: D-53 to D-68 cover all eleven change commits (PROGRESS's table maps each).
+- verified-in-game 0: tests/golden/ holds only its README. Consistent.
+- cross-checked\* 20: each cites `bcu` and `wiki_sample`, the sheet passes its rule (D-55 confirmed by Andrew), and the loader recomputes the label. Consistent.
+- D-60's BCSFE basis: read only for a file layout, labelled single-source, and not counted, because its knowledge of the file is not shown to be free of decompilation. Consistent with CLAUDE.md section 3.
+- D-61: Andrew chose the default on 2026-11-19 (orchestrator's note), so its "for Andrew" mark is not counted here. The orchestrator updates the record. The rule itself holds (A4-3).
+- D-66: the 10 folders that failed in run 43120101880 all build in run 43124610164 at 9d8aafd. "No unit in any newest build is affected" holds.
+- D-67: correct where it gives a reason; incomplete (A4-m3).
+- D-68: holds (A4-1).
+- The open "for Andrew" items in DECISIONS (D-2, D-3, D-4, D-6, D-9, D-10, D-55) each name their default; D-2, D-3 and D-55 are recorded as settled or confirmed in later entries.
+
+## A4-7. Docs
+
+- **Commands.** `make examples` runs the README's 4 console examples. docs/LIVE_DATA.md is titled and introduced as the commands a GitHub Actions runner uses; they need the runner (this sandbox cannot reach the Forgejo) and are not run by `make examples`. docs/MAINTAINING.md says the same for its "Rerun by hand" block.
+- **Numbers in markers.** `tools/claims.py --lint-numbers` found the source commit and the fetch day outside markers in README lines 9 and 158; both are in markers now (A4-m1). The other loose README numbers are the ones audits 1 to 3 accepted (exit codes, "30 seconds", sample sizes, decision ids, licence versions).
+- **Scope words.** "accurate", "complete" and "verified" appear only in headings, label names, quotes and scoped sentences.
+- **Stale after the move to live data.** I searched for 14.7.0, 15.0.0 and ce139aac.
+  - Fixed: README exit codes, the RPR family missing from the stage scope and the completeness line, LIVE_DATA job 2, FIRST_RUN_CHECKLIST items 11 and 17, LAUNCH_CHECKLIST, the check files' caveat and crosscheck.py's docstring.
+  - Kept as correct history or format examples: STAGE2_REPORT, HOW_COLUMNS ("then and now"), CLI and schema examples, NOTICE's pin of the GitHub copy.
+  - Left: registry/regional_differences.yml's note (A4-m7) and OQ-17's wording, which name 14.7.0 but still describe current differences.
+- **LAUNCH_CHECKLIST** now matches the real state (A4-m5).
+
+## A4 findings
+
+### Blocker
+
+None.
+
+### Major
+
+None.
+
+### Minor
+
+**A4-m1. The source commit and fetch day were plain text in docs the scheduled build rewrites. Fixed in c3e30d6.**
+- Evidence: README line 9 ("at commit 8644713 (fetched on 2026-11-12)"), README line 158, FAQ "Which game version", ACCURACY "Other limits" (also "20 columns").
+- Impact: build.yml runs `tools/claims.py --write` and commits README.md and docs/ after a new build. These values would have kept naming 8644713 while the tables moved on.
+- Reproduce: `uv run python tools/claims.py --lint-numbers` at f48d1eb.
+- Fix: producers `source-commit` (LATEST.json; fails if regions disagree) and `retrieved-date` (samples/*/_versions.csv); markers in all four places.
+- Test: tests/test_claims_source.py (fails on f48d1eb: the commit appears outside a marker).
+
+**A4-m2. Release metadata and the check files still described battlecatsinfo as a cross-check, and the GitHub copy as current. Fixed in a745a49.**
+- Evidence: src/bc_dataset/output.py wrote `"credits": "... Value cross-check: battlecatsinfo."` into every PROVENANCE.json, the four handed-over zips included. Both registry/checks/battlecatsinfo_*crosscheck.yml carried "battlecatsinfo is built from newer game versions than the BCData GitHub copy", which is false for jp 15.7.2 against battlecatsinfo's JP 15.7.1.
+- Fix: credits say "Consistency check (not a second source)". The caveat is `crosscheck.CAVEAT`, used by the command, and the two committed files' caveat line was replaced by it (nothing else in them changed). The crosscheck.py docstring was updated.
+- Test: tests/test_registry.py::test_check_files_and_provenance_call_battlecatsinfo_a_consistency_check (fails on the old code).
+- The four zips keep the old PROVENANCE text until the next build. Their tables are not affected.
+
+**A4-m3. D-67 said it listed every item below 100%, and three stage items were missing. Fixed in df5d77a.**
+- Evidence: registry/checks/battlecatsinfo_stage_crosscheck.yml has these items, rounded to 100.0% or 99.8% in the claims:
+  - RS-267-02 line 0 `boss_code` (en, kr, tw);
+  - RSR-021-02 line 3 respawn minimum and maximum (all regions);
+  - RND maps 13 and 14 star levels (en, kr, tw).
+- PROGRESS repeated "every non-100% item ... is explained".
+- Each was confirmed from the live raw files (A4-4).
+- Fix: an addendum to D-67; OQ-34 for the spawn line whose minimum exceeds its maximum (published as in the raw cells, no gate compares them); PROGRESS corrected. Docs only.
+
+**A4-m4. README exit codes and stage scope out of date. Fixed in 9bcd654.**
+- Exit codes: the README listed exit codes 0 to 3, but the scheduled build can now end with 4 (HTTP 403 or 429).
+- Stage scope: the README said stages "cover the map-based stage families only, not the main chapters", and ACCURACY's completeness line named only main chapters and DM as left out. The RPR family, new in 15.6.0 (3 files in each live folder, OQ-32), is also left out.
+- Docs only.
+
+**A4-m5. Checklists and LIVE_DATA behind the real state. Fixed in 9bcd654.**
+- FIRST_RUN_CHECKLIST:
+  - Item 11 asked for two forced runs with no commit. That cannot hold, because every fetch writes a new retrieval time into the zips and samples. It also contradicted item 10, which says not to force while LATEST.json holds the handed-over hashes.
+  - Item 17 described the Map_option check from before D-63.
+- LAUNCH_CHECKLIST:
+  - It still asked to contact fieryhenry and battlecatsinfo, who have both answered.
+  - It said wiki steps 1 and 2 make columns `confirmed`; they give `cross-checked*`.
+  - Its description dropped "stages" from the spec's text.
+- LIVE_DATA job 2 said the committed state was 14.7.0 and 15.0.0.
+- Docs only. The draft announcement stays under 120 words (119).
+
+**A4-m6. The zips' `_columns` gives the 17-cell raw_index for the `stage_maps` star columns. Open.**
+- Evidence: registry/columns.yml keeps raw_index 2 to 5 for star 1 to 4 on purpose (D-63; test `test_registry_star_indices_name_the_old_header`), and explains in `notes` that the build reads by header name. The `_columns` table carries raw_index but not notes, so the 15.6.1 and 15.7.2 zips say star 1 is cell 2, where it is cell 3 (`裏星解放` is cell 2).
+- Who is affected:
+  - Anyone tracing a value back to the raw file.
+  - bc-changes, which vendors raw_index per column (src/bc_changes/vendor.py) but labels only `confirmed` columns, of which there are none. So nothing is mislabelled today.
+- Left open: any change alters `_columns` in the zips, which needs a rebuild in Actions, and the representation is a design choice (for example raw_index null with the header name, or the index of the build's own layout). Recorded for Andrew below.
+
+**A4-m7. registry/regional_differences.yml allows 10 differences that the live data no longer has. Open.**
+- Evidence: of its 26 entries, the 10 `max_plus_level` entries for units 202, 342, 375, 635 and 689 (en against tw, kr against tw) do not occur in the live zips; the other 16 do. Its note says each was observed in ce139aac (14.7.0).
+- Impact: the regions gate would let those differences come back without notice.
+- Left open: pruning the file changes a gate's configuration, which the build owner should do together with its note and a rebuild check. Tightening it would not change the current zips.
+
+Notes, not counted:
+- Runs started by hand are not capped at two a day.
+- build.yml does not print `git --version`, and `GIT_NO_LAZY_FETCH` needs git 2.44 or later (LIVE_DATA's setup prints it).
+- The 198 unused-producer warnings (A3-m5) remain.
+- A3-m3 (range gates) and A3-m4 (thin RB and EX links) are still open as audit 3 left them.
+
+## A4 fixes
+
+| Finding | Commit | Test |
+|---|---|---|
+| A4-m1 commit and fetch day in claim markers | c3e30d6 | tests/test_claims_source.py |
+| A4-m2 PROVENANCE credits and check-file caveat | a745a49 | tests/test_registry.py::test_check_files_and_provenance_call_battlecatsinfo_a_consistency_check |
+| A4-m4, A4-m5 README, ACCURACY, checklists, LIVE_DATA | 9bcd654 | claims and examples checks in `make verify` |
+| A4-m3 D-67 addendum, OQ-34, PROGRESS | df5d77a | n/a (docs) |
+
+No fix changes a table, a schema or a headline number, so nothing needs a rebuild. After the fixes, `make verify` (438 passed, 20 skipped) and `make ship-check` pass from a fresh clone of df5d77a, and again after this report's commit.
+
+## Needs a browser or a human
+
+1. **jp unit 740 (EN "Trash Cat").** It is left out of jp as a placeholder. Its raw rows are three copies of the Cat's first form and its jp names are "741-1, 仮1". D-61's wiki reading covered 741 to 745 but not 740. On the Miraheze wiki, open the Trash Cat page, take the revision link from "View history", and check that it is not in the Japanese version.
+2. **OQ-34.** RSR-021-02 line 3 respawns between 2,200 and 2,100 frames as the files give it. Someone who can play that stage, or read BCU's spawn timer for this case, could say which order the game uses.
+3. **Heracrist (471), OQ-5.** Still 2 forms in en, kr and tw 15.6.1 and 3 in jp 15.7.2. Check the EN game or wiki for its True Form.
+4. **Andrew, A4-m6:** how `_columns` should give the star columns' cell from 15.1 on (raw_index null plus the header name, or the build's own index), to apply at the next build.
+5. **Andrew, A4-m7:** whether to prune the 10 stale entries from registry/regional_differences.yml.
+6. **Andrew, the handed-over zips:** their PROVENANCE.json still says "Value cross-check: battlecatsinfo" (A4-m2). If these exact zips become the releases (FIRST_RUN_CHECKLIST item 15), that text ships with them. The next build writes the corrected text.
+
+## How to reproduce this audit's data checks
+
+All in /home/claude/scratch/delta-bc-dataset/ (scratch, not committed):
+- Upstream copies:
+  - `up/bcdata`: BCData GitHub copy at ce139aac, sparse.
+  - `up/bcu`: BCU at 8920447e.
+  - `up/bci`: battlecatsinfo at 4baf8c1b, data/ only.
+- Zips and comparisons:
+  - `zips/`: the four zips of run 43124596021, unpacked.
+  - `scripts/cmp_samples.py`: samples and state against the zips.
+  - `ssbuild/` and `ssstate/`: state rewritten from the zips.
+  - `patchcheck/`: repo.patch applied to 9d8aafd.
+- Re-derivation:
+  - `rederive/rederive_live.py`: the independent script.
+  - `testinput/` and `testout/`: the script on the GitHub copy; `build147/`: the HEAD build to compare with.
+  - The live output is /home/claude/scratch/audit-rederive/runs/2026-11-20-bcds-audit4-44680041847/.
+  - `scripts/compare.py <derived folder> <zip csv folder> <out.json>` compares them; results in `cmp147/` and `cmplive/`.
+  - `scripts/sample_live.py` (seed 20261119) wrote `sample_live.json`.
+- `fetchtest/`: the traced Forgejo-layout fetch.
+
 # Audit 3: increment 2
 
 Audit dates: 2026-11-02 to 2026-11-03, with one pause for a usage limit. Run by a fresh session that did not build this repo or its increments. Audited: the whole repo at `eb96afa`, with weight on the post-audit relabel `96f3120..04eb5bc` (D-41: `independence_unproven` per column, shown as `cross-checked*`) and the second Stage 2 increment `04eb5bc..eb96afa` (`stage_restrictions`, `stage_maps`, `stage_families`, `unit_groups`, `unit_group_members`, `enemy_abilities`, `enemies.star_code`; table schema 1.3.0). Every "done", "verified", "accurate" and "passes" claim was treated as unverified. docs/DECISIONS.md, docs/PROGRESS.md and the earlier audits were read only after the checks in sections A3-1 to A3-5 were done.
