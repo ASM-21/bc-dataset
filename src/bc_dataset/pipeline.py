@@ -106,6 +106,56 @@ def write_samples(out_root: Path, samples_dir: Path, registry: Registry) -> list
     return changed
 
 
+# Tables whose content may differ between two builds of the same data: _columns is metadata
+# from the registry (D-69 changed it), and _versions holds the retrieval time and the hashes.
+MATCH_IGNORED = {"_columns"}
+
+
+def _versions_rows(path: Path) -> dict[str, dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        return {r["table"]: r for r in csv.DictReader(handle)}
+
+
+def match_tables(out_root: Path, reference: Path) -> tuple[list[str], list[str]]:
+    """Compare a build's tables with recorded ones, by row count and CSV SHA-256 (D-72).
+
+    reference holds <region>/_versions.csv, for example data/handover/ (the handed-over zips'
+    own _versions tables). Every region of the reference must be in the build, on the same game
+    version, with every table except those in MATCH_IGNORED equal. PROVENANCE.json, retrieval
+    times and _columns are not compared. Returns (problems, one summary line per region).
+    """
+    problems: list[str] = []
+    summary: list[str] = []
+    built = {p.name.split("-", 1)[0]: p for p in out_root.iterdir() if p.is_dir()}
+    regions = sorted(p.name for p in reference.iterdir() if (p / "_versions.csv").is_file())
+    if not regions:
+        return [f"{reference} holds no <region>/_versions.csv"], summary
+    for region in regions:
+        want = _versions_rows(reference / region / "_versions.csv")
+        if region not in built:
+            problems.append(f"{region}: no build of this region in {out_root}")
+            continue
+        got = _versions_rows(built[region] / "csv" / "_versions.csv")
+        before = len(problems)
+        for table in sorted((set(want) | set(got)) - MATCH_IGNORED):
+            w, g = want.get(table), got.get(table)
+            if w is None or g is None:
+                problems.append(f"{region}: table {table} is only in the "
+                                f"{'build' if w is None else 'reference'}")
+            elif w["game_version"] != g["game_version"]:
+                problems.append(f"{region}: {table} is game version {g['game_version']}, the "
+                                f"reference {w['game_version']}")
+            elif (w["rows"], w["csv_sha256"]) != (g["rows"], g["csv_sha256"]):
+                problems.append(f"{region}: {table} differs ({g['rows']} rows, sha256 "
+                                f"{g['csv_sha256'][:12]}; reference {w['rows']} rows, "
+                                f"{w['csv_sha256'][:12]})")
+        if len(problems) == before:
+            n = len(set(want) - MATCH_IGNORED)
+            summary.append(f"{region}: all {n} tables equal the reference "
+                           f"({next(iter(want.values()))['game_version']})")
+    return problems, summary
+
+
 def summary_rows(out_root: Path, registry: Registry) -> list[dict[str, Any]]:
     rows = []
     for region_dir in sorted(p for p in out_root.iterdir() if p.is_dir()):

@@ -11,6 +11,8 @@ Credit, in the words BCData's maintainer suggested: game data sourced from [BCDa
 - One sparse checkout of only the files the parser reads (`PARSER_FILES` in src/bc_dataset/rawio.py), in only the chosen version folders. git fetches them in one batch; a file that is the same in many versions is fetched once.
 - The User-Agent is `bc-dataset (+https://github.com/ASM-21/bc-dataset)`. Every other git call runs with `GIT_NO_LAZY_FETCH=1` (honoured by git 2.44 and later), so nothing else is requested. Nothing is retried.
 - An HTTP 403 or 429 stops the run at once with exit code 4. Do not rerun at once; wait at least a day, and read the maintainer's notes if it repeats.
+- How often: the suite's scheduled reads of his Forgejo total two a day, as he was told (at most twice a day). bc-dataset's build workflow runs once a day at 05:41 UTC and bc-changes once a day at 17:41 UTC; each run makes one `git ls-remote`, and fetches only if Forgejo moved (D-75). Runs started by hand come on top; keep them rare.
+- The build workflow checks for git 2.44 or later before it reads Forgejo, and stops if git is older, because older git ignores `GIT_NO_LAZY_FETCH` (D-74).
 - No web path is used: no raw, source view, archive, API or release URL. The host's robots.txt disallows those for every user agent; git's own fetch paths are not listed, and a git fetch is what the message to the maintainer described (docs/RECON.md section 3b).
 - His GitLab mirror is not used: gitlab.com's robots.txt disallows the paths it sits on (D-57).
 

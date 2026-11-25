@@ -41,6 +41,7 @@ EPILOG = """examples:
   bc-dataset build --input .cache/bcdata --out build/tables --state data/state
   bc-dataset validate --out build/tables --state data/state
   bc-dataset release --out build/tables --dist dist --latest LATEST.json
+  bc-dataset match-tables --out build/tables --reference data/handover
   bc-dataset schemas --check
 
 exit codes: 0 ok, 1 a validation gate failed, 2 setup or input problem, 3 source disabled,
@@ -120,6 +121,13 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("run", help="build, validate and package in one go (dry run)")
     p.add_argument("--input", type=Path, required=True)
     p.add_argument("--work", type=Path, required=True, help="scratch folder for tables and dist")
+
+    p = sub.add_parser("match-tables",
+                       help="check that a build's tables equal recorded ones (launch, D-72)")
+    p.add_argument("--out", type=Path, required=True, help="the build to check")
+    p.add_argument("--reference", type=Path, default=ROOT / "data" / "handover",
+                   help="folder with <region>/_versions.csv (default: data/handover, the "
+                        "handed-over zips)")
 
     p = sub.add_parser("golden", help="check tests/golden cases against a full build")
     p.add_argument("--out", type=Path, required=True)
@@ -280,6 +288,18 @@ def _dispatch(args: argparse.Namespace, registry) -> int:
         for e in pipeline.release_all(out, dist, registry.path,
                                       ROOT / "docs" / "DATA_DICTIONARY.md"):
             print(f"{e['tag']}: {Path(e['zip_path']).name} ok")
+        return 0
+    if args.command == "match-tables":
+        problems, summary = pipeline.match_tables(args.out, args.reference)
+        for line in summary:
+            print(line)
+        if problems:
+            for line in problems:
+                print(f"DIFFERS {line}", file=sys.stderr)
+            return _err(f"{len(problems)} table(s) differ from {args.reference}",
+                        "the build does not hold the same tables as the reference",
+                        "do not publish; report the differences (docs/FIRST_RUN_CHECKLIST.md "
+                        "item 15)", 1)
         return 0
     if args.command == "golden":
         builds = {}

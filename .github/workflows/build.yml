@@ -15,13 +15,19 @@
 #
 # Publishing GitHub Releases is OFF. It runs only when the repository variable
 # BC_DATASET_PUBLISH is "true" (decision D-3: Andrew turns it on after telling
-# fieryhenry). It is still off after the move to Forgejo (D-68).
+# fieryhenry). It is still off after the move to Forgejo (D-68). The launch run sets
+# `require_same_tables`, so it publishes only if every table equals the handed-over
+# zips' tables (data/handover, D-72).
+#
+# The suite's scheduled reads of Forgejo total two a day, as fieryhenry was told:
+# this workflow at 05:41 UTC and bc-changes at 17:41 UTC (D-75, docs/LIVE_DATA.md).
 name: build
 
 on:
   schedule:
-    # Every 12 hours, off the hour (GitHub delays runs at the start of an hour).
-    - cron: "41 5,17 * * *"
+    # Once a day, off the hour (GitHub delays runs at the start of an hour). bc-changes reads
+    # Forgejo once a day at 17:41; together that is the two reads a day promised (D-75).
+    - cron: "41 5 * * *"
   workflow_dispatch:
     inputs:
       commit:
@@ -34,6 +40,10 @@ on:
         default: false
       fixtures:
         description: "Dry run on the SYNTHETIC fixtures only: build, validate and package, then stop (no fetch, no commit, no release)"
+        type: boolean
+        default: false
+      require_same_tables:
+        description: "Launch: stop before packaging, publishing or committing unless every table equals the handed-over zips' tables (data/handover, D-72)"
         type: boolean
         default: false
 
@@ -90,6 +100,16 @@ jobs:
           version: "0.11.32"
           python-version: "3.12"
 
+      - name: git 2.44 or later (GIT_NO_LAZY_FETCH keeps the fetch to what it asks for)
+        run: |
+          git --version
+          v="$(git --version | sed -E 's/^git version ([0-9]+)\.([0-9]+).*/\1 \2/')"
+          set -- $v
+          if [ "$1" -lt 2 ] || { [ "$1" -eq 2 ] && [ "$2" -lt 44 ]; }; then
+            echo "git $1.$2 is older than 2.44, which ignores GIT_NO_LAZY_FETCH; not fetching" >&2
+            exit 1
+          fi
+
       - name: Has BCData on Forgejo moved? (one git ls-remote)
         id: upstream
         run: uv run --frozen python -m bc_dataset upstream --source forgejo --github-output "$GITHUB_OUTPUT"
@@ -113,6 +133,10 @@ jobs:
         id: validate
         if: steps.fetch.outcome == 'success'
         run: uv run --frozen python -m bc_dataset validate --out build/tables --state data/state --report build/gate_report.json
+
+      - name: Launch check, every table equals the handed-over zips (only with require_same_tables)
+        if: steps.validate.outcome == 'success' && inputs.require_same_tables
+        run: uv run --frozen python -m bc_dataset match-tables --out build/tables --reference data/handover
 
       - name: Package release assets (dry run)
         if: steps.validate.outcome == 'success'

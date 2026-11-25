@@ -9,6 +9,9 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- `bc-dataset match-tables` and the build workflow input `require_same_tables`:
+  the launch run publishes only if every table equals the handed-over zips'
+  tables, recorded in data/handover (D-72).
 - Live data (D-57 to D-59, D-63, D-64): `bc-dataset fetch --source forgejo`
   reads BCData on fieryhenry's Forgejo by git only (one shallow, blobless fetch
   and a sparse checkout of the parser's files; 403 or 429 exits 4);
@@ -29,6 +32,9 @@ Breaking changes to outputs or schemas happen only in major versions.
   15.1.0 and later (cell 2 to 5 in the 17-cell layout) with their header
   names. A Stage_option.csv or Charagroup.csv header whose named cell moved
   stops the build.
+- The build workflow runs once a day at 05:41 UTC, so that the suite's
+  scheduled reads of Forgejo total two a day (D-75), and stops if git is
+  older than 2.44 (D-74).
 - D-61 is settled: Andrew kept the default on 2026-11-19 (placeholder units
   stay out, IDs reserved; D-71). No table changes.
 - registry/regional_differences.yml: the 10 `max_plus_level` entries that
