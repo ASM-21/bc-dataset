@@ -29,6 +29,9 @@ Breaking changes to outputs or schemas happen only in major versions.
   15.1.0 and later (cell 2 to 5 in the 17-cell layout) with their header
   names. A Stage_option.csv or Charagroup.csv header whose named cell moved
   stops the build.
+- registry/regional_differences.yml: the 10 `max_plus_level` entries that
+  the 15.6.1 data no longer has are removed, and `bc-dataset validate` warns
+  about a listed difference that no longer occurs (D-70, audit 4 A4-m7).
 - The repo moves to the live data (D-68): samples/, data/state/, LATEST.json
   and the battlecatsinfo check files come from the final live build (BCData on
   Forgejo at 8644713: en, kr and tw 15.6.1, jp 15.7.2; still unpublished), and

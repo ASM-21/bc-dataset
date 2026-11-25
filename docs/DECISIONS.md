@@ -327,6 +327,12 @@ Andrew decided audit 4's open items on 2026-11-25 (orchestrator's message); thes
 - samples/*/_columns.* were rewritten from the registry for the live folders' layout (20-cell Map_option.csv in all four): the only change is the empty `raw_header` column in those 20 rows (none is read from a header-row file) and schema_version 1.4.0. No table changed. The handed-over zips keep the old `_columns` until the launch build (D-72).
 - Tests: tests/test_stage_options.py (all four layouts; the fixture builds; a missing header cell; a moved Stage_option.csv or Charagroup.csv cell).
 
+**D-70. Stale regional differences pruned, and the regions gate warns about them (A4-m7; Andrew: prune).**
+- Checked again on 2026-11-25 against the four handed-over zips (run 43124596021): of the 26 entries in registry/regional_differences.yml, 16 occur between en, kr and tw 15.6.1 and 10 do not: `max_plus_level` of units 202, 342, 375, 635 and 689, en against tw and kr against tw. Those 10 were removed. The regions gate passes on the zips with the 16 left, and no difference is unlisted.
+- The file's note now says the 16 were seen in ce139aac (14.7.0) and in Forgejo 8644713 (15.6.1). OQ-17 and HUMAN_VERIFICATION step 10 no longer use a plus-level cap as their example.
+- `validate.check_regions` can now collect a listed difference that does not occur between two regions it compared, and `bc-dataset validate` prints it as a warning on stderr (exit code unchanged). It costs no extra pass: the gate already computes every difference. Pairs on different game versions are not compared, so their entries are not reported. Test: tests/test_build_fixtures.py::test_regions_gate_warns_about_a_difference_that_no_longer_occurs.
+- No table changes.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

@@ -288,6 +288,43 @@ def test_regions_gate(fixture_build, reg, tmp_path):
                                   allowed) == []
 
 
+def test_regions_gate_warns_about_a_difference_that_no_longer_occurs(fixture_build, reg,
+                                                                     tmp_path, capsys,
+                                                                     monkeypatch):
+    """D-70 (audit 4 A4-m7): a listed difference that does not occur is reported, not failed."""
+    import shutil
+
+    from bc_dataset import cli
+    en = validate.load_build(fixture_build / "en-0.1.0", reg)
+    jp = validate.load_build(fixture_build / "jp-0.1.1", reg)
+    changed = json.loads(json.dumps(jp))
+    changed["unit_form_stats"][0]["hp"] = 1
+    allowed = tmp_path / "allowed.yml"
+    allowed.write_text("differences:\n- {table: unit_form_stats, key: 0/0, regions: [en, jp],"
+                       " columns: [hp]}\n- {table: units, key: '1', regions: [en, jp],"
+                       " columns: [max_plus_level]}\n- {table: units, key: '1', regions: [kr, tw],"
+                       " columns: [max_plus_level]}\n")
+    warnings: list[str] = []
+    builds = {"en": ("0.1.0", en), "jp": ("0.1.0", changed)}
+    assert validate.check_regions(builds, allowed, warnings) == []
+    # Only the unused entry of a compared pair is reported; kr and tw were not compared.
+    assert len(warnings) == 1 and "units[1].max_plus_level" in warnings[0]
+    assert validate.check_regions(builds, allowed) == []  # no list given: nothing collected
+    # Through the CLI: the warning goes to stderr and the exit code stays 0.
+    out = tmp_path / "out"
+    shutil.copytree(fixture_build, out)
+    real = validate.check_regions
+
+    def with_warning(builds, path, warnings=None):
+        warnings.append("allowed.yml: units[1].max_plus_level is allowed to differ")
+        return real(builds, path, warnings)
+
+    monkeypatch.setattr(validate, "check_regions", with_warning)
+    code = cli.main(["validate", "--out", str(out), "--regional-differences", str(allowed)])
+    assert code == 0
+    assert "warning: allowed.yml: units[1].max_plus_level" in capsys.readouterr().err
+
+
 def test_first_seen_version_is_kept(reg, tmp_path):
     folder = build.SourceFolder.from_path(FIXTURE_INPUT / "0.1.0en")
     tables = build.build_region(folder, reg, {("unit", 0): "0.0.9"})

@@ -69,7 +69,8 @@ def build_all(input_dir: Path, out_root: Path, registry: Registry, state_dir: Pa
 
 
 def validate_all(out_root: Path, registry: Registry, state_dir: Path | None,
-                 regional_differences: Path) -> list[validate.Failure]:
+                 regional_differences: Path, warnings: list[str] | None = None
+                 ) -> list[validate.Failure]:
     fails: list[validate.Failure] = []
     builds = {}
     for region_dir in sorted(p for p in out_root.iterdir() if p.is_dir()):
@@ -77,7 +78,7 @@ def validate_all(out_root: Path, registry: Registry, state_dir: Path | None,
         previous = state.load(state_dir, region) if state_dir else None
         fails += validate.check_region(region_dir, registry, previous)
         builds[region] = (version, validate.load_build(region_dir, registry))
-    fails += validate.check_regions(builds, regional_differences)
+    fails += validate.check_regions(builds, regional_differences, warnings)
     return fails
 
 

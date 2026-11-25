@@ -226,7 +226,11 @@ def _dispatch(args: argparse.Namespace, registry) -> int:
             print(f"built {region} {version}: {counts}")
         return 0
     if args.command == "validate":
-        fails = pipeline.validate_all(args.out, registry, args.state, args.regional_differences)
+        warnings: list[str] = []
+        fails = pipeline.validate_all(args.out, registry, args.state, args.regional_differences,
+                                      warnings)
+        for w in warnings:
+            print(f"warning: {w}", file=sys.stderr)
         for f in fails:
             print(f"FAIL [{f.key}] {f.message}", file=sys.stderr)
         if args.report:

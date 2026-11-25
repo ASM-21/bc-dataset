@@ -243,9 +243,14 @@ def region_diffs(a: dict[str, list[dict]], b: dict[str, list[dict]]
     return out
 
 
-def check_regions(builds: dict[str, tuple[str, dict[str, list[dict]]]], allowed_path: Path
-                  ) -> list[Failure]:
-    """builds: region -> (game_version, tables)."""
+def check_regions(builds: dict[str, tuple[str, dict[str, list[dict]]]], allowed_path: Path,
+                  warnings: list[str] | None = None) -> list[Failure]:
+    """builds: region -> (game_version, tables).
+
+    If `warnings` is given, a listed difference that does not occur between two regions that
+    were compared is appended to it (D-70): it no longer protects anything, and it would let the
+    same difference come back unnoticed. That is a warning, not a failure.
+    """
     allowed = regional_differences(allowed_path)
     fails = []
     regions = sorted(builds)
@@ -256,7 +261,14 @@ def check_regions(builds: dict[str, tuple[str, dict[str, list[dict]]]], allowed_
             if va != vb:
                 continue
             pair = "/".join(sorted((ra, rb)))
-            extra = [d for d in region_diffs(ta, tb) if (d[0], d[1], d[2], pair) not in allowed]
+            diffs = region_diffs(ta, tb)
+            extra = [d for d in diffs if (d[0], d[1], d[2], pair) not in allowed]
+            if warnings is not None:
+                seen = {(d[0], d[1], d[2], pair) for d in diffs}
+                for t, k, c, _pair in sorted(a for a in allowed if a[3] == pair and a not in seen):
+                    warnings.append(f"{allowed_path.name}: {t}[{k}].{c} is allowed to differ "
+                                    f"between {ra} and {rb} ({va}), but it does not; remove the "
+                                    "entry if the files no longer have it")
             if extra:
                 sample = ", ".join(f"{t}[{k}].{c}" for t, k, c in extra[:5])
                 fails.append(Failure(f"gate-regions-{pair.replace('/', '-')}",

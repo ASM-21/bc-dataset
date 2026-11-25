@@ -1,8 +1,12 @@
 schema_version: 1.0.0
-note: Differences between regions on the same game version that the regions gate accepts. Each was observed in BCData
-  ce139aac2d644ecca895e90fc1151f8f1729ae74 (en, kr and tw 14.7.0) and is not explained by any source; it is listed
-  so the gate can pass, not because it is understood. form_count differences come from each region's own nyankoPictureBookData.csv
-  (D-60); unit_id 788 is a placeholder in en and tw and is left out there (D-61). A human check is listed in docs/HUMAN_VERIFICATION.md.
+note: Differences between regions on the same game version that the regions gate accepts. Each of the 16 entries
+  was observed in BCData ce139aac2d644ecca895e90fc1151f8f1729ae74 (en, kr and tw 14.7.0) and again in Forgejo
+  8644713249966c10a880e056c2f3e58fe21cd4a3 (en, kr and tw 15.6.1, the final build job's zips of D-68, checked on
+  2026-11-25). None is explained by a source; each is listed so the gate can pass, not because it is understood.
+  form_count differences come from each region's own nyankoPictureBookData.csv (D-60); unit_id 788 is a placeholder
+  in en and tw and is left out there (D-61). Ten max_plus_level entries (units 202, 342, 375, 635 and 689; en
+  against tw and kr against tw) that the 15.6.1 data no longer has were removed (A4-m7, D-70); `bc-dataset validate`
+  warns when a listed difference does not occur. A human check is listed in docs/HUMAN_VERIFICATION.md.
 differences:
 - table: unit_form_stats
   key: 77/2
@@ -60,46 +64,6 @@ differences:
   key: '77'
   regions: [kr, tw]
   columns: [form_count]
-- table: units
-  key: '202'
-  regions: [en, tw]
-  columns: [max_plus_level]
-- table: units
-  key: '202'
-  regions: [kr, tw]
-  columns: [max_plus_level]
-- table: units
-  key: '342'
-  regions: [en, tw]
-  columns: [max_plus_level]
-- table: units
-  key: '342'
-  regions: [kr, tw]
-  columns: [max_plus_level]
-- table: units
-  key: '375'
-  regions: [en, tw]
-  columns: [max_plus_level]
-- table: units
-  key: '375'
-  regions: [kr, tw]
-  columns: [max_plus_level]
-- table: units
-  key: '635'
-  regions: [en, tw]
-  columns: [max_plus_level]
-- table: units
-  key: '635'
-  regions: [kr, tw]
-  columns: [max_plus_level]
-- table: units
-  key: '689'
-  regions: [en, tw]
-  columns: [max_plus_level]
-- table: units
-  key: '689'
-  regions: [kr, tw]
-  columns: [max_plus_level]
 - table: units
   key: '788'
   regions: [en, kr]

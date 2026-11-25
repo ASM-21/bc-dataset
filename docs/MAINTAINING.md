@@ -164,4 +164,4 @@ The build stops with exit code 2 and a plain message when a raw file has an unex
 
 ### When a new region version appears with new regional differences
 
-The `regions` gate fails. Check whether the difference is real (wiki or game), then add it to registry/regional_differences.yml with a note in the commit message.
+The `regions` gate fails. Check whether the difference is real (wiki or game), then add it to registry/regional_differences.yml with a note in the commit message. The other way round, `bc-dataset validate` prints a warning (not a failure) for a listed difference that no longer occurs between two regions it compared; remove that entry and update the file's note, so the difference cannot come back unnoticed (D-70).
