@@ -1,5 +1,13 @@
 Status: STAGE 3 COMPLETE
 
+## Audit 5 (a06b9be..8ea0790, before going public) done (2026-11-26)
+
+- Verdict: push public now. Blocker 0, major 0, minor 4 (all fixed: ad4e703, 2bada4d), notes 4 (1 fixed in 2efa6bd, 3 open). Report: the "Audit 5" section at the top of docs/AUDIT.md.
+- Fixed: until a first release exists, only a run with `require_same_tables` publishes (A5-m1); the git version check fails closed (A5-m2); no sandbox paths in tracked files, with a test (A5-m3); "the orchestrator" (the AI session that coordinates the build) and bc-suite-wip (Andrew's private workspace repository) are explained (A5-m4); D-76 and OQ-5 wording (A5-n1).
+- Checked: data/handover equals the four zips' own `_versions` tables byte for byte, and each row gives its zip CSV's sha256 and rows; the `_columns` star cells the code now writes for the four zip versions (1, 3, 4, 5, 6) equal a re-derivation from the survey's Map_option.csv headers.
+- No table changed. `make verify` and `make ship-check` pass from a fresh clone.
+- Next: Andrew's items in the Audit 5 section (labels, settings, the first run without force, then the launch run of FIRST_RUN_CHECKLIST item 15).
+
 ## After audit 4: Andrew's decisions applied (2026-11-25)
 
 - Done, as builder changes after audit 4 (decisions D-69 to D-75; rows under "Post-audit changes (2026-11-25)" in the Audit 4 section of docs/AUDIT.md). Not audited.
@@ -25,7 +33,7 @@ Status: STAGE 3 COMPLETE
 
 ## Live-data increment done; ready for a delta audit
 
-- Done (D-68, commit 9206346): the repo's samples, state, LATEST.json, battlecatsinfo check files and claims are the final live build (bc-suite-wip run 43124596021 at 9d8aafd; BCData on Forgejo at 8644713: en, kr and tw 15.6.1, jp 15.7.2), whose repo.patch was applied unchanged; its four zips are the ones handed to the sibling tools, and LATEST.json holds their hashes with published: false. The every-version check on the same commit built and validated all 55 folders (run 43124610164). The scheduled build asks and fetches from Forgejo (`upstream --source forgejo`, then `fetch --source forgejo --select newest`); publishing stays off.
+- Done (D-68, commit 9206346): the repo's samples, state, LATEST.json, battlecatsinfo check files and claims are the final live build (bc-suite-wip run 43124596021 at 9d8aafd, in Andrew's private workspace repository; BCData on Forgejo at 8644713: en, kr and tw 15.6.1, jp 15.7.2), whose repo.patch was applied unchanged; its four zips are the ones handed to the sibling tools, and LATEST.json holds their hashes with published: false. The every-version check on the same commit built and validated all 55 folders (run 43124610164). The scheduled build asks and fetches from Forgejo (`upstream --source forgejo`, then `fetch --source forgejo --select newest`); publishing stays off.
 - The D-68 commit was first made on 2026-11-15, lost when the workspace was reset (the repo was restored from its backup at 9d8aafd), and redone on 2026-11-19 from the same run outputs, each fact checked again.
 - `make verify` and `make ship-check` pass from a fresh clone of 9206346 (2026-11-19).
 - Not audited. The last audit (audit 3) audited eb96afa and committed its fixes and report up to 5b30c99. Every commit after that is unaudited: the live-data increment (a8bc79d..HEAD) and, before it, the post-audit commits of D-53 to D-56 (5b30c99..a8bc79d).

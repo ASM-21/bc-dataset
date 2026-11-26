@@ -1,3 +1,94 @@
+# Audit 5: a06b9be..HEAD, before going public
+
+Audit date: 2026-11-26, with one pause for a usage limit. Run by a fresh session that did not build these changes. Audited: the nine commits from `1745408` to `8ea0790` (D-69 to D-76), plus a public-readiness sweep of the whole repo and its history. Every "done" and "passes" was treated as unverified.
+
+**Verdict: push public now** (at the commit that adds this section). No blocker or major finding. The four minor findings and one wording note are fixed in ad4e703, 2bada4d and 2efa6bd. No table, schema or headline number changed.
+
+| Severity | Found | Fixed | Open |
+|---|---|---|---|
+| Blocker | 0 | 0 | 0 |
+| Major | 0 | 0 | 0 |
+| Minor | 4 | 4 | 0 |
+| Note | 4 | 1 | 3 |
+
+### A5-1. Fresh clone
+
+`git clone` of the local repo into a scratch folder, then `make verify` and `make ship-check`:
+- 8ea0790 (as handed over): verify exit 0 (453 passed, 20 skipped: the 17 form-count rows of 14.7.0 and 15.0.0, the golden test, two template-only tests; claims ok, 353 markers, 12 caveats); ship-check "ready to ship".
+- 2efa6bd (after the fixes): verify exit 0 (466 passed, 20 skipped); ship-check "ready to ship". Again after this section's commit.
+- The README commands work for a stranger: in a new venv, `pip install .`, `bc-dataset --help`, `python -m bc_dataset run --input fixtures/SYNTHETIC_bcdata --work build/demo` and the three examples (after `pip install pandas duckdb`) print what the README shows, and leave the tree clean.
+
+### A5-2. The commits
+
+| Commit | Claim | Checked | Result |
+|---|---|---|---|
+| 1745408 (D-69) | `_columns` gives the cell of each header-row column in the file the build read, plus `raw_header` | A5-3; code path traced (`pipeline.build_all` is the only caller of `output.write_region`, and `columns_rows` refuses a missing cell); tests for all four layouts and for a moved Stage_option.csv or Charagroup.csv cell | Holds |
+| 768dcb4 (D-70) | 10 stale entries pruned; the other 16 occur in the zips; unused entries warn | `validate.check_regions` on the four unpacked zips: with the new list, 0 failures and 0 warnings; with the list at a06b9be, 0 failures and exactly 10 warnings (max_plus_level of 202, 342, 375, 635, 689; en and kr against tw) | Holds |
+| 0e2fc27 (D-71) | D-61 settled, removed from "for Andrew" lists | grep of the docs | Holds. Docs only |
+| 6f3c426 (D-72, D-74, D-75) | `match-tables`, `require_same_tables`, git check, one schedule a day | below | Holds for the launch run; A5-m1 and A5-m2 |
+| 84a6419 (D-73) | BCU's respawn rule; a second such line in every region | EStage.java lines 56 to 59, 63 to 67 and 180, Stage.java 221 and 222, read at 8920447e (git fetch from github.com); the zips' `stage_spawns` have exactly RA-068-01 (600, 300; count 1) and RSR-021-02 (2,200, 2,100; count 0) with the minimum above the maximum, in all four regions | Holds |
+| 1ce6fa0, 7ce58a9 | Progress and post-audit rows | Read | Holds |
+| 05d39bb (D-76) | Wiki readings folded in | A5-4 | Holds, one sentence too strong (A5-n1) |
+| 8ea0790 | Docstring wrap | Read | Holds |
+
+The launch path (FIRST_RUN_CHECKLIST item 15, LAUNCH_CHECKLIST, build.yml):
+- **Nothing is published while BC_DATASET_PUBLISH is unset.** `gh release` and `release --published` appear only in the "Publish releases" step, whose condition needs `vars.BC_DATASET_PUBLISH == 'true'`. With the variable unset a run still commits LATEST.json (`published: false`), samples/, data/state/, README.md and docs, as audit 4 recorded.
+- **`match-tables` stops on any table difference.** For every region of data/handover, the build must have that region, and every table other than `_columns` must have the same game version, row count and CSV SHA-256; a table only on one side is a difference. It reads PROVENANCE.json and retrieval times not at all. A failure fails the step, and every later step's condition carries the implicit `success()`, so packaging, publishing and the commit are skipped; only "Report failures" (`failure()`) runs. No later step uses `always()` (now tested). What it does not compare is listed in A5-n2.
+- **data/handover is a faithful record.** The four zips in the hand-over folder pass their SHA256SUMS. Each zip's csv/_versions.csv is byte-identical to data/handover/<region>/_versions.csv, and each of the 16 rows per region gives the sha256 and row count of that zip's CSV (64 of 64). Every zip CSV is listed except `_versions` itself.
+- **The launch build should give the same tables.** No table column holds a schema version, builder version or retrieval time (only `_versions` does). The source changes since 9d8aafd, where the zips were built, touch `_columns`, the CLI, validation warnings and the check-file caveat, not the table rows. `first_seen_version` comes from data/state/*/first_seen.csv, which equals the zips' `units` and `enemies` values for all 6,649 entries. A fresh build of Forgejo 8644713 could not be run here (Forgejo is blocked from this sandbox and no raw copy is kept), so the launch run's own `match-tables` is the check; it fails closed.
+- **Forgejo once a day, by git.** One cron (`41 5 * * *`); bc-changes' update.yml runs at `41 17 * * *`. Each run makes one `git ls-remote` and fetches only if Forgejo moved or "force" is set; fetch.py runs git as a subprocess and imports no HTTP client. Runs by hand are not capped (D-74).
+- **Permissions and pins.** Top level `contents: read`; the build job `contents: write` and `issues: write`; the dry run and ci.yml read only. All three action SHAs equal their tags by `git ls-remote` today (checkout v7.0.1, setup-python v7.0.0, setup-uv v10.3.0).
+
+### A5-3. The `_columns` star entries, re-derived
+
+The Map_option.csv first lines recorded by the survey (55 folders, Forgejo 8644713) are, for en, kr and tw 15.6.1 and jp 15.7.2, the 20-cell layout (`stageID,星解放,裏星解放,星1倍率,...`). Reading the cell of each name from that line by hand gives star_count 1, star_1 to star_4 cells 3, 4, 5 and 6. A folder made from the SYNTHETIC fixture with each zip version's three recorded header lines, passed through `build.header_cells` and `output.columns_rows`, gives the same five cells and header names in all four regions. The Stage_option.csv and Charagroup.csv cells (`対応★` 1 to `groupID` 8; `group_id` 0, `group_type` 2, `chara_id` 3) equal the registry's raw_index, as the build requires. The survey's four Map_option.csv headers equal `rawio.MAP_OPTION_HEADERS` character for character. The handed-over zips still say cells 2 to 5 for the stars; the launch build replaces them.
+
+### A5-4. D-76 against the capture
+
+The capture of 2026-11-26 supports the jp 740 reading (Cat Release Order rev 514398 row 740; Trash Cat rev 518851, "ENGLISH EXCLUSIVE", may also appear in TW and KR, added in 13.3, unobtainable). For Heracrist (rev 518586) it gives description tabs only: two forms and empty template text in EN, TW and KR, Dark Heracrist in JP, and "True Form added in Version 13.6" with no version named. The repo keeps that apart: the six en, kr and tw rows are `template match`, not `match`; `form_count` stays single-source; the in-game check stays open. One sentence went further (A5-n1, fixed).
+
+### A5-5. Public readiness (whole repo and history)
+
+- Secrets: none (`git grep` for GitHub, AWS and private-key patterns, password and token assignments; the only token is the one test_ship_check.py builds at run time).
+- Personal data: only the identity block (name, GitHub, ORCID in CITATION.cff and CLAUDE.md). No phone number, private email address, employer or home location.
+- Commit identities: all 76 commits, this one included, are authored and committed as 77601626+ASM-21@users.noreply.github.com. One branch, `main`; no tags, remotes or stashes.
+- Raw game files: none tracked and none in history (every path ever committed checked; the largest blob is registry/columns.yml at 337 KB). The SYNTHETIC option files carry the real column-name rows, names only (D-69).
+- Internal paths and session links: eleven sandbox paths in this file (A5-m3, fixed); no session link in any file. The session trailer is only in commit messages.
+- Non-affiliation text verbatim in README, NOTICE, TAKEDOWN.md and the release README; TAKEDOWN.md says how to reach the maintainer; NOTICE lists every upstream with its licence status.
+- fieryhenry's credit is his suggested sentence character for character (his reply, pasted on 2026-11-09) in README, NOTICE, LIVE_DATA and `release.CREDIT`, which writes it into every release README.
+- Private-suite references: "the orchestrator" and "bc-suite-wip" were not explained (A5-m4, fixed). data/handover and the "handed-over zips" are explained in D-72 and FIRST_RUN_CHECKLIST item 15.
+
+### Findings
+
+**A5-m1 (minor). The first release could bypass the launch check. Fixed in ad4e703.**
+- Evidence: item 15 has Andrew set BC_DATASET_PUBLISH before the launch run. "Publish releases" needed only that variable. A scheduled run at 05:41 UTC in between, after Forgejo moved, or a run by hand without the box ticked, would have published a newer version without `match-tables`, against D-72.
+- Fix: a step reads LATEST.json before packaging (which rewrites it); publishing needs `require_same_tables` until one entry is `published: true`, and a warning step says when it was held back. Item 15, LAUNCH_CHECKLIST and D-72 say so.
+- Test: tests/test_build_workflow.py (step order, conditions, the LATEST.json read with jq). The old workflow fails it.
+
+**A5-m2 (minor). The git 2.44 check passed when it could not read the version. Fixed in ad4e703.**
+- Evidence: `[ "x" -lt 2 ]` inside `if` is an error, not a stop, so a version line without numbers passed (shown by the new test on the old step: "git version x.y" and an empty line exit 0).
+- Fix: the step matches `git version N.N` and stops otherwise. Test: `test_git_version_check`, seven cases, with a stand-in git.
+
+**A5-m3 (minor). Sandbox paths in this file. Fixed in 2bada4d.** Audits 2 to 4 named eleven scratch paths of the build machine. They now read `<scratch>/...`. tests/test_public_text.py fails on any tracked file with such a path or a session link.
+
+**A5-m4 (minor). Private names unexplained. Fixed in 2bada4d (PROGRESS in this section's commit).** HUMAN_VERIFICATION ("checks only a person can do") and ACCURACY said steps were done "by the orchestrator" without saying it is the AI session that coordinates the build, and DECISIONS, LIVE_DATA and PROGRESS cite "bc-suite-wip" runs a reader cannot open. Both are now explained where they are used. Docs only.
+
+**A5-n1 (note). D-76 wording. Fixed in 2efa6bd.** D-76 said the page explains the open point because "added in Version 13.6" is the JP True Form; OQ-5 said the page showed that. The page does not say which version that line means; both now say so.
+
+**A5-n2 (note, open). What `match-tables` does not compare.** Only the CSV form of each table is hashed; the JSON and Parquet copies are written from the same rows by writers that did not change since 9d8aafd. A build region that is not in data/handover would not be reported; the build reads only en, jp, kr and tw. `_versions` fields other than game version, rows and hash (source commit, schema and builder version) are not compared, by design.
+
+**A5-n3 (note, open, older than this delta). A failure after "Publish releases".** Publishing comes before "Update samples, state and claims" (which runs `make verify`) and the commit. If a later step fails, the releases exist while LATEST.json says unpublished, and a forced rerun would record the rebuilt zips' hashes. FIRST_RUN_CHECKLIST item 15 now says: delete the new releases and tags, fix the cause, run the item again.
+
+**A5-n4 (note, open).** samples/*/_versions.csv still say schema 1.3.3 while samples/*/_columns.* have the 1.4.0 `raw_header` column (D-69 says so); the launch build makes them agree.
+
+### Open items for Andrew, on the public repo
+
+1. After the push: labels `wrong-value`, `column-meaning`, `pipeline-failure`; description, topics and social preview (LAUNCH_CHECKLIST); if branch protection is on, let `github-actions[bot]` push.
+2. Leave BC_DATASET_PUBLISH unset. Run `build` once by hand without "force" (item 10: `changed=false`, no fetch) and check that ci passed.
+3. Launch (item 15), after telling fieryhenry: set the variable, then one run with "force" and "require_same_tables".
+4. The README names the sibling repos under https://github.com/ASM-21; they are found there only once they are public.
+5. Human checks as before: OQ-34 in game (step 19), Heracrist in the EN Cat Guide (OQ-5).
+
 # Audit 4: delta audit of 5b30c99..HEAD (live data)
 
 Audit dates: 2026-11-19 to 2026-11-25, with pauses for usage limits and one container restart. Run by a fresh session that did not build this repo or the increment. Audited: every commit after audit 3's last commit `5b30c99`, up to `f48d1eb`. That covers battlecatsinfo's move to a consistency check (D-53), the wiki sample counted as a second source with the asterisk (D-54 to D-56), the Forgejo fetch by git and `survey` (D-58, D-59), the picture-book form count and its bound (D-60, D-66), the placeholder rule (D-61, D-66), the Map_option.csv header reader (D-63), the wiki results (D-65), the battlecatsinfo item list (D-67), and the move of samples, state, LATEST.json and claims to the live data (D-68). The last two commits (9206346, f48d1eb) redo a commit lost in a workspace reset; they were judged like the rest. Every "done", "verified", "matches" and "passes" claim was treated as unverified. docs/DECISIONS.md and docs/PROGRESS.md were read only after the checks in sections A4-1 to A4-5.
