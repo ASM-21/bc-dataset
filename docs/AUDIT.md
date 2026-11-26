@@ -24,7 +24,7 @@ What held up:
 
 ## A4-1. Fresh clone: make verify and make ship-check
 
-Method: `git clone` of the local repo into /home/claude/scratch/delta-bc-dataset/, then `make verify` and `make ship-check` there.
+Method: `git clone` of the local repo into `<scratch>/delta-bc-dataset/`, then `make verify` and `make ship-check` there.
 
 | Commit | `make verify` | `make ship-check` |
 |---|---|---|
@@ -62,13 +62,13 @@ The workflows:
 ## A4-3. Re-derived records
 
 Method:
-- Independent script /home/claude/scratch/delta-bc-dataset/rederive/rederive_live.py (sha256 d7a07aa92ce940023d6cdb9eeb07c4a5fc0b916014a9777ec7a783dc6d32bb16). Python standard library only; it does not import bc_dataset.
+- Independent script `<scratch>/delta-bc-dataset/rederive/rederive_live.py` (sha256 d7a07aa92ce940023d6cdb9eeb07c4a5fc0b916014a9777ec7a783dc6d32bb16). Python standard library only; it does not import bc_dataset.
   - Index meanings: BCU at 8920447e (DataUnit.java lines 26 to 160, DataEnemy.java lines 29 to 200, Stage.java lines 143 to 253, Limit.java, MapColc.java lines 103 to 118).
   - Map_option.csv: the file's own header row, cross-checked with BCU's fixed index.
   - Family links: taken as given from registry/stage_families.yml (single-source, D-44).
 - It ran in Actions on the live raw files (run 44680041847, BCData 8644713, 47,991 raw files): full output for en, kr and tw 15.6.1 and jp 15.7.2, and units plus Map_option only for en 15.1.0 and en 15.3.0.
-- Locally it ran on the GitHub copy (ce139aac) for comparison with a HEAD build. /home/claude/scratch/delta-bc-dataset/scripts/compare.py compares the output with the tables.
-- Seeded sample: `random.Random(20261119)`, script /home/claude/scratch/delta-bc-dataset/scripts/sample_live.py. For each draw it picks a region with `rng.choice` over the sorted codes, then a row with `rng.randrange` over that region's zip table. Then two units added after 14.7.0 per region for en, kr and jp (`rng.sample`).
+- Locally it ran on the GitHub copy (ce139aac) for comparison with a HEAD build. `<scratch>/delta-bc-dataset/scripts/compare.py` compares the output with the tables.
+- Seeded sample: `random.Random(20261119)`, script `<scratch>/delta-bc-dataset/scripts/sample_live.py`. For each draw it picks a region with `rng.choice` over the sorted codes, then a row with `rng.randrange` over that region's zip table. Then two units added after 14.7.0 per region for en, kr and jp (`rng.sample`).
 
 Whole tables, live (zips against the live raw files):
 
@@ -296,7 +296,7 @@ No fix changes a table, a schema or a headline number, so nothing needs a rebuil
 
 ## How to reproduce this audit's data checks
 
-All in /home/claude/scratch/delta-bc-dataset/ (scratch, not committed):
+All in `<scratch>/delta-bc-dataset/` (scratch, not committed):
 - Upstream copies:
   - `up/bcdata`: BCData GitHub copy at ce139aac, sparse.
   - `up/bcu`: BCU at 8920447e.
@@ -309,7 +309,7 @@ All in /home/claude/scratch/delta-bc-dataset/ (scratch, not committed):
 - Re-derivation:
   - `rederive/rederive_live.py`: the independent script.
   - `testinput/` and `testout/`: the script on the GitHub copy; `build147/`: the HEAD build to compare with.
-  - The live output is /home/claude/scratch/audit-rederive/runs/2026-11-20-bcds-audit4-44680041847/.
+  - The live output is `<scratch>/audit-rederive/runs/2026-11-20-bcds-audit4-44680041847/`.
   - `scripts/compare.py <derived folder> <zip csv folder> <out.json>` compares them; results in `cmp147/` and `cmplive/`.
   - `scripts/sample_live.py` (seed 20261119) wrote `sample_live.json`.
 - `fetchtest/`: the traced Forgejo-layout fetch.
@@ -350,7 +350,7 @@ The data held up. 20 of 20 randomly drawn records (14 from the new tables or `st
 
 ## A3-1. Fresh clone: make verify and make ship-check
 
-Method: `git clone` of the local repo into /home/claude/scratch/audit3-bc-dataset/, then `make verify` and `make ship-check` there.
+Method: `git clone` of the local repo into `<scratch>/audit3-bc-dataset/`, then `make verify` and `make ship-check` there.
 
 | Commit | `make verify` | `make ship-check` |
 |---|---|---|
@@ -379,7 +379,7 @@ Spec section 8 also asks for per-column value-range checks. The new tables have 
 ## A3-3. Twenty random records, re-derived by hand
 
 Method:
-- Seed `20261102`, Python `random.Random(seed)`, script /home/claude/scratch/audit3-bc-dataset/scripts/sample.py. Plan: 4 `stage_restrictions`, 3 `stage_maps`, 1 `unit_groups`, 1 `unit_group_members`, 3 `enemy_abilities`, 1 `enemies` row with a non-zero `star_code`, 1 `enemies` row drawn from all, then one row each of `unit_form_stats`, `unit_form_abilities`, `enemy_stats`, `stages`, `stage_spawns` and `names`: 14 of 20 from the new tables or `star_code`. Each draw picks a region with `rng.choice` over the sorted codes, then a row with `rng.randrange` over that region's CSV in my build from `ce139aac`.
+- Seed `20261102`, Python `random.Random(seed)`, script `<scratch>/audit3-bc-dataset/scripts/sample.py`. Plan: 4 `stage_restrictions`, 3 `stage_maps`, 1 `unit_groups`, 1 `unit_group_members`, 3 `enemy_abilities`, 1 `enemies` row with a non-zero `star_code`, 1 `enemies` row drawn from all, then one row each of `unit_form_stats`, `unit_form_abilities`, `enemy_stats`, `stages`, `stage_spawns` and `names`: 14 of 20 from the new tables or `star_code`. Each draw picks a region with `rng.choice` over the sorted codes, then a row with `rng.randrange` over that region's CSV in my build from `ce139aac`.
 - Each value was read from the raw files with index meanings from my own reading of BCU at `8920447e` (Limit.java lines 17 to 42, PackData.java lines 118 to 130, DataEnemy.java lines 25 to 200, DataUnit.java lines 25 to 75, Stage.java lines 196 to 253) and, for Map_option.csv, BCU at `c84cc611` (MapColc.java lines 103 to 115). The family to map-number link is the one in registry/stage_families.yml (D-44); BCU's collection table (MapColc.java lines 52 to 70) gives the same numbers for all nine families.
 
 | # | Region | Table | Key | Raw source | Result |
@@ -407,7 +407,7 @@ Method:
 
 20 of 20 match. One side observation backs the 0-based unit IDs in Charagroup.csv (D-6): group 9's only member is 0, which would not be a unit under a 1-based reading.
 
-Whole-table check: /home/claude/scratch/audit3-bc-dataset/scripts/rules.py counts, from the raw files alone, one row per Stage_option.csv rule of the nine linked collections and per stage file it applies to: 1,410 in each region, equal to the published tables.
+Whole-table check: `<scratch>/audit3-bc-dataset/scripts/rules.py` counts, from the raw files alone, one row per Stage_option.csv rule of the nine linked collections and per stage file it applies to: 1,410 in each region, equal to the published tables.
 
 ## A3-4. Headline claims, with the analyst choices varied
 
@@ -472,7 +472,7 @@ None.
 
 **A3-M2. A newer Map_option.csv layout passed every gate with wrong star values. Fixed in da0528e.**
 - Evidence: a copy of `14.7.0en` with one cell inserted at index 2 of every Map_option.csv line (BCU b0eeed9's layout) built with exit 0 and passed `validate --state data/state`; `stage_maps.csv` showed `star_1_magnification_pct` 0 for every map. The live upstream (Forgejo, D-2) is past 15.1, so this would bite the first build from newer data.
-- Reproduce: /home/claude/scratch/audit3-bc-dataset/layouttest (made by a 10-line script in this audit), `bc-dataset build --input layouttest --out x --state data/state`.
+- Reproduce: `<scratch>/audit3-bc-dataset/layouttest` (made by a 10-line script in this audit), `bc-dataset build --input layouttest --out x --state data/state`.
 - Fix: `MAP_OPTION_CELLS = 17` in src/bc_dataset/build.py; the build stops with exit 2 and names D-45 when a line has another count. MAINTAINING notes it. Test `test_a_newer_map_option_layout_fails_the_build`, which fails on the old code.
 
 ### Minor
@@ -510,7 +510,7 @@ The wiki and the game were out of reach. Each check below compares this dataset 
 
 ## How to reproduce this audit's data checks
 
-All in /home/claude/scratch/audit3-bc-dataset/ (scratch, not committed):
+All in `<scratch>/audit3-bc-dataset/` (scratch, not committed):
 - `up/bcdata` (BCData at `ce139aac`, sparse), `up/bcu` (BCU, blobless, checked out at `8920447e`), `up/bci` (battlecatsinfo at `4baf8c1b`).
 - `input/fetch_manifest.json` points `bc-dataset build` at `up/bcdata`; `tables/` is the build.
 - `scripts/sample.py` (seed 20261102) wrote `sample.jsonl`; `scripts/trow.py` prints t_unit.csv cells; `scripts/rules.py` recounts `stage_restrictions` rows from raw.

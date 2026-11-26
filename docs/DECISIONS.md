@@ -2,6 +2,8 @@
 
 Entries marked "for Andrew" need his explicit choice before Stage 2. Each one names the conservative default that Stage 2 will follow if he gives no other instruction.
 
+Names used in this log: Andrew is the maintainer. "The orchestrator" is the AI (Claude) session that coordinates this suite's build and audits for him; where it read wiki pages, it did so in Andrew's browser, read only, and the entry gives the page revisions. "bc-suite-wip" is Andrew's private workspace repository: the GitHub Actions runs cited by number and the captures named here (captures/...) are kept there and are not public, so each entry records what was read from them.
+
 ## Stage 1 (2026-10-19 to 2026-10-21)
 
 **D-1. Verdict GO WITH CHANGES, not INCONCLUSIVE.** Three hosts were blocked: Forgejo, Codeberg and Miraheze. Even so, the GitHub copy of BCData and three independent column readings could be read and cross-checked. Neither NO-GO condition holds (see STAGE1_REPORT).

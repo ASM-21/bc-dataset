@@ -1,6 +1,6 @@
 # Human verification
 
-Checks only a person can do, ordered by impact (CLAUDE.md A8). The build environment could not reach the Battle Cats Wiki on Miraheze and cannot play the game; each step marked done says who did it and how. Each step is sized so that a player who has never seen this repo can finish one item in under five minutes. Steps 1, 2 and 4 are what turn registry statuses from `single-source` into `confirmed`.
+Checks only a person can do, ordered by impact (CLAUDE.md A8). The build environment could not reach the Battle Cats Wiki on Miraheze and cannot play the game; each step marked done says who did it and how. "The orchestrator" in these notes is the AI (Claude) session that coordinates this suite's build for Andrew, the maintainer: it read the wiki pages in Andrew's browser, read only, and recorded a page revision link for each result, so anyone can check them again. Each step is sized so that a player who has never seen this repo can finish one item in under five minutes. Steps 1, 2 and 4 are what turn registry statuses from `single-source` into `confirmed`.
 
 Never send anything from your account: no transfer codes, no confirmation codes, no save files.
 
