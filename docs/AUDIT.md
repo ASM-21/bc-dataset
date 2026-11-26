@@ -325,6 +325,7 @@ Made after this audit, on Andrew's decisions of 2026-11-25 and two items from th
 | 0e2fc27 | D-71: Andrew kept D-61's default on 2026-11-19; D-61 leaves every "for Andrew" list. Docs only. Not audited |
 | 6f3c426 | D-72: releases from a fresh build at launch; `bc-dataset match-tables` and the build input `require_same_tables` stop the launch run unless every table equals the handed-over zips' (data/handover). D-74: build.yml checks for git 2.44 or later. D-75: build.yml runs once a day at 05:41 UTC, so the suite's scheduled Forgejo reads total two a day with bc-changes at 17:41. Not audited |
 | 84a6419 | D-73, OQ-34: BCU at 8920447e waits for the first respawn cell when it is not below the second (EStage.java lines 56 to 59); a second such line (RA-068-01 line 3, spawn count 1) found; HUMAN_VERIFICATION step 19. Notes only. Not audited |
+| 05d39bb | D-76: wiki readings of 2026-11-26. jp unit 740 (Trash Cat) is English-exclusive, so this audit's "Needs a browser or a human" item 1 is closed; Heracrist's en, kr and tw rows in wiki_form_counts.csv become `template match` (the description tabs show the True Form for JP only), item 3's wiki part done. Not audited |
 
 # Audit 3: increment 2
 
