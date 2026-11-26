@@ -287,9 +287,9 @@ No fix changes a table, a schema or a headline number, so nothing needs a rebuil
 
 ## Needs a browser or a human
 
-1. **jp unit 740 (EN "Trash Cat").** It is left out of jp as a placeholder. Its raw rows are three copies of the Cat's first form and its jp names are "741-1, 仮1". D-61's wiki reading covered 741 to 745 but not 740. On the Miraheze wiki, open the Trash Cat page, take the revision link from "View history", and check that it is not in the Japanese version.
+1. **jp unit 740 (EN "Trash Cat").** It is left out of jp as a placeholder. Its raw rows are three copies of the Cat's first form and its jp names are "741-1, 仮1". D-61's wiki reading covered 741 to 745 but not 740. On the Miraheze wiki, open the Trash Cat page, take the revision link from "View history", and check that it is not in the Japanese version. **Closed on 2026-11-26 (D-76):** the Trash Cat page ([revision 518851](https://battlecats.miraheze.org/w/index.php?title=Trash_Cat_(Special_Cat)&oldid=518851)) marks it English-exclusive (possibly also TW and KR) and unobtainable.
 2. **OQ-34.** RSR-021-02 line 3 respawns between 2,200 and 2,100 frames as the files give it. Someone who can play that stage, or read BCU's spawn timer for this case, could say which order the game uses.
-3. **Heracrist (471), OQ-5.** Still 2 forms in en, kr and tw 15.6.1 and 3 in jp 15.7.2. Check the EN game or wiki for its True Form.
+3. **Heracrist (471), OQ-5.** Still 2 forms in en, kr and tw 15.6.1 and 3 in jp 15.7.2. Check the EN game or wiki for its True Form. **Wiki part done on 2026-11-26 (D-76):** the page's description tabs ([revision 518586](https://battlecats.miraheze.org/w/index.php?title=Heracrist_(Uber_Rare_Cat)&oldid=518586)) show the True Form for JP only; a template, not a statement, so the in-game check remains.
 4. **Andrew, A4-m6:** how `_columns` should give the star columns' cell from 15.1 on (raw_index null plus the header name, or the build's own index), to apply at the next build.
 5. **Andrew, A4-m7:** whether to prune the 10 stale entries from registry/regional_differences.yml.
 6. **Andrew, the handed-over zips:** their PROVENANCE.json still says "Value cross-check: battlecatsinfo" (A4-m2). If these exact zips become the releases (FIRST_RUN_CHECKLIST item 15), that text ships with them. The next build writes the corrected text.

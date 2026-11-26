@@ -26,6 +26,10 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- Wiki readings of 2026-11-26 (D-76): jp unit 740 (Trash Cat) is
+  English-exclusive, as the placeholder rule assumed; Heracrist's en, kr and tw
+  rows in registry/checks/wiki_form_counts.csv become `template match` (the
+  wiki's description tabs show the True Form for JP only). No table changes.
 - `_columns` gains `raw_header`, and its `raw_index` is the cell in the file
   each build read (D-69, audit 4 A4-m6; table schema 1.4.0, registry schema
   1.4.0, additive). The star columns of `stage_maps` now say cell 3 to 6 for

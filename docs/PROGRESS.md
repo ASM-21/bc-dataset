@@ -11,8 +11,9 @@ Status: STAGE 3 COMPLETE
   - Audit notes (D-74) and two reads a day (D-75), in 6f3c426: git 2.44 check; build.yml once a day at 05:41 UTC. bc-changes must move its own schedule to once a day at 17:41 UTC for the total to be two (its repo, not changed here).
 - No table changed and nothing was rebuilt. The launch build (FIRST_RUN_CHECKLIST item 15) writes the new `_columns` and PROVENANCE text into the release zips.
 - `make verify` and `make ship-check` pass from a fresh clone (see the commit that adds this section).
-- Open: the human items of audit 4 (jp unit 740 on the wiki, OQ-34 in game as step 19, Heracrist OQ-5); A3-m3, A3-m4 and A3-m5 as before (D-74).
-- Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md (this section), docs/DECISIONS.md D-69 to D-75 and docs/AUDIT.md (Audit 4). Run a Stage 3 delta audit of a06b9be..HEAD before the launch build."
+- Open: the human items of audit 4 (OQ-34 in game as step 19; Heracrist OQ-5 in game, the wiki part done in D-76; jp unit 740 closed in D-76); A3-m3, A3-m4 and A3-m5 as before (D-74).
+- Wiki readings of 2026-11-26 folded in (D-76): jp 740 is English-exclusive (D-61's readings; audit 4 item closed); Heracrist's en, kr and tw rows are a `template match`. Status of `form_count` unchanged.
+- Resume prompt: "Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md (this section), docs/DECISIONS.md D-69 to D-76 and docs/AUDIT.md (Audit 4). Run a Stage 3 delta audit of a06b9be..HEAD before the launch build."
 
 ## Audit 4 (delta audit of 5b30c99..f48d1eb) done (2026-11-25)
 
