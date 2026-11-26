@@ -17,7 +17,8 @@
 # BC_DATASET_PUBLISH is "true" (decision D-3: Andrew turns it on after telling
 # fieryhenry). It is still off after the move to Forgejo (D-68). The launch run sets
 # `require_same_tables`, so it publishes only if every table equals the handed-over
-# zips' tables (data/handover, D-72).
+# zips' tables (data/handover, D-72). Until a first release exists, no other run
+# publishes, even with BC_DATASET_PUBLISH set.
 #
 # The suite's scheduled reads of Forgejo total two a day, as fieryhenry was told:
 # this workflow at 05:41 UTC and bc-changes at 17:41 UTC (D-75, docs/LIVE_DATA.md).
@@ -102,11 +103,17 @@ jobs:
 
       - name: git 2.44 or later (GIT_NO_LAZY_FETCH keeps the fetch to what it asks for)
         run: |
-          git --version
-          v="$(git --version | sed -E 's/^git version ([0-9]+)\.([0-9]+).*/\1 \2/')"
-          set -- $v
-          if [ "$1" -lt 2 ] || { [ "$1" -eq 2 ] && [ "$2" -lt 44 ]; }; then
-            echo "git $1.$2 is older than 2.44, which ignores GIT_NO_LAZY_FETCH; not fetching" >&2
+          v="$(git --version)"
+          echo "$v"
+          # Fail closed: a version line this step cannot read stops the job too (audit 5).
+          if [[ ! "$v" =~ ^git\ version\ ([0-9]+)\.([0-9]+) ]]; then
+            echo "cannot read the git version from '$v'; not fetching" >&2
+            exit 1
+          fi
+          major="${BASH_REMATCH[1]}"
+          minor="${BASH_REMATCH[2]}"
+          if [ "$major" -lt 2 ] || { [ "$major" -eq 2 ] && [ "$minor" -lt 44 ]; }; then
+            echo "git $major.$minor is older than 2.44, which ignores GIT_NO_LAZY_FETCH; not fetching" >&2
             exit 1
           fi
 
@@ -138,12 +145,24 @@ jobs:
         if: steps.validate.outcome == 'success' && inputs.require_same_tables
         run: uv run --frozen python -m bc_dataset match-tables --out build/tables --reference data/handover
 
+      # Read before packaging, which rewrites LATEST.json. Until one release is published, only a
+      # run with require_same_tables may publish (the launch run, D-72), so a scheduled run after
+      # BC_DATASET_PUBLISH is set but before the launch run publishes nothing (audit 5).
+      - name: Has any release been published? (the first one needs require_same_tables, D-72)
+        id: published
+        if: steps.validate.outcome == 'success'
+        run: echo "before=$(jq '[.regions[] | select(.published == true)] | length > 0' LATEST.json)" >> "$GITHUB_OUTPUT"
+
       - name: Package release assets (dry run)
         if: steps.validate.outcome == 'success'
         run: uv run --frozen python -m bc_dataset release --out build/tables --dist dist --latest LATEST.json
 
-      - name: Publish releases (only when BC_DATASET_PUBLISH is "true")
-        if: steps.validate.outcome == 'success' && vars.BC_DATASET_PUBLISH == 'true'
+      - name: Publishing held back (the first release needs require_same_tables, D-72)
+        if: steps.validate.outcome == 'success' && vars.BC_DATASET_PUBLISH == 'true' && !inputs.require_same_tables && steps.published.outputs.before != 'true'
+        run: echo "::warning::BC_DATASET_PUBLISH is true, but no release has been published yet and this run did not set require_same_tables, so it publishes nothing (docs/FIRST_RUN_CHECKLIST.md item 15)"
+
+      - name: Publish releases (only when BC_DATASET_PUBLISH is "true"; the first time only with require_same_tables)
+        if: steps.validate.outcome == 'success' && vars.BC_DATASET_PUBLISH == 'true' && (inputs.require_same_tables || steps.published.outputs.before == 'true')
         run: |
           for dir in dist/*/; do
             tag="$(basename "$dir")"

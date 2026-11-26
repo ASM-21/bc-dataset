@@ -26,6 +26,11 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- build.yml (audit 5): until a first release exists, only a run with
+  `require_same_tables` publishes, even with BC_DATASET_PUBLISH set, so the
+  first public release always passes the launch check (D-72); the git version
+  check also stops on a version line it cannot read (D-74). Tested in
+  tests/test_build_workflow.py.
 - Wiki readings of 2026-11-26 (D-76): jp unit 740 (Trash Cat) is
   English-exclusive, as the placeholder rule assumed; Heracrist's en, kr and tw
   rows in registry/checks/wiki_form_counts.csv become `template match` (the

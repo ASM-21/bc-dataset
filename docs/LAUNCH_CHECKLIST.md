@@ -15,6 +15,7 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 - Andrew chose a fresh build at launch, not the four zips handed to the sibling tools (2026-11-25, D-72). Follow docs/FIRST_RUN_CHECKLIST.md item 15: one run of `build` with "force" and "require_same_tables".
 - The fresh build's tables must equal the handed-over zips' tables, table by table (same game version, rows and CSV SHA-256; data/handover holds the reference). PROVENANCE.json and the metadata that D-69 changed (`_columns`) are not compared.
 - If they differ, the run stops before it publishes anything. Stop there and report the differences; do not publish.
+- Until that first release exists, no other run publishes, even with `BC_DATASET_PUBLISH` set (audit 5), so a scheduled run between setting the variable and the launch run cannot make the first release.
 - Actions: the build workflow pushes to the default branch with `contents: write`. If branch protection is on, allow `github-actions[bot]` to push, or the workflow cannot commit.
 
 ## Before announcing
