@@ -14,7 +14,8 @@ registry/columns.yml for the cited lines). Nothing here copies their code.
   line that is empty of digits or starts with "0," (BCU Stage.java reads them
   this way). Comments after "//" are dropped.
 - StageName_<family>_<lang>.csv: row m names the stages of map m, one field
-  per stage, separated like Unit_Explanation files; "＠" marks the end.
+  per stage, separated like Unit_Explanation files; "＠" marks the end. Fields
+  after it are ignored; more end markers than lines stops the build (D-77).
 """
 
 from __future__ import annotations
@@ -287,7 +288,14 @@ def group_members(row: list[str], first: int) -> list[int]:
 
 
 def stage_names(path: Path) -> dict[tuple[int, int], str]:
-    """(map, stage) -> name from StageName_<family>_<lang>.csv; missing file gives {}."""
+    """(map, stage) -> name from StageName_<family>_<lang>.csv; missing file gives {}.
+
+    Names are read by position up to each line's end marker; how many fields a line has after
+    that does not matter (trailing empty fields come and go between versions, D-77). A file with
+    more end markers than non-blank lines has a line that holds two maps or a new column, a
+    layout never seen in any surveyed folder (62 folders at Forgejo 8644713 and 2e46e56), so it
+    is refused rather than read by position (fail closed, D-77).
+    """
     if not path.is_file():
         return {}
     text = read_text(path)
@@ -295,6 +303,14 @@ def stage_names(path: Path) -> dict[tuple[int, int], str]:
     lines = text.split("\n")
     while lines and not lines[-1].strip():
         lines.pop()
+    markers = sum(1 for line in lines for part in line.split(sep)
+                  if part.strip() == STAGE_NAME_END)
+    rows = sum(1 for line in lines if line.strip())
+    if markers > rows:
+        raise RawFormatError(
+            f"{path.name}: {markers} end markers ({STAGE_NAME_END}) in {rows} lines; a line with "
+            "more than one map is a layout not seen before, so read the new layout and record it "
+            "with its source (docs/MAINTAINING.md)")
     out = {}
     # Every line is kept, even an empty one, so that line m stays map m.
     for map_index, parts in enumerate(line.split(sep) for line in lines):
