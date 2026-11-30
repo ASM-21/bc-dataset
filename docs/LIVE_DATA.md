@@ -81,7 +81,7 @@ grep -hE '^en,[^,]*,en,unit_form,(76|324),' "$OUT"/tables/en-*/csv/names.csv \
 
 Commit back: `out/live-build/` without `tables/` (the logs, exit_codes.txt, fetch_manifest.json, gate_report*.json, row_counts.csv, samples/, the two battlecatsinfo comparison files, name_checks.csv (the en form names of units 76 and 324, which a wiki spot check found renamed after 14.7.0, D-65), and dist/, whose zips are dev-only release assets of derived tables, never raw files). The battlecatsinfo comparison (its tables are jp 15.7.1 and tw 15.5) is what shows that the cells read from the newer unit and enemy files did not move (D-63); it is read before any release. The first validation has no previous state; the second compares with the committed state. When job 2 first ran (run 43120088043) that state was the GitHub copy's 14.7.0 and 15.0.0 build, so its row-count and changed-share gates could fail across that many versions and were read as information, not as a verdict; since D-68 the committed state is the live build itself.
 
-Since D-63 the parser reads every Map_option.csv layout seen in the survey, so the build is expected to get through all four regions; a gate failure is still possible on data it has not seen (for example new regional differences), and fails closed.
+Since D-63 the parser reads every Map_option.csv layout seen in the survey (since D-77 also jp 16.0.x's 21-cell layout, from the survey of 2026-11-30 at Forgejo 2e46e56), so the build is expected to get through all four regions; a gate failure is still possible on data it has not seen (for example new regional differences), and fails closed.
 
 ### Job 3 (optional): build and validate every version, as a parser check
 
@@ -144,5 +144,6 @@ Commit back: `out/final/` without `tables/` (logs, gate_report.json, row_counts.
 ## After the runs
 
 - Read `survey.json` version by version: field counts per file show where columns were added (for example Map_option.csv going from 17 to 18 fields, t_unit.csv rows growing past 110 cells), header rows show renamed columns, and quirks show encoding or delimiter changes.
+- To survey only folders added since the last survey, the survey job can pass `--min-version` to the fetch (the 2026-11-30 survey of Forgejo 2e46e56 used 15.7.1, so en, kr and tw 15.7.0 were not surveyed). The commands above are unchanged.
 - Every parser change cites its source (BCU at a pinned commit, the file's own header row) in registry/columns.yml, as for every other column.
 - The scheduled build workflow kept reading the GitHub copy until a live build had passed every gate. Job 4 did (bc-suite-wip run 43124596021, at 9d8aafd; bc-suite-wip is Andrew's private workspace repository, so its runs are not public; Forgejo 8644713), and job 3 on the same commit built and validated all 55 folders (run 43124610164). The repo then moved to the live data and the workflow switched to Forgejo: `bc-dataset upstream --source forgejo` (one `git ls-remote`, the same User-Agent, 403 or 429 stops with exit code 4), then `bc-dataset fetch --source forgejo --select newest` only when Forgejo moved (D-68). Publishing stays off.

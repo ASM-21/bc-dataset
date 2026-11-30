@@ -9,6 +9,14 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- jp 16.0.x (BCData on Forgejo 2e46e56): Map_option.csv's 21-cell layout is
+  read; its new cell `上限拡張指定` is UNKNOWN, not read and not published
+  (OQ-35). The registry's `raw_index_by_layout` gains the 21-cell cells
+  (only the registry schema's description changed; no table schema did). Any other
+  layout still stops the build (D-77).
+- A StageName file with more end markers than lines stops the build (exit
+  code 2); empty fields after a line's end marker, which en, kr and tw
+  StageName_RND and StageName_RR dropped at 2e46e56, change nothing (D-77).
 - `bc-dataset match-tables` and the build workflow input `require_same_tables`:
   the launch run publishes only if every table equals the handed-over zips'
   tables, recorded in data/handover (D-72).
