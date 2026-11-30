@@ -230,6 +230,10 @@ def option_rows(path: Path) -> list[list[str]]:
 # cells in 15.6.0 on (ステージ全表示設定). BCU at 8920447e reads the newer layout: the star
 # count from cell 1 and the stars from cell 3 (MapColc.java lines 110 and 113), cell 2 as a flag
 # (line 118); at c84cc611 it read the stars from cell 2 (the older layout).
+# 21 cells in jp 16.0.0 to 16.0.3 (survey of 2026-11-30, run 46514426956, Forgejo 2e46e56;
+# en, kr and tw 15.7.1 keep the 20-cell layout): 上限拡張指定 inserted before マップ名, so the
+# cells the dataset reads (stageID, 星解放, 星1倍率 to 星4倍率) do not move. What 上限拡張指定
+# holds is UNKNOWN (OQ-35); it is not read and not published (D-77).
 MAP_OPTION_HEADERS = (
     "stageID,星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,表示順,"
     "インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,XP2倍広告,マップ名",
@@ -240,6 +244,9 @@ MAP_OPTION_HEADERS = (
     "stageID,星解放,裏星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,"
     "表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,生産額倍率,統率力フラグ,"
     "ステージ全表示設定,マップ名",
+    "stageID,星解放,裏星解放,星1倍率,星2倍率,星3倍率,星4倍率,ゲリラset,報酬リセットType,1度きり表示,"
+    "表示順,インターバル,挑戦フラグ,マップ難易度,クリア後非表示,XP2倍広告,生産額倍率,統率力フラグ,"
+    "ステージ全表示設定,上限拡張指定,マップ名",
 )
 # Header names of the cells the dataset reads from Map_option.csv.
 MAP_OPTION_NAMES = {"map_number": "stageID", "star_count": "星解放",

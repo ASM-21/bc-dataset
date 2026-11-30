@@ -234,7 +234,7 @@ def test_an_unknown_map_option_header_fails(tmp_path, reg):
 
 
 def test_every_known_map_option_layout_reads_the_same_stars(tmp_path, reg):
-    """D-63: the 18-, 19- and 20-cell layouts put 裏星解放 at cell 2; stars are read by name."""
+    """D-63, D-77: the 18- to 21-cell layouts put 裏星解放 at cell 2; stars are read by name."""
     from bc_dataset import build, rawio
     want = build.stage_map_rows(_map_option_copy(tmp_path / "a", None, False), reg, STAGES)
     assert want[0]["star_count"] == 3 and want[0]["star_3_magnification_pct"] == 200
@@ -256,7 +256,7 @@ def test_registry_star_indices_name_the_old_header(reg):
     from bc_dataset import rawio
     names = rawio.MAP_OPTION_HEADERS[0].split(",")
     layouts = {str(len(h.split(","))): h.split(",") for h in rawio.MAP_OPTION_HEADERS}
-    assert set(layouts) == {"17", "18", "19", "20"}
+    assert set(layouts) == {"17", "18", "19", "20", "21"}
     for key, header in rawio.MAP_OPTION_NAMES.items():
         if key == "map_number":
             continue
@@ -266,7 +266,7 @@ def test_registry_star_indices_name_the_old_header(reg):
         assert col.raw_index == names.index(header)
         assert col.raw_index_by_layout == {n: cells.index(header) for n, cells in layouts.items()}
     star_1 = reg.column("stage_maps", "star_1_magnification_pct").raw_index_by_layout
-    assert star_1 == {"17": 2, "18": 3, "19": 3, "20": 3}
+    assert star_1 == {"17": 2, "18": 3, "19": 3, "20": 3, "21": 3}
 
 
 def _with_map_option_header(tmp_path, header: str):
@@ -280,7 +280,7 @@ def _with_map_option_header(tmp_path, header: str):
     return tmp_path
 
 
-@pytest.mark.parametrize("cells", [17, 18, 19, 20])
+@pytest.mark.parametrize("cells", [17, 18, 19, 20, 21])
 def test_columns_table_gives_the_cell_of_the_layout_it_read(tmp_path, reg, cells):
     """A4-m6, D-69: _columns gives each star column's cell in the layout the build read (cell 3
     for star 1 from 15.1.0 on, cell 2 in the 17-cell layout) and its header name."""

@@ -403,7 +403,7 @@
               "minimum": 0,
               "type": "integer"
             },
-            "description": "Map_option.csv only: the cell of raw_header in each known layout of the file, keyed by the layout's number of cells (17, 18, 19, 20). raw_index is the 17-cell layout's cell (D-63, D-69).",
+            "description": "Map_option.csv only: the cell of raw_header in each known layout of the file, keyed by the layout's number of cells (17, 18, 19, 20, 21). raw_index is the 17-cell layout's cell (D-63, D-69, D-77).",
             "examples": [
               {
                 "17": 2,

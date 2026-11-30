@@ -91,7 +91,7 @@ registry/columns.yml: every column of the clean tables, the unit and enemy abili
 | `columns[].raw_file` | string or null | yes | yes | none | Raw file the value is read from; null for derived columns. | `"DataLocal/unitNNN.csv"` |
 | `columns[].raw_header` | string | no | no | none | For a column read from a raw file whose first line names its cells (Map_option.csv, Stage_option.csv, Charagroup.csv): the cell's name in that line, as written there without a leading //. The build checks it against every file it reads (D-69). Absent for other columns. | `"星1倍率"` |
 | `columns[].raw_index` | integer or null | yes | yes | none | 0-based index in the raw row; null for derived columns. | `0` |
-| `columns[].raw_index_by_layout` | object | no | no | none | Map_option.csv only: the cell of raw_header in each known layout of the file, keyed by the layout's number of cells (17, 18, 19, 20). raw_index is the 17-cell layout's cell (D-63, D-69). | `{"17": 2, "18": 3, "19": 3, "20": 3}` |
+| `columns[].raw_index_by_layout` | object | no | no | none | Map_option.csv only: the cell of raw_header in each known layout of the file, keyed by the layout's number of cells (17, 18, 19, 20, 21). raw_index is the 17-cell layout's cell (D-63, D-69, D-77). | `{"17": 2, "18": 3, "19": 3, "20": 3}` |
 | `columns[].sources` | array | yes | no | none | Evidence for the entry. | `[]` |
 | `columns[].sources[].path` | string | yes | no | none | URL with line anchor, or a repo path. | `"https://github.com/battlecatsultimate/BCU_java_util_comm...` |
 | `columns[].sources[].showed` | string | yes | no | none | What the source showed, quoted. | `"hp = ints[0];"` |
