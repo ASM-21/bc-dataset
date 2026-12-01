@@ -1,6 +1,13 @@
-Status: STAGE 3 COMPLETE
+Status: STAGE 3 COMPLETE (audit 6, the delta audit of 63c1dd8..65f79b6, done 2026-12-01: ship after Andrew's D-77 launch-order choice)
 
-## BCData on Forgejo 2e46e56: jp 16.0.x layout (2026-11-30, branch duet/jp16-layout, not audited)
+## Audit 6 (delta 63c1dd8..65f79b6, branch duet/jp16-layout) done (2026-12-01)
+
+- Verdict: ship (merge the branch) after Andrew's launch-order choice in D-77. Blocker 0, major 0, minor 1 (open by design: the StageName guard counts end markers per file, not per line; D-77 records why), notes 3. No fix was needed. Report: the "Audit 6" section at the top of docs/AUDIT.md.
+- Checked: `make verify` (486 passed, 20 skipped) and `make ship-check` pass; the parser's new header equals the 2e46e56 survey's 21-cell header and reads the same cells as before for every older layout; the new cell is neither read nor published; six planted defects were each caught by a test; no committed table, sample, claim, data/handover or launch-path file changed; the D-77 and progress claims hold against both surveys.
+- Next: Andrew's launch-order choice (D-77, last item); merge; read the gate report of the first live build of 2e46e56; a source for OQ-35; a per-line marker count in the survey (A6-m1).
+- Resume prompt: "Read CLAUDE.md, docs/PROGRESS.md (this section) and docs/AUDIT.md Audit 6. After Andrew's D-77 choice and the merge, read the gate report of the first live build of Forgejo 2e46e56."
+
+## BCData on Forgejo 2e46e56: jp 16.0.x layout (2026-11-30, branch duet/jp16-layout, audited in audit 6)
 
 - Why: the scheduled build (Actions run 46473166181) stopped with exit code 2, published nothing and opened issue #1. Forgejo moved from 8644713 to 2e46e56 (en, kr and tw 15.7.1; jp 16.0.0 to 16.0.3), and jp 16.0.x's Map_option.csv has a 21-cell header. Source: the survey of the new folders (bc-suite-wip run 46514426956), compared with the survey of 8644713 (run 43016863661). Decision D-77.
 - What changed (commits 89aefe1, c41606f and the docs commit that adds this section):
@@ -10,7 +17,7 @@ Status: STAGE 3 COMPLETE
   - Tests first: tests/test_jp16_layout.py (19 test cases, SYNTHETIC copies of the fixture with the surveys' header and field counts); two existing tests' expected layout sets gained the 21-cell layout.
 - Not changed: the launch path (`match-tables`, `require_same_tables`, data/handover, build.yml), and every committed table, sample, state file and claim.
 - `make verify` and `make ship-check` pass (2026-11-30, PYTHONPATH=src, PY=python3).
-- Not audited. Unverified here: whether a 2e46e56 build passes the row-count, changed-share and regions gates and the workflow's final `make verify` (no raw game files in this sandbox). The next live build of 2e46e56 is the real test. en, kr and tw 15.7.0 were not surveyed.
+- Audited in audit 6 (2026-12-01, see above). Unverified here: whether a 2e46e56 build passes the row-count, changed-share and regions gates and the workflow's final `make verify` (no raw game files in this sandbox). The next live build of 2e46e56 is the real test. en, kr and tw 15.7.0 were not surveyed.
 - For Andrew, before merging: once a scheduled run builds 2e46e56 and commits, the D-72 launch run (tables equal to the 8644713 handover) can no longer pass: at HEAD the versions differ from data/handover, and pinned to 8644713 the version gate refuses an older version than the committed state. Either launch from 8644713 first (`commit` = 8644713249966c10a880e056c2f3e58fe21cd4a3) and merge this branch after, or decide a new handover from 2e46e56 (D-77, last item). Until the branch is merged, the daily build keeps stopping safely on the 21-cell header.
 - Next: Andrew's choice above; merge duet/jp16-layout; a delta audit of 63c1dd8..HEAD; then the next live build of 2e46e56 and a read of its gate report.
 - Resume prompt: "Read CLAUDE.md, docs/PROGRESS.md (this section), docs/DECISIONS.md D-77 and docs/LIVE_DATA.md. Run a Stage 3 delta audit of 63c1dd8..duet/jp16-layout, then read the gate report of the first live build of Forgejo 2e46e56."

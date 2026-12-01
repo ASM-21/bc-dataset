@@ -1,3 +1,68 @@
+# Audit 6 (delta 63c1dd8..HEAD)
+
+Audit date: 2026-12-01. Run by a fresh session that did not build these changes. Audited: the three commits 89aefe1, c41606f and 65f79b6 on branch duet/jp16-layout (D-77: jp 16.0.x Map_option.csv with 21 cells, StageName field counts, a new StageName guard). Evidence: the survey of 2026-11-30 (bc-suite-wip run 46514426956, Forgejo 2e46e56, 8 folders) and, for comparison, the survey of 2026-11-11 (run 43016863661, Forgejo 8644713, 55 folders). No raw game file was available; no network was used.
+
+**Verdict: ship (merge the branch), after Andrew's launch-order choice in D-77.** No blocker, major or minor defect in the delta; no fix was needed. One fail-closed gap is open by design (A6-m1), with the reason recorded in D-77.
+
+| Severity | Found | Fixed | Open |
+|---|---|---|---|
+| Blocker | 0 | 0 | 0 |
+| Major | 0 | 0 | 0 |
+| Minor | 1 | 0 | 1 (by design, see A6-m1) |
+| Note | 3 | 0 | 3 |
+
+### A6-1. Gates
+
+At 65f79b6, `PYTHONPATH=src make verify PY=python3`: exit 0 (ruff clean; 486 passed, 20 skipped, the same skip reasons as audit 5: form-count rows of other versions, the golden test, two template-only tests; claims ok, 353 markers, 12 caveats; examples ok, 4 commands). `PYTHONPATH=src make ship-check PY=python3`: "ready to ship". Every commit in the delta has author and committer `Andrew Morrissey <77601626+ASM-21@users.noreply.github.com>`.
+
+### A6-2. What the delta touches
+
+`git diff --stat 63c1dd8..HEAD`: src/bc_dataset/rawio.py (header tuple entry, StageName guard, docstrings), registry/columns.yml (`'21'` in `raw_index_by_layout` of the five Map_option.csv columns; the not-published reason), schemas/registry.schema.json (description only), tests (one new file, two expected-set updates), docs. Nothing under data/ (data/handover included), samples/, LATEST.json, .github/workflows, `pipeline.match_tables` or the claims changed. Reproduce: `git diff --name-only 63c1dd8..HEAD`.
+
+Fixture build at 63c1dd8 and at HEAD (`python -m bc_dataset run --input fixtures/SYNTHETIC_bcdata`, a git worktree for the old commit): every CSV, Parquet and JSON output is byte-identical apart from retrieval times. The release zips differ only in their copies of registry/columns.yml and DATA_DICTIONARY.md (see A6-n2).
+
+### A6-3. Against the survey
+
+- Map_option.csv: the 2e46e56 survey shows exactly two headers: the 20-cell header (en, kr, tw 15.7.1; jp 15.7.2; 1,298 rows of 20 cells each) and a 21-cell header (jp 16.0.0 to 16.0.3; 1,305 rows of 21 cells each). The 21-cell header added to `rawio.MAP_OPTION_HEADERS` equals the survey's header string. `上限拡張指定` is the only new name, at cell 19, after every cell the dataset reads; `stageID`, `星解放` and `星1倍率` to `星4倍率` keep cells 0, 1 and 3 to 6. The parser reads cells by name, so it reads exactly the cells it read before for every old layout.
+- The new cell: not in `MAP_OPTION_NAMES`, no registry column has it as `raw_header`, and it is named in the not-published reason (OQ-35). A test writes a sentinel into it and checks no output contains it.
+- No other surveyed layout fact is new: comparing every file of the 8 new folders with the union over the 55 older folders, the only new header is Map_option.csv's 21-cell one, the only new fields-per-row value outside StageName files is Map_option.csv's 21, and the only new quirk is StageName_RPR_ja's line ends (RPR is not read). Stage files gained rows and files only.
+- StageName: the test constants (SURVEY_FIELDS, RND 217 stage files in 37 maps and RR 50 in 50 for en 15.7.1, RPR 78 files) match both surveys; kr and tw 15.6.1 had the same 9 and 17 trailing-delimiter rows as en. No StageName file in either survey has more end markers than data rows, so the new guard cannot stop a build of 8644713 or 2e46e56.
+- The guard exits with code 2 through the CLI: a SYNTHETIC copy of the fixture with a second `＠` on one StageName line gives `exit=2` and the "2 end markers" message (reproduce: append `,SYNTHETIC x,＠` to line 1 of fixtures' StageName_RS_ja.csv in a copy and run `python -m bc_dataset run`).
+
+### A6-4. Planted defects (each reverted after the run)
+
+| Planted in rawio.py | Caught by |
+|---|---|
+| 21-cell header with `上限拡張指定` one cell earlier (before `ステージ全表示設定`) | test_the_21_cell_header_is_a_known_layout |
+| 21-cell header with the new cell at cell 3, shifting the stars | 7 tests, including test_registry_star_indices_name_the_old_header and test_columns_table_gives_the_cell_of_the_layout_it_read[21] |
+| StageName guard removed | test_more_end_markers_than_lines_stops_the_build, test_the_guard_is_the_survey_statistic |
+| Guard tightened to `>=` | 6 tests (the guard would stop surveyed shapes) |
+| Row-length check in `map_option` removed | test_a_20_cell_row_under_the_21_cell_header_stops_the_build, test_a_shifted_map_option_line_under_the_old_header_fails |
+| `上限拡張指定` added to `MAP_OPTION_NAMES` | 6 tests in test_stage_options.py |
+
+The tests also cover another order of the same names and a 22-cell line (test_any_other_new_layout_still_stops_the_build).
+
+### A6-m1 (minor, open by design). The StageName guard counts markers per file, not per line
+
+`rawio.stage_names` refuses a file only when its end markers outnumber its non-blank lines. A file where one line holds two maps and another line has no marker passes, and the second map's names are dropped. Reproduce: a file `SYNTHETIC a,＠,SYNTHETIC b,＠` / `SYNTHETIC c` returns `{(0, 0): 'SYNTHETIC a', (1, 0): 'SYNTHETIC c'}`. StageName_RH has lines without markers (66 markers in 73 lines in jp 16.0.0), so the gap is reachable for a published family. Not fixed: D-77 records it, and a per-line rule cannot be checked against the 8644713 raw files that the D-72 launch run reads again, because the survey counts markers per file only. To close it: add a per-line marker count to `bc-dataset survey`, run it on 8644713 and 2e46e56, and tighten the guard if no line has two markers.
+
+### Notes
+
+- A6-n1. The title of c41606f says "read past trailing empty fields", but the reading did not change (names were already read up to the marker); the commit body and D-77 say so correctly. History not rewritten.
+- A6-n2. On this branch a build of 8644713 gives the same tables, but its zips carry the new registry/columns.yml and DATA_DICTIONARY.md. `match-tables` compares only the CSV tables (with `_columns` ignored), and zip hashes already change per run (retrieval time, LATEST.json note), so the D-72 launch check is unaffected. D-77's "byte for byte" is about tables, which holds.
+- A6-n3. SYNTHETIC labelling (A5): the new tests write only copies of fixtures/SYNTHETIC_bcdata or SYNTHETIC names and values into tmp folders; nothing new is committed under fixtures/. The module docstring says the files are SYNTHETIC and that only the header row and field counts come from the surveys. No doc presents them as real data. Legal sweep: the delta adds Japanese column names from a header row (as for earlier layouts), counts and field counts; no game values, text beyond names, raw files or upstream code.
+
+### A6-5. Claims in D-77 and PROGRESS checked
+
+Held: the file-by-file changes (RND 9 and RR 17 trailing-delimiter rows to 0 in en, kr and tw; RND +2 rows, RR +1; fields now equal jp's), StageName_RS_en 2,997 fields in 436 lines for 1,217 stage files, 62 surveyed folders (jp 15.7.2 in both), RH 66 markers in 73 lines and RM none, the Enemyname.tsv and StageName_RT line-end changes, `--min-version` 15.7.1 (so en, kr, tw 15.7.0 not surveyed), 19 new test cases, the version gate (validate.py "version") that makes the launch order matter, and "launch path not changed".
+
+### For a human
+
+1. Andrew: the launch order in D-77 (launch from 8644713 before merging, or a new handover from 2e46e56).
+2. After merge: read the gate report of the first live build of 2e46e56 (row-count, changed-share, regions gates); not checkable here.
+3. OQ-35: a source for `上限拡張指定` (BCU at a 16.0-aware commit or battlecatsinfo data from 16.0).
+4. A6-m1: the per-line survey statistic.
+
 # Audit 5: a06b9be..HEAD, before going public
 
 Audit date: 2026-11-26, with one pause for a usage limit. Run by a fresh session that did not build these changes. Audited: the nine commits from `1745408` to `8ea0790` (D-69 to D-76), plus a public-readiness sweep of the whole repo and its history. Every "done" and "passes" was treated as unverified.
