@@ -283,6 +283,6 @@
       "unit_group_id": null
     }
   ], 
-  "schema_version": "1.3.3", 
+  "schema_version": "1.4.0", 
   "table": "stage_restrictions"
 }
