@@ -18,7 +18,9 @@
 # fieryhenry). It is still off after the move to Forgejo (D-68). The launch run sets
 # `require_same_tables`, so it publishes only if every table equals the handed-over
 # zips' tables (data/handover, D-72). Until a first release exists, no other run
-# publishes, even with BC_DATASET_PUBLISH set.
+# publishes, even with BC_DATASET_PUBLISH set, and no other run commits (D-78): a
+# scheduled run builds and validates the newest version and then stops, so the
+# launch run can still build the handed-over Forgejo commit.
 #
 # The suite's scheduled reads of Forgejo total two a day, as fieryhenry was told:
 # this workflow at 05:41 UTC and bc-changes at 17:41 UTC (D-75, docs/LIVE_DATA.md).
@@ -175,8 +177,15 @@ jobs:
           done
           uv run --frozen python -m bc_dataset release --out build/tables --dist dist --latest LATEST.json --published
 
+      # D-78: until the first release exists, only the launch run commits. A scheduled run still
+      # builds and validates the newest version (so a format change is caught the day it lands),
+      # but committing its samples and state would make the D-72 launch impossible (D-77).
+      - name: Committing held back (no release yet; only the launch run commits, D-78)
+        if: steps.validate.outcome == 'success' && !inputs.require_same_tables && steps.published.outputs.before != 'true'
+        run: echo "::notice::Built and validated, but no release has been published yet, so only the launch run (require_same_tables) commits samples, state and LATEST.json (D-78)"
+
       - name: Update samples, state and claims
-        if: steps.validate.outcome == 'success'
+        if: steps.validate.outcome == 'success' && (inputs.require_same_tables || steps.published.outputs.before == 'true')
         run: |
           uv run --frozen python -m bc_dataset samples --out build/tables --samples samples
           uv run --frozen python -m bc_dataset save-state --out build/tables --state data/state
@@ -184,7 +193,7 @@ jobs:
           make verify
 
       - name: Commit only if something changed
-        if: steps.validate.outcome == 'success'
+        if: steps.validate.outcome == 'success' && (inputs.require_same_tables || steps.published.outputs.before == 'true')
         env:
           FORGEJO_HEAD: ${{ steps.upstream.outputs.head }}
         run: |

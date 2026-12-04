@@ -135,3 +135,21 @@ def test_git_version_check(wf, tmp_path, line, code):
     result = subprocess.run(["bash", "-eo", "pipefail", "-c", run], env=env,
                             capture_output=True, text=True)
     assert result.returncode == code, result.stderr
+
+
+def test_until_the_first_release_only_the_launch_run_commits(wf):
+    """D-78: a scheduled run before the first release builds and validates the newest version but
+    commits nothing, so the D-72 launch run can still build the handed-over commit (D-77)."""
+    steps = _steps(wf)
+    published = _index(steps, "Has any release been published?")
+    held = _index(steps, "Committing held back")
+    gate = "(inputs.require_same_tables || steps.published.outputs.before == 'true')"
+    for name in ("Update samples, state and claims", "Commit only if something changed"):
+        i = _index(steps, name)
+        assert published < held < i
+        assert gate in steps[i]["if"]
+        assert steps[i]["if"].startswith("steps.validate.outcome == 'success'")
+    cond = steps[held]["if"]
+    assert "!inputs.require_same_tables" in cond
+    assert "steps.published.outputs.before != 'true'" in cond
+    assert "git " not in steps[held]["run"]

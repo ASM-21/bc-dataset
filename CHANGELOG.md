@@ -9,6 +9,9 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- Until the first release exists, only the launch run commits samples, state
+  and LATEST.json; a scheduled run builds and validates the newest version and
+  then stops, so the launch run can still build the handed-over commit (D-78).
 - jp 16.0.x (BCData on Forgejo 2e46e56): Map_option.csv's 21-cell layout is
   read; its new cell `上限拡張指定` is UNKNOWN, not read and not published
   (OQ-35). The registry's `raw_index_by_layout` gains the 21-cell cells

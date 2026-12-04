@@ -1,4 +1,12 @@
-Status: STAGE 3 COMPLETE (audit 6, the delta audit of 63c1dd8..65f79b6, done 2026-12-01: ship after Andrew's D-77 launch-order choice)
+Status: STAGE 3 COMPLETE; D-77 merged with D-78 (2026-12-04)
+
+## 2026-12-04: D-77 merged behind D-78
+
+- What: the jp 16.0.x Map_option.csv fix (D-77, audit 6: ship) is merged, with one workflow change (D-78): until the first release exists, only the launch run commits. Scheduled runs build and validate the newest Forgejo version, which ends the daily red build on the 21-cell header, but leave the 8644713 state in place so the D-72 launch can still run.
+- Why: the launch run of 2026-12-02 (run 46803890736) passed and matched data/handover but published nothing, since `BC_DATASET_PUBLISH` is unset and only Andrew can set it.
+- Checked: `make verify` and `make ship-check` pass; new test `test_until_the_first_release_only_the_launch_run_commits`.
+- Unverified: the first scheduled run after the merge (its gate report for 2e46e56). Not audited in a fresh session.
+- Next: Andrew sets `BC_DATASET_PUBLISH` (after telling fieryhenry, D-3), then the launch run pinned to 8644713 (FIRST_RUN_CHECKLIST item 15).
 
 ## Audit 6 (delta 63c1dd8..65f79b6, branch duet/jp16-layout) done (2026-12-01)
 
