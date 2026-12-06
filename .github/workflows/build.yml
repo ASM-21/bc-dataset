@@ -159,6 +159,19 @@ jobs:
         if: steps.validate.outcome == 'success'
         run: uv run --frozen python -m bc_dataset release --out build/tables --dist dist --latest LATEST.json
 
+      # D-79: while publishing is off, keep the dry-run zips as a private workflow artifact for 7 days,
+      # so the sibling tools can rehearse their move to a release without another read of Forgejo.
+      # Once BC_DATASET_PUBLISH is true the releases themselves serve that purpose, so nothing is kept.
+      - name: Keep the dry-run zips for the sibling tools (only while publishing is off, D-79)
+        if: steps.validate.outcome == 'success' && vars.BC_DATASET_PUBLISH != 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dry-run-zips
+          path: dist/
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Publishing held back (the first release needs require_same_tables, D-72)
         if: steps.validate.outcome == 'success' && vars.BC_DATASET_PUBLISH == 'true' && !inputs.require_same_tables && steps.published.outputs.before != 'true'
         run: echo "::warning::BC_DATASET_PUBLISH is true, but no release has been published yet and this run did not set require_same_tables, so it publishes nothing (docs/FIRST_RUN_CHECKLIST.md item 15)"

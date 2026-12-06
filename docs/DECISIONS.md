@@ -386,6 +386,12 @@ Andrew decided audit 4's open items on 2026-11-25 (orchestrator's message); thes
 - **Test**: `test_until_the_first_release_only_the_launch_run_commits` (tests/test_build_workflow.py).
 - **For Andrew**: set `BC_DATASET_PUBLISH` to "true", then run the workflow by hand with `commit` = 8644713249966c10a880e056c2f3e58fe21cd4a3, `force` and `require_same_tables`. The November release is published; the next scheduled run commits and publishes the newest version.
 
+**D-79. Keep the dry-run zips as a private 7-day artifact while publishing is off (builder, 2026-12-06, after Andrew's "let's get going" on the sibling tools; not audited).** bc-calc, bc-checklist and bc-counters each rebuild from bc-dataset's release zips. None exist yet (D-78), the dev-only zips of 2026-11 are gone from the build machine, and this sandbox cannot read Forgejo. A scheduled run already fetches and packages the newest version (D-78), so it now uploads `dist/` as the artifact `dry-run-zips` (7 days), but only while `BC_DATASET_PUBLISH` is not "true": once publishing is on, the releases replace it. No extra Forgejo read: the artifact comes from the one daily run (D-75).
+- **Change**: one step after "Package release assets (dry run)", `continue-on-error: true` so an upload problem never fails the build; `actions/upload-artifact` pinned to v7.0.2 by commit (cf430e030ddbb5b0abf93d22962f4752f3646cd9, from `git ls-remote` of github.com/actions/upload-artifact on 2026-12-06).
+- **Visibility**: an artifact of a public repo can be downloaded by any signed-in GitHub user. If the repo is made public before the variable is set, the newest-version zips are briefly downloadable before the launch; fieryhenry agreed to publishing (2026-11-09), so this is a launch-order matter, not a permission one. Setting the variable first, or in the same sitting, avoids it.
+- **Not changed**: fetching, the gates, packaging, publishing, committing (D-72, D-77, D-78).
+- **Test**: `test_dry_run_zips_are_kept_only_while_publishing_is_off`.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

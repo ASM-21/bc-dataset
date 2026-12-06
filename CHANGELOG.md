@@ -9,6 +9,8 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- While publishing is off, a build keeps its dry-run zips as a private
+  7-day workflow artifact for the sibling tools (D-79).
 - Until the first release exists, only the launch run commits samples, state
   and LATEST.json; a scheduled run builds and validates the newest version and
   then stops, so the launch run can still build the handed-over commit (D-78).

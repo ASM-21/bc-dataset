@@ -153,3 +153,18 @@ def test_until_the_first_release_only_the_launch_run_commits(wf):
     assert "!inputs.require_same_tables" in cond
     assert "steps.published.outputs.before != 'true'" in cond
     assert "git " not in steps[held]["run"]
+
+
+def test_dry_run_zips_are_kept_only_while_publishing_is_off(wf):
+    """D-79: dry-run zips are a 7-day artifact before launch, and none once publishing is on."""
+    steps = _steps(wf)
+    package = _index(steps, "Package release assets (dry run)")
+    keep = _index(steps, "Keep the dry-run zips")
+    publish = _index(steps, "Publish releases")
+    assert package < keep < publish
+    step = steps[keep]
+    assert step["if"] == "steps.validate.outcome == 'success' && vars.BC_DATASET_PUBLISH != 'true'"
+    assert step["continue-on-error"] is True
+    assert step["uses"].startswith("actions/upload-artifact@")
+    assert step["with"]["path"] == "dist/"
+    assert step["with"]["retention-days"] == 7
