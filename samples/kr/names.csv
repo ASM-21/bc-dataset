@@ -1,21 +1,21 @@
 region,game_version,lang,entity_type,unit_id,form,enemy_id,stage_id,name
-kr,15.6.1,ko,enemy,,,0,,멍뭉이
-kr,15.6.1,ko,enemy,,,1,,낼름이
-kr,15.6.1,ko,enemy,,,2,,놈놈놈
-kr,15.6.1,ko,enemy,,,3,,하마양
-kr,15.6.1,ko,enemy,,,4,,돼지새끼
-kr,15.6.1,ko,enemy,,,5,,재키 펭
-kr,15.6.1,ko,enemy,,,6,,고릴라저씨
-kr,15.6.1,ko,enemy,,,7,,메에메에
-kr,15.6.1,ko,enemy,,,8,,바・다레오파드
-kr,15.6.1,ko,enemy,,,9,,빠옹
-kr,15.6.1,ko,enemy,,,10,,캥거류
-kr,15.6.1,ko,enemy,,,11,,투뿔소
-kr,15.6.1,ko,enemy,,,12,,곰 선생
-kr,15.6.1,ko,enemy,,,13,,아거
-kr,15.6.1,ko,enemy,,,14,,엘리트래빗
-kr,15.6.1,ko,enemy,,,15,,다람・G
-kr,15.6.1,ko,enemy,,,16,,블랙쿠마
-kr,15.6.1,ko,enemy,,,17,,홍당무왕
-kr,15.6.1,ko,enemy,,,18,,대갈이군
-kr,15.6.1,ko,enemy,,,21,,간판 아가씨
+kr,16.0.0,ko,enemy,,,0,,멍뭉이
+kr,16.0.0,ko,enemy,,,1,,낼름이
+kr,16.0.0,ko,enemy,,,2,,놈놈놈
+kr,16.0.0,ko,enemy,,,3,,하마양
+kr,16.0.0,ko,enemy,,,4,,돼지새끼
+kr,16.0.0,ko,enemy,,,5,,재키 펭
+kr,16.0.0,ko,enemy,,,6,,고릴라저씨
+kr,16.0.0,ko,enemy,,,7,,메에메에
+kr,16.0.0,ko,enemy,,,8,,바・다레오파드
+kr,16.0.0,ko,enemy,,,9,,빠옹
+kr,16.0.0,ko,enemy,,,10,,캥거류
+kr,16.0.0,ko,enemy,,,11,,투뿔소
+kr,16.0.0,ko,enemy,,,12,,곰 선생
+kr,16.0.0,ko,enemy,,,13,,아거
+kr,16.0.0,ko,enemy,,,14,,엘리트래빗
+kr,16.0.0,ko,enemy,,,15,,다람・G
+kr,16.0.0,ko,enemy,,,16,,블랙쿠마
+kr,16.0.0,ko,enemy,,,17,,홍당무왕
+kr,16.0.0,ko,enemy,,,18,,대갈이군
+kr,16.0.0,ko,enemy,,,21,,간판 아가씨

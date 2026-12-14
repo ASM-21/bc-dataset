@@ -3,44 +3,44 @@
   "note": "asset_url is null while releases are not published (decision D-3). The sha256 is that of the zip built in the same run; the zip includes the retrieval time, so a later rebuild of the same source has a different hash. A published release is never replaced, and its entry is kept.",
   "regions": {
     "en": {
-      "asset_name": "bc-dataset-en-15.6.1.zip",
-      "asset_sha256": "052404213c35ed2e7490ec780d6cc4d01babef9737d214dfb059ad4fdb9ac670",
-      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/en-15.6.1/bc-dataset-en-15.6.1.zip",
-      "game_version": "15.6.1",
+      "asset_name": "bc-dataset-en-16.0.0.zip",
+      "asset_sha256": "89bbe0505e2f2468f0aaeea4c77931302b3b914f4cc6ffb5c89f426ee1d4cd8f",
+      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/en-16.0.0/bc-dataset-en-16.0.0.zip",
+      "game_version": "16.0.0",
       "published": true,
-      "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+      "source_commit": "e7e23f51f96c414e3aeb4bc7ada87629fc0e8274",
       "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
-      "tag": "en-15.6.1"
+      "tag": "en-16.0.0"
     },
     "jp": {
-      "asset_name": "bc-dataset-jp-15.7.2.zip",
-      "asset_sha256": "be15a68ef5679e225e9c89da332d5a256410e05f38fdf25d33c30da7563d4793",
-      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/jp-15.7.2/bc-dataset-jp-15.7.2.zip",
-      "game_version": "15.7.2",
+      "asset_name": "bc-dataset-jp-16.1.0.zip",
+      "asset_sha256": "1e4f5ce89d50db038dcfe2816acce3b74d509c80a05da91c003eb8b3b88e4314",
+      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/jp-16.1.0/bc-dataset-jp-16.1.0.zip",
+      "game_version": "16.1.0",
       "published": true,
-      "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+      "source_commit": "e7e23f51f96c414e3aeb4bc7ada87629fc0e8274",
       "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
-      "tag": "jp-15.7.2"
+      "tag": "jp-16.1.0"
     },
     "kr": {
-      "asset_name": "bc-dataset-kr-15.6.1.zip",
-      "asset_sha256": "55752cc975be7b10ad331425f1503c184d3f9c2f42cb1d83b23ac6e7ab54f59f",
-      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/kr-15.6.1/bc-dataset-kr-15.6.1.zip",
-      "game_version": "15.6.1",
+      "asset_name": "bc-dataset-kr-16.0.0.zip",
+      "asset_sha256": "91490884ad33d79d42181d3ce8932bfdd7ae1f57abfadf2505336eb04439ad4a",
+      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/kr-16.0.0/bc-dataset-kr-16.0.0.zip",
+      "game_version": "16.0.0",
       "published": true,
-      "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+      "source_commit": "e7e23f51f96c414e3aeb4bc7ada87629fc0e8274",
       "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
-      "tag": "kr-15.6.1"
+      "tag": "kr-16.0.0"
     },
     "tw": {
-      "asset_name": "bc-dataset-tw-15.6.1.zip",
-      "asset_sha256": "cfad7f59b9c901fb94f12b5ef8507fd9e0ffc634dad6affefece3d2ae8f52ebf",
-      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/tw-15.6.1/bc-dataset-tw-15.6.1.zip",
-      "game_version": "15.6.1",
+      "asset_name": "bc-dataset-tw-16.0.0.zip",
+      "asset_sha256": "fa7f92ce4981992f2707cde27301cc44574d239cf25ce3f396dabb1c685d8788",
+      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/tw-16.0.0/bc-dataset-tw-16.0.0.zip",
+      "game_version": "16.0.0",
       "published": true,
-      "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+      "source_commit": "e7e23f51f96c414e3aeb4bc7ada87629fc0e8274",
       "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
-      "tag": "tw-15.6.1"
+      "tag": "tw-16.0.0"
     }
   },
   "schema_version": "1.4.0"

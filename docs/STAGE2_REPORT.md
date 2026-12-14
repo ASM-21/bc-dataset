@@ -7,7 +7,7 @@ Date: 2026-10-22. Stage 2 (build) after Andrew's decisions of 2026-10-21 (docs/D
 - A pipeline (`bc-dataset`, src/bc_dataset/) that reads BCData version folders and writes seven clean tables plus two metadata tables as CSV, Parquet and JSON, validates them with fail-closed gates, and packages one deterministic zip per region and game version with SHA256SUMS and LATEST.json. Publishing is off (D-3).
 - The column registry registry/columns.yml, with a quoted, line-linked BCU and nyanko source for every raw index, and a value cross-check against battlecatsinfo in registry/checks/.
 - A build workflow that checks the BCData GitHub copy twice a day and commits only when outputs changed.
-- Real outputs from the BCData GitHub copy at ce139aac (en, kr, tw 14.7.0; jp 15.0.0): samples/, data/state/ and LATEST.json. Since D-68 (2026-11-15, redone 2026-11-19) the committed outputs are the live build from Forgejo (en, kr, tw <!-- claim:version-en -->15.6.1<!-- /claim -->; jp <!-- claim:version-jp -->15.7.2<!-- /claim -->), and the figures inside claim markers in this report follow the current build.
+- Real outputs from the BCData GitHub copy at ce139aac (en, kr, tw 14.7.0; jp 15.0.0): samples/, data/state/ and LATEST.json. Since D-68 (2026-11-15, redone 2026-11-19) the committed outputs are the live build from Forgejo (en, kr, tw <!-- claim:version-en -->16.0.0<!-- /claim -->; jp <!-- claim:version-jp -->16.1.0<!-- /claim -->), and the figures inside claim markers in this report follow the current build.
 
 One command, from a clone: `make verify` (fixtures and committed outputs only). To rebuild the real tables, see docs/MAINTAINING.md.
 
@@ -74,7 +74,7 @@ Run on Andrew's instruction of 2026-10-22 to build everything in the v1 spec. **
 ### 1. What was built and how to run it
 
 - `stages` and `stage_spawns` for the 18 map-based stage families, with `stage_id` = `<family>-<map>-<stage>` from the stage file name (OQ-7 and OQ-8 settled; docs/ID_SCHEME.md, "Stages"), and stage names in `names`. Table schema 1.1.0, additive: existing columns, IDs and rows are unchanged.
-- Rows (EN): stages <!-- claim:rows-en-stages -->5,473<!-- /claim -->, stage_spawns <!-- claim:rows-en-stage_spawns -->54,013<!-- /claim -->; JP: stages <!-- claim:rows-jp-stages -->5,506<!-- /claim -->, stage_spawns <!-- claim:rows-jp-stage_spawns -->54,256<!-- /claim -->.
+- Rows (EN): stages <!-- claim:rows-en-stages -->5,521<!-- /claim -->, stage_spawns <!-- claim:rows-en-stage_spawns -->54,566<!-- /claim -->; JP: stages <!-- claim:rows-jp-stages -->5,577<!-- /claim -->, stage_spawns <!-- claim:rows-jp-stage_spawns -->54,876<!-- /claim -->.
 - One recorded source rule, `verification_rule` in registry/columns.yml: only BCU and the battlecatsinfo value check count toward `cross-checked`; nyanko does not (D-29). The loader refuses labels above the rule.
 - Stage cross-check against battlecatsinfo's `stage.tsv` (registry/checks/battlecatsinfo_stage_crosscheck.yml).
 - Audit fixes with tests: m5 (raw format errors name the file), m9 (golden CLI summary), m10 (fixtures dry-run job in build.yml). Golden cases compare only with tables of the same version and region (m8, D-37).
@@ -132,7 +132,7 @@ Run on Andrew's decision of 2026-11-02 (bc-counters gate 1). **The audit of this
 ### 1. What was built and how to run it
 
 - Tables `stage_restrictions`, `unit_groups` and `unit_group_members` (Stage_option.csv and Charagroup.csv), `stage_maps` (star levels from Map_option.csv), `stage_families` (labels) and `enemy_abilities` (t_unit.csv), and the column `enemies.star_code`. Table schema 1.3.0, additive: existing columns, IDs and rows are unchanged. Decisions D-43 to D-51.
-- Rows (EN): stage_restrictions <!-- claim:rows-en-stage_restrictions -->1,417<!-- /claim -->, stage_maps <!-- claim:rows-en-stage_maps -->1,135<!-- /claim -->, unit_groups <!-- claim:rows-en-unit_groups -->9<!-- /claim -->, unit_group_members <!-- claim:rows-en-unit_group_members -->33<!-- /claim -->, enemy_abilities <!-- claim:rows-en-enemy_abilities -->1,014<!-- /claim -->, stage_families <!-- claim:rows-en-stage_families -->18<!-- /claim -->.
+- Rows (EN): stage_restrictions <!-- claim:rows-en-stage_restrictions -->1,417<!-- /claim -->, stage_maps <!-- claim:rows-en-stage_maps -->1,146<!-- /claim -->, unit_groups <!-- claim:rows-en-unit_groups -->9<!-- /claim -->, unit_group_members <!-- claim:rows-en-unit_group_members -->33<!-- /claim -->, enemy_abilities <!-- claim:rows-en-enemy_abilities -->1,039<!-- /claim -->, stage_families <!-- claim:rows-en-stage_families -->18<!-- /claim -->.
 - The link from a stage family to the game's map numbers holds for <!-- claim:links-jp-count -->10<!-- /claim --> families by a recorded rule over battlecatsinfo's map rows (D-44); restrictions and star levels cover those families, which hold every Stage_option.csv rule outside the main chapters (EN <!-- claim:optionrules-en-rules_linked -->306<!-- /claim --> of <!-- claim:optionrules-en-rules -->579<!-- /claim --> rules; the other <!-- claim:optionrules-en-not_linked -->273<!-- /claim --> are main-chapter rules).
 - Cross-check against battlecatsinfo extended to the new fields, gates for the new keys, and tests in tests/test_stage_options.py.
 - Run: `make verify` from a clone. Rebuild and cross-check: docs/MAINTAINING.md.

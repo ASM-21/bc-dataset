@@ -1,33 +1,33 @@
 {
   "forms_beyond_stat_file": [], 
-  "game_version": "15.7.2", 
+  "game_version": "16.1.0", 
   "region": "jp", 
   "rows": {
     "_columns": 200, 
     "_versions": 16, 
-    "enemies": 792, 
-    "enemy_abilities": 1026, 
-    "enemy_stats": 792, 
-    "names": 8097, 
+    "enemies": 804, 
+    "enemy_abilities": 1047, 
+    "enemy_stats": 804, 
+    "names": 8199, 
     "stage_families": 18, 
-    "stage_maps": 1143, 
+    "stage_maps": 1160, 
     "stage_restrictions": 1417, 
-    "stage_spawns": 54256, 
-    "stages": 5506, 
-    "unit_form_abilities": 4249, 
-    "unit_form_stats": 2153, 
-    "unit_forms": 2153, 
+    "stage_spawns": 54876, 
+    "stages": 5577, 
+    "unit_form_abilities": 4319, 
+    "unit_form_stats": 2174, 
+    "unit_forms": 2174, 
     "unit_group_members": 33, 
     "unit_groups": 9, 
-    "units": 870
+    "units": 880
   }, 
   "rows_without_name": {
-    "enemies": 175, 
+    "enemies": 176, 
     "stages": 140, 
-    "units": 30
+    "units": 31
   }, 
   "schema_version": "1.3.0", 
-  "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3", 
+  "source_commit": "e7e23f51f96c414e3aeb4bc7ada87629fc0e8274", 
   "stage_option_rules": {
     "rules": 579, 
     "rules_linked": 306, 
