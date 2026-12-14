@@ -7,6 +7,18 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
+### Fixed
+
+- The launch run of 2026-12-14 (build run 49314232698) published the four
+  releases (en-15.6.1, jp-15.7.2, kr-15.6.1, tw-15.6.1) and then failed before
+  its commit, because two tests still required LATEST.json to say nothing was
+  published. Both tests now hold before and after the launch. LATEST.json now
+  lists the four releases as published, with each asset's sha256 read from the
+  published zip (a rebuild would change it, since the zip holds its retrieval
+  time), and the `_versions` samples carry the release's retrieval time.
+  data/state is unchanged: it already held 15.6.1 and 15.7.2 at Forgejo
+  8644713.
+
 ### Added
 
 - While publishing is off, a build keeps its dry-run zips as a private

@@ -4,40 +4,40 @@
   "regions": {
     "en": {
       "asset_name": "bc-dataset-en-15.6.1.zip",
-      "asset_sha256": "00713c1bd8bd0e6563af44413c9cf899879512ed9a34cd8a1aef21edbfc8d154",
-      "asset_url": null,
+      "asset_sha256": "052404213c35ed2e7490ec780d6cc4d01babef9737d214dfb059ad4fdb9ac670",
+      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/en-15.6.1/bc-dataset-en-15.6.1.zip",
       "game_version": "15.6.1",
-      "published": false,
+      "published": true,
       "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
       "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
       "tag": "en-15.6.1"
     },
     "jp": {
       "asset_name": "bc-dataset-jp-15.7.2.zip",
-      "asset_sha256": "b9d159b9c84a4976ee2fa80b705f32dc2242497794713fe35935e18e5763c64f",
-      "asset_url": null,
+      "asset_sha256": "be15a68ef5679e225e9c89da332d5a256410e05f38fdf25d33c30da7563d4793",
+      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/jp-15.7.2/bc-dataset-jp-15.7.2.zip",
       "game_version": "15.7.2",
-      "published": false,
+      "published": true,
       "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
       "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
       "tag": "jp-15.7.2"
     },
     "kr": {
       "asset_name": "bc-dataset-kr-15.6.1.zip",
-      "asset_sha256": "d81acc0200f0897ecdbaadd9566f7adf9b1165f2061d7ff231a33c81815382e2",
-      "asset_url": null,
+      "asset_sha256": "55752cc975be7b10ad331425f1503c184d3f9c2f42cb1d83b23ac6e7ab54f59f",
+      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/kr-15.6.1/bc-dataset-kr-15.6.1.zip",
       "game_version": "15.6.1",
-      "published": false,
+      "published": true,
       "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
       "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
       "tag": "kr-15.6.1"
     },
     "tw": {
       "asset_name": "bc-dataset-tw-15.6.1.zip",
-      "asset_sha256": "075f788ef50b0a6c283c0cea0bf9976ddc74ad6ddc155a815149b9d4011af8ca",
-      "asset_url": null,
+      "asset_sha256": "cfad7f59b9c901fb94f12b5ef8507fd9e0ffc634dad6affefece3d2ae8f52ebf",
+      "asset_url": "https://github.com/ASM-21/bc-dataset/releases/download/tw-15.6.1/bc-dataset-tw-15.6.1.zip",
       "game_version": "15.6.1",
-      "published": false,
+      "published": true,
       "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
       "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
       "tag": "tw-15.6.1"
