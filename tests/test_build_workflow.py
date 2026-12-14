@@ -108,7 +108,9 @@ def test_the_published_check_reads_latest_json(wf, tmp_path):
                        env={**os.environ, "GITHUB_OUTPUT": str(out)})
         return out.read_text(encoding="utf-8").strip()
 
-    assert not any(r["published"] for r in latest["regions"].values())
+    # Check both answers on copies, whatever LATEST.json says now (the launch run publishes).
+    for entry in latest["regions"].values():
+        entry["published"] = False
     assert before(latest) == "before=false"
     latest["regions"]["en"]["published"] = True
     assert before(latest) == "before=true"

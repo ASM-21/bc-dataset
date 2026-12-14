@@ -27,7 +27,12 @@ def test_latest_lists_all_regions():
     for region, entry in LATEST["regions"].items():
         assert entry["tag"] == f"{region}-{entry['game_version']}"
         assert entry["asset_name"] == f"bc-dataset-{region}-{entry['game_version']}.zip"
-        assert entry["published"] is False and entry["asset_url"] is None
+        # Before the launch run nothing is published; after it every region is (D-72).
+        if entry["published"]:
+            assert entry["asset_url"] == (f"{LATEST['dataset_repo']}/releases/download/"
+                                          f"{entry['tag']}/{entry['asset_name']}")
+        else:
+            assert entry["asset_url"] is None
 
 
 @pytest.mark.parametrize("region", REGIONS)
