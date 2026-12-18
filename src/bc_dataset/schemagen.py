@@ -22,11 +22,13 @@ STRING_EXAMPLES = {"region": "en", "game_version": "14.7.0", "lang": "en",
                    "first_seen_version": "14.7.0", "name": "(a display name)",
                    "stage_id": "RS-000-00", "stage_family": "RS",
                    "label_en": "Special Stages", "label_ja": "イベントステージ",
-                   "list_type": "allow"}
+                   "list_type": "allow", "rarity_label": "Normal"}
 ENUMS = {"region": ["en", "jp", "kr", "tw"], "lang": ["en", "ja", "ko", "tw"],
          "entity_type": ["unit_form", "enemy", "stage"],
          "form_label": ["normal", "evolved", "true", "ultra"],
-         "list_type": ["allow", "deny"]}
+         "list_type": ["allow", "deny"],
+         "rarity_label": ["Normal", "Special", "Rare", "Super Rare", "Uber Super Rare",
+                          "Legend Rare"]}
 VERSION_PATTERN = r"^[0-9]+(\.[0-9]+)+$"
 STAGE_ID_PATTERN = r"^[A-Z]+-[0-9]{3}-[0-9]{2,}$"
 STAGE_MINIMUM_0 = {"map_index", "stage_index", "line_index", "stage_width", "enemy_base_hp",

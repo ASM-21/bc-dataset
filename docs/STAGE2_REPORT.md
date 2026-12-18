@@ -17,7 +17,7 @@ Status is the spec label (confirmed needs the wiki sample check). Verification i
 
 | Group | confirmed | single-source (status) | cross-checked | cross-checked\* | single-source (verification) |
 |---|---|---|---|---|---|
-| units | <!-- claim:table-units-status-confirmed -->0<!-- /claim --> | <!-- claim:table-units-status-single-source -->28<!-- /claim --> | <!-- claim:table-units-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-units-verification-cross-checked-star -->0<!-- /claim --> | <!-- claim:table-units-verification-single-source -->28<!-- /claim --> |
+| units | <!-- claim:table-units-status-confirmed -->0<!-- /claim --> | <!-- claim:table-units-status-single-source -->29<!-- /claim --> | <!-- claim:table-units-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-units-verification-cross-checked-star -->0<!-- /claim --> | <!-- claim:table-units-verification-single-source -->29<!-- /claim --> |
 | unit_forms | <!-- claim:table-unit_forms-status-confirmed -->0<!-- /claim --> | <!-- claim:table-unit_forms-status-single-source -->5<!-- /claim --> | <!-- claim:table-unit_forms-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-unit_forms-verification-cross-checked-star -->0<!-- /claim --> | <!-- claim:table-unit_forms-verification-single-source -->5<!-- /claim --> |
 | unit_form_stats | <!-- claim:table-unit_form_stats-status-confirmed -->0<!-- /claim --> | <!-- claim:table-unit_form_stats-status-single-source -->30<!-- /claim --> | <!-- claim:table-unit_form_stats-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-unit_form_stats-verification-cross-checked-star -->9<!-- /claim --> | <!-- claim:table-unit_form_stats-verification-single-source -->21<!-- /claim --> |
 | unit_form_abilities (generic columns) | <!-- claim:table-unit_form_abilities-status-confirmed -->0<!-- /claim --> | <!-- claim:table-unit_form_abilities-status-single-source -->12<!-- /claim --> | <!-- claim:table-unit_form_abilities-verification-cross-checked -->0<!-- /claim --> | <!-- claim:table-unit_form_abilities-verification-cross-checked-star -->0<!-- /claim --> | <!-- claim:table-unit_form_abilities-verification-single-source -->12<!-- /claim --> |
@@ -82,7 +82,7 @@ Run on Andrew's instruction of 2026-10-22 to build everything in the v1 spec. **
 
 ### 2. Status counts (all columns and abilities)
 
-verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->20<!-- /claim -->, single-source <!-- claim:verification-single-source -->262<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->. Registry status confirmed <!-- claim:status-confirmed -->0<!-- /claim -->.
+verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->20<!-- /claim -->, single-source <!-- claim:verification-single-source -->263<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->. Registry status confirmed <!-- claim:status-confirmed -->0<!-- /claim -->.
 
 | Group | confirmed | single-source (status) | cross-checked | cross-checked\* | single-source (verification) |
 |---|---|---|---|---|---|
@@ -139,7 +139,7 @@ Run on Andrew's decision of 2026-11-02 (bc-counters gate 1). **The audit of this
 
 ### 2. Status counts (all columns, unit abilities and enemy abilities)
 
-verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->20<!-- /claim -->, single-source <!-- claim:verification-single-source -->262<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->. Registry status confirmed <!-- claim:status-confirmed -->0<!-- /claim -->.
+verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->20<!-- /claim -->, single-source <!-- claim:verification-single-source -->263<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->. Registry status confirmed <!-- claim:status-confirmed -->0<!-- /claim -->.
 
 | Group | confirmed | single-source (status) | cross-checked | cross-checked\* | single-source (verification) |
 |---|---|---|---|---|---|

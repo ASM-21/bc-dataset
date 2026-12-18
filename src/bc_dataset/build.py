@@ -42,6 +42,10 @@ SPAWN_DERIVED = {"base_hp_trigger", "magnification_hp_pct", "magnification_atk_p
 DEFAULT_MAGNIFICATION = 100
 FORM_LABELS = ("normal", "evolved", "true", "ultra")
 MAX_FORMS = 4
+# English label per rarity code (units.rarity_label, D-81): codes 0 to 3 are the same in both
+# label sets of localizable.tsv; code 4 is picBook_Rarity4 and code 5 rarity_name_6.
+RARITY_LABELS = {0: "Normal", 1: "Special", 2: "Rare", 3: "Super Rare", 4: "Uber Super Rare",
+                 5: "Legend Rare"}
 
 # unitbuy.csv indices read only for the form_count rule (docs/ID_SCHEME.md).
 BUY_TRUE_FORM_ID = 23
@@ -485,6 +489,7 @@ def build_region(folder: SourceFolder, registry: Registry,
         with _naming(data_local / "unitlevel.csv"):
             for col in level_cols:
                 urow[col.name] = _apply(col, level_rows[unit_id])
+        urow["rarity_label"] = RARITY_LABELS.get(urow["rarity_code"])
         units.append(urow)
         for form in range(count):
             row = rows[form]

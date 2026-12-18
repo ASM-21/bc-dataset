@@ -24,9 +24,14 @@ FINGERPRINT_TABLES = {"units": ("unit_id",), "unit_form_stats": ("unit_id", "for
                       "enemy_stats": ("enemy_id",)}
 
 
+# Left out of the fingerprint: build metadata, and rarity_label, which is a fixed function of
+# rarity_code (D-81). Leaving it out keeps fingerprints saved before the column existed
+# comparable, so adding it does not count every unit row as changed.
+UNHASHED = ("region", "game_version", "first_seen_version", "rarity_label")
+
+
 def row_hash(row: dict[str, Any]) -> str:
-    body = {k: v for k, v in row.items() if k not in ("region", "game_version",
-                                                      "first_seen_version")}
+    body = {k: v for k, v in row.items() if k not in UNHASHED}
     text = json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
 

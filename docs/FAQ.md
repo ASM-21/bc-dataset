@@ -30,8 +30,8 @@ EN, KR and TW <!-- claim:version-en -->16.0.0<!-- /claim --> and JP <!-- claim:v
 **Which stages are in the tables?**
 The map-based stage families, 18 in all, listed by their file code in docs/ID_SCHEME.md. The main chapters are not in yet. Star (crown) multipliers and stage restrictions are in `stage_maps` and `stage_restrictions` for the <!-- claim:links-jp-count -->10<!-- /claim --> families whose link to the game's map numbers is known. `stage_id` comes from the stage file name, for example `RS-000-00`.
 
-**Why are there no rarity names, only codes?**
-The game files hold two different sets of rarity labels, and no second source says which set the game shows. Until someone checks in game, only `rarity_code` is published (OQ-16).
+**Where are the rarity names?**
+In `units.rarity_label`: Normal, Special, Rare, Super Rare, Uber Super Rare and Legend Rare for codes 0 to 5, the same in every region. The game files hold two English label sets that differ for codes 4 and 5, and this dataset uses one label per code from them (D-81). Which word the game shows on each screen has not been checked in game (OQ-16).
 
 **Can I use it for my bot or site?**
 The code is Apache-2.0. The game data belongs to PONOS. Credit BCData and this repo, and keep the non-affiliation notice.

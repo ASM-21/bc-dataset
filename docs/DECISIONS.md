@@ -130,7 +130,7 @@ Also accepted: bc-calc's request for a per-form attack animation length, only if
 
 **D-35. No `in_cat_guide` flag (bc-checklist Q13).** `nyankoPictureBookData.csv` index 0 is 1 for most units, but battlecatsinfo's `cat_guide_ids` list holds units where it is 0, and BCU does not read the file. No source states what the field means, so it is UNKNOWN and not published (OQ-23, HUMAN_VERIFICATION step 13).
 
-**D-36. Rarity names stay unpublished (bc-checklist Q14).** Each region's localizable.tsv holds two rarity label sets that disagree (EN for codes 4 and 5; JP, KR and TW for code 0), and no second source says which one the game shows. Per Andrew's rule for this increment, `units` keeps `rarity_code` only and the names stay UNKNOWN (OQ-16, HUMAN_VERIFICATION step 12). D-21 stands.
+**D-36. Rarity names stay unpublished (bc-checklist Q14).** Each region's localizable.tsv holds two rarity label sets that disagree (EN for codes 4 and 5; JP, KR and TW for code 0), and no second source says which one the game shows. Per Andrew's rule for this increment, `units` keeps `rarity_code` only and the names stay UNKNOWN (OQ-16, HUMAN_VERIFICATION step 12). D-21 stands. (Lifted for English labels by D-81.)
 
 **D-37. Golden cases while the data is older than the game (audit m8).** Every golden case records its game version and region, and the harness compares a case only with tables of the same version and region; any other case is reported as waiting, never as failed. `bc-dataset golden` now prints a pass, fail and waiting summary, and a plain note when there are no cases (audit m9). docs/HUMAN_VERIFICATION.md says that in-game checks of today's game wait for current data.
 
@@ -390,6 +390,12 @@ Andrew decided audit 4's open items on 2026-11-25 (orchestrator's message); thes
 - **Change**: one step after "Package release assets (dry run)", `continue-on-error: true` so an upload problem never fails the build; `actions/upload-artifact` pinned to v7.0.2 by commit (cf430e030ddbb5b0abf93d22962f4752f3646cd9, from `git ls-remote` of github.com/actions/upload-artifact on 2026-12-06).
 - **Visibility**: an artifact of a public repo can be downloaded by any signed-in GitHub user. If the repo is made public before the variable is set, the newest-version zips are briefly downloadable before the launch; fieryhenry agreed to publishing (2026-11-09), so this is a launch-order matter, not a permission one. Setting the variable first, or in the same sitting, avoids it.
 - **Not changed**: fetching, the gates, packaging, publishing, committing (D-72, D-77, D-78).
+
+**D-81. English rarity labels in `units.rarity_label` (Andrew's choice, 2026-12-18; schema 1.5.0, additive; not audited).** Andrew picked the label set "Normal, Special, Rare, Super Rare, Uber Super Rare, Legend Rare" ("That seems fine", 2026-12-18), which lifts D-36 for English labels. D-21's `rarity_code` stays the key.
+- **Strings**: all six are in the game's English text (14.7.0en resLocal/localizable.tsv at BCData ce139aa, read again on 2026-12-18). Codes 0 to 3 are the same in both of its label sets. Code 4 is `picBook_Rarity4` ("Uber Super Rare"; `rarity_name_5` says "Uber Rare"), and code 5 is `rarity_name_6` ("Legend Rare"; `picBook_Rarity5` says "Legendary"). The wiki's unit page titles use "Uber Rare" and "Legend Rare" (bc-counters D-64), so code 4's label differs from the wiki's; that was part of the choice.
+- **Scope**: one English label per code, the same in every region, like `unit_forms.form_label`. It is a dataset label, not a claim about which word the game shows on any screen: OQ-16 and HUMAN_VERIFICATION step 12 stay open. A code outside 0 to 5 gives an empty label, so a new rarity never gets a guessed name.
+- **Gates**: the label is left out of the state fingerprints (it is a fixed function of `rarity_code`, which is in them), so the first build with the column compares cleanly with fingerprints saved before it. `rarity_label` is added to the text columns the text gate allows.
+- **Samples**: the `units` samples gain the column, filled by the same rule from their `rarity_code`; every other sample, and `_versions`, is refreshed by the next scheduled build.
 - **Test**: `test_dry_run_zips_are_kept_only_while_publishing_is_off`.
 
 ## Inherited from bc-template

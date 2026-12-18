@@ -1503,6 +1503,33 @@ columns:
   notes: Registry status stays single-source until the wiki sample check in docs/HUMAN_VERIFICATION.md
     is recorded in registry/checks/.
 - table: units
+  name: rarity_label
+  raw_file: null
+  raw_index: null
+  transform: derived
+  dtype: string
+  unit: none
+  meaning: English label for rarity_code, the same in every region (0 Normal, 1 Special, 2 Rare, 3 Super
+    Rare, 4 Uber Super Rare, 5 Legend Rare); empty for any other code. A label chosen for this dataset
+    from the game's English text (D-81), like unit_forms.form_label.
+  higher_is_better: neutral
+  sources:
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/resLocal/localizable.tsv#L227-L232
+    showed: rarity_name_1 to rarity_name_6 = Normal, Special, Rare, Super Rare, Uber Rare, Legend Rare
+  - source: bcdata
+    path: https://github.com/fieryhenry/BCData/blob/ce139aac2d644ecca895e90fc1151f8f1729ae74/14.7.0en/resLocal/localizable.tsv#L521-L526
+    showed: picBook_Rarity0 to picBook_Rarity5 = Normal, Special, Rare, Super Rare, Uber Super Rare, Legendary
+  - source: registry
+    path: docs/DECISIONS.md
+    showed: D-81, which label is used for each code
+  status: single-source
+  verification: single-source
+  independence_unproven: false
+  notes: The game's English text has two label sets that differ for codes 4 and 5. Codes 0 to 3 are the
+    same in both; code 4 uses picBook_Rarity4 and code 5 rarity_name_6 (D-81). Which set the game shows
+    where is still open (OQ-16); the code-to-label pairing is the one in docs/ID_SCHEME.md.
+- table: units
   name: max_level
   raw_file: DataLocal/unitbuy.csv
   raw_index: 50

@@ -20,8 +20,8 @@ Every published column has an entry in `registry/columns.yml`. This page explain
 
 ## Current numbers
 
-- Columns in the registry: <!-- claim:column-count -->200<!-- /claim -->, plus <!-- claim:ability-count -->47<!-- /claim --> abilities.
-- Registry status confirmed: <!-- claim:status-confirmed -->0<!-- /claim -->; single-source: <!-- claim:status-single-source -->282<!-- /claim -->.
+- Columns in the registry: <!-- claim:column-count -->201<!-- /claim -->, plus <!-- claim:ability-count -->47<!-- /claim --> abilities.
+- Registry status confirmed: <!-- claim:status-confirmed -->0<!-- /claim -->; single-source: <!-- claim:status-single-source -->283<!-- /claim -->.
 
 Agreement with battlecatsinfo for EN <!-- claim:version-en -->16.0.0<!-- /claim --> (registry/checks/battlecatsinfo_crosscheck.yml):
 

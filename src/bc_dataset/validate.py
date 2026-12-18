@@ -37,7 +37,7 @@ ROWCOUNT_MAX = 1.50
 CHANGED_MAX = 0.25
 TEXT_COLUMNS = {"region", "game_version", "lang", "entity_type", "form_label", "ability",
                 "first_seen_version", "name", "stage_id", "stage_family", "label_en", "label_ja",
-                "list_type"}
+                "list_type", "rarity_label"}
 NAME_MAX_LEN = 120
 
 

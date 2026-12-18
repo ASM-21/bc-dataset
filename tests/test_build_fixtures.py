@@ -24,6 +24,7 @@ EXPECTED = {
     ("units", (1,), "form_count"): 3,
     ("units", (2,), "form_count"): 1,
     ("units", (1,), "rarity_code"): 4,
+    ("units", (1,), "rarity_label"): "Uber Super Rare",
     ("units", (0,), "max_level"): 20,
     ("units", (0,), "max_plus_level"): 90,
     ("units", (0,), "growth_pct_lv061_070"): 10,
@@ -410,6 +411,23 @@ def test_fixture_unit_without_a_picture_book_row_falls_back(fixture_build, reg):
     # The en fixture's picture book has rows for units 0 and 1 only; unit 2 has one raw row.
     units = validate.load_build(fixture_build / "en-0.1.0", reg)["units"]
     assert [u["form_count"] for u in units] == [2, 3, 1]
+
+
+def test_rarity_label_follows_the_code(fixture_build, reg):
+    # D-81: one label per code 0 to 5, the same in every region; any other code is empty.
+    assert build.RARITY_LABELS == {0: "Normal", 1: "Special", 2: "Rare", 3: "Super Rare",
+                                   4: "Uber Super Rare", 5: "Legend Rare"}
+    for region_dir in sorted(p for p in fixture_build.iterdir() if p.is_dir()):
+        for u in validate.load_build(region_dir, reg)["units"]:
+            assert u["rarity_label"] == build.RARITY_LABELS.get(u["rarity_code"])
+
+
+def test_rarity_label_leaves_fingerprints_alone():
+    # Fingerprints saved before the column existed stay comparable (D-81), so the
+    # changed-share gate does not count every unit row as changed after the upgrade.
+    row = {"region": "en", "game_version": "1", "unit_id": 5, "rarity_code": 4, "max_level": 30}
+    assert state.row_hash(dict(row, rarity_label="Uber Super Rare")) == state.row_hash(row)
+    assert state.row_hash(dict(row, rarity_code=3)) != state.row_hash(row)
 
 
 def test_placeholder_unit_is_left_out(fixture_build, reg):
