@@ -71,7 +71,20 @@ A unit form's name is the first field of its row in `Unit_Explanation<N>_<lang>.
 
 ## Rarity codes
 
-`units.rarity_code` is the raw code from unitbuy.csv index 13 (BCU and nyanko agree on the index). No source in reach gives English names for the codes. battlecatsinfo's `data/units_scheme.json` (MIT, commit 4baf8c1b, line 2) lists six labels in code order, in Traditional Chinese: 基本, EX, 稀有, 激稀有, 超激稀有, 傳説稀有 (codes 0 to 5). That mapping is single-source and is not used in any table. The English names are UNKNOWN here (OQ-16).
+`units.rarity_code` is the raw code from unitbuy.csv index 13 (BCU and nyanko agree on the index). No source in reach gives English names for the codes. battlecatsinfo's `data/units_scheme.json` (MIT, commit 4baf8c1b, line 2) lists six labels in code order, in Traditional Chinese: 基本, EX, 稀有, 激稀有, 超激稀有, 傳説稀有 (codes 0 to 5). That mapping is single-source and is not used in any table.
+
+`units.rarity_label` gives one English label per code, the same in every region (D-81):
+
+| Code | `rarity_label` | Key in 14.7.0en resLocal/localizable.tsv |
+|---|---|---|
+| 0 | Normal | `rarity_name_1`, `picBook_Rarity0` |
+| 1 | Special | `rarity_name_2`, `picBook_Rarity1` |
+| 2 | Rare | `rarity_name_3`, `picBook_Rarity2` |
+| 3 | Super Rare | `rarity_name_4`, `picBook_Rarity3` |
+| 4 | Uber Super Rare | `picBook_Rarity4` (`rarity_name_5` says "Uber Rare") |
+| 5 | Legend Rare | `rarity_name_6` (`picBook_Rarity5` says "Legendary") |
+
+Any other code gives an empty label. Which of the two sets the game shows on which screen is still open (OQ-16).
 
 ## Star codes (`enemies.star_code`)
 

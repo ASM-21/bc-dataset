@@ -29,6 +29,7 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "jp", 
       "unit_id": 0
     }, 
@@ -59,6 +60,7 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "jp", 
       "unit_id": 1
     }, 
@@ -89,6 +91,7 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "jp", 
       "unit_id": 2
     }, 
@@ -119,6 +122,7 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "jp", 
       "unit_id": 3
     }, 
@@ -149,6 +153,7 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "jp", 
       "unit_id": 4
     }, 
@@ -179,6 +184,7 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "jp", 
       "unit_id": 5
     }, 
@@ -209,6 +215,7 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "jp", 
       "unit_id": 6
     }, 
@@ -239,6 +246,7 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "jp", 
       "unit_id": 7
     }, 
@@ -269,6 +277,7 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "jp", 
       "unit_id": 8
     }, 
@@ -299,6 +308,7 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "jp", 
       "unit_id": 9
     }, 
@@ -329,6 +339,7 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "jp", 
       "unit_id": 10
     }, 
@@ -359,6 +370,7 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "jp", 
       "unit_id": 11
     }, 
@@ -389,6 +401,7 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "jp", 
       "unit_id": 12
     }, 
@@ -419,6 +432,7 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "jp", 
       "unit_id": 13
     }, 
@@ -449,6 +463,7 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "jp", 
       "unit_id": 14
     }, 
@@ -479,6 +494,7 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "jp", 
       "unit_id": 15
     }, 
@@ -509,6 +525,7 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "jp", 
       "unit_id": 16
     }, 
@@ -539,6 +556,7 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "jp", 
       "unit_id": 17
     }, 
@@ -569,6 +587,7 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "jp", 
       "unit_id": 18
     }, 
@@ -599,6 +618,7 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "jp", 
       "unit_id": 19
     }

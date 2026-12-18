@@ -26,7 +26,7 @@ Columns made cross-checked\* by the sample: <!-- claim:wiki-labelled-unit_form_s
 
 ## Status table
 
-Counts over all <!-- claim:column-count -->200<!-- /claim --> columns, <!-- claim:ability-count -->47<!-- /claim --> unit abilities and <!-- claim:enemy-ability-count -->35<!-- /claim --> enemy abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->20<!-- /claim -->, single-source <!-- claim:verification-single-source -->262<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
+Counts over all <!-- claim:column-count -->201<!-- /claim --> columns, <!-- claim:ability-count -->47<!-- /claim --> unit abilities and <!-- claim:enemy-ability-count -->35<!-- /claim --> enemy abilities: verified-in-game <!-- claim:verification-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:verification-cross-checked -->0<!-- /claim -->, cross-checked\* <!-- claim:verification-cross-checked-star -->20<!-- /claim -->, single-source <!-- claim:verification-single-source -->263<!-- /claim -->, unverified <!-- claim:verification-unverified -->0<!-- /claim -->.
 
 | Column group | Table | Verification | Basis | Consistency check against battlecatsinfo |
 |---|---|---|---|---|
@@ -37,6 +37,7 @@ Counts over all <!-- claim:column-count -->200<!-- /claim --> columns, <!-- clai
 | targets_* | unit_form_stats | single-source | source | not compared (OQ-19) |
 | all abilities and their parameter columns | unit_form_abilities | single-source | source, distances derived (div4) | not compared |
 | rarity_code, max_level, max_plus_level | units | single-source | source | EN: rarity <!-- claim:xcheck-en-units-rarity_code -->874 of 874<!-- /claim -->, max level <!-- claim:xcheck-en-units-max_level -->874 of 874<!-- /claim -->, plus level <!-- claim:xcheck-en-units-max_plus_level -->866 of 874<!-- /claim --> |
+| rarity_label | units | single-source (strings from the game's English text) | derived (one label per rarity_code, D-81) | not compared; which word the game shows where is open (OQ-16) |
 | growth_pct_* | units | single-source | source | not compared (battlecatsinfo stores a curve index, not values) |
 | form_count, unit_forms rows | units, unit_forms | single-source (the picture book count, read as the form count by BCSFE; wiki cases in registry/checks/wiki_form_counts.csv, D-60) | derived (rule in docs/ID_SCHEME.md) | EN: <!-- claim:xcheck-en-units-form_count -->867 of 874<!-- /claim --> units |
 | hp, knockbacks, speed, attack_1_damage, time_between_attacks_frames, range, money_drop_raw, foreswing_frames, attack_2/3_damage, attack_2/3_foreswing_frames | enemy_stats | cross-checked\* (hp, knockbacks, speed, attack_1_damage, range, money_drop_raw, foreswing_frames: wiki sample); single-source (the others) | source, tba derived (x2) | EN: <!-- claim:xcheck-range-en-enemy_stats -->100.0%<!-- /claim --> of enemies |
@@ -88,7 +89,7 @@ Every column group with a consistency check agrees on almost every row. The comp
 
 ## Unverified items
 
-None is published. Items that could not be sourced are listed in docs/OPEN_QUESTIONS.md, among them attack frequency and animation length (OQ-15), rarity names (OQ-16), the Cat Guide flag (OQ-23) and the game's numeric map IDs (OQ-24), the map links of <!-- claim:links-jp-unknown-count -->8<!-- /claim --> families (OQ-27), how star levels act on enemy bases and castles (OQ-28), group type 3 (OQ-29) and names for `star_code` (OQ-30).
+None is published. Items that could not be sourced are listed in docs/OPEN_QUESTIONS.md, among them attack frequency and animation length (OQ-15), which rarity words the game shows (OQ-16; `units.rarity_label` is a dataset label, D-81), the Cat Guide flag (OQ-23) and the game's numeric map IDs (OQ-24), the map links of <!-- claim:links-jp-unknown-count -->8<!-- /claim --> families (OQ-27), how star levels act on enemy bases and castles (OQ-28), group type 3 (OQ-29) and names for `star_code` (OQ-30).
 
 ## Known limits
 

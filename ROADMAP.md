@@ -26,7 +26,7 @@ passes its audit.
 
 - Attack animation length per form, asked for by bc-calc, only if a public,
   licensed source of animation lengths is found (OQ-15, D-22).
-- Rarity names, once an in-game check settles which label set the game shows
+- An in-game check of which rarity label set the game shows where (OQ-16); `units.rarity_label` ships one English label per code (D-81)
   (OQ-16), and a Cat Guide flag once its raw field is sourced (OQ-23).
 
 ## Not planned

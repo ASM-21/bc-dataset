@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from .registry import Registry
 
-SCHEMA_VERSION = "1.4.0"
+SCHEMA_VERSION = "1.5.0"
 
 
 @dataclass(frozen=True)
@@ -190,6 +190,8 @@ def nullable_columns(table: str) -> set[str]:
         return {"unit_id", "form", "enemy_id", "stage_id"}
     if table == "stages":
         return {"enemy_base_enemy_id"}
+    if table == "units":
+        return {"rarity_label"}
     if table == "unit_form_abilities":
         return {"chance_pct", "duration_frames", "level", "value_pct", "threshold_pct",
                 "distance_min", "distance_width"}

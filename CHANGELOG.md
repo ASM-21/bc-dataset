@@ -7,6 +7,14 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
+### Added
+
+- `units.rarity_label`: an English label for each rarity code, the same in
+  every region (Normal, Special, Rare, Super Rare, Uber Super Rare, Legend
+  Rare; empty for any other code). Table schema 1.5.0, additive. The label is
+  left out of the state fingerprints, so the first build with it compares
+  cleanly with the saved state (D-81).
+
 ### Fixed
 
 - The launch run of 2026-12-14 (build run 49314232698) published the four
