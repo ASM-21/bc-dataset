@@ -131,9 +131,9 @@ def latest_json(entries: list[dict[str, Any]], published: bool,
     return {
         "schema_version": SCHEMA_VERSION,
         "dataset_repo": REPO_URL,
-        "note": ("asset_url is null while releases are not published (decision D-3). The sha256 "
-                 "is that of the zip built in the same run; the zip includes the retrieval time, "
-                 "so a later rebuild of the same source has a different hash. A published "
-                 "release is never replaced, and its entry is kept."),
+        "note": ("asset_url is null for a region whose release is not published (decision D-3). "
+                 "The sha256 is that of the zip built in the same run; the zip includes the "
+                 "retrieval time, so a later rebuild of the same source has a different hash. A "
+                 "published release is never replaced, and its entry is kept."),
         "regions": dict(sorted(regions.items())),
     }
