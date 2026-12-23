@@ -155,7 +155,16 @@ for _region in REGIONS:
     CLAIMS[f"sha-{_region}"] = sha(_region)
     for _table in CLEAN:
         CLAIMS[f"rows-{_region}-{_table}"] = rows(_region, _table)
+
+
+def xcheck_version(region: str) -> Callable[[], str]:
+    """The game version the battlecatsinfo consistency check was run on. The daily build
+    refreshes data/state but not registry/checks/, so this can trail version-<region>."""
+    return lambda: str(_xresult(region)["game_version"])
+
+
 for _region in REGIONS:
+    CLAIMS[f"xcheck-version-{_region}"] = xcheck_version(_region)
     for _table in ("unit_form_stats", "units", "enemy_stats", "names"):
         result = None
         try:
@@ -235,8 +244,14 @@ def stage_equal_lists(region: str) -> Callable[[], str]:
     return produce
 
 
+def stage_version(region: str) -> Callable[[], str]:
+    """The game version the stage consistency check was run on (see xcheck_version)."""
+    return lambda: str(_stage_result(region)["game_version"])
+
+
 CLAIMS["stagecheck-family-count"] = stage_family_count
 for _region in REGIONS:
+    CLAIMS[f"stagecheck-version-{_region}"] = stage_version(_region)
     for _table in ("stages", "stage_spawns", "stage_names"):
         CLAIMS[f"stagecheck-range-{_region}-{_table}"] = stage_range(_region, _table)
     for _field in ("stages_paired", "stages_with_different_enemy_lists"):

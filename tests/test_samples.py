@@ -35,6 +35,16 @@ def test_latest_lists_all_regions():
             assert entry["asset_url"] is None
 
 
+def test_latest_note_holds_once_releases_are_published():
+    # The note is written by release.latest_json. Its D-3 wording ("asset_url is null while
+    # releases are not published") stayed in LATEST.json after the launch run published every
+    # region (health sweep 2026-12-23).
+    from bc_dataset.release import latest_json
+
+    assert "while releases are not published" not in LATEST["note"]
+    assert latest_json([], published=True, previous=LATEST)["note"] == LATEST["note"]
+
+
 @pytest.mark.parametrize("region", REGIONS)
 @pytest.mark.parametrize("table", ALL_TABLE_NAMES)
 def test_sample_csv_matches_json_and_registry(region, table, reg):

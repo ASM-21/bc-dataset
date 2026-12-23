@@ -7,6 +7,20 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs said the battlecatsinfo consistency figures were measured on EN 16.0.0 and
+  JP 16.1.0; they were measured on EN, KR and TW 15.6.1 and JP 15.7.2, and now
+  say so through new claims `xcheck-version-<region>` and
+  `stagecheck-version-<region>`. docs/FAQ.md said Voli has 3 forms in EN
+  16.0.0 (the tables hold 4), and docs/HUMAN_VERIFICATION.md said the form
+  count cases were re-read on 16.0.0. A new test,
+  tests/test_claim_versions.py, keeps check figures and current versions
+  apart (D-82).
+- README, the `bcds.py` docstring and the note in LATEST.json no longer say
+  releases are unpublished; eight releases are out and `bcds.load()` downloads
+  them.
+
 ### Added
 
 - `units.rarity_label`: an English label for each rarity code, the same in

@@ -7,8 +7,9 @@ and units whose extra form came after the dataset's version. Heracrist in en, kr
 and 15.6.1 is a `template match` (D-76): the wiki dates its True Form to version 13.6, and its
 EN, TW and KR description tabs show two forms while only the JP tab shows a third. That is a
 template, not a statement in words, so it is kept apart from `match`. Rows for a version the
-committed state does not hold are skipped; since D-68 the state holds en, kr and tw 15.6.1 and
-jp 15.7.2.
+committed state does not hold are skipped. The readings are for en, kr and tw 14.7.0 and 15.6.1
+and jp 15.0.0 and 15.7.2; once the state moves past those versions every row skips until the
+sheet is read again (docs/HUMAN_VERIFICATION.md, step 3).
 """
 
 from __future__ import annotations

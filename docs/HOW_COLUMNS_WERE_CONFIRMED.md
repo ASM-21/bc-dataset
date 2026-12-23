@@ -23,7 +23,7 @@ Every published column has an entry in `registry/columns.yml`. This page explain
 - Columns in the registry: <!-- claim:column-count -->201<!-- /claim -->, plus <!-- claim:ability-count -->47<!-- /claim --> abilities.
 - Registry status confirmed: <!-- claim:status-confirmed -->0<!-- /claim -->; single-source: <!-- claim:status-single-source -->283<!-- /claim -->.
 
-Agreement with battlecatsinfo for EN <!-- claim:version-en -->16.0.0<!-- /claim --> (registry/checks/battlecatsinfo_crosscheck.yml):
+Agreement with battlecatsinfo for EN <!-- claim:xcheck-version-en -->15.6.1<!-- /claim --> (registry/checks/battlecatsinfo_crosscheck.yml):
 
 | Column | Unit forms agreeing |
 |---|---|
@@ -54,7 +54,7 @@ Names (JP names compared with battlecatsinfo's JP names): unit forms <!-- claim:
 
 Unit abilities have no numeric cross-check yet: battlecatsinfo's ability format was learned from its display code only in the second increment, for enemies.
 
-Second increment (schema 1.3.0), compared on JP 15.0.0 then and on JP <!-- claim:version-jp -->16.1.0<!-- /claim --> now, against battlecatsinfo at 4baf8c1b (the figures are today's):
+Second increment (schema 1.3.0), compared on JP 15.0.0 then and on JP <!-- claim:xcheck-version-jp -->15.7.2<!-- /claim --> now, against battlecatsinfo at 4baf8c1b (the figures are today's):
 - Enemy abilities: battlecatsinfo's enemy.tsv lists each enemy's abilities as numbered entries with parameters, and immunities as a bit mask. The number and parameter order of each ability were learned from its display code (template/js/unit.mjs) and listed in src/bc_dataset/crosscheck.py. Presence agrees on <!-- claim:enemyab-jp-presence-range -->100.0%<!-- /claim --> of <!-- claim:enemyab-jp-presence-compared -->792<!-- /claim --> enemies for every ability and immunity, and parameters on <!-- claim:enemyab-jp-parameters-range -->100.0%<!-- /claim --> of <!-- claim:enemyab-jp-parameters-compared -->591<!-- /claim --> ability rows. `star_code`: <!-- claim:starcode-jp -->792 of 792<!-- /claim -->.
 - Stage restrictions: each linked map's rules, in file order, against battlecatsinfo's map.tsv `limit` list: <!-- claim:rules-jp-range -->100.0%<!-- /claim --> per column on <!-- claim:rules-jp-compared -->306<!-- /claim --> rules. Unit groups against its stage_scheme.json: type <!-- claim:groups-jp-type -->9 of 9<!-- /claim -->, members <!-- claim:groups-jp-members -->9 of 9<!-- /claim -->.
 - Star levels: against map.tsv `stars`: <!-- claim:mapstars-jp-range -->100.0%<!-- /claim --> per column on <!-- claim:mapstars-jp-compared -->1,143<!-- /claim --> maps. BCU's index for these is from its commit c84cc611, because BCU at 8920447e reads a newer Map_option.csv layout (D-45).

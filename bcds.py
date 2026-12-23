@@ -8,8 +8,8 @@ when you ask for a DataFrame.
     df = bcds.load("unit_form_stats", region="en", as_pandas=True)
 
 The zip is cached in ~/.cache/bc-dataset and re-checked against the hash in
-LATEST.json every time. Until releases are published, asset_url in LATEST.json
-is null and load() raises NotPublished.
+LATEST.json every time. A region whose asset_url in LATEST.json is null (no
+release published for it) makes load() raise NotPublished.
 """
 
 from __future__ import annotations
